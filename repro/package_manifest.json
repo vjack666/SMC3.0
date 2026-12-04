@@ -1,7 +1,7 @@
 ﻿{
     "schema_version":  "1.0",
     "package":  "ICT3_reproducible_mt5",
-    "created_at":  "2026-12-04T21:24:03Z",
+    "created_at":  "2026-12-04T21:24:32Z",
     "motor_commit":  "ae9062be927048c579ff7ce6fdd84f6cd793e17c",
     "engine_revision":  "f453bf2a9d35997cec774048a7ead25237399ac9",
     "files":  [
@@ -7718,7 +7718,7 @@
                   {
                       "path":  "repro/engine_build.json",
                       "size_bytes":  544,
-                      "sha256":  "9a02701e4e5ee96736e93c2b7e838b6f1dc2ad6cc18c32340a2b1db24cc9db85"
+                      "sha256":  "c6bbddfd4426a26d13d84bcea356705634fbbf458b8b2c6389d41a572b11da7f"
                   },
                   {
                       "path":  "repro/ENVIRONMENT.json",
@@ -7727,8 +7727,8 @@
                   },
                   {
                       "path":  "repro/PACKAGE_RECEIPT.md",
-                      "size_bytes":  1161,
-                      "sha256":  "3133d07c470a7afbb2f7a26e4c351328d798e6705d62b600ba8264930ea6bae5"
+                      "size_bytes":  1172,
+                      "sha256":  "de66027cb87650fc134ed599ebb9947b69c5be32a05a51746988262907fa986b"
                   },
                   {
                       "path":  "repro/PKG_status.csv",
