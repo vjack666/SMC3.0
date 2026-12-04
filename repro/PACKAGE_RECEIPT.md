@@ -4,7 +4,7 @@
 
 - Motor commit: `ae9062be927048c579ff7ce6fdd84f6cd793e17c`
 - Packaging branch: `reproducible-ict3-mt5-20261204`
-- Packaging commits: `d29facd`, `d674b78`, `ea5471f`
+- Packaging commits: `d29facd`, `d674b78`, `ea5471f`, `295a1eb`
 - Packaging tag: `reproducible-ict3-mt5-20261204`
 - Engine revision: `f453bf2a9d35997cec774048a7ead25237399ac9`
 - Source: MT5 demo `MetaQuotes-Demo`, account `50******08`
