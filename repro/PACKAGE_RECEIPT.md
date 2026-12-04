@@ -15,7 +15,7 @@
 
 ## Verified
 
-Two offline replay runs produced the same JSON SHA-256:
+Two offline replay runs produced the same JSON SHA-256. This establishes repeatability for these replay runs only; it does not establish equivalence with a running server or an original server response.
 
 - EURUSD
 - M15
@@ -25,7 +25,11 @@ Two offline replay runs produced the same JSON SHA-256:
 - `status=WAIT_CONTEXT`
 - `retest=OBSERVED`
 
-Both run files have SHA-256 `6cac8d186a01fae06fe1d39821b7a74c7fc41c383d0a7cd870ca6ce3fd364621`.
+Both run files have LF-normalized size 376,650 bytes and SHA-256 `69ce9429707217dd3e3ff50ac4b3ccc06b976f22c865c4057ebe6f833d3af8d4`.
+
+The saved `repro/baseline_replay_copy/` artifact is labeled `NOT_ORIGINAL_REFERENCE`; it is not an original server response.
+
+The packaged ICT 2.0 engine carries an exact `REVISION` marker and `integrity_manifest.json`. `ict.py` pins the manifest SHA-256 and validates its LF-normalized file inventory, sizes, and hashes before importing engine modules; identity does not rely on a handwritten `.git/HEAD`.
 
 ## Limitations
 

@@ -1,7 +1,7 @@
 # ICT 3.0 engine — forensic source map (READ-ONLY audit)
 
 Project root: `C:/Users/v_jac/Desktop/MT5-POI-Compartido/SMC3.0`
-Pinned ICT 2.0 authority: `REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"` (`ict.py:19-20`); `engine()` hard-fails if `SOURCE/.git/HEAD` differs (`ict.py:30-42`).
+Pinned ICT 2.0 authority: revision `f453bf2a9d35997cec774048a7ead25237399ac9` (`ict.py`); `engine()` validates the exact packaged `REVISION` marker and the LF-normalized SHA-256 integrity manifest before imports.
 Mode invariant across the whole ICT3 stack: `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=False`; no fills/lots/P&L/positions. `ict3_contract.FORBIDDEN_KEYS` and `ict3_oos.FORBIDDEN_KEYS` enforce this.
 
 Method: direct source reading only; no source modified, no MT5 connection opened, no credentials used.

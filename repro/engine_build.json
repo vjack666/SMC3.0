@@ -3,12 +3,20 @@
   "motor_branch": "ict3-ny-read-test-20261127",
   "pinned_engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
   "engine_package_path": "motor_smc/fuentes/ict2",
+  "engine_integrity": {
+    "revision_marker": "motor_smc/fuentes/ict2/REVISION",
+    "manifest": "motor_smc/fuentes/ict2/integrity_manifest.json",
+    "manifest_sha256": "5123c53da6452a04939d25d818f7cab00bee0b0266fc9100fa1dffe5683b9a2a",
+    "manifest_entries": 92,
+    "hash_normalization": "CRLF/CR to LF"
+  },
   "packaging_branch": "reproducible-ict3-mt5-20261204",
   "packaging_commit": "tag:reproducible-ict3-mt5-20261204",
   "correspondence_active_instance": "pending",
   "changes_in_package": [
     "offline replay adapter",
     "MT5 CSV export data",
+    "pinned ICT engine integrity manifest",
     "independent rule contract",
     "environment and run manifests"
   ]

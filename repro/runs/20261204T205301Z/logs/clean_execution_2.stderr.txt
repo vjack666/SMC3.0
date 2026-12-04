@@ -1,0 +1,6 @@
+C:\Users\v_jac\Desktop\MT5-POI-Compartido\auditorias\run_reproducible\runs\20261204T205301Z\repro_copy_2\motor_smc\fuentes\ict2\engine\bias\narrative.py:303: Pandas4Warning: 'future.no_silent_downcasting' is deprecated, please refrain from using it.
+  pd.set_option("future.no_silent_downcasting", True)
+----------------------------------------------------------------------
+Ran 18 tests in 0.565s
+
+OK

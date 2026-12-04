@@ -1,0 +1,18 @@
+{
+    "receipt":  "R4-clean-execution-1",
+    "started_utc":  "2026-12-04T20:56:47.6265589Z",
+    "completed_utc":  "2026-12-04T20:56:50.6950865Z",
+    "working_directory":  "runs/20261204T205301Z/repro_copy",
+    "interpreter":  "SMC3.0/.venv/Scripts/python.exe (external same-host venv; not relocated)",
+    "command":  "python -m unittest -q test_ict3_causality test_ict3_schema",
+    "exit_code":  0,
+    "result":  "PASS",
+    "source_checkout":  "independent copied working-tree snapshot; not a clean machine or clean source checkout",
+    "required_engine_checkout":  "present in local copy; pinned revision f453bf2a9d35997cec774048a7ead25237399ac9",
+    "dependency_inventory":  "repro/environment.json; interpreter/venv is shared from original SMC3.0 checkout and is not relocatable",
+    "mt5_connection_attempted":  false,
+    "server_started":  false,
+    "network_requested":  false,
+    "stdout":  "clean_execution_1.stdout.txt",
+    "stderr":  "clean_execution_1.stderr.txt"
+}

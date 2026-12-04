@@ -4,8 +4,10 @@ from datetime import datetime, timezone
 from functools import lru_cache
 import math
 import hashlib
+import json
 import sys
 import time
+from pathlib import PurePosixPath
 
 import MetaTrader5 as mt5
 import pandas as pd
@@ -18,6 +20,7 @@ from motor_smc.instrumentos import MT5_SYMBOLS
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
 SOURCE = ROOT / "motor_smc" / "fuentes" / "ict2"
+ENGINE_MANIFEST_SHA256 = "5123c53da6452a04939d25d818f7cab00bee0b0266fc9100fa1dffe5683b9a2a"
 SYMBOL = "EURUSD"
 EURUSD_DIGITS = 5
 PROFILE = ("D1", "H4", "H1", "M15")
@@ -29,9 +32,7 @@ MIN_HISTORY = 40
 
 @lru_cache(maxsize=1)
 def engine():
-    head = SOURCE / ".git" / "HEAD"
-    if not head.is_file() or head.read_text().strip() != REVISION:
-        raise RuntimeError("Falta la revisión de ICT 2.0 indicada en el README.")
+    _verify_engine_identity(SOURCE)
     sys.path.insert(0, str(SOURCE))
     from engine.bos import detect_market_structure
     from engine.daily_motor import build_daily_motor_snapshot
@@ -40,6 +41,74 @@ def engine():
     from tools.displacement import detect_displacement
     return (detect_market_structure, build_daily_motor_snapshot, build_ltf_canonical_feed,
             dealing_range_pd, detect_displacement)
+
+
+def _normalize_lf_bytes(content):
+    return content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _verify_engine_identity(source):
+    source = source.resolve()
+    marker = source / "REVISION"
+    manifest_path = source / "integrity_manifest.json"
+    try:
+        revision_marker = _normalize_lf_bytes(marker.read_bytes())
+        manifest_bytes = _normalize_lf_bytes(manifest_path.read_bytes())
+    except OSError as exc:
+        raise RuntimeError("ICT 2.0 packaged identity files are missing.") from exc
+
+    if revision_marker != f"{REVISION}\n".encode("ascii"):
+        raise RuntimeError("ICT 2.0 revision marker does not match the pinned revision.")
+    if hashlib.sha256(manifest_bytes).hexdigest() != ENGINE_MANIFEST_SHA256:
+        raise RuntimeError("ICT 2.0 integrity manifest does not match its pinned SHA-256.")
+
+    try:
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError("ICT 2.0 integrity manifest is invalid.") from exc
+    if (manifest.get("schema_version") != 1
+            or manifest.get("revision") != REVISION
+            or manifest.get("hash_normalization") != "CRLF/CR to LF"):
+        raise RuntimeError("ICT 2.0 integrity manifest identity is invalid.")
+
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        raise RuntimeError("ICT 2.0 integrity manifest has no file inventory.")
+
+    expected_paths = set()
+    for entry in entries:
+        relative = entry.get("path") if isinstance(entry, dict) else None
+        path = PurePosixPath(relative) if isinstance(relative, str) else None
+        if (path is None or path.is_absolute() or ".." in path.parts
+                or "\\" in relative or relative in ("", "integrity_manifest.json")):
+            raise RuntimeError("ICT 2.0 integrity manifest contains an invalid path.")
+        if relative in expected_paths:
+            raise RuntimeError("ICT 2.0 integrity manifest contains duplicate paths.")
+        expected_paths.add(relative)
+
+    actual_paths = set()
+    for path in source.rglob("*"):
+        relative = path.relative_to(source)
+        if "__pycache__" in relative.parts or relative.suffix == ".pyc":
+            continue
+        if ".git" in relative.parts or relative.as_posix() == "integrity_manifest.json":
+            continue
+        if path.is_symlink():
+            raise RuntimeError("ICT 2.0 package must not contain symbolic links.")
+        if path.is_file():
+            actual_paths.add(relative.as_posix())
+    if actual_paths != expected_paths:
+        raise RuntimeError("ICT 2.0 package file inventory does not match its integrity manifest.")
+
+    for entry in entries:
+        path = source.joinpath(*PurePosixPath(entry["path"]).parts)
+        content = _normalize_lf_bytes(path.read_bytes())
+        if (len(content) != entry.get("size_bytes")
+                or hashlib.sha256(content).hexdigest() != entry.get("sha256")):
+            raise RuntimeError(f"ICT 2.0 packaged file failed integrity validation: {entry['path']}")
+    if "REVISION" not in expected_paths:
+        raise RuntimeError("ICT 2.0 integrity manifest does not cover its revision marker.")
+    return REVISION
 
 
 def read_bars(settings, symbol, timeframes):

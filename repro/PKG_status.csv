@@ -8,8 +8,8 @@ PKG-06,CUMPLIDO,data_manifest.json UTC epochs and file hashes,No ticks and no br
 PKG-07,CUMPLIDO,replay_csv.py and config.example.json,Certain lower confirmation data remain not explicitly supported
 PKG-08,CUMPLIDO,two offline replay runs at fixed cutoff,No machine-clean or network-isolated test
 PKG-09,CUMPLIDO,JSON replay output and comparison manifest,No independent case detector validation
-PKG-10,NO_VERIFICABLE,rule_contract.md defines approved principles and pending proposals,Exact detector definitions pending approval
-PKG-11,NO_VERIFICABLE,cases_manifest.json states zero executable cases,Independent 10/10/5 samples unavailable
+PKG-10,NO_VERIFICABLE,cases_manifest.json maps implemented detector IDs to source references,Approved acceptance criteria are pending
+PKG-11,NO_VERIFICABLE,cases_manifest.json records zero cases across independent OHLC sets,Expected outcomes and boundary labels are pending approval
 PKG-12,NO_CUMPLIDO,No separate historical app instance created,Active server and app are not modified
 PKG-13,NO_VERIFICABLE,two replay runs and R4 report,Clean machine not demonstrated
 PKG-14,CUMPLIDO,data and replay hashes plus CSV validation,Full Git downloaded-byte validation pending upload

@@ -15,7 +15,9 @@ The offline replay does not initialize MetaTrader5, open a terminal, connect to 
 .\.venv\Scripts\python.exe repro\replay_csv.py --data repro\data --symbol EURUSD --cutoff 2026-12-04T20:45:00Z --output repro\runs\eurusd_20261204T204500Z.json
 ```
 
-The CSVs are read as frozen input. The script uses the repository's original ICT implementation and sets `analyze_cached` with a replay cutoff. M1 files are split into `*_partNN.csv` chunks and reconstructed in epoch order.
+The CSVs are read as frozen input. The script uses the packaged ICT implementation and sets `analyze_cached` with a replay cutoff. Before importing engine modules, `ict.py` validates the exact `REVISION` marker and pinned SHA-256 manifest. M1 files are split into `*_partNN.csv` chunks and reconstructed in epoch order.
+
+Manifest file sizes and SHA-256 values use LF-normalized bytes for text files. The saved output under `repro/baseline_replay_copy/` is `NOT_ORIGINAL_REFERENCE`; it is not evidence of server equivalence.
 
 ## Repeat
 
