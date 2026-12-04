@@ -1,0 +1,25 @@
+﻿RUN run_20261204T122526Z
+Captured: 2026-12-04T12:29:23-05:00
+
+T22 — Cadencia real sin interacción
+Estado: NO_CONCLUSIVO
+Evidencia: /api/health fue consultado manualmente/por auditor. Los dos observados checked_at fueron 2026-12-04T17:29:06Z y 17:29:23Z, separados por una petición de lectura; no se observó actualización sin interacción ni sesión de trabajo periódica del servidor. PID: 17128. started_at: 2026-12-04T16:50:43Z.
+
+T23 — Estado Nueva York y sesiones previstas
+Estado NY: NO_ACTIVO_EVIDENCIADO / CONSULTANDO
+/app HTML: el servicio del servidor Nueva York muestra Consultando el servicio.; no hubo endpoint operativo NY descubierto. /api/health informa OBSERVE_ONLY_NO_ORDER y entry_authorized=false.
+GitHub NY latest: snapshot validado 2026-12-01 08:15 NY; snapshot_id newyork0815_20261201_1796130900_501b7ae8ea; cutoff NY 2026-12-01T08:15:00-05:00; manifest sha256 da8402991fac388e20855453f8022b801446e11f3fea5d1bd3be89089ca924db; verified_commit 6d364ef7ddb07f134d624551b2714b1e3645bebc.
+Sesiones previstas: ninguna prevista futura evidenciada por fuentes operativas. La publicación histórica NY 2026-12-01 no se interpreta como autonomía ni acción futura.
+
+T24 — Latest/manifiestos/hash/corte/commit/correspondencia
+Estado: PARCIAL
+GitHub latest NY: VALIDATED/PASS; commit exacto 6d364ef7ddb07f134d624551b2714b1e3645bebc.
+GitHub latest London: VALIDATED/PASS; snapshot london0815_20261202_1796199300_53c0d4e5b7; cutoff 2026-12-02T08:15:00Z; verified_commit b2b13245e5549cd87bdb630074323d5cd7a405e2.
+GitHub latest repository commit: a4611146264a461e8b6e4cac49887ad5ca7e4020 at 2026-12-04T16:57:39Z; message docs: add live operational re-audit.
+Servidor: HEALTHY; OBSERVE_ONLY_NO_ORDER; MT5 CONNECTED, DEMO, checked_at 2026-12-04T17:29:23Z; source_revision sha256:a3cba7962b91b81ceea193be3796625ed93861c6b99aac378c052d98a5e42a9d. No correspondencia exacta probada entre source_revision y Git commit; solo correspondencia parcial por repositorio local y latest existentes.
+MT5: UI abierta EURUSD,Daily; D1 activo; algotrading on; tabla Trade sin posiciones visibles; cuenta demo 5059797008.
+Cadencia: sin actualización autónoma comprobada; vista app oscura en la observación y el estado NY seguía “Consultando el servicio.”
+
+Intervención
+Auditor A5=1. Se realizó navegación de lectura a localhost y sondeos HTTP; no sync, publicación, activación NY, ni ejecución de publicadores.
+Otros procesos relevantes: supervisor 23896, servidores 17128/18196, MT5 terminal64.

@@ -1,0 +1,15 @@
+﻿Auditoría A2 — ICT3/SMC3.0 — T06–T12
+run_id: run_20261204T122526Z
+Estado FINAL: NO_VERIFICABLE
+
+Resultado
+T06, T07, T08, T09, T10, T11 y T12 quedan NO_VERIFICABLE. No se asignaron resultados por detector ni clases positivas/negativas/frontera porque no se entregaron casos identificados, criterios exactos por test, ni OHLC originales vinculados a cada corte. La regla verbal disponible (swings/mínimos/máximos sin ATR; cierres; retest; POI conservado; invalidación por cierre cuando aplique) no determina por sí sola cuál estructura o zona debe constituir cada caso.
+
+Método y límites
+- No se leyeron código fuente, README, documentación funcional, pruebas internas, bundles, configuraciones, diffs ni resultados previos para establecer expectativas.
+- No se inventaron fixtures ni se atribuyeron observaciones de mercado no vinculadas a T06–T12.
+- La app real no se usó para comparar: sin símbolo, TF, corte y fixture original de cada test, una salida visible no sería comparable ni permitiría calcular la expectativa independientemente.
+- El CSV contiene una fila de estado por test; `case_id=NO_ESPECIFICADO` señala que no se recibió un caso y no es un fixture inventado. Revisor: pendiente.
+- No se declara precisión global ni aprobación de muestra.
+
+Para hacer verificables estos tests se necesitan, por cada T06–T12: case_id ya definido, símbolo, TF, corte, velas OHLC originales y criterio exacto aplicable. La expectativa deberá calcularse primero con esos datos; recién después podrá contrastarse con la salida observada en la app real.

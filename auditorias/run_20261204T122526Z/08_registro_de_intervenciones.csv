@@ -1,0 +1,6 @@
+run_id,interventor,accion,resultado,contamina_autonomia,fecha,corte
+run_20261204T122526Z,A0,Inicio y asignación de roles,Lectura permitida,NO,2026-12-04T17:27:23.974Z,Auditoría
+run_20261204T122526Z,A1,Consultas GET de estado/catálogos,Responses 200,NO,2026-12-04T17:27:23.974Z,Auditoría
+run_20261204T122526Z,A4,Recarga neutral de app,POST /api/sync observado,SI,2026-12-04T17:27:23.974Z,Actualización de app
+run_20261204T122526Z,A4,Navegación de lectura por pestañas,Sin trading,NO,2026-12-04T17:27:23.974Z,App
+run_20261204T122526Z,A5,Consultas HTTP/GitHub de lectura,Sin publicación ni exportación,NO,2026-12-04T17:29:23Z,Autonomía/publicación

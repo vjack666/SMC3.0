@@ -1,0 +1,47 @@
+﻿{
+    "auditor":  "A5",
+    "mt5":  {
+                "Id":  5756,
+                "ProcessName":  "terminal64",
+                "StartTime":  "\/Date(1796402989152)\/",
+                "Path":  "C:\\Program Files\\MetaTrader 5\\terminal64.exe",
+                "MainWindowTitle":  "5059797008 - MetaQuotes-Demo: Demo Account - Hedge - MetaQuotes Ltd. - [EURUSD,Daily]"
+            },
+    "actions_not_performed":  [
+                                  "sync",
+                                  "publish",
+                                  "activate_new_york",
+                                  "source_read",
+                                  "documentation_read",
+                                  "test_read",
+                                  "git_diff_read",
+                                  "historical_publication_reclassified_as_autonomous"
+                              ],
+    "actions_performed":  [
+                              "read_only HTTP probes",
+                              "read-only process/listener observation",
+                              "read-only MT5 UI observation",
+                              "browser navigation to localhost app for visual observation"
+                          ],
+    "auditor_run_id":  "run_20261204T122526Z",
+    "other_processes":  [
+                            {
+                                "ProcessId":  23896,
+                                "Name":  "python.exe",
+                                "ExecutablePath":  "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\.venv\\Scripts\\python.exe",
+                                "CommandLine":  "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\.venv\\Scripts\\python.exe C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\server_lifecycle.py supervisor"
+                            },
+                            {
+                                "ProcessId":  18196,
+                                "Name":  "python.exe",
+                                "ExecutablePath":  "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\.venv\\Scripts\\python.exe",
+                                "CommandLine":  "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\.venv\\Scripts\\python.exe C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\smc.py serve --managed"
+                            },
+                            {
+                                "ProcessId":  17128,
+                                "Name":  "python.exe",
+                                "ExecutablePath":  "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+                                "CommandLine":  "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe\" C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\smc.py serve --managed"
+                            }
+                        ]
+}

@@ -1,0 +1,25 @@
+run_id,test_id,propietario,dependencias,estado,cobertura,criterio,limitacion
+run_20261204T122526Z,T01,A1,None,APROBADA_EN_LA_MUESTRA,Identidad de muestra: demo, servidor, listener y proceso,Identidad enlazable a instancia observada,Versión/código desplegado no certificado
+run_20261204T122526Z,T02,A1,T01,APROBADA_EN_LA_MUESTRA,33 activos y temporalidades disponibles por UI/API,Catálogo observado,UKOUSD/USOUSD no disponibles en cuenta
+run_20261204T122526Z,T03,A1,T01,NO_VERIFICABLE,Sin OHLC originales por cada TF solicitado,Correspondencia exacta MT5,No hay exportación/barras independientes
+run_20261204T122526Z,T04,A1,T01,NO_VERIFICABLE,Reloj Windows/local observado,Reloj broker comparable,No hay reloj broker legible
+run_20261204T122526Z,T05,A1,T02,NO_VERIFICABLE,Estados agregados intraday,Gap/duplicado/stale/loading con serie original,No hay criterio ni OHLC/ticks originales
+run_20261204T122526Z,T06,A2,T01-T05,NO_VERIFICABLE,Sin caso OHLC definido,Ubicación/confirmación temporal,OHLC y criterio faltantes
+run_20261204T122526Z,T07,A2,T01-T05,NO_VERIFICABLE,Sin caso OHLC definido,FVG independiente,OHLC y criterio faltantes
+run_20261204T122526Z,T08,A2,T01-T05,NO_VERIFICABLE,Sin caso OHLC definido,Order block exacto,OHLC y criterio faltantes
+run_20261204T122526Z,T09,A2,T01-T05,NO_VERIFICABLE,Sin caso OHLC definido,Cierre/cuerpos exactos,Definición dos cuerpos ausente
+run_20261204T122526Z,T10,A2,T01-T05,NO_VERIFICABLE,Sin extremos independientes,Rango/premium-discount,OHLC y fórmula faltantes
+run_20261204T122526Z,T11,A2,T01-T05,NO_VERIFICABLE,Sin desplazamiento y zona vinculados,Causalidad zona-desplazamiento,OHLC y vínculo faltantes
+run_20261204T122526Z,T12,A2,T01-T05,NO_VERIFICABLE,Sin swing protector vinculado,Nivel/instante de descarte,Criterio y secuencia faltantes
+run_20261204T122526Z,T13,A3,T06-T12,NO_VERIFICABLE,Sin secuencia POI-M5 completa,Retest y confirmación posterior,Criterio/ventana faltantes
+run_20261204T122526Z,T14,A3,T13,NO_VERIFICABLE,Estabilidad POI parcial,Ciclo e identidad,Sin ventana posterior completa
+run_20261204T122526Z,T15,A3,T13-T14,NO_VERIFICABLE,Sin vela posterior de invalidación,Cierre vs mecha,OHLC/criterio faltantes
+run_20261204T122526Z,T16,A3,T14-T15,NO_VERIFICABLE,Expiry observado sin secuencia posterior,Transición de estado,No hay ventana posterior
+run_20261204T122526Z,T17,A3,T13-T16,NO_VERIFICABLE,Capturas históricas parciales,Ausencia de anticipación,No hay OHLC 2026 emparejado
+run_20261204T122526Z,T18,A4,T01-T05,NO_VERIFICABLE,550 velas EURUSD/D1 visible,Coherencia app-servidor,Mezcla de cortes y sin OHLC independiente
+run_20261204T122526Z,T19,A4,T18,NO_VERIFICABLE,Catálogo y cifras visibles,Cálculos visibles,Sin fórmula independiente completa
+run_20261204T122526Z,T20,A4,T18-T19,NO_VERIFICABLE,M15 visible EURUSD/GBPUSD,Modo observación,No demuestra barrera universal
+run_20261204T122526Z,T21,A4,T18-T20,NO_VERIFICABLE,Diario parcial y balance conciliado,Position/ticket completo,IDs de salida no visibles completamente
+run_20261204T122526Z,T22,A5,T01-T05,NO_CONCLUSIVO,Health consultado por lectura,Actualización sin interacción,Cadencia no observada
+run_20261204T122526Z,T23,A5,T22,NO_ACTIVO_EVIDENCIADO,Nueva York consultando,Servicio/plan de sesión,Ciclo exigible no observado
+run_20261204T122526Z,T24,A5,T22-T23,NO_VERIFICABLE,Manifiestos latest disponibles,Integridad/correspondencia,corte/commit exacto incompleto

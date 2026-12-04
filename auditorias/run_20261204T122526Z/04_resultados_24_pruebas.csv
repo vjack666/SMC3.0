@@ -1,0 +1,25 @@
+run_id,test_id,estado,cobertura,evidencia,pendiente,revisor
+run_20261204T122526Z,T01,APROBADA_EN_LA_MUESTRA,Muestra de identidad limitada,evidencias/resumen-auditoria.md;environment-and-identity.csv,Versión/commit desplegado,A6
+run_20261204T122526Z,T02,APROBADA_EN_LA_MUESTRA,33 activos observados en UI/API,api_poi-universe.json;poi-universe.csv,Completitud por cuenta y disponibilidad UKOUSD/USOUSD,A6
+run_20261204T122526Z,T03,NO_VERIFICABLE,Sin OHLC originales,Sin evidencia original vinculada,Barras/ticks EURUSD M1/M5 GBPUSD D1,A6
+run_20261204T122526Z,T04,NO_VERIFICABLE,Reloj local y UTC registrados,Sin reloj broker comparable,Desfase broker y corte inequívoco,A6
+run_20261204T122526Z,T05,NO_VERIFICABLE,Estados intraday agregados,market-universe-status.csv,OHLC/ticks gaps duplicados stale,A6
+run_20261204T122526Z,T06,NO_VERIFICABLE,Sin casos independientes,A2_T06-T12.csv,OHLC criterio exacto,A6
+run_20261204T122526Z,T07,NO_VERIFICABLE,Sin casos independientes,A2_T06-T12.csv,OHLC criterio exacto,A6
+run_20261204T122526Z,T08,NO_VERIFICABLE,Sin casos independientes,A2_T06-T12.csv,OHLC criterio exacto,A6
+run_20261204T122526Z,T09,NO_VERIFICABLE,Sin casos independientes,A2_T06-T12.csv,OHLC criterio exacto,A6
+run_20261204T122526Z,T10,NO_VERIFICABLE,Sin casos independientes,A2_T06-T12.csv,OHLC fórmula extremos,A6
+run_20261204T122526Z,T11,NO_VERIFICABLE,Sin casos independientes,A2_T06-T12.csv,Vínculo OHLC zona desplazamiento,A6
+run_20261204T122526Z,T12,NO_VERIFICABLE,Sin casos independientes,A2_T06-T12.csv,Swing protector exacto,A6
+run_20261204T122526Z,T13,NO_VERIFICABLE,Sin secuencia POI-M5 completa,T13-T17_fichas.csv,OHLC M5 posterior criterio,A6
+run_20261204T122526Z,T14,NO_VERIFICABLE,Ciclo POI parcial,T13-T17_fichas.csv,Ventana POI posterior y criterios,A6
+run_20261204T122526Z,T15,NO_VERIFICABLE,Sin invalidación por OHLC posterior,T13-T17_fichas.csv,Cierre/mecha criterio exacto,A6
+run_20261204T122526Z,T16,NO_VERIFICABLE,Expiry sin post-ventana,T13-T17_fichas.csv,Captura posterior reemplazo/expiry,A6
+run_20261204T122526Z,T17,NO_VERIFICABLE,Capturas históricas parciales,T13-T17_fichas.csv,Barras as_of posteriores inequívocas,A6
+run_20261204T122526Z,T18,NO_VERIFICABLE,550 velas D1 visibles,T18-T21_reload_mercado.png,OHLC independiente y corte comparable,A6
+run_20261204T122526Z,T19,NO_VERIFICABLE,Catálogo/cifras parciales,T18-T21_solicitudes.txt;T18-T21_informe.txt,Fórmula y entradas independientes,A6
+run_20261204T122526Z,T20,NO_VERIFICABLE,M15 europeo visible,T20_detallado_final.png,OHLC/casos de dirección independientes,A6
+run_20261204T122526Z,T21,NO_VERIFICABLE,Diario y totales parciales,T21_diario.png,position_id/ticket/costes completos,A6
+run_20261204T122526Z,T22,NO_CONCLUSIVO,Health por lecturas manuales,health_snapshot_3.json;health_snapshot_4.json,Cadencia sin intervención,A6
+run_20261204T122526Z,T23,NO_ACTIVO_EVIDENCIADO,NY consultando, T22_T24_resumen.txt,Ciclo/sesión exigible observado,A6
+run_20261204T122526Z,T24,NO_VERIFICABLE,Manifiestos/últimos observados parcialmente,T22_T24_resumen.txt;latest GitHub,source_revision commit/corte exactos,A6

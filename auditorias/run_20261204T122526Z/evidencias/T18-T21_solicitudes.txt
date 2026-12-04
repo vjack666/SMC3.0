@@ -1,0 +1,13 @@
+﻿Solicitudes observadas durante recarga a 12:26:30Z (11 totales):
+GET http://127.0.0.1:8766/
+GET http://127.0.0.1:8766/style.css
+GET http://127.0.0.1:8766/app.js
+GET http://127.0.0.1:8766/api/poi-universe
+GET http://127.0.0.1:8766/api/notes
+GET http://127.0.0.1:8766/api/journal
+GET http://127.0.0.1:8766/api/graph
+GET http://127.0.0.1:8766/api/ny-snapshot
+GET http://127.0.0.1:8766/api/market?symbol=EURUSD&tf=D1
+POST http://127.0.0.1:8766/api/sync (sin body observado)
+GET http://127.0.0.1:8766/api/market-universe
+Nota: POST /api/sync se produjo tras recarga, sin pulsar botón Sincronizar.

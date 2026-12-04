@@ -1,0 +1,157 @@
+﻿{
+    "run_id":  "run_20261204T122526Z",
+    "generated_at":  "2026-12-04T17:52:58Z",
+    "timezone":  "America/Guayaquil",
+    "files":  [
+                  {
+                      "path":  "00_alcance_y_accesos.md",
+                      "size_bytes":  1289,
+                      "sha256":  "3cc2c516b8cddcbc3a9903690edd1fd20fd1b42a7aaa0b0da62d70c46c3120a2"
+                  },
+                  {
+                      "path":  "01_reglas_y_criterios.md",
+                      "size_bytes":  1457,
+                      "sha256":  "a6fd9e0c6212448490ef49f020de43077610ef8d283bdbe8c9cee341bf50a0d4"
+                  },
+                  {
+                      "path":  "02_matriz_de_cobertura.csv",
+                      "size_bytes":  3447,
+                      "sha256":  "7d565204d52affffc5a8cd7a5ee5b2fc230c5637ae0a02fab7ed8be08d3df624"
+                  },
+                  {
+                      "path":  "03_casos_y_resultados.csv",
+                      "size_bytes":  1699,
+                      "sha256":  "4e539b12b6de45eb4a6e6777a292460d7a36276a77f32cadfbcf67bf883a5105"
+                  },
+                  {
+                      "path":  "04_resultados_24_pruebas.csv",
+                      "size_bytes":  3135,
+                      "sha256":  "46ff223c724ec08bf1d3bdaa85f6a644cf622f3311ebb81a132884449c87962c"
+                  },
+                  {
+                      "path":  "05_hallazgos_y_pendientes.md",
+                      "size_bytes":  1782,
+                      "sha256":  "ec1deea0b768f947cc0f0232a4a6bb84649b18627056f260b2d01c5ddc725ea2"
+                  },
+                  {
+                      "path":  "06_informe_consolidado.md",
+                      "size_bytes":  2396,
+                      "sha256":  "d56193eceef264076ccf1290a5b334cba7f0be222cec2039799a8f6cecd94c38"
+                  },
+                  {
+                      "path":  "07_revision_independiente.md",
+                      "size_bytes":  3796,
+                      "sha256":  "1a38abc9503dbf377315ff9502819154dc4d74822f626f6fb58a46684480ce6e"
+                  },
+                  {
+                      "path":  "08_registro_de_intervenciones.csv",
+                      "size_bytes":  662,
+                      "sha256":  "c018fe5fa25bf289eec055bcf4c03263453273911d66c3272b279a1d5d24b513"
+                  },
+                  {
+                      "path":  "09_revision_matriz.csv",
+                      "size_bytes":  8040,
+                      "sha256":  "eccdb3de219953bd7333d85b5e33d842ed67a8419dbcf871df147747aec24fb3"
+                  },
+                  {
+                      "path":  "A2_T06-T12.csv",
+                      "size_bytes":  3150,
+                      "sha256":  "7c968624f7f8e7301f3ec8d1d604dd9ea978a8f4c11bf7faa334a72f25a6f3a6"
+                  },
+                  {
+                      "path":  "A2_T06-T12_resumen.txt",
+                      "size_bytes":  1584,
+                      "sha256":  "b9e0e564d48ef2161cf074de919e0c0a48cc821e23b5dc981db560c986758564"
+                  },
+                  {
+                      "path":  "evidencias/api_market-universe.json",
+                      "size_bytes":  18646,
+                      "sha256":  "1567a61a3afeadb783345822fd6b381b11b4b9cdb09a2a44f52e2c77e070d316"
+                  },
+                  {
+                      "path":  "evidencias/api_poi-universe.json",
+                      "size_bytes":  456,
+                      "sha256":  "9475bc24aea5b57128fe6f358eec2af5c931e23c79f27914ce7cbf31a8479ea0"
+                  },
+                  {
+                      "path":  "evidencias/environment-and-identity.csv",
+                      "size_bytes":  1060,
+                      "sha256":  "6ec4d5ebd109cef412793bb14626c8fd68443db3e7b61f360e2e1c396a75a6dd"
+                  },
+                  {
+                      "path":  "evidencias/market-universe-status.csv",
+                      "size_bytes":  6178,
+                      "sha256":  "b7e8da3e7fb61c8b0ae4d65077edaf8eee2d0e6a7bea4184a98341ba8943586f"
+                  },
+                  {
+                      "path":  "evidencias/poi-universe.csv",
+                      "size_bytes":  919,
+                      "sha256":  "cd31bb6948b262c7e5f22453d2d4597c0efbb2d3a5551daa5fa6d4850fd439ea"
+                  },
+                  {
+                      "path":  "evidencias/resumen-auditoria.md",
+                      "size_bytes":  4086,
+                      "sha256":  "fc07e0a7a662096783cd7ee57765615660156d94e909d364cb0ad86fc0901874"
+                  },
+                  {
+                      "path":  "evidencias/T18-T21_informe.txt",
+                      "size_bytes":  3920,
+                      "sha256":  "dd28b54db4de0c7b335c2f9f5ffd0a8439ecae336fca7931b66c62f48ce30e59"
+                  },
+                  {
+                      "path":  "evidencias/T18-T21_reload_mercado.png",
+                      "size_bytes":  142974,
+                      "sha256":  "7ad3b2603aa6de2ef8e1842abb3468120402a61ea10dbd9639a6813f409f9690"
+                  },
+                  {
+                      "path":  "evidencias/T18-T21_solicitudes.txt",
+                      "size_bytes":  597,
+                      "sha256":  "2f40678d0b66737142eb750b591e3373d328d830f15db398e491211cdaf8147b"
+                  },
+                  {
+                      "path":  "evidencias/T20_detallado.png",
+                      "size_bytes":  60726,
+                      "sha256":  "df836bbbc76712a0f6e44cd50aa07e8819ba55a0c55731f80450c4ef05265e3a"
+                  },
+                  {
+                      "path":  "evidencias/T20_detallado_final.png",
+                      "size_bytes":  715237,
+                      "sha256":  "b2cac2187f04afef76298075e00e3e0ccdeece791de4b605f99279e001392b85"
+                  },
+                  {
+                      "path":  "evidencias/T21_diario.png",
+                      "size_bytes":  40129,
+                      "sha256":  "c822d132a6a955c5b257dc389968a966fbba790bac0a4c80a66b5ee013cf46f8"
+                  },
+                  {
+                      "path":  "health_snapshot_3.json",
+                      "size_bytes":  857,
+                      "sha256":  "ebe59ccf006cb0ef3a0edb274fb2603506bbb35d7892a9ca5c6e58895d8cc15b"
+                  },
+                  {
+                      "path":  "health_snapshot_4.json",
+                      "size_bytes":  857,
+                      "sha256":  "2335b0c17dfb554b2cf68773adddaa77a3e7b57086ec56a7a5692242602d807c"
+                  },
+                  {
+                      "path":  "intervention_process_evidence.json",
+                      "size_bytes":  3043,
+                      "sha256":  "f9d189807f8a8eb02de4d9c6482df811b236c50c85b034b2001f592a3b59eaa0"
+                  },
+                  {
+                      "path":  "T13-T17_fichas.csv",
+                      "size_bytes":  6832,
+                      "sha256":  "7aa244c7725ee47ea6e6fd49c1a458cbaa02f709811656797a812fc43b43966b"
+                  },
+                  {
+                      "path":  "T13-T17_resumen.txt",
+                      "size_bytes":  2551,
+                      "sha256":  "90f68b89c444e6378a898707132359b940f001999bf275db45189aea3c2acf17"
+                  },
+                  {
+                      "path":  "T22_T24_resumen.txt",
+                      "size_bytes":  2513,
+                      "sha256":  "1e50dbfa7f383e35c6648ea78da4e397db00b4b210150cb40d4a1c6032d81edb"
+                  }
+              ]
+}

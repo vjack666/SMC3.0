@@ -1,0 +1,20 @@
+﻿Auditoría A3 — Secuencia y POI ICT3/SMC3.0
+Run: run_20261204T122526Z
+
+Resultado: T13–T17 quedan documentadas como NO_VERIFICABLE con la causa específica en el CSV. No se asigna PASS/FAIL a partir de mensajes de estado. Se registran datos observables, su ventana y qué falta para una verificación reproducible.
+
+Alcance observado
+- Se leyeron exclusivamente estados/datos observables permitidos: CSV/JSON del run, capturas de pantalla ya guardadas, estado JSON de mercado y datos de velas históricos disponibles. No se leyeron fuentes, README, documentación funcional, pruebas internas, bundles, configuraciones ni diffs.
+- Las capturas históricas de 2026-11-19 contienen tres POI con identidad, geometría, dirección y anclaje explícitos, repetidos sin cambios entre dos capturas consecutivas. Esto prueba persistencia solo en esas capturas; el H1 de 1.11947–1.12128 está anidado dentro del H4 de 1.11947–1.12231. No se presupone una regla de precedencia.
+- La lectura actual de solo observación mostró un expediente EURUSD de venta con retest en curso y condición pendiente de defensa al cierre M5. No se observó el cierre M5 posterior requerido; por eso no se declara confirmación.
+- Hay un expiry_utc concreto en un escenario capturado el 24-nov, pero no hay una captura posterior vinculada al vencimiento. No se infiere ni se ensaya otro criterio de expiración.
+- Las capturas disponibles no contienen OHLC M5 enlazado a las zonas. El dataset histórico EURUSD disponible cubre D1/H1/H4 hasta 2025-12-31, no el período 2026-11/12; no prueba secuencia temporal ni anticipación del run.
+- El CSV de universo POI es un catálogo de instrumentos, no un registro de zonas POI. La vista de mercado D1 actual indicó que no había POI candidato al corte. Es una observación específica de esa vista y coexiste con el expediente detallado EURUSD de retest en curso; no se extrapola entre ambas lecturas.
+
+Muestras
+- Positivas parciales: presencia de metadatos de zona y estabilidad de tres IDs entre capturas; estado explícito de retest en curso/espera M5; timestamp de expiración registrado.
+- Negativas: no se observó un caso negativo concluyente de wick-only, cierre invalidante, confirmación M5 falsa o reemplazo silencioso.
+- Fronteras: zona H1 anidada en zona H4; retest sin defensa M5 confirmada; expiry registrado sin captura posterior; alta 0→3 con intervalo no continuo.
+
+No se operó ni se provocaron fallos, expiraciones o confirmaciones. Ver T13-T17_fichas.csv para ficha, evidencia y brecha por tarea.
+

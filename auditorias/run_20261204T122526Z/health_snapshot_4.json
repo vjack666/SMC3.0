@@ -1,0 +1,23 @@
+﻿{
+    "status":  "HEALTHY",
+    "mode":  "OBSERVE_ONLY_NO_ORDER",
+    "entry_authorized":  false,
+    "repository":  "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0",
+    "source_revision":  "sha256:a3cba7962b91b81ceea193be3796625ed93861c6b99aac378c052d98a5e42a9d",
+    "revision_error_type":  null,
+    "pid":  17128,
+    "started_at_utc":  "2026-12-04T16:50:43.188592Z",
+    "catalog":  {
+                    "state":  "CURRENT",
+                    "supported_count":  33
+                },
+    "mt5":  {
+                "connected":  true,
+                "state":  "CONNECTED",
+                "checked_at_utc":  "2026-12-04T17:29:57.339092Z",
+                "error_type":  null,
+                "account_mode":  "DEMO"
+            },
+    "mt5_connected":  true,
+    "checked_at_utc":  "2026-12-04T17:29:57.342025Z"
+}

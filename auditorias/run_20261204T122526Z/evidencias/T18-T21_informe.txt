@@ -1,0 +1,42 @@
+﻿run_id=run_20261204T122526Z
+captura=2026-12-04T12:26:08-05:00 (entrada); revisión browser=2026-12-04T17:26Z UTC / 12:26 hora local
+ruta_origen=http://127.0.0.1:8766/
+
+T18 - Estados visibles
+Símbolo=EURUSD
+Temporalidad=D1
+Corte=04-dic-2026, 07:15 p.m. MT5 (indicado por Motor ICT)
+Observación=Inicialmente "Esperando datos" / "Preparando" / "Leyendo velas cerradas"; tras recarga automática se mostró 550 velas, Motor al día y 550/550 datos. Balance 5.991,00 USD; equidad 5.991,00; resultado neto -9,00; 2 cerradas.
+Diferencia=No se observó discrepancia entre estados visibles y datos del servidor al corte final. Hubo breve estado de carga inicial que cambió a datos cargados.
+Limitaciones=Captura puntual; latencia visual no prueba igualdad histórica.
+
+T19 - Solicitudes, coherencia app-servidor y catálogo real
+Símbolo=EURUSD
+Temporalidad=D1
+Corte=recarga 2026-12-04 17:26:30Z
+Observación=GET /, /style.css, /app.js, /api/poi-universe, /api/notes, /api/journal, /api/graph, /api/ny-snapshot, /api/market?symbol=EURUSD&tf=D1, POST /api/sync, GET /api/market-universe.
+Coherencia=UI balance/equidad/resultados cerradas coincidió con /api/journal: 5991/5991/-9/2. /api/market indicó EURUSD/D1, quote_age 1s y 550 filas en chart según el conteo indicado por la UI. /api/market-universe total=33; /api/poi-universe mostró 25 forex, 4 índices y 3 familias de materias primas, pero 33 alias/símbolos totales visibles en catálogo UI.
+Diferencia=No se observó diferencia en las magnitudes conciliadas. Se produjo POST /api/sync durante recarga sin pulsar Sincronizar.
+Limitaciones=No se capturaron cuerpos completos ni encabezados de todas las respuestas; catálogo de UI pudo incluir nombres presentados distintos a API.
+
+T20 - Cálculos visibles
+Símbolo=EURUSD
+Temporalidad=D1 / ventana M15 de cálculo
+Corte=2026-12-04 07:15 p.m. MT5
+Observación=Motor: Esperar contexto; sesgo bajista; precio en descuento para venta. Ventana D1: 115 FVG, 11 OB, sin POI candidato. FVG M15 al cierre 1.08387; caja 1.08383-1.08406; dentro de caja original, cierre fuera por borde contrario +3 zonas; no confirma entrada. PDH 1.08438 / PDL 1.08065 al 2026-12-03 MT5. Viernes 2026-11-27: HH 1.09866 / LL 1.09311. M15: 77 velas cerradas; ruptura PDL. Londres máx 1.08068/min 1.08010; NY máx 1.08033/min 1.07996.
+Diferencia=Sin discrepancia numérica obvia entre valores mostrados en panel y API de mercado/journal. API graph agregó 1385 nodos y 3559 enlaces; freshness CURRENT; no hay autorización de entrada.
+Limitaciones=No se pudo verificar en esta auditoría la integridad de fórmulas internas ni todos los 550 OHLC por cálculo independiente; solo se registraron valores visibles.
+
+T21 - OBSERVE_ONLY, diario MT5 y conciliación por identificadores
+Símbolo=EURUSD
+Temporalidad=D1 / cierres MT5
+Corte=2026-12-04 17:28Z
+Observación=/api/graph respondió status ACTIVE, mode OBSERVE_ONLY_NO_ORDER, entry_authorized false, regla ICT3-CONT-v1. /api/ny-snapshot: enabled false / DISABLED. Diario: 0 posiciones abiertas, 0 órdenes pendientes, 2 cierres, ejecutado neto -9.00 USD. Dos posiciones cerradas por SL con -4.50 cada una: position_id 59629073532 y 59629073664; ambos abiertos 2026-12-02 16:20:39, cerrados 16:41:24; entrada 1.08529, salida 1.08619, lote 0.05. Tickets de salida 59216114937 y 59216114938 corresponden a cada position_id.
+Diferencia=Cuenta reconciliada: depósito inicial 6000 + neto -9 = balance 5991; equidad 5991; balance_difference 0. No hay diferencia por movimientos abiertos/pendientes.
+Limitaciones=No se operaron órdenes ni posiciones. El POST /api/sync ocurrido al cargar fue automático respecto a la interacción de auditoría; no se afirma origen/autonomía del servidor. No se verificó si una consola externa inició el sync; fue observado durante recarga.
+
+Evidencias capturadas:
+- T18-T21_reload_mercado.png
+- T20_detallado.png
+- T20_detallado_final.png
+- T21_diario.png
