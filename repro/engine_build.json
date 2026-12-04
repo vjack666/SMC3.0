@@ -4,7 +4,7 @@
   "pinned_engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
   "engine_package_path": "motor_smc/fuentes/ict2",
   "packaging_branch": "reproducible-ict3-mt5-20261204",
-  "packaging_commit": "pending",
+  "packaging_commit": "d674b78",
   "correspondence_active_instance": "pending",
   "changes_in_package": [
     "offline replay adapter",

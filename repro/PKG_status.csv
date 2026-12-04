@@ -13,5 +13,5 @@ PKG-11,NO_VERIFICABLE,cases_manifest.json states zero executable cases,Independe
 PKG-12,NO_CUMPLIDO,No separate historical app instance created,Active server and app are not modified
 PKG-13,NO_VERIFICABLE,two replay runs and R4 report,Clean machine not demonstrated
 PKG-14,CUMPLIDO,data and replay hashes plus CSV validation,Full Git downloaded-byte validation pending upload
-PKG-15,PENDING,Branch publication in progress,Tag and remote verification pending
-PKG-16,PENDING,Package receipt and status assembled,Final commit and remote verification pending
+PKG-15,PENDING,Branch packaging commits d29facd/d674b78,Remote branch and tag verification pending
+PKG-16,PENDING,Package receipt and status assembled,Remote verification pending

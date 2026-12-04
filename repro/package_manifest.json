@@ -1,7 +1,7 @@
 ﻿{
     "schema_version":  "1.0",
     "package":  "ICT3_reproducible_mt5",
-    "created_at":  "2026-12-04T21:19:44Z",
+    "created_at":  "2026-12-04T21:21:29Z",
     "motor_commit":  "ae9062be927048c579ff7ce6fdd84f6cd793e17c",
     "engine_revision":  "f453bf2a9d35997cec774048a7ead25237399ac9",
     "files":  [
@@ -7718,7 +7718,7 @@
                   {
                       "path":  "repro/engine_build.json",
                       "size_bytes":  544,
-                      "sha256":  "9f9d70313525e6475ad634cad6abc2acc1af07e6b6fd8398039a498671ed5d23"
+                      "sha256":  "56f2410be4f77b3d98de41c05a7281ea3dfb0fc5e96b264645d2eb528e302e31"
                   },
                   {
                       "path":  "repro/ENVIRONMENT.json",
@@ -7727,13 +7727,13 @@
                   },
                   {
                       "path":  "repro/PACKAGE_RECEIPT.md",
-                      "size_bytes":  1045,
-                      "sha256":  "de58e1c7fd68cc7312149729a04bf670da6f0c9a8a3db8dfaba44b6a2efbab37"
+                      "size_bytes":  1088,
+                      "sha256":  "337b017f47936a8c3cbc1cbf093ce059ecb31d70b6a1f4b68368986583415266"
                   },
                   {
                       "path":  "repro/PKG_status.csv",
                       "size_bytes":  1798,
-                      "sha256":  "0616a93b10f7066e99c1d3ed666d8050f45bbdbd427d71b28b4c551183ad78a5"
+                      "sha256":  "b9a0941939259d321e808d7273e1718bfd90db323f68b96e61dc549370291a50"
                   },
                   {
                       "path":  "repro/replay_csv.py",
