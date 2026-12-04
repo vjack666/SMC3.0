@@ -1,0 +1,9 @@
+{
+  "symbol": "EURUSD",
+  "cutoff": "2026-12-04T20:45:00Z",
+  "data_directory": "repro/data",
+  "output_directory": "repro/runs",
+  "mode": "OBSERVE_ONLY_NO_ORDER",
+  "network": false,
+  "mt5_connection": false
+}

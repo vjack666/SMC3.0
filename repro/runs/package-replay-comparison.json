@@ -1,0 +1,50 @@
+﻿{
+    "run_id":  "20261204T205301Z",
+    "cutoff":  "2026-12-04T20:45:00Z",
+    "fields":  {
+                   "symbol":  {
+                                  "equal":  true,
+                                  "run_1":  "EURUSD",
+                                  "run_2":  "EURUSD"
+                              },
+                   "frame":  {
+                                 "equal":  true,
+                                 "run_1":  "M15",
+                                 "run_2":  "M15"
+                             },
+                   "asof":  {
+                                "equal":  true,
+                                "run_1":  1796417100,
+                                "run_2":  1796417100
+                            },
+                   "latest_closed":  {
+                                         "equal":  true,
+                                         "run_1":  1796417100,
+                                         "run_2":  1796417100
+                                     },
+                   "bias":  {
+                                "equal":  true,
+                                "run_1":  "BEARISH",
+                                "run_2":  "BEARISH"
+                            },
+                   "status":  {
+                                  "equal":  true,
+                                  "run_1":  "WAIT_CONTEXT",
+                                  "run_2":  "WAIT_CONTEXT"
+                              },
+                   "context_reason":  {
+                                          "equal":  true,
+                                          "run_1":  "short_in_discount",
+                                          "run_2":  "short_in_discount"
+                                      },
+                   "retest":  {
+                                  "equal":  true,
+                                  "run_1":  "OBSERVED",
+                                  "run_2":  "OBSERVED"
+                              }
+               },
+    "sha256":  {
+                   "run_1":  "6cac8d186a01fae06fe1d39821b7a74c7fc41c383d0a7cd870ca6ce3fd364621",
+                   "run_2":  "6cac8d186a01fae06fe1d39821b7a74c7fc41c383d0a7cd870ca6ce3fd364621"
+               }
+}

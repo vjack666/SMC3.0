@@ -1,0 +1,12 @@
+{
+  "platform": "Windows",
+  "architecture": "x86-64",
+  "python": "3.12.14",
+  "venv": "existing local virtual environment",
+  "metatrader5_module": "5.0.6231",
+  "pandas": "3.1.1",
+  "network_required": false,
+  "mt5_connection_required": false,
+  "clean_machine_demonstrated": false,
+  "network_isolation_demonstrated": false
+}

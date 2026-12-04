@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "task": "R3-PKG-10-11",
+  "status": "blocked_pending_ohlc_and_approved_detector_definitions",
+  "scope": {
+    "detectors": [
+      {
+        "id": "PKG-10",
+        "approved_definition_available": false
+      },
+      {
+        "id": "PKG-11",
+        "approved_definition_available": false
+      }
+    ],
+    "symbols": [
+      "EURUSD",
+      "GBPUSD"
+    ],
+    "timeframes": [
+      "M15",
+      "M5",
+      "D1"
+    ],
+    "independent_symbol_timeframe_sets": true
+  },
+  "approved_rule_ids": [
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04",
+    "R-05"
+  ],
+  "data_evidence": {
+    "snapshot": "auditorias/run_20261204T122526Z/evidencias",
+    "files": [
+      "market-universe-status.csv",
+      "api_market-universe.json"
+    ],
+    "feed_scope": "LOCAL_ACCOUNT_ONLY",
+    "account_mode": "DEMO",
+    "contains_raw_ohlc": false,
+    "notes": "El snapshot informa estado general de disponibilidad y marcas de cierre, pero no contiene velas OHLC ni atribuye esos datos a M15, M5 o D1. No se usó como evidencia de una condición de caso."
+  },
+  "datasets": [
+    {
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "market_status_reported": "current_intraday",
+      "timeframe_specific_availability": "not_specified",
+      "ohlc_available": false,
+      "case_ids": [],
+      "blocked_reason": "No hay OHLC M15 ni datos etiquetados en las evidencias disponibles."
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "market_status_reported": "current_intraday",
+      "timeframe_specific_availability": "not_specified",
+      "ohlc_available": false,
+      "case_ids": [],
+      "blocked_reason": "No hay OHLC M5 ni datos etiquetados en las evidencias disponibles."
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "D1",
+      "market_status_reported": "generic_last_closed_present",
+      "timeframe_specific_availability": "not_specified",
+      "ohlc_available": false,
+      "case_ids": [],
+      "blocked_reason": "La marca genérica de cierre no identifica D1 ni incluye valores OHLC."
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "M15",
+      "market_status_reported": "current_intraday",
+      "timeframe_specific_availability": "not_specified",
+      "ohlc_available": false,
+      "case_ids": [],
+      "blocked_reason": "No hay OHLC M15 ni datos etiquetados en las evidencias disponibles."
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "M5",
+      "market_status_reported": "current_intraday",
+      "timeframe_specific_availability": "not_specified",
+      "ohlc_available": false,
+      "case_ids": [],
+      "blocked_reason": "No hay OHLC M5 ni datos etiquetados en las evidencias disponibles."
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "D1",
+      "market_status_reported": "generic_last_closed_present",
+      "timeframe_specific_availability": "not_specified",
+      "ohlc_available": false,
+      "case_ids": [],
+      "blocked_reason": "La marca genérica de cierre no identifica D1 ni incluye valores OHLC."
+    }
+  ],
+  "cases": [],
+  "coverage_by_detector": [
+    {
+      "detector": "PKG-10",
+      "targets": {
+        "positive": 10,
+        "negative": 10,
+        "boundary": 5
+      },
+      "constructed_evaluable": {
+        "positive": 0,
+        "negative": 0,
+        "boundary": 0
+      },
+      "missing": {
+        "positive": 10,
+        "negative": 10,
+        "boundary": 5
+      },
+      "why_missing": [
+        "Falta definición aprobada del detector y de las expectativas.",
+        "Faltan OHLC exactos, etiquetados por símbolo y timeframe.",
+        "Faltan definiciones aprobadas de frontera e invalidación aplicable."
+      ]
+    },
+    {
+      "detector": "PKG-11",
+      "targets": {
+        "positive": 10,
+        "negative": 10,
+        "boundary": 5
+      },
+      "constructed_evaluable": {
+        "positive": 0,
+        "negative": 0,
+        "boundary": 0
+      },
+      "missing": {
+        "positive": 10,
+        "negative": 10,
+        "boundary": 5
+      },
+      "why_missing": [
+        "Falta definición aprobada del detector y de las expectativas.",
+        "Faltan OHLC exactos, etiquetados por símbolo y timeframe.",
+        "Faltan definiciones aprobadas de frontera e invalidación aplicable."
+      ]
+    }
+  ],
+  "pending_approvals": [
+    "Definición funcional y expectativa de PKG-10 y PKG-11.",
+    "Ventana y criterio de máximos/mínimos sin ATR, incluida igualdad/tolerancia.",
+    "Condición concreta de cierre y su aplicación por detector.",
+    "Nivel, zona, secuencia y límite temporal del retest.",
+    "Ciclo de vida del POI y eventos que permiten conservarlo o modificarlo.",
+    "Aplicabilidad y umbral de invalidación por cierre por detector.",
+    "Etiquetas de resultado y criterios de frontera.",
+    "Selección de barras OHLC y reglas de reproducibilidad por símbolo/timeframe."
+  ],
+  "case_creation_policy": "No crear casos, OHLC ni expectativas hasta recibir datos de velas y aprobaciones pendientes."
+}

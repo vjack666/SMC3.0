@@ -1,0 +1,15 @@
+{
+  "motor_commit": "ae9062be927048c579ff7ce6fdd84f6cd793e17c",
+  "motor_branch": "ict3-ny-read-test-20261127",
+  "pinned_engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+  "engine_package_path": "motor_smc/fuentes/ict2",
+  "packaging_branch": "reproducible-ict3-mt5-20261204",
+  "packaging_commit": "pending",
+  "correspondence_active_instance": "pending",
+  "changes_in_package": [
+    "offline replay adapter",
+    "MT5 CSV export data",
+    "independent rule contract",
+    "environment and run manifests"
+  ]
+}

@@ -1,0 +1,135 @@
+﻿{
+    "schema_version":  "1.0",
+    "source":  "MetaTrader 5 terminal API",
+    "terminal_build":  6368,
+    "package_version":  "5.0.6231",
+    "account_mode":  "demo",
+    "server":  "MetaQuotes-Demo",
+    "account_login_masked":  "50******08",
+    "history_start":  "2024-12-01T00:00:00Z",
+    "history_end":  "2026-12-04T20:50:38Z",
+    "time_semantics":  "time_epoch_utc is UTC Unix epoch; time_utc is UTC ISO-8601",
+    "symbols":  [
+                    "EURUSD",
+                    "GBPUSD"
+                ],
+    "timeframes":  [
+                       "D1",
+                       "H4",
+                       "H1",
+                       "M15",
+                       "M5",
+                       "M1"
+                   ],
+    "m1_split_policy":  "Rows are split at 200000 data rows per file; concatenation in epoch order reconstructs the original extracted series.",
+    "files":  [
+                  {
+                      "file":  "EURUSD_D1_20241201_20261204_UTC.csv",
+                      "size_bytes":  96120,
+                      "sha256":  "0cdb441bb77235134e31b21ba93ea3fb9c4b39303769e1f9e6e9643fe4af89aa",
+                      "rows":  522
+                  },
+                  {
+                      "file":  "EURUSD_H1_20241201_20261204_UTC.csv",
+                      "size_bytes":  2280991,
+                      "sha256":  "0085c0f4111850634734e5bf5680760d48c8ca926a815130ae084e1ea24b8c3e",
+                      "rows":  12475
+                  },
+                  {
+                      "file":  "EURUSD_H4_20241201_20261204_UTC.csv",
+                      "size_bytes":  573739,
+                      "sha256":  "5e3463fa818972a4956edf247fc9d5980763c4de4993d3a89a851fe9a33d6f3f",
+                      "rows":  3125
+                  },
+                  {
+                      "file":  "EURUSD_M1_20241201_20261204_UTC_part01.csv",
+                      "size_bytes":  36049878,
+                      "sha256":  "af338b1d63903fa3a42a68504280259fa72d0a3f8d16bcc9c3ffe6fddb69d397",
+                      "rows":  200000
+                  },
+                  {
+                      "file":  "EURUSD_M1_20241201_20261204_UTC_part02.csv",
+                      "size_bytes":  36321066,
+                      "sha256":  "f943a7451aaa7a304ff9153394dc5cb34c41d1b06d6c0c721c9b97b9867bd210",
+                      "rows":  200000
+                  },
+                  {
+                      "file":  "EURUSD_M1_20241201_20261204_UTC_part03.csv",
+                      "size_bytes":  36318298,
+                      "sha256":  "e966ff710998a41dc1f57c9c5dfe953cb9940052c04263fc3ac582a7b65098fb",
+                      "rows":  200000
+                  },
+                  {
+                      "file":  "EURUSD_M1_20241201_20261204_UTC_part04.csv",
+                      "size_bytes":  26648976,
+                      "sha256":  "43f2512ade8e92b3f20356f544d458416a297ef9fcacce295b687e1ed5c2f865",
+                      "rows":  147076
+                  },
+                  {
+                      "file":  "EURUSD_M15_20241201_20261204_UTC.csv",
+                      "size_bytes":  9135366,
+                      "sha256":  "8902dadae941342fe0f94b2bcf45d84d0f882ba3ca5749617f7cfd6b3961d60b",
+                      "rows":  49863
+                  },
+                  {
+                      "file":  "EURUSD_M5_20241201_20261204_UTC.csv",
+                      "size_bytes":  27186456,
+                      "sha256":  "4bc8fb658a288bd328176cc7a3625c9f212711f2d17d4558d4b9a2e516d236be",
+                      "rows":  149521
+                  },
+                  {
+                      "file":  "GBPUSD_D1_20241201_20261204_UTC.csv",
+                      "size_bytes":  98163,
+                      "sha256":  "b4e40b213aade14906dbccbc542c9cf612c38664a8874aa5f5bd32d2bc8530fb",
+                      "rows":  522
+                  },
+                  {
+                      "file":  "GBPUSD_H1_20241201_20261204_UTC.csv",
+                      "size_bytes":  2324269,
+                      "sha256":  "67e8c7fa2aa1cc883a13290e5ef10b5fb326eead53b9b9a5661b458e635d8308",
+                      "rows":  12473
+                  },
+                  {
+                      "file":  "GBPUSD_H4_20241201_20261204_UTC.csv",
+                      "size_bytes":  583741,
+                      "sha256":  "b4cb6782baad7fd6d232662502d20a754886cff3de73c10645a8e03fc1054535",
+                      "rows":  3125
+                  },
+                  {
+                      "file":  "GBPUSD_M1_20241201_20261204_UTC_part01.csv",
+                      "size_bytes":  36815971,
+                      "sha256":  "a1d100cabfd0311c88ab4acede61f0e44d863a02fcf4ec4a343dff1291b60d7b",
+                      "rows":  200000
+                  },
+                  {
+                      "file":  "GBPUSD_M1_20241201_20261204_UTC_part02.csv",
+                      "size_bytes":  36898779,
+                      "sha256":  "f2713b0d1ce209d24ee358ffa40b671179f6f5c704fed35d075fd36941289602",
+                      "rows":  200000
+                  },
+                  {
+                      "file":  "GBPUSD_M1_20241201_20261204_UTC_part03.csv",
+                      "size_bytes":  36893710,
+                      "sha256":  "520892451cb8b1ed218e38d4f8b8d512096683317b05280a275109d74544aeba",
+                      "rows":  200000
+                  },
+                  {
+                      "file":  "GBPUSD_M1_20241201_20261204_UTC_part04.csv",
+                      "size_bytes":  27186819,
+                      "sha256":  "9caf152ddf1b114c71889f7f704dbdc9f3fd53822b8dd2cdad744fe3d754efe0",
+                      "rows":  147090
+                  },
+                  {
+                      "file":  "GBPUSD_M15_20241201_20261204_UTC.csv",
+                      "size_bytes":  9302344,
+                      "sha256":  "f845c024efd4b18e9b9746f2adaf9d718391248d1c598193e21edd7c512c7475",
+                      "rows":  49860
+                  },
+                  {
+                      "file":  "GBPUSD_M5_20241201_20261204_UTC.csv",
+                      "size_bytes":  27694150,
+                      "sha256":  "5443e95016a03e1b3f6e7f673f51e935d220357b395eca3e032bdaf0d1e8e572",
+                      "rows":  149534
+                  }
+              ]
+}

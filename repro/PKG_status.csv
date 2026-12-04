@@ -1,0 +1,17 @@
+package_id,status,evidence,limitation
+PKG-01,CUMPLIDO,engine_build.json identifies motor commit engine revision and branch,Active instance correspondence pending
+PKG-02,CUMPLIDO,real project and pinned engine checkout included,No full clean dependency bundle
+PKG-03,NO_VERIFICABLE,ENVIRONMENT.json declares Windows/Python/architecture,Clean secondary Windows VM or cloud host not available
+PKG-04,NO_VERIFICABLE,requirements.lock.txt and pinned requirements included,No complete lock/wheelhouse or clean bootstrap
+PKG-05,CUMPLIDO,12 MT5 series exported by the extraction script,Data source is broker-terminal demo and not independently authenticated
+PKG-06,CUMPLIDO,data_manifest.json UTC epochs and file hashes,No ticks and no broker-clock offset
+PKG-07,CUMPLIDO,replay_csv.py and config.example.json,Certain lower confirmation data remain not explicitly supported
+PKG-08,CUMPLIDO,two offline replay runs at fixed cutoff,No machine-clean or network-isolated test
+PKG-09,CUMPLIDO,JSON replay output and comparison manifest,No independent case detector validation
+PKG-10,NO_VERIFICABLE,rule_contract.md defines approved principles and pending proposals,Exact detector definitions pending approval
+PKG-11,NO_VERIFICABLE,cases_manifest.json states zero executable cases,Independent 10/10/5 samples unavailable
+PKG-12,NO_CUMPLIDO,No separate historical app instance created,Active server and app are not modified
+PKG-13,NO_VERIFICABLE,two replay runs and R4 report,Clean machine not demonstrated
+PKG-14,CUMPLIDO,data and replay hashes plus CSV validation,Full Git downloaded-byte validation pending upload
+PKG-15,PENDING,Branch publication in progress,Tag and remote verification pending
+PKG-16,PENDING,Package receipt and status assembled,Final commit and remote verification pending
