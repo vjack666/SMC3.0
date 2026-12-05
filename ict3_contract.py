@@ -96,6 +96,10 @@ EVENT: dict[str, Field] = {
     "stop_observed_at": Field(int, True, "epoch s", "swing causal", "Instante en que el pivote era conocible."),
     "target_policy_status": Field(str, False, "-", "liquidez conocida", "Estado de la politica TP1>=3R / TP2>=5R."),
     "target_price": Field(NUMBER, True, "precio", "liquidez conocida", "Liquidez conocida mas cercana."),
+    "decision_trace": Field(dict, False, "-", "ICT3-CONT-v1", "Primera condicion pendiente, lado y etapas satisfechas."),
+    "target_price_2": Field(NUMBER, True, "precio", "liquidez conocida", "Segunda estructura distinta."),
+    "target_r_1": Field(NUMBER, True, "R", "liquidez conocida", "Distancia del primer objetivo / riesgo."),
+    "target_r_2": Field(NUMBER, True, "R", "liquidez conocida", "Distancia del segundo objetivo / riesgo."),
     "target_liquidity": Field(list, False, "-", "M5/M1 cerradas", "Niveles {kind, price, observed_at}."),
 }
 
@@ -148,11 +152,16 @@ CONFIRMATION_FIELDS = frozenset({
 })
 
 
+_ADDITIVE_EVENT_FIELDS = frozenset({"decision_trace", "target_price_2", "target_r_1", "target_r_2"})
+
+
 def _event_fields(event):
     if isinstance(event, dict) and CONFIRMATION_FIELDS.intersection(event):
-        return EVENT
+        return {key: field for key, field in EVENT.items()
+                if key not in _ADDITIVE_EVENT_FIELDS or key in event}
     return {key: field for key, field in EVENT.items()
-            if key not in CONFIRMATION_FIELDS}
+            if key not in CONFIRMATION_FIELDS
+            and (key not in _ADDITIVE_EVENT_FIELDS or isinstance(event, dict) and key in event)}
 
 # Campos del contrato anterior que se conservan sin cambio para clientes actuales.
 LEGACY_BREAK_FIELDS = (
@@ -235,26 +244,8 @@ def _check_time(value, label, cutoff, issues):
 def validate(block, *, cutoff=None):
     """Comprueba un bloque ``ict3`` completo y devuelve lista de incidencias.
 
-    ``cutoff`` debe ser el MISMO instante con que se construyó el bloque. El
-    productor usa dos relojes (ver ``ict.ict_chart`` / ``ict3_confirm``):
-
-    1. Reloj M15: ``result['asof']`` = ``decision_epoch``; ancla la snapshot
-       diaria y el contrato base. Con MT5 stale es el último cierre M15.
-    2. Reloj de pared: ``int(time.time())``; se pasa a
-       ``attach_confirmations`` y filtra M5/M1 con ``closed <= cutoff``.
-
-    Por regla causal, ``load.last_closed_m5``, ``load.last_closed_m1`` y
-    ``target_liquidity[].observed_at`` pertenecen al reloj 2: son ``<=`` ese
-    cutoff de construcción y NO son velas futuras, aunque superen el ancla M15
-    del reloj 1 (el comentario de ``analyze_cached`` lo permite expresamente:
-    "M1/M5 may show later closed formations without altering the daily
-    snapshot"). Pasar el ``asof`` M15 como ``cutoff`` mezcla dos relojes y
-    produce falsos "instante posterior al corte" en esos tres campos: en US30
-    fueron 4 incidencias (2 ``liquidez.observed_at``, ``last_closed_m5`` y
-    ``last_closed_m1``). Validado con el corte de construcción, el mismo bloque
-    da 0 incidencias. Evidencia ejecutable: ``test_ict3_cutoff_asof.py`` y
-    ``docs/ict3/CUTOFF_ASOF_REGLA_CAUSAL.md``. Esta docstring no cambia el
-    comportamiento del validador.
+    ``cutoff`` must use the broker time basis: the last closed M15 anchor
+    during live viewing/monitoring, or the explicit replay cutoff.
     """
     issues = []
     if not isinstance(block, dict):

@@ -10,7 +10,7 @@ import MetaTrader5 as mt5
 
 from diario import DATA, FRAMES, checked, config, connection, mt5_time, read_json, save_json
 from ict import EURUSD_DIGITS, SYMBOL, classify_range_bar, previous_daily
-from motor_smc.instrumentos import ALERT_SYMBOLS, MT5_SYMBOLS
+from motor_smc.instrumentos import ALERT_SYMBOLS, MT5_SYMBOLS, resolve_mt5_symbol
 
 LONDON = ZoneInfo("Europe/London")
 NEW_YORK = ZoneInfo("America/New_York")
@@ -51,15 +51,17 @@ def mt5_offset(tick_time, now):
 
 def candle_rows(settings, symbol):
     with connection(settings):
-        info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
+        broker_symbol = resolve_mt5_symbol(mt5, settings, symbol)
+        info = checked(mt5.symbol_info(broker_symbol), f"símbolo {symbol}")
         frames = {
             tf: [(int(row["time"]), *[float(row[k]) for k in ("open", "high", "low", "close")])
-                 for row in checked(mt5.copy_rates_from_pos(symbol, FRAMES[tf], 0, count), f"velas {symbol} {tf}")]
+                 for row in checked(mt5.copy_rates_from_pos(broker_symbol, FRAMES[tf], 0, count), f"velas {symbol} {tf}")]
             for tf, count in (("D1", 12), ("M15", 550))
         }
         frames["digits"] = info.digits
         # All symbols use the same verified broker clock.
-        tick = mt5.symbol_info_tick(SYMBOL)
+        clock_symbol = broker_symbol if symbol == SYMBOL else resolve_mt5_symbol(mt5, settings, SYMBOL)
+        tick = mt5.symbol_info_tick(clock_symbol)
     return frames, int(tick.time) if tick else None
 
 
@@ -168,14 +170,17 @@ try {
 }
 """
     shell = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    subprocess.Popen([str(shell), "-NoProfile", "-STA", "-NonInteractive", "-Command", script],
-                     env={**os.environ, "SMC_NOTICE_TITLE": title, "SMC_NOTICE_TEXT": message},
-                     creationflags=subprocess.CREATE_NO_WINDOW,
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return subprocess.Popen(
+        [str(shell), "-NoProfile", "-STA", "-NonInteractive", "-Command", script],
+        env={**os.environ, "SMC_NOTICE_TITLE": title, "SMC_NOTICE_TEXT": message},
+        creationflags=subprocess.CREATE_NO_WINDOW,
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
 
 
 class OpeningMonitor:
-    def __init__(self, data_reader=candle_rows, notifier=notify_windows, path=None):
+    def __init__(self, data_reader=candle_rows, notifier=notify_windows, path=None, settings=None):
+        self.settings = settings
         self.data_reader = data_reader
         self.notifier = notifier
         self.path = path or DATA / "avisos-apertura.json"
@@ -191,7 +196,7 @@ class OpeningMonitor:
         cached = self.snapshots.get(symbol)
         if cached and cached[0].date() == now.date() and 0 <= (now - cached[0]).total_seconds() < POLL_SECONDS:
             return cached[1]
-        frames, tick = self.data_reader(config(), symbol)
+        frames, tick = self.data_reader((self.settings or config)(), symbol)
         observed = mt5_offset(tick, now) if tick is not None else None
         if observed is not None:
             self.verified_offset = (now.date(), observed)

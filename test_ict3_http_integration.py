@@ -55,6 +55,19 @@ class Ict3HttpIntegrationTests(unittest.TestCase):
             assert event["entry_authorized"] is False
             assert event["mode"] == MODE
 
+    def test_read_only_graph_and_server_service_status_endpoints(self):
+        status, _, body = self.get("/api/graph")
+        self.assertEqual(status, 200)
+        graph = json.loads(body)
+        self.assertEqual(graph["rule"], "ICT3-CONT-v1")
+        self.assertEqual(graph["runtime"], "ict3_rules.decision_trace")
+        self.assertFalse(graph["entry_authorized"])
+        self.assertEqual(len(graph["stages"]), 9)
+
+        status, _, body = self.get("/api/ny-snapshot")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body), {"enabled": False, "state": "DISABLED"})
+
     def test_get_api_ict_for_eurusd_gbpjpy_and_us30(self):
         calls = []
 

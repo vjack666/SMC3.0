@@ -10,6 +10,9 @@ from threading import Lock
 
 import MetaTrader5 as mt5
 
+from account_state import STATE_SCOPE, TRADE_MODES, account_state, require_trade_mode
+from motor_smc.instrumentos import resolve_mt5_symbol
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FRAMES = {name: getattr(mt5, "TIMEFRAME_" + name)
@@ -61,8 +64,32 @@ def config():
 
 
 def journal_path(settings):
+    scoped = account_state(DATA, settings)
+    if scoped is not None:
+        return scoped.journal
     server = re.sub(r"[^a-zA-Z0-9_-]", "_", settings["server"])
     return DATA / f"diario-{server}-{int(settings['login'])}.json"
+
+
+def read_journal(settings):
+    journal = read_json(journal_path(settings))
+    if journal is not None and settings.get("state_scope") == STATE_SCOPE:
+        account = journal.get("account", {}) if isinstance(journal, dict) else {}
+        if not isinstance(account, dict) or (account.get("login"), account.get("server")) != (
+            settings["login"], settings["server"]
+        ):
+            raise RuntimeError("El diario guardado pertenece a otra cuenta MT5.")
+        if account.get("trade_mode") != getattr(mt5, TRADE_MODES[settings["trade_mode"]]):
+            raise RuntimeError("El modo del diario guardado no coincide con la cuenta MT5.")
+    return journal
+
+
+def journal_view(journal):
+    if journal is None:
+        return None
+    account = journal["account"]
+    return {**journal, "account": {key: account[key] for key in
+            ("server", "currency", "trade_mode", "balance", "equity", "profit", "credit")}}
 
 
 def verify_account(settings):
@@ -72,6 +99,8 @@ def verify_account(settings):
     account = checked(mt5.account_info(), "cuenta")
     if (account.login, account.server) != (settings["login"], settings["server"]):
         raise RuntimeError("La cuenta activa de MT5 no coincide con la del diario.")
+    if settings.get("state_scope") == STATE_SCOPE:
+        require_trade_mode(settings, mt5, account)
     return account
 
 
@@ -83,6 +112,7 @@ def connection(settings):
         try:
             verify_account(settings)
             yield
+            verify_account(settings)  # Discard reads if the active terminal changed identity during the request.
         finally:
             mt5.shutdown()
 
@@ -215,7 +245,7 @@ def sync(settings):
         key=lambda row: (row["time_msc"], row["ticket"])
     )
     path = journal_path(settings)
-    if {row["ticket"] for row in read_json(path, {}).get("deals", [])}.difference(
+    if {row["ticket"] for row in (read_journal(settings) or {}).get("deals", [])}.difference(
             row["ticket"] for row in deals):
         raise RuntimeError("MT5 omitió tickets ya guardados. Se conserva el diario anterior.")
     report = build_journal(account, deals, positions, orders)
@@ -232,8 +262,9 @@ def workspace_key(symbol, frame):
 def chart(settings, symbol, frame):
     workspace_key(symbol, frame)
     with connection(settings):
-        info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
-        rows = checked(mt5.copy_rates_from_pos(symbol, FRAMES[frame], 0, 550), "velas")
+        broker_symbol = resolve_mt5_symbol(mt5, settings, symbol)
+        info = checked(mt5.symbol_info(broker_symbol), f"símbolo {symbol}")
+        rows = checked(mt5.copy_rates_from_pos(broker_symbol, FRAMES[frame], 0, 550), "velas")
     return {"digits": info.digits, "rows": [
         [int(row["time"]), *[float(row[key]) for key in ("open", "high", "low", "close")]]
         for row in rows

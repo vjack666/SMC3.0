@@ -13,8 +13,10 @@ import pandas as pd
 from diario import ROOT, FRAMES, checked, connection, mt5_time, workspace_key
 from ict22 import book22_setups
 from ict3_link import link_breaks
+from copy import deepcopy
 from ict3_confirm import attach_confirmations
-from motor_smc.instrumentos import MT5_SYMBOLS
+from motor_smc.instrumentos import MT5_SYMBOLS, resolve_mt5_symbol
+from fvg_context import context as fvg_context, fvg_marks
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
 SOURCE = ROOT / "motor_smc" / "fuentes" / "ict2"
@@ -44,9 +46,10 @@ def engine():
 
 def read_bars(settings, symbol, timeframes):
     with connection(settings):
-        info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
+        broker_symbol = resolve_mt5_symbol(mt5, settings, symbol)
+        info = checked(mt5.symbol_info(broker_symbol), f"símbolo {symbol}")
         rates = {
-            tf: checked(mt5.copy_rates_from_pos(symbol, FRAMES[tf], 0, BAR_COUNT + 1), f"velas {symbol} {tf}")
+            tf: checked(mt5.copy_rates_from_pos(broker_symbol, FRAMES[tf], 0, BAR_COUNT + 1), f"velas {symbol} {tf}")
             for tf in timeframes
         }
     bars = {
@@ -337,7 +340,9 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
         state = link.get("current_state")
         primary = link.get("primary_poi")
         pending = []
-        if not primary:
+        if link.get("continuity_status") == "PRIMARY_HISTORY_UNAVAILABLE":
+            pending.append("PRIMARY_POI_HISTORY_UNAVAILABLE")
+        elif not primary and state == "ACCEPTED_BREAK_WAIT_RETEST":
             pending.append("CAUSAL_POI_NOT_CONFIRMED")
         if state == "ACCEPTED_BREAK_WAIT_RETEST" and primary:
             pending.append("RETEST_NOT_OBSERVED")
@@ -369,6 +374,9 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             "retest_at": link.get("retest_at"),
             "poi_candidates": link.get("poi_candidates", []),
             "primary_poi": primary,
+            "primary_selection_reason": link.get("selection_reason"),
+            "primary_continuity_status": link.get("continuity_status"),
+            "primary_continuity_reason": link.get("continuity_reason"),
             "transition_history": link.get("transition_history", []),
             "window_results": link.get("window_results", {}),
             "observation_windows": link.get("observation_windows", []),
@@ -419,8 +427,17 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
                              exec_tf=selected, include_sequence=False, symbol=symbol)
     relations = {object_id for rel in selected_feed.get("relations", [])
                  for object_id in (rel["fvg_id"], rel["ob_id"])}
-    marks = [zone_payload(obj, selected_frame, relations)
-             for obj in selected_feed["zones"][selected]]
+    marks = fvg_marks([zone_payload(obj, selected_frame, relations)
+                       for obj in selected_feed["zones"][selected]],
+                      selected_frame, SECONDS[selected], digits)
+    context_marks = {
+        tf: (marks if tf == selected and selected_feed is output[tf]
+             else fvg_marks([zone_payload(obj, context_frames[tf], set()) for obj in objects[tf]],
+                            context_frames[tf], SECONDS[tf], digits))
+        for tf in ("H4", "H1", "M15")
+    }
+    imbalance_context = fvg_context(context_frames, context_marks, context_frames["M15"].iloc[-1],
+                                   decision_epoch, digits)
     pois = candidate_pois(objects, context_frames, annotated, snapshot, dealing_range, displacement)
     daily_rows = dict(history)["D1"]
     level_cutoff = max(decision_epoch, daily_rows[-1][0]) if cutoff is None else decision_epoch
@@ -455,7 +472,7 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
         "sequence": snapshot["sequence"],
         "last_closed_by_tf": {tf: int(frame["closed"].iloc[-1]) for tf, frame in context_frames.items()},
         "ltf_zones": [zone_payload(obj, context_frames["M15"], set()) for obj in objects["M15"]],
-        "marks": marks, "pois": pois,
+        "marks": marks, "pois": pois, "fvg_context": imbalance_context,
         "daily_liquidity": daily_liquidity(daily_rows, context_frames["M15"], level_cutoff, digits=digits),
         "ict3_breaks": breaks,
         "ict3": ict3_payload(breaks, objects["M15"], context_frames["M15"], level_cutoff,
@@ -470,17 +487,29 @@ def ict_chart(settings, symbol, frame, cutoff=None):
         return {"enabled": False, "reason": "ICT automático se aplica al universo confirmado de MT5."}
     source = read_bars(settings, symbol, tuple(dict.fromkeys((*PROFILE, frame))))
     result = analyze_bars(symbol, frame, source, cutoff)
+    enriched, _, _ = complete_ict_observation(
+        result, source[0], lambda: read_bars(settings, symbol, ("M5", "M1")), cutoff)
+    return enriched
+
+
+def complete_ict_observation(result, digits, load_lower, cutoff=None):
+    """Common chart/market observation, with an isolated copy of cached evidence."""
+    block = result.get("ict3")
+    if not isinstance(block, dict):
+        return result, None, None
+    enriched = dict(result, ict3=deepcopy(block))
     needs_lower = any(event.get("current_state") == "RETESTING_POI"
-                      for event in result.get("ict3", {}).get("events", []))
-    as_of = cutoff if cutoff is not None else int(time.time())
+                      for event in block.get("events", ()))
+    as_of = int(cutoff if cutoff is not None else result["asof"]) if needs_lower else 0
+    lower = None
+    loader_error = None
     if needs_lower:
         try:
-            lower, loader_error = read_bars(settings, symbol, ("M5", "M1")), None
+            lower = load_lower()
         except Exception as error:
-            lower, loader_error = None, f"MT5 M5/M1: {error}"
-    else:
-        lower, loader_error = None, "NOT_REQUESTED_NO_M15_RETEST"
-    return attach_confirmations(result, lower, as_of, loader_error=loader_error)
+            loader_error = f"MT5 M5/M1: {error}"
+    enriched = attach_confirmations(enriched, lower, as_of, digits=digits, loader_error=loader_error)
+    return enriched, lower, loader_error
 
 
 def analyze_bars(symbol, frame, source, cutoff=None):
@@ -490,9 +519,8 @@ def analyze_bars(symbol, frame, source, cutoff=None):
                     for tf, rows in bars.items())
     result = analyze_cached(history, frame, cutoff, symbol=symbol, digits=digits, tick=tick, spreads=spreads)
     reference_cutoff = cutoff if cutoff is not None else int(time.time())
-    result["friday_reference"] = last_friday_reference(
-        bars["D1"], reference_cutoff, digits=digits)
-    return {k: v for k, v in result.items() if k not in {"ltf_zones", "sequence"}}
+    return ({k: v for k, v in result.items() if k not in {"ltf_zones", "sequence"}}
+            | {"friday_reference": last_friday_reference(bars["D1"], reference_cutoff, digits=digits)})
 
 
 def replay(settings, deal_rows):
