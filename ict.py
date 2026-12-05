@@ -285,7 +285,7 @@ def daily_break_studies(daily_rows, m15, cutoff, *, symbol=SYMBOL, digits=EURUSD
                 session_to_scan = session
             candidate = None
             accepted = None
-            for index, bar in enumerate(session_to_scan):
+            for index, bar in enumerate(session_to_scan, start=1 if partial_session else 0):
                 side = 1 if bar.close > level else -1 if bar.close < level else 0
                 outside = side == direction
                 prior = session[max(0, index - 14):index]
