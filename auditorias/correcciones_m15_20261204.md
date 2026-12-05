@@ -6,7 +6,7 @@ Base: `8c9279741a9a7a469f914d2d94611fbe03abe157`
 ## Alcance implementado
 1. `ict_chart` solo consulta D1/H4/H1/M15 y conserva `entry_authorized=false`. M5 y M1 no se solicitan; se conserva la carga en respuesta únicamente como metadato explícito `M15_ONLY_LOWER_TIMEFRAMES_DISABLED`.
 2. Las rupturas basadas en una ventana recortada no se inventan en la primera vela disponible de una sesión incompleta. Los nuevos cruces observables a partir de la segunda vela se siguen estudiando.
-3. El enlazador utiliza una huella de identidad de POI independiente del índice desplazable del detector. La política de POI principal prefiere el primer candidato causal confirmado, con un máximo de una vela M15 de margen tras la aceptación.
+3. El enlazador utiliza una huella de identidad de POI independiente del índice desplazable del detector. La asociación causal se consolida al cerrar la primera M15 posterior a la aceptación; entonces selecciona el FVG/OB causal prioritario sin reemplazarlo por zonas confirmadas más tarde.
 4. Eventos sin POI conservan seguimiento del nivel roto y vencen, como comparación técnica, al completar las 32 velas M15 de la máxima ventana existente. No se convierten en entradas.
 5. Si falta la vela de aceptación no se reconstruye un estado nuevo: `EVENT_HISTORY_UNAVAILABLE`.
 6. El contexto superior observado se adjunta al evento como comparación de dirección, **sin** convertirse en permiso de entrada.
