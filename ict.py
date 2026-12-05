@@ -271,12 +271,21 @@ def daily_break_studies(daily_rows, m15, cutoff, *, symbol=SYMBOL, digits=EURUSD
             continue
         for direction, level_name, level in ((1, "PDH", round(source[2], digits)),
                                              (-1, "PDL", round(source[3], digits))):
-            # A 550-bar window can start after the D1 session opened.
-            # An unseen earlier outside close must not become a new break.
-            previous_side = direction if int(session[0].opened) > int(day[0]) else 0
+            # If this slice begins mid-session, the first bar cannot itself
+            # prove a crossing: its preceding close has already left the cache.
+            # Begin comparisons with the second bar, using the first as the
+            # observed reference. Later genuine crossings remain detectable.
+            partial_session = int(session[0].opened) > int(day[0])
+            if partial_session:
+                first_close = float(session[0].close)
+                previous_side = 1 if first_close > level else -1 if first_close < level else 0
+                session_to_scan = session[1:]
+            else:
+                previous_side = 0
+                session_to_scan = session
             candidate = None
             accepted = None
-            for index, bar in enumerate(session):
+            for index, bar in enumerate(session_to_scan):
                 side = 1 if bar.close > level else -1 if bar.close < level else 0
                 outside = side == direction
                 prior = session[max(0, index - 14):index]
