@@ -15,7 +15,6 @@ import pandas as pd
 from diario import ROOT, FRAMES, checked, connection, mt5_time, workspace_key
 from ict22 import book22_setups
 from ict3_link import link_breaks
-from ict3_confirm import attach_confirmations
 from motor_smc.instrumentos import MT5_SYMBOLS
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
@@ -272,7 +271,9 @@ def daily_break_studies(daily_rows, m15, cutoff, *, symbol=SYMBOL, digits=EURUSD
             continue
         for direction, level_name, level in ((1, "PDH", round(source[2], digits)),
                                              (-1, "PDL", round(source[3], digits))):
-            previous_side = 0
+            # A 550-bar window can start after the D1 session opened.
+            # An unseen earlier outside close must not become a new break.
+            previous_side = direction if int(session[0].opened) > int(day[0]) else 0
             candidate = None
             accepted = None
             for index, bar in enumerate(session):
@@ -397,11 +398,15 @@ def candidate_pois(objects, frames, annotated, snapshot, dealing_range, displace
     return sorted(found, key=lambda row: row["confirmed"], reverse=True)[:3]
 
 
-def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
+def ict3_payload(breaks, zones, m15, cutoff, *, symbol="", snapshot=None):
     """Versioned observation-only ICT 3.0 view built from causal links."""
     accepted = [event for event in breaks if event.get("state") == "ACCEPTED_BREAK_WAIT_RETEST"]
     links = link_breaks(accepted, zones, m15, cutoff)
     events = []
+    # Current HTF context is descriptive; a direction match is NOT approval.
+    context_direction = str((snapshot or {}).get("direction_label") or "").upper()
+    context_status = (snapshot or {}).get("status")
+    context_reason = ((snapshot or {}).get("context") or {}).get("reason")
     for event, link in zip(accepted, links):
         state = link.get("current_state")
         primary = link.get("primary_poi")
@@ -411,13 +416,30 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
         if state == "ACCEPTED_BREAK_WAIT_RETEST" and primary:
             pending.append("RETEST_NOT_OBSERVED")
         if state == "RETESTING_POI":
-            pending.extend(["M5_M1_CONFIRMATION_NOT_LOADED", "STRUCTURAL_STOP_NOT_DEFINED"])
+            pending.extend(["M15_ENTRY_CONDITION_NOT_DEFINED", "M15_STOP_NOT_DEFINED",
+                            "M15_TARGET_NOT_DEFINED", "RETEST_AGE_LIMIT_NOT_DEFINED"])
+        if state == "EVENT_HISTORY_UNAVAILABLE":
+            pending.append("EVENT_HISTORY_UNAVAILABLE")
         if state == "EXPANSION_NO_ENTRY":
             pending.append("NO_RETEST_WITHIN_COMPARABLE_WINDOWS")
         if state in ("ACCEPTANCE_LOST", "POI_INVALID"):
             pending.append("BREAK_INVALIDATED")
+        expected_direction = "BULLISH" if int(event.get("direction") or 0) == 1 else "BEARISH"
+        if context_direction not in ("BULLISH", "BEARISH"):
+            context_relation = "UNDETERMINED"
+        else:
+            context_relation = ("DIRECTION_MATCH_ONLY" if context_direction == expected_direction
+                                else "DIRECTION_CONFLICT")
         events.append({
             "event_id": event.get("event_id"),
+            "execution_timeframe": "M15",
+            "mode": "OBSERVE_ONLY_NO_ORDER",
+            "context_asof": int(cutoff),
+            "context_direction": context_direction or None,
+            "context_status": context_status,
+            "context_reason": context_reason,
+            "context_relation": context_relation,
+            "retest_age_m15": link.get("retest_age_m15"),
             "symbol": symbol,
             "session_open": event.get("session_open"),
             "observed_at": event.get("observed_at"),
@@ -438,6 +460,8 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             "retest_at": link.get("retest_at"),
             "poi_candidates": link.get("poi_candidates", []),
             "primary_poi": primary,
+            "primary_poi_key": link.get("primary_poi_key"),
+            "primary_poi_snapshot": link.get("primary_poi_snapshot"),
             "transition_history": link.get("transition_history", []),
             "window_results": link.get("window_results", {}),
             "observation_windows": link.get("observation_windows", []),
@@ -447,6 +471,7 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
         })
     return {
         "schema_version": "0.2-research",
+        "execution_timeframe": "M15",
         "mode": "OBSERVE_ONLY_NO_ORDER",
         "events": events,
     }
@@ -528,28 +553,35 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
         "daily_liquidity": daily_liquidity(daily_rows, context_frames["M15"], level_cutoff, digits=digits),
         "ict3_breaks": breaks,
         "ict3": ict3_payload(breaks, objects["M15"], context_frames["M15"], level_cutoff,
-                             symbol=symbol),
+                             symbol=symbol, snapshot=snapshot),
         "book22": setups,
     }
 
 
 def ict_chart(settings, symbol, frame, cutoff=None):
+    """M15-only observation: never requests lower timeframe confirmations."""
     workspace_key(symbol, frame)
     if symbol not in MT5_SYMBOLS:
         return {"enabled": False, "reason": "ICT automático se aplica al universo confirmado de MT5."}
-    source = read_bars(settings, symbol, tuple(dict.fromkeys((*PROFILE, frame))))
+    if frame not in PROFILE:
+        return {"enabled": False, "reason": "Estrategia ICT3 limitada a D1/H4/H1/M15."}
+    source = read_bars(settings, symbol, PROFILE)
     result = analyze_bars(symbol, frame, source, cutoff)
-    needs_lower = any(event.get("current_state") == "RETESTING_POI"
-                      for event in result.get("ict3", {}).get("events", []))
-    as_of = cutoff if cutoff is not None else int(time.time())
-    if needs_lower:
-        try:
-            lower, loader_error = read_bars(settings, symbol, ("M5", "M1")), None
-        except Exception as error:
-            lower, loader_error = None, f"MT5 M5/M1: {error}"
-    else:
-        lower, loader_error = None, "NOT_REQUESTED_NO_M15_RETEST"
-    return attach_confirmations(result, lower, as_of, loader_error=loader_error)
+    block = result.get("ict3") or {}
+    for event in block.get("events", []):
+        event["entry_authorized"] = False
+        event["mode"] = "OBSERVE_ONLY_NO_ORDER"
+        event["execution_timeframe"] = "M15"
+    block["load"] = {
+        "m5_loaded": False, "m1_loaded": False,
+        "last_closed_m5": None, "last_closed_m1": None,
+        "coverage": {"m5_bars_closed": 0, "m1_bars_closed": 0,
+                     "m5_first_closed": None, "m1_first_closed": None,
+                     "events_requested": 0},
+        "load_reason": "M15_ONLY_LOWER_TIMEFRAMES_DISABLED",
+    }
+    result["ict3"] = block
+    return result
 
 
 def analyze_bars(symbol, frame, source, cutoff=None):
