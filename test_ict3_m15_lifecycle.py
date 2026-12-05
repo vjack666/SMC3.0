@@ -46,9 +46,11 @@ class M15LifecycleCorrections(unittest.TestCase):
 
     def test_original_causal_poi_kept_when_new_zone_arrives(self):
         frame = m15_frame(12)
-        old = engine_object("FVG_M15_549_BULL", "FVG", 1, 1.205, 1.210, 3, 3)
-        new = engine_object("FVG_M15_548_BULL", "FVG", 1, 1.203, 1.209, 4, 3)
-        original = associate_pois(accepted_break(), [old], frame, CLOSE(3))
+        old = engine_object("FVG_M15_549_BULL", "FVG", 1, 1.205, 1.210, 4, 3)
+        # Later confirmed zones may reuse the same rolling-window identity;
+        # they must not supersede a causal candidate finalized at bar 4.
+        new = engine_object("FVG_M15_548_BULL", "FVG", 1, 1.203, 1.209, 5, 3)
+        original = associate_pois(accepted_break(), [old], frame, CLOSE(4))
         updated = associate_pois(accepted_break(), [old, new], frame, CLOSE(11))
         self.assertEqual(original["primary_poi_key"], updated["primary_poi_key"])
         self.assertEqual(updated["primary_poi"], old.id)
