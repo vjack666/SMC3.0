@@ -1,5 +1,6 @@
 """Server-owned New York snapshot scheduler (America/New_York wall clock)."""
 import importlib.util
+import logging
 import sys
 from datetime import datetime, time, timedelta
 from pathlib import Path
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo("America/New_York")
 START = time(8, 16)
 END = time(8, 30)
+LOG = logging.getLogger(__name__)
 
 
 def next_run(now):
@@ -32,7 +34,7 @@ class NewYorkSnapshotService:
         self.clock = clock or (lambda: datetime.now(NY))
         self._lock = Lock()
         self._stop = Event()
-        self._thread = Thread(target=self._run, name="ict3-newyork-snapshot", daemon=True)
+        self._thread = Thread(target=self._run, name="ict3-newyork-snapshot")
         self._started = False
         self._last_run_date = None
         self._last_attempt = None
@@ -49,9 +51,17 @@ class NewYorkSnapshotService:
         return self
 
     def __exit__(self, *_):
-        self._stop.set()
+        self.begin_shutdown()
         if self._started:
-            self._thread.join(timeout=3)
+            self._thread.join()
+        if self._last_attempt is not None:
+            result = self.status()
+            LOG.warning("Cierre ICT 3.0: snapshot NY sesión=%s estado=%s verificado=%s id=%s detalle=%s",
+                        result["session_date"], result["state"], result["verified_remote"],
+                        result["snapshot_id"], result["error"])
+
+    def begin_shutdown(self):
+        self._stop.set()
 
     def status(self):
         with self._lock:
@@ -90,6 +100,8 @@ class NewYorkSnapshotService:
         return module.run_current_session
 
     def _attempt(self, now, session_date):
+        if self._stop.is_set():
+            return
         self._last_attempt = now
         self._set(state="RUNNING", session_date=session_date, last_run_at=now.isoformat(), error=None,
                   latest_commit=None, verified_remote=False, snapshot_id=None)

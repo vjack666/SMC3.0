@@ -700,6 +700,11 @@ async function readMarket(scope, request) {
     const result = await api('/api/market?' + new URLSearchParams(scope));
     if (request !== chartRequest) return null;
     marketAvailable = true;
+    const weekly = document.getElementById('weeklyState');
+    if (weekly) {
+      weekly.hidden = result.weekly_state !== 'WEEKEND_MANUAL_OVERRIDE';
+      weekly.textContent = weekly.hidden ? '' : 'WEEKEND_MANUAL_OVERRIDE · Apertura manual de fin de semana';
+    }
     const state = {loading: 'Preparando', current: 'Motor al día', stale: 'Datos en revisión',
       unavailable: 'MT5 no disponible'}[result.state];
     const last = result.last_success && 'Última lectura ' + timeFormat.format(new Date(result.last_success));

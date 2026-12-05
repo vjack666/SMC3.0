@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
@@ -29,6 +30,10 @@ class MT5ConnectionError(RuntimeError):
     """Explicitly unavailable terminal, distinct from missing market history."""
 
 
+class MT5ConnectionBusyError(MT5ConnectionError):
+    """An active read currently owns the terminal connection."""
+
+
 def read_json(path, default=None):
     return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else default
 
@@ -40,6 +45,8 @@ def save_json(path, data):
         try:
             json.dump(data, file, ensure_ascii=False, indent=2, allow_nan=False)
             file.write("\n")
+            file.flush()
+            os.fsync(file.fileno())
         except Exception:
             file.close()
             staging.unlink(missing_ok=True)
@@ -105,8 +112,10 @@ def verify_account(settings):
 
 
 @contextmanager
-def connection(settings):
-    with MT5_LOCK:
+def connection(settings, *, blocking=True):
+    if not MT5_LOCK.acquire(blocking=blocking):
+        raise MT5ConnectionBusyError("El motor está consultando MT5.")
+    try:
         if not mt5.initialize(settings["terminal"], timeout=5000):
             raise MT5ConnectionError(f"Abre MetaTrader 5 en la cuenta del diario. {mt5.last_error()}")
         try:
@@ -115,6 +124,8 @@ def connection(settings):
             verify_account(settings)  # Discard reads if the active terminal changed identity during the request.
         finally:
             mt5.shutdown()
+    finally:
+        MT5_LOCK.release()
 
 
 def dec(value):

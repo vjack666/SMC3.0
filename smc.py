@@ -4,15 +4,17 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
+import socket
 import sys
-from threading import Thread
+from threading import Event, Thread
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from account_state import MONITOR_SETTINGS_FILE, account_state
-from diario import (DATA, ROOT, MT5ConnectionError, chart, config, connection,
+from diario import (DATA, ROOT, MT5ConnectionBusyError, MT5ConnectionError, chart, config, connection,
                     journal_view, read_journal, read_json, save_json, sync, workspace_key)
 from ict import SYMBOL, ict_chart
+from ict3_weekend import weekend_period
 from poi_history import date_cutoff, scan_poi_history
 from sesiones import OpeningMonitor, notify_windows
 from motor_smc.instrumentos import CATALOG, SYMBOL_GROUPS
@@ -27,6 +29,8 @@ MARKS = DATA / "marcajes.json"
 OPENINGS = OpeningMonitor()
 _BOUND_SETTINGS = None
 SERVER_STARTED_AT = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+INSTANCE_ID = os.environ.get("ICT3_INSTANCE_ID") or uuid4().hex
+SOURCE_REVISION_AT_START = None
 ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8")}
@@ -123,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host") != LOCAL:
             return self.reply(403, {"error": "Usa la dirección local del proyecto."})
         url = urlsplit(self.path)
+        if self.server.draining.is_set():
+            return self.reply(503, {"error": "ICT 3.0 está finalizando tareas antes del cierre."})
         if self.command == "GET":
             if url.path in ASSETS:
                 file, mime = ASSETS[url.path]
@@ -131,13 +137,15 @@ class Handler(BaseHTTPRequestHandler):
                 query = parse_qs(url.query)
                 symbol = query.get("symbol", [""])[0]
                 frame = query.get("tf", [""])[0]
-                return self.reply(200, local_account_metadata(self.server.market.read(symbol, frame)))
+                return self.reply(200, local_account_metadata({
+                    **self.server.market.read(symbol, frame), "weekly_state": weekly_state(),
+                }))
             if url.path == "/api/market-universe":
                 return self.reply(200, local_account_metadata(self.server.market.universe()))
             if url.path == "/api/watchlist":
                 return self.reply(200, local_account_metadata(self.server.market.watchlist()))
             if url.path == "/api/health":
-                return self.reply(200, server_health())
+                return self.reply(200, server_health(self.server.market))
             if url.path == "/api/graph":
                 return self.reply(200, trading_graph_status())
             if url.path == "/api/ny-snapshot":
@@ -203,19 +211,41 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class LocalServer(HTTPServer):
+    allow_reuse_address = os.name != "nt"
+
     def __init__(self, address, handler, *, market, notify=True, ny_snapshot=None):
         super().__init__(address, handler)
         self.market = market
         self.notify = notify
         self.ny_snapshot = ny_snapshot
         self.started_at = SERVER_STARTED_AT
+        self.draining = Event()
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def get_request(self):
+        request, address = super().get_request()
+        request.settimeout(10)
+        return request, address
+
+    def begin_shutdown(self):
+        self.draining.set()
+        if self.ny_snapshot:
+            self.ny_snapshot.begin_shutdown()
+        if self.market:
+            self.market.begin_shutdown()
 
     def service_actions(self):
-        if self.notify:
+        if self.notify and not self.draining.is_set():
             OPENINGS.poll(datetime.now(timezone.utc))
 
 
 def _source_revision():
+    if SOURCE_REVISION_AT_START is not None:
+        return SOURCE_REVISION_AT_START
     # Lazy import avoids coupling the dashboard to supervisor startup.
     from server_lifecycle import source_revision
     return source_revision(ROOT)
@@ -225,18 +255,27 @@ def _mt5_health():
     checked_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     try:
         settings = runtime_config()
-        with connection(settings):
+        with connection(settings, blocking=False):
             result = {"connected": True, "state": "CONNECTED",
                       "checked_at_utc": checked_at, "error_type": None}
         if settings.get("state_scope"):
             result["account_mode"] = settings["trade_mode"]
         return result
+    except MT5ConnectionBusyError:
+        return {"connected": None, "state": "BUSY",
+                "checked_at_utc": checked_at, "error_type": None}
     except (MT5ConnectionError, RuntimeError, OSError, ValueError) as exc:
         return {"connected": False, "state": "UNAVAILABLE",
                 "checked_at_utc": checked_at, "error_type": type(exc).__name__}
 
 
-def server_health():
+def weekly_state():
+    if os.environ.get("ICT3_WEEKEND_OVERRIDE") == "1" and weekend_period() is not None:
+        return "WEEKEND_MANUAL_OVERRIDE"
+    return "NORMAL"
+
+
+def server_health(market=None):
     try:
         revision = _source_revision()
         revision_error = None
@@ -244,18 +283,28 @@ def server_health():
         revision = None
         revision_error = type(exc).__name__
     catalog_ok = isinstance(CATALOG, dict) and bool(CATALOG)
-    mt5 = _mt5_health()
+    engine = market.engine_status() if market else {"state": "UNAVAILABLE"}
+    if engine["state"] in {"STALLED", "STOPPING"}:
+        mt5 = {"connected": None, "state": "UNKNOWN", "checked_at_utc": None, "error_type": None}
+    else:
+        mt5 = _mt5_health()
     catalog_count = (len(CATALOG.get("forex", []))
                      + len(CATALOG.get("indices", {}))
                      + len(CATALOG.get("commodities", {}))) if catalog_ok else 0
+    frontend_ready = all((ROOT / asset).is_file() for asset, _ in ASSETS.values())
+    ready = mt5["connected"] and revision and frontend_ready and (not market or engine["state"] == "LIVE")
     return {
-        "status": "HEALTHY" if mt5["connected"] and revision else "DEGRADED",
+        "status": "HEALTHY" if ready else "DEGRADED",
         "mode": "OBSERVE_ONLY_NO_ORDER",
         "entry_authorized": False,
         "repository": str(ROOT.resolve()),
         "source_revision": revision,
         "revision_error_type": revision_error,
         "pid": os.getpid(),
+        "instance_id": INSTANCE_ID,
+        "engine": engine,
+        "frontend_ready": frontend_ready,
+        "weekly_state": weekly_state(),
         "started_at_utc": SERVER_STARTED_AT,
         "catalog": {"state": "CURRENT" if catalog_ok else "UNAVAILABLE",
                     "supported_count": catalog_count},
@@ -279,7 +328,9 @@ def _managed_shutdown_reader(server):
             continue
         if isinstance(command, dict) and command.get("action") == "STOP":
             break
-    Thread(target=server.shutdown, name="ict3-managed-shutdown", daemon=True).start()
+    if isinstance(server, LocalServer):
+        server.begin_shutdown()
+    server.shutdown()
 
 
 if __name__ == "__main__":
@@ -293,7 +344,12 @@ if __name__ == "__main__":
         print(json.dumps({key: value for key, value in journal.items()
                           if key not in {"deals", "closed"}}, ensure_ascii=False, indent=2))
     else:
+        if weekend_period() is not None and not (
+            args.managed and os.environ.get("ICT3_WEEKEND_OVERRIDE") == "1"
+        ):
+            parser.exit(3, "ICT 3.0 está en descanso. Usa el acceso directo para abrirlo manualmente.\n")
         settings = monitor_settings()
+        SOURCE_REVISION_AT_START = _source_revision()
         market = bind_runtime(settings)
         # A scoped/demonstration feed is for the local monitor only until a
         # separate publishing lineage has been reviewed and authorized.

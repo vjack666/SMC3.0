@@ -23,6 +23,9 @@ CUTOFF = 1_700_000_000
 class Ict3HttpIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        settings_patch = patch.object(smc, "runtime_config", return_value={})
+        settings_patch.start()
+        cls.addClassCleanup(settings_patch.stop)
         cls.server = LocalServer(("127.0.0.1", 0), Handler, market=None, notify=False)
         cls.host = str(cls.server.server_address[0])
         cls.port = int(cls.server.server_address[1])
