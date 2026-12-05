@@ -310,9 +310,12 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
                 valid_ranked.append((candidate, impulse, confirmed_at or 0))
         candidates.append(candidate)
 
-    # Earliest confirmed causal candidate is frozen as the original POI.
-    ordered = sorted(valid_ranked, key=lambda x: (x[2], x[1], _stable_poi_key(x[0])))
-    selected = ordered[0][0] if ordered else None
+    # The original association is finalized only after the acceptance bar
+    # plus one M15 bar has closed, allowing causal FVG confirmation without
+    # provisional POI replacement. The best causal zone is then deterministic.
+    association_ready = cutoff >= accept_time + M15_SECONDS
+    ordered = sorted(valid_ranked, key=lambda x: (-x[1], -x[2], _stable_poi_key(x[0])))
+    selected = ordered[0][0] if ordered and association_ready else None
     primary = selected["zone_id"] if selected else None  # UI legacy
     primary_key = _stable_poi_key(selected) if selected else None
     with_poi = selected is not None
@@ -342,7 +345,7 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
         "primary_poi": primary,
         "primary_poi_key": primary_key,
         "primary_poi_snapshot": dict(selected) if selected else None,
-        "selection_reason": "earliest_confirmed_original_causal_poi" if primary else None,
+        "selection_reason": "finalized_after_one_m15_bar_latest_causal_impulse" if primary else None,
         "observation_windows": [int(w) for w in observation_windows],
         "transition_history": [],
         "current_state": event.get("state", ACCEPTED),
