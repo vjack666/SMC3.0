@@ -1,0 +1,29 @@
+name: ICT3 M15 isolated regression
+
+on:
+  push:
+    branches:
+      - fix/ict3-m15-causal-lifecycle-20261204
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  m15-regression:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install declared dependencies
+        shell: pwsh
+        run: python -m pip install -r requirements.txt
+      - name: Check application JavaScript syntax
+        shell: pwsh
+        run: node --check app.js
+      - name: Run M15 lifecycle unit tests
+        shell: pwsh
+        run: python -m unittest -v test_ict3_m15_lifecycle test_ict3_link test_ict
