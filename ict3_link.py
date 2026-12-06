@@ -88,6 +88,7 @@ posterior a su propio horizonte.
 from __future__ import annotations
 
 from copy import deepcopy
+import hashlib
 import pandas as pd
 
 M15_SECONDS = 900
@@ -97,6 +98,7 @@ RETESTING = "RETESTING_POI"
 ACCEPTANCE_LOST = "ACCEPTANCE_LOST"
 POI_INVALID = "POI_INVALID"
 EXPANSION = "EXPANSION_NO_ENTRY"
+HISTORY_UNAVAILABLE = "EVENT_HISTORY_UNAVAILABLE"
 
 CAUSAL_IMPULSE_RULE = (
     "La vela impulsora de la zona (middle_bar/displacement del FVG o "
@@ -113,6 +115,7 @@ _REJECT_NO_IMPULSE = "impulse_bar_unavailable"
 _REJECT_NO_SEQUENCE = "break_sequence_unavailable"
 _REJECT_BEFORE = "impulse_before_break_sequence"
 _REJECT_AFTER = "impulse_after_break_sequence"
+_REJECT_LATE = "confirmed_too_late_for_original_causal_poi"
 
 
 # --------------------------------------------------------------------------- #
@@ -229,6 +232,16 @@ def _new_candidate(obj, kind, direction):
     }
 
 
+def _stable_poi_key(candidate):
+    """Geometry/time fingerprint independent of rolling-window detector IDs."""
+    raw = "|".join((
+        str(candidate["kind"]), str(candidate["direction"]),
+        f'{float(candidate["low"]):.10f}', f'{float(candidate["high"]):.10f}',
+        str(candidate["confirmed_at"]),
+    ))
+    return "poi_" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:20]
+
+
 # --------------------------------------------------------------------------- #
 # Tarea 2 -- asociación causal                                                 #
 # --------------------------------------------------------------------------- #
@@ -249,13 +262,10 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
     accept_open = event.get("accept_open")
     signal_bar = _bar_index(frame, opened=signal_open, closed=event.get("signal_close"))
     accept_bar = _bar_index(frame, opened=accept_open, closed=accept_time)
-    if accept_bar is None and len(frame):
-        # An accepted break always has a second closed outside bar; this is a
-        # defensive fallback for hand-made events so replay never reads ahead.
-        accept_bar = len(frame) - 1
-
+    # Do not invent a historic acceptance index when the event is outside
+    # the available rolling 550-bar history.
     candidates = []
-    impulse_by_id = {}
+    valid_ranked = []
     for obj in zones or ():
         if str(getattr(obj, "origin_tf", "")).upper() != "M15":
             continue
@@ -272,6 +282,10 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
             _reject(candidate, _REJECT_NO_CONFIRMATION)
         elif confirmed_at > cutoff:
             _reject(candidate, _REJECT_AFTER_CUTOFF)
+        elif confirmed_at > accept_time + M15_SECONDS:
+            # A causal FVG can finish on the following M15 close, but later
+            # zones cannot silently replace the original accepted POI.
+            _reject(candidate, _REJECT_LATE)
         elif confirmation_bar is None or confirmation_bar >= len(frame):
             _reject(candidate, _REJECT_AFTER_CUTOFF)
         elif int(candidate["direction"]) != direction:
@@ -280,7 +294,7 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
             impulse = _impulse_bar(obj, kind, confirmation_bar)
             if impulse is None:
                 _reject(candidate, _REJECT_NO_IMPULSE)
-            elif signal_bar is None:
+            elif signal_bar is None or accept_bar is None:
                 _reject(candidate, _REJECT_NO_SEQUENCE)
             elif impulse < signal_bar:
                 _reject(candidate, _REJECT_BEFORE)
@@ -293,14 +307,18 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
                     f"same_direction; impulse_bar={impulse} in_break_sequence=[{signal_bar},{accept_bar}]; "
                     f"confirmed_at={confirmed_at}<=cutoff={cutoff}"
                 )
-                impulse_by_id[candidate["zone_id"]] = (impulse, confirmed_at or 0)
+                valid_ranked.append((candidate, impulse, confirmed_at or 0))
         candidates.append(candidate)
 
-    valid = [row for row in candidates if row["association_reason"]]
-    ordered = sorted(valid, key=lambda row: (
-        -impulse_by_id[row["zone_id"]][0], -impulse_by_id[row["zone_id"]][1], row["zone_id"]))
-    primary = ordered[0]["zone_id"] if ordered else None
-    with_poi = primary is not None
+    # The original association is finalized only after the acceptance bar
+    # plus one M15 bar has closed, allowing causal FVG confirmation without
+    # provisional POI replacement. The best causal zone is then deterministic.
+    association_ready = cutoff >= accept_time + M15_SECONDS
+    ordered = sorted(valid_ranked, key=lambda x: (-x[1], -x[2], _stable_poi_key(x[0])))
+    selected = ordered[0][0] if ordered and association_ready else None
+    primary = selected["zone_id"] if selected else None  # UI legacy
+    primary_key = _stable_poi_key(selected) if selected else None
+    with_poi = selected is not None
 
     return {
         "event_id": event.get("event_id"),
@@ -325,7 +343,9 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
         },
         "poi_candidates": candidates,
         "primary_poi": primary,
-        "selection_reason": "latest_causal_impulse_in_break_sequence" if primary else None,
+        "primary_poi_key": primary_key,
+        "primary_poi_snapshot": dict(selected) if selected else None,
+        "selection_reason": "finalized_after_one_m15_bar_latest_causal_impulse" if primary else None,
         "observation_windows": [int(w) for w in observation_windows],
         "transition_history": [],
         "current_state": event.get("state", ACCEPTED),
@@ -360,11 +380,20 @@ def advance_state(link, m15_frame, cutoff, *, observation_windows=None):
     frame = _closed_frame(m15_frame, cutoff)
     state = result["state"]
     accept_bar = _bar_index(frame, opened=result.get("accept_open"), closed=result.get("accept_time"))
-    if accept_bar is None and len(frame):
-        accept_bar = len(frame) - 1
+    if accept_bar is None:
+        result["current_state"] = HISTORY_UNAVAILABLE
+        result["window_results"] = {
+            str(width): {"window_bars": width, "retest_within": False,
+                         "state": HISTORY_UNAVAILABLE, "bars_observed": 0,
+                         "window_complete": False, "horizon": None}
+            for width in windows
+        }
+        return result
     level = float(result["level"])
-    primary = next((row for row in result["poi_candidates"]
-                    if row["zone_id"] == result.get("primary_poi")), None)
+    primary = result.get("primary_poi_snapshot")
+    if primary is None and result.get("primary_poi"):
+        primary = next((row for row in result["poi_candidates"]
+                        if row["zone_id"] == result["primary_poi"]), None)
     history = []
 
     def transition(to, at, reason):
@@ -379,57 +408,50 @@ def advance_state(link, m15_frame, cutoff, *, observation_windows=None):
     max_horizon_complete = max_horizon_index is not None and max_horizon_index < len(frame)
     expansion_reason = "no_retest_within_max_observation_window_comparable_results"
 
-    if primary:
-        zlo, zhi = float(primary["low"]), float(primary["high"])
-        zdir = int(primary["direction"])
-        confirmation_bar = _bar_index(frame, closed=primary["confirmed_at"])
-        start = accept_bar + 1 if accept_bar is not None else 0
-        if confirmation_bar is not None:
-            start = max(start, confirmation_bar + 1)
+    zlo, zhi = (float(primary["low"]), float(primary["high"])) if primary else (None, None)
+    zdir = int(result["direction"])
+    confirmation_bar = _bar_index(frame, closed=primary["confirmed_at"]) if primary else None
+    start = accept_bar + 1
+    if confirmation_bar is not None:
+        start = max(start, confirmation_bar + 1)
 
-        # A zone confirmed beyond the widest horizon can never be retested in
-        # that window; still close the case at the horizon (no look-ahead).
-        if (max_horizon_index is not None and max_horizon_complete
-                and max_horizon_index < start and state == ACCEPTED):
-            transition(EXPANSION, int(frame.iloc[max_horizon_index]["_closed_epoch"]), expansion_reason)
+    if max_horizon_complete and max_horizon_index < start and state == ACCEPTED:
+        transition(EXPANSION, int(frame.iloc[max_horizon_index]["_closed_epoch"]), expansion_reason)
 
-        # Single chronological pass. Terminal states end the pass immediately,
-        # so nothing after the horizon can reopen the setup (C4).
-        index = start
-        while index < len(frame) and state not in (ACCEPTANCE_LOST, POI_INVALID, EXPANSION):
-            row = frame.iloc[index]
-            closed = int(row["_closed_epoch"])
-            close = float(row["close"])
-            back_inside = close <= level if zdir == 1 else close >= level
-            through = close < zlo if zdir == 1 else close > zhi
+    index = start
+    while index < len(frame) and state not in (ACCEPTANCE_LOST, POI_INVALID, EXPANSION):
+        row = frame.iloc[index]
+        closed = int(row["_closed_epoch"])
+        close = float(row["close"])
+        back_inside = close <= level if zdir == 1 else close >= level
+        through = bool(primary) and (close < zlo if zdir == 1 else close > zhi)
 
-            if state == ACCEPTED:
-                # Deterministic precedence (C6): losing the broken daily level
-                # before any retest outranks the zone boundary.
-                if back_inside:
-                    transition(ACCEPTANCE_LOST, closed, "m15_close_back_inside_level_before_retest")
-                    break
-                # Structural invalidity holds from confirmation even with no
-                # prior geometric contact: a gap that skips the zone counts.
-                if through:
-                    transition(POI_INVALID, closed, "close_through_structural_boundary_against_direction")
-                    break
-                if _overlaps(row, zlo, zhi):
-                    result["retest_at"] = closed
-                    transition(RETESTING, closed, "first_touch_after_confirmation")
-                    index += 1
-                    continue
-            elif state == RETESTING:
-                if through:
-                    transition(POI_INVALID, closed, "close_through_structural_boundary_against_direction")
-                    break
-
-            # Terminal at the exact close of the widest window: no retest by
-            # then means expansion, and later contacts cannot change it (C4).
-            if state == ACCEPTED and max_horizon_complete and index == max_horizon_index:
-                transition(EXPANSION, closed, expansion_reason)
+        if state == ACCEPTED:
+            if back_inside:
+                transition(ACCEPTANCE_LOST, closed, "m15_close_back_inside_level_before_retest")
                 break
-            index += 1
+            if through:
+                transition(POI_INVALID, closed, "close_through_structural_boundary_against_direction")
+                break
+            if primary and _overlaps(row, zlo, zhi):
+                result["retest_at"] = closed
+                transition(RETESTING, closed, "first_touch_after_confirmation")
+                index += 1
+                continue
+        elif state == RETESTING and through:
+            transition(POI_INVALID, closed, "close_through_structural_boundary_against_direction")
+            break
+
+        if state == ACCEPTED and max_horizon_complete and index == max_horizon_index:
+            transition(EXPANSION, closed, expansion_reason)
+            break
+        index += 1
+
+    if result["retest_at"] is not None:
+        retest_bar = _bar_index(frame, closed=result["retest_at"])
+        result["retest_age_m15"] = max(len(frame) - retest_bar - 1, 0) if retest_bar is not None else None
+    else:
+        result["retest_age_m15"] = None
 
     # Comparable observation windows, all measured in closed M15 bars after
     # the acceptance bar. No window is declared normative by this module.
@@ -444,9 +466,7 @@ def advance_state(link, m15_frame, cutoff, *, observation_windows=None):
         touch_within = any(item["to"] == RETESTING and item["at"] <= effective_horizon
                            for item in history)
         within = [item for item in history if item["at"] <= effective_horizon]
-        if not primary:
-            window_state = result["state"]
-        elif within:
+        if within:
             window_state = within[-1]["to"]
         elif complete and not touch_within:
             # No transition yet at this horizon but the window is complete and
@@ -486,5 +506,6 @@ def link_breaks(events, zones, m15_frame, cutoff, *, observation_windows=DEFAULT
 __all__ = [
     "M15_SECONDS", "DEFAULT_OBSERVATION_WINDOWS", "CAUSAL_IMPULSE_RULE",
     "ACCEPTED", "RETESTING", "ACCEPTANCE_LOST", "POI_INVALID", "EXPANSION",
+    "HISTORY_UNAVAILABLE",
     "associate_pois", "advance_state", "build_ict3_link", "link_breaks",
 ]

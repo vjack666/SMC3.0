@@ -11,13 +11,41 @@ from unittest.mock import patch
 
 import ict
 import smc
-from ict3_confirm import MODE, SECONDS
+from ict3_confirm import MODE
 from motor_smc.instrumentos import ALERT_SYMBOLS
 from smc import LOCAL, Handler, LocalServer
-from test_ict3_confirm import DIGITS, bullish_bars, make_event, make_result, m1_bullish_bars, run
 from test_ict3_causality import forbidden_keys
 
 CUTOFF = 1_700_000_000
+
+
+def m15_payload(event_id, symbol, state="ACCEPTED_BREAK_WAIT_RETEST"):
+    return {
+        "enabled": True,
+        "ict3_breaks": [],
+        "ict3": {
+            "schema_version": "0.2-research",
+            "execution_timeframe": "M15",
+            "mode": MODE,
+            "events": [{
+                "event_id": event_id,
+                "symbol": symbol,
+                "current_state": state,
+                "execution_timeframe": "M15",
+                "mode": MODE,
+                "entry_authorized": False,
+                "pending_evidence": [],
+            }],
+            "load": {
+                "m5_loaded": False,
+                "m1_loaded": False,
+                "last_closed_m5": None,
+                "last_closed_m1": None,
+                "coverage": {},
+                "load_reason": "M15_ONLY_LOWER_TIMEFRAMES_DISABLED",
+            },
+        },
+    }
 
 
 class Ict3HttpIntegrationTests(unittest.TestCase):
@@ -60,11 +88,10 @@ class Ict3HttpIntegrationTests(unittest.TestCase):
 
         def fake_chart(settings, symbol, frame, cutoff=None):
             calls.append((symbol, frame, cutoff))
-            event = make_event(event_id="evt_" + symbol)
-            event["symbol"] = symbol
-            return run([event], bullish_bars(), m1_bullish_bars(), CUTOFF)
+            return m15_payload("evt_" + symbol, symbol)
 
-        with patch.object(smc, "ict_chart", side_effect=fake_chart):
+        with patch.object(smc, "config", return_value={}), \
+             patch.object(smc, "ict_chart", side_effect=fake_chart):
             for symbol in ALERT_SYMBOLS:
                 with self.subTest(symbol=symbol):
                     status, headers, body = self.get(
@@ -77,27 +104,26 @@ class Ict3HttpIntegrationTests(unittest.TestCase):
                     event = payload["ict3"]["events"][0]
                     self.assertEqual(event["symbol"], symbol)
                     load = payload["ict3"]["load"]
-                    self.assertTrue(load["m5_loaded"])
-                    self.assertTrue(load["m1_loaded"])
-                    self.assertEqual(load["load_reason"], "M5_M1_LOADED")
-                    self.assertLessEqual(load["last_closed_m5"], CUTOFF)
-                    self.assertLessEqual(load["last_closed_m1"], CUTOFF)
+                    self.assertFalse(load["m5_loaded"])
+                    self.assertFalse(load["m1_loaded"])
+                    self.assertEqual(load["load_reason"],
+                                     "M15_ONLY_LOWER_TIMEFRAMES_DISABLED")
+                    self.assertNotIn("confirmation_state", event)
         self.assertEqual(calls, [(symbol, "M15", CUTOFF) for symbol in ALERT_SYMBOLS])
 
-    def test_http_on_demand_skips_lower_reads_without_retest(self):
+    def test_http_does_not_read_lower_timeframes_without_retest(self):
         calls = []
 
         def fake_read(settings, symbol, frames):
             calls.append(tuple(frames))
+            self.assertEqual(tuple(frames), ict.PROFILE)
             return (2, 0.01, {tf: () for tf in ict.PROFILE}, ())
 
-        analyzed = {
-            "enabled": True,
-            "ict3": {"mode": MODE, "events": [
-                {"current_state": "ACCEPTED_BREAK_WAIT_RETEST", "event_id": "e",
-                 "entry_authorized": False}]},
-        }
-        with patch.object(smc, "ict_chart", side_effect=ict.ict_chart), \
+        analyzed = m15_payload("e", "EURUSD")
+        with patch.object(smc, "config", return_value={}), \
+             patch.object(smc, "ict_chart", side_effect=ict.ict_chart), \
+             patch.object(ict, "workspace_key"), \
+             patch.object(ict, "MT5_SYMBOLS", {"EURUSD"}), \
              patch.object(ict, "read_bars", side_effect=fake_read), \
              patch.object(ict, "analyze_bars", return_value=analyzed):
             status, _, body = self.get(f"/api/ict?symbol=EURUSD&tf=M15&at={CUTOFF}")
@@ -105,66 +131,58 @@ class Ict3HttpIntegrationTests(unittest.TestCase):
         payload = json.loads(body)
         self.assert_observe_only(payload)
         self.assertEqual(len(calls), 1)
-        self.assertNotIn("M5", calls[0])
-        self.assertNotIn("M1", calls[0])
         self.assertEqual(payload["ict3"]["load"]["load_reason"],
-                         "NOT_REQUESTED_NO_M15_RETEST")
+                         "M15_ONLY_LOWER_TIMEFRAMES_DISABLED")
         self.assertFalse(payload["ict3"]["load"]["m5_loaded"])
 
-    def test_http_on_demand_reads_lower_only_with_retest(self):
+    def test_http_retest_does_not_trigger_lower_timeframe_reads(self):
         calls = []
 
         def fake_read(settings, symbol, frames):
             calls.append(tuple(frames))
-            if "M5" in frames:
-                return (DIGITS, 10 ** -DIGITS,
-                        {"M5": bullish_bars(), "M1": ()}, ())
+            self.assertEqual(tuple(frames), ict.PROFILE)
             return (2, 0.01, {tf: () for tf in ict.PROFILE}, ())
 
-        analyzed = {
-            "enabled": True,
-            "ict3": {"mode": MODE, "events": [
-                {"current_state": "RETESTING_POI", "event_id": "e",
-                 "entry_authorized": False}]},
-        }
-        with patch.object(smc, "ict_chart", side_effect=ict.ict_chart), \
+        analyzed = m15_payload("e", "GBPJPY", "RETESTING_POI")
+        with patch.object(smc, "config", return_value={}), \
+             patch.object(smc, "ict_chart", side_effect=ict.ict_chart), \
+             patch.object(ict, "workspace_key"), \
+             patch.object(ict, "MT5_SYMBOLS", {"GBPJPY"}), \
              patch.object(ict, "read_bars", side_effect=fake_read), \
              patch.object(ict, "analyze_bars", return_value=analyzed):
             status, _, body = self.get(f"/api/ict?symbol=GBPJPY&tf=M15&at={CUTOFF}")
         self.assertEqual(status, 200)
         payload = json.loads(body)
         self.assert_observe_only(payload)
-        self.assertEqual(len(calls), 2)
-        self.assertEqual(calls[1], ("M5", "M1"))
+        self.assertEqual(calls, [ict.PROFILE])
         self.assertEqual(payload["ict3"]["load"]["load_reason"],
-                         "M1_BARS_UNAVAILABLE_M5_USED")
+                         "M15_ONLY_LOWER_TIMEFRAMES_DISABLED")
+        event = payload["ict3"]["events"][0]
+        self.assertNotIn("confirmation_state", event)
+        self.assertIs(event["entry_authorized"], False)
 
-    def test_http_mt5_error_keeps_wait_state_and_no_fabricated_data(self):
+    def test_http_has_no_lower_timeframe_fallback_on_retest(self):
         def fake_read(settings, symbol, frames):
-            if "M5" in frames:
-                raise RuntimeError("MT5 sin historial M5/M1")
+            self.assertEqual(tuple(frames), ict.PROFILE)
             return (2, 0.01, {tf: () for tf in ict.PROFILE}, ())
 
-        analyzed = {
-            "enabled": True,
-            "ict3": {"mode": MODE, "events": [
-                {"current_state": "RETESTING_POI", "event_id": "e",
-                 "entry_authorized": False}]},
-        }
-        with patch.object(smc, "ict_chart", side_effect=ict.ict_chart), \
+        analyzed = m15_payload("e", "US30", "RETESTING_POI")
+        with patch.object(smc, "config", return_value={}), \
+             patch.object(smc, "ict_chart", side_effect=ict.ict_chart), \
+             patch.object(ict, "workspace_key"), \
+             patch.object(ict, "MT5_SYMBOLS", {"US30"}), \
              patch.object(ict, "read_bars", side_effect=fake_read), \
              patch.object(ict, "analyze_bars", return_value=analyzed):
             status, _, body = self.get(f"/api/ict?symbol=US30&tf=M15&at={CUTOFF}")
         self.assertEqual(status, 200)
         payload = json.loads(body)
         self.assert_observe_only(payload)
-        self.assertIn("MT5 sin historial M5/M1",
-                      payload["ict3"]["load"]["load_reason"])
+        self.assertEqual(payload["ict3"]["load"]["load_reason"],
+                         "M15_ONLY_LOWER_TIMEFRAMES_DISABLED")
         event = payload["ict3"]["events"][0]
-        self.assertEqual(event["confirmation_state"], "WAIT_M5_M1_CONFIRMATION")
-        self.assertIsNone(event["defense_at"])
-        self.assertIsNone(event["m5_structure_kind"])
-        self.assertIsNone(event["stop_price"])
+        self.assertNotIn("confirmation_state", event)
+        self.assertNotIn("m5_structure_kind", event)
+        self.assertIs(event["entry_authorized"], False)
 
 
 if __name__ == "__main__":

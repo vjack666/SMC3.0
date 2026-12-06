@@ -61,39 +61,20 @@ const ict3EventStates = {
   EXPANSION_NO_ENTRY: 'expansión sin entrada · caso cerrado',
   ACCEPTANCE_LOST: 'ruptura sin aceptación · caso cerrado',
   POI_INVALID: 'zona invalidada · caso cerrado',
-};
-const ict3ConfirmationStates = {
-  WAIT_M5_M1_CONFIRMATION: 'esperando defensa y estructura M5/M1',
-  M5_STRUCTURE_CONFIRMED: 'estructura M5 confirmada',
-};
-const ict3Structures = {
-  BOS: 'BOS · continuación', CHOCH: 'CHOCH · cambio de carácter', MSS: 'MSS · cambio de estructura',
-};
-const ict3StopBases = {
-  ORIGIN_SWING_INTACT: 'swing de origen intacto',
-  M5_REACTION_EXTREME: 'extremo de reacción M5',
-  M1_CONFIRMED_EXTREME: 'extremo confirmado M1',
-  NO_STRUCTURAL_STOP: 'sin stop estructural',
-};
-const ict3TargetStates = {
-  SATISFIED_TP1_3R_TP2_5R: 'objetivo simulado 3R/5R alcanzado con liquidez conocida',
-  TP1_BELOW_3R: 'liquidez conocida por debajo de 3R',
-  TP2_BELOW_5R: 'liquidez conocida por debajo de 5R',
-  NO_KNOWN_LIQUIDITY_AT_CUTOFF: 'sin liquidez conocida al corte',
-  NO_STOP_NO_RISK_UNIT: 'sin stop: no hay unidad R',
-  NO_STRUCTURAL_REFERENCE: 'sin referencia estructural',
+  EVENT_HISTORY_UNAVAILABLE: 'historial insuficiente · caso no evaluable',
 };
 const ict3EvidenceText = {
   CAUSAL_POI_NOT_CONFIRMED: 'falta una zona POI causal confirmada',
   RETEST_NOT_OBSERVED: 'falta un retest observable',
-  M5_M1_CONFIRMATION_NOT_LOADED: 'faltan velas M5/M1 cargadas hasta el corte',
   STRUCTURAL_STOP_NOT_DEFINED: 'falta un stop estructural',
+  M15_ENTRY_CONDITION_NOT_DEFINED: 'no está definida la confirmación final M15',
+  M15_STOP_NOT_DEFINED: 'falta definir el stop M15',
+  M15_TARGET_NOT_DEFINED: 'falta definir los objetivos M15',
+  RETEST_AGE_LIMIT_NOT_DEFINED: 'no hay límite aprobado para la antigüedad del retest',
+  EVENT_HISTORY_UNAVAILABLE: 'no hay historial suficiente para reconstruir el evento',
   NO_RETEST_WITHIN_COMPARABLE_WINDOWS: 'sin retest en las ventanas comparables',
   BREAK_INVALIDATED: 'la ruptura quedó invalidada',
-  DEFENSE_NOT_CONFIRMED_M5: 'falta la defensa confirmada en M5',
-  M5_STRUCTURE_NOT_CONFIRMED: 'falta la estructura confirmada en M5',
   NO_STRUCTURAL_STOP: 'falta un stop estructural',
-  M5_M1_CONFIRMATION_NOT_COMPLETE: 'la confirmación M5/M1 está incompleta',
   RETEST_EVIDENCE_INCOMPLETE: 'la evidencia del retest está incompleta',
   OBSERVATION_ONLY: 'sin espera: lectura únicamente observacional',
 };
@@ -102,20 +83,12 @@ const ict3TransitionReasons = {
   m15_close_back_inside_level_before_retest: 'una M15 cerró de nuevo dentro del nivel roto antes del retest',
   close_through_structural_boundary_against_direction: 'cierre más allá del límite estructural, en contra de la dirección',
   no_retest_within_max_observation_window_comparable_results: 'no hubo retest dentro de la ventana máxima de observación comparable',
-  retest_defense_m5_structure_stop_and_known_liquidity: 'retest, defensa, estructura M5, stop y liquidez conocida disponibles',
 };
-const ict3ClosedStates = new Set(['ACCEPTANCE_LOST', 'POI_INVALID', 'EXPANSION_NO_ENTRY']);
+const ict3ClosedStates = new Set(['ACCEPTANCE_LOST', 'POI_INVALID', 'EXPANSION_NO_ENTRY', 'EVENT_HISTORY_UNAVAILABLE']);
 function ict3Evidence(code) {
   if (!code) return '';
   const key = String(code);
   if (ict3EvidenceText[key]) return ict3EvidenceText[key];
-  if (key.startsWith('TARGET_POLICY_')) {
-    const status = key.slice('TARGET_POLICY_'.length);
-    return 'objetivo pendiente: ' + (ict3TargetStates[status] || status.replace(/_/g, ' ').toLowerCase());
-  }
-  if (key.startsWith('LOWER_SOURCE_')) {
-    return 'fuente M5/M1 no disponible (' + key.slice('LOWER_SOURCE_'.length).replace(/_/g, ' ').toLowerCase() + ')';
-  }
   return 'motivo del motor: ' + key.replace(/_/g, ' ').toLowerCase();
 }
 function ict3Reason(code) {
@@ -828,14 +801,10 @@ function ict3EventCard(event, scope) {
   const primaryId = typeof event.primary_poi === 'string' ? event.primary_poi : event.primary_poi?.zone_id;
   // El contrato expone primary_poi como zone_id (cadena) y lo detalla en
   // poi_candidates. Solo se muestra la zona cuando existe en esa lista.
-  const primary = event.primary_poi && typeof event.primary_poi === 'object'
-    ? event.primary_poi
-    : poiCandidates.find(candidate => candidate.zone_id === primaryId) ?? null;
-  const targetStatus = event.target_policy_status == null ? '' : String(event.target_policy_status);
-  const targetText = targetStatus
-    ? (ict3TargetStates[targetStatus] || targetStatus.replace(/_/g, ' ').toLowerCase())
-    : 'sin estado de objetivo informado por el motor';
-  const targetOk = targetStatus === 'SATISFIED_TP1_3R_TP2_5R';
+  const primary = event.primary_poi_snapshot
+    || (event.primary_poi && typeof event.primary_poi === 'object'
+      ? event.primary_poi
+      : poiCandidates.find(candidate => candidate.zone_id === primaryId) ?? null);
   // En un caso cerrado la evidencia que no llegó a existir no está "pendiente":
   // se marca como cerrada para no sugerir una entrada futura. Un setup completo
   // tampoco puede quedar a la espera de un dato que el motor ya dio por cerrado.
@@ -902,48 +871,14 @@ function ict3EventCard(event, scope) {
     missingReason(retestReason) + '.',
     {stage: 'retest', key: 'retest'}));
 
-  const m5Kind = event.m5_structure_kind;
-  const m5Ok = Boolean(event.defense_at && m5Kind);
-  const m5Reasons = [];
-  if (!event.defense_at) m5Reasons.push(ict3Evidence('DEFENSE_NOT_CONFIRMED_M5'));
-  if (!m5Kind) m5Reasons.push(ict3Evidence('M5_STRUCTURE_NOT_CONFIRMED'));
-  steps.append(ict3Step('Defensa y estructura M5', m5Ok ? 'observed' : missingStatus,
-    m5Ok ? 'Defensa M5 y estructura confirmadas' : missingState('Esperar defensa y estructura M5'),
-    ict3Stamp(event.defense_at ?? event.m5_structure_at),
-    (m5Ok
-      ? (m5Kind ? ict3Structures[m5Kind] || m5Kind : '') + ' · cierre M5 ' + ict3Stamp(event.m5_structure_at)
-      : m5Reasons.map(missingReason).join('; ')) || (ict3ConfirmationStates[event.confirmation_state] || event.confirmation_state || 'sin confirmación'),
-    {stage: 'm5', key: 'm5', note: closed ? '' : (ict3ConfirmationStates[event.confirmation_state] || '')}));
-
-  const m1Kind = event.m1_structure_kind;
-  steps.append(ict3Step('Corroboración M1', 'observed',
-    m1Kind ? 'Corroboración M1 observada' : 'Sin corroboración M1 · opcional',
-    ict3Stamp(event.m1_structure_at),
-    m1Kind
-      ? (ict3Structures[m1Kind] || m1Kind) + ' · cierre M1 ' + ict3Stamp(event.m1_structure_at) + '.'
-      : 'M1 es opcional: no sustituye la confirmación M5; no se inventa estructura.',
-    {stage: 'm1', key: 'm1'}));
-
-  const stopBasis = String(event.stop_basis || 'NO_STRUCTURAL_STOP');
-  const hasStop = stopBasis !== 'NO_STRUCTURAL_STOP' && event.stop_price != null;
-  steps.append(ict3Step('Stop informativo', hasStop ? 'observed' : missingStatus,
-    hasStop ? 'Stop estructural informativo' : missingState('Esperar stop estructural'),
-    ict3Stamp(event.stop_observed_at),
-    missingReason((hasStop
-      ? (ict3StopBases[stopBasis] || stopBasis) + ' · ' + ict3Price(event.stop_price)
-      : ict3Evidence(stopBasis === 'NO_STRUCTURAL_STOP' || !stopBasis ? 'NO_STRUCTURAL_STOP' : 'STRUCTURAL_STOP_NOT_DEFINED')) + '.'),
-    {stage: 'stop', key: 'stop', note: 'Referencia informativa: no es una entrada ni un stop operativo.'}));
-
-  const targetLiquidity = Array.isArray(event.target_liquidity) ? event.target_liquidity : [];
-  const targetLiquidityAt = (targetLiquidity.find(item => event.target_price != null
-    && Number(item.price) === Number(event.target_price)) ?? targetLiquidity[0])?.observed_at;
-  steps.append(ict3Step('Objetivos (3R / 5R)', targetOk ? 'observed' : missingStatus,
-    targetOk ? 'Objetivo simulado alcanzado' : missingState('Esperar objetivo'),
-    ict3Stamp(targetLiquidityAt),
-    missingReason(targetText + (event.target_price != null ? ' · liquidez ' + ict3Price(event.target_price) : '')
-      + ' · ' + targetLiquidity.length + ' nivel(es) conocido(s) al corte.'),
-    {stage: 'targets', key: 'objetivos', note: 'Simulación: R usa una referencia estructural, no una entrada. No es una promesa.'}));
-
+  steps.append(ict3Step('Confirmación final M15', 'wait',
+    closed ? 'Caso cerrado' : 'Criterio final pendiente', ict3Stamp(event.retest_at),
+    'El contacto con POI solo acredita el retest: no confirma un rechazo direccional de M15.',
+    {stage: 'm15', key: 'm15'}));
+  steps.append(ict3Step('Stop y objetivos M15', 'wait',
+    'Reglas M15 pendientes', null,
+    'Sin regla aprobada, no se calculan precios de entrada, stop ni objetivos.',
+    {stage: 'm15-risk', key: 'riesgo'}));
   const lastReason = lastTransition ? ict3Reason(lastTransition.reason) : '';
   steps.append(ict3Step('Invalidación y cierre', closed ? 'closed' : pending.length ? 'wait' : 'observed',
     closed ? 'Lectura invalidada o cerrada' : pending.length ? 'Esperar evidencia' : 'Sin invalidación observada',
@@ -958,10 +893,6 @@ function ict3EventCard(event, scope) {
   const observed = [
     acceptedAt ? 'ruptura ' + ict3Stamp(acceptedAt) : null,
     event.retest_at ? 'retest ' + ict3Stamp(event.retest_at) : null,
-    event.defense_at ? 'defensa M5 ' + ict3Stamp(event.defense_at) : null,
-    m5Kind ? 'estructura M5 ' + ict3Stamp(event.m5_structure_at) : null,
-    m1Kind ? 'M1 ' + ict3Stamp(event.m1_structure_at) : null,
-    hasStop ? 'stop ' + ict3Stamp(event.stop_observed_at) : null,
   ].filter(Boolean);
   provenance.append(
     ict3Band('observed', 'Observado', observed.length
@@ -973,8 +904,8 @@ function ict3EventCard(event, scope) {
       : closed
         ? 'Caso cerrado: la lectura no se reabre con datos posteriores. No se plantea escenario nuevo.'
         : 'Lectura descriptiva coherente con la evidencia cerrada, sin autorización de entrada.'),
-    ict3Band('simulation', 'Simulación', 'Objetivo informativo TP1 ≥ 3R y TP2 ≥ 5R calculado con liquidez conocida. '
-      + 'Estado: ' + targetText + '. R se mide desde una referencia estructural, no desde una entrada. No es una orden.'),
+    ict3Band('simulation', 'Simulación',
+      'Observación M15 únicamente. Sin entradas ni objetivos simulados hasta aprobar reglas M15.'),
   );
   card.append(provenance);
 
@@ -1027,14 +958,14 @@ function renderIct3Detail(result, scope) {
   const aligned = regimes.D1 === regimes.H4 && regimes.H4 === regimes.H1;
   let verdict = 'Esperar: todavía no hay una entrada confirmada.';
   let liquidity = 'El precio no ha dejado un rompimiento diario reciente que el motor considere decisivo.';
-  let next = 'Esperar una reacción clara en el máximo o mínimo del día anterior y después una confirmación en M5/M1.';
+  let next = 'Esperar evidencia de ruptura y aceptación en velas M15 cerradas; no se autoriza una entrada.';
   let invalidation = 'No anticipar dirección mientras el precio permanezca entre las referencias del día anterior.';
   let tone = 'wait';
   if (latest?.state === 'ACCEPTED_BREAK_WAIT_RETEST') {
     const side = latest.level_name === 'PDH' ? 'máximo' : 'mínimo';
     verdict = 'Rompimiento aceptado; no perseguir el precio.';
     liquidity = 'El mercado cerró fuera del ' + side + ' del día anterior. La continuación sigue siendo posible, pero falta un retorno ordenado.';
-    next = 'Esperar el regreso al FVG u OB que originó el impulso y exigir confirmación en M5/M1 antes de considerar una idea.';
+    next = 'Esperar el regreso a la POI causal en M15. Sin reglas M15 aprobadas, el evento permanece en observación.';
     invalidation = 'La lectura pierde validez si el precio vuelve a cerrar dentro del rango anterior y no logra defender el nivel roto.';
     tone = 'ready';
   } else if (latest?.state === 'FAILED_BREAK') {

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
@@ -11,7 +12,7 @@ from threading import Lock
 import MetaTrader5 as mt5
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
+DATA = Path(os.environ.get("SMC_DATA_DIR", str(ROOT / "data"))).resolve()
 FRAMES = {name: getattr(mt5, "TIMEFRAME_" + name)
           for name in ("M1", "M5", "M15", "H1", "H4", "D1")}
 EXECUTIONS = {mt5.DEAL_TYPE_BUY, mt5.DEAL_TYPE_SELL}

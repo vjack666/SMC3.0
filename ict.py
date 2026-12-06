@@ -4,8 +4,10 @@ from datetime import datetime, timezone
 from functools import lru_cache
 import math
 import hashlib
+import json
 import sys
 import time
+from pathlib import PurePosixPath
 
 import MetaTrader5 as mt5
 import pandas as pd
@@ -13,11 +15,11 @@ import pandas as pd
 from diario import ROOT, FRAMES, checked, connection, mt5_time, workspace_key
 from ict22 import book22_setups
 from ict3_link import link_breaks
-from ict3_confirm import attach_confirmations
 from motor_smc.instrumentos import MT5_SYMBOLS
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
 SOURCE = ROOT / "motor_smc" / "fuentes" / "ict2"
+ENGINE_MANIFEST_SHA256 = "3382387cac9e8dfccaa2719d1f894bd51bcfe7ba2196ff4481915ada12c49599"
 SYMBOL = "EURUSD"
 EURUSD_DIGITS = 5
 PROFILE = ("D1", "H4", "H1", "M15")
@@ -29,9 +31,7 @@ MIN_HISTORY = 40
 
 @lru_cache(maxsize=1)
 def engine():
-    head = SOURCE / ".git" / "HEAD"
-    if not head.is_file() or head.read_text().strip() != REVISION:
-        raise RuntimeError("Falta la revisión de ICT 2.0 indicada en el README.")
+    _verify_engine_identity(SOURCE)
     sys.path.insert(0, str(SOURCE))
     from engine.bos import detect_market_structure
     from engine.daily_motor import build_daily_motor_snapshot
@@ -42,9 +42,77 @@ def engine():
             dealing_range_pd, detect_displacement)
 
 
+def _normalize_lf_bytes(content):
+    return content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _verify_engine_identity(source):
+    source = source.resolve()
+    marker = source / "REVISION"
+    manifest_path = source / "integrity_manifest.json"
+    try:
+        revision_marker = _normalize_lf_bytes(marker.read_bytes())
+        manifest_bytes = _normalize_lf_bytes(manifest_path.read_bytes())
+    except OSError as exc:
+        raise RuntimeError("ICT 2.0 packaged identity files are missing.") from exc
+
+    if revision_marker != f"{REVISION}\n".encode("ascii"):
+        raise RuntimeError("ICT 2.0 revision marker does not match the pinned revision.")
+    if hashlib.sha256(manifest_bytes).hexdigest() != ENGINE_MANIFEST_SHA256:
+        raise RuntimeError("ICT 2.0 integrity manifest does not match its pinned SHA-256.")
+
+    try:
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError("ICT 2.0 integrity manifest is invalid.") from exc
+    if (manifest.get("schema_version") != 1
+            or manifest.get("revision") != REVISION
+            or manifest.get("hash_normalization") != "CRLF/CR to LF"):
+        raise RuntimeError("ICT 2.0 integrity manifest identity is invalid.")
+
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        raise RuntimeError("ICT 2.0 integrity manifest has no file inventory.")
+
+    expected_paths = set()
+    for entry in entries:
+        relative = entry.get("path") if isinstance(entry, dict) else None
+        path = PurePosixPath(relative) if isinstance(relative, str) else None
+        if (path is None or path.is_absolute() or ".." in path.parts
+                or "\\" in relative or relative in ("", "integrity_manifest.json")):
+            raise RuntimeError("ICT 2.0 integrity manifest contains an invalid path.")
+        if relative in expected_paths:
+            raise RuntimeError("ICT 2.0 integrity manifest contains duplicate paths.")
+        expected_paths.add(relative)
+
+    actual_paths = set()
+    for path in source.rglob("*"):
+        relative = path.relative_to(source)
+        if "__pycache__" in relative.parts or relative.suffix == ".pyc":
+            continue
+        if ".git" in relative.parts or relative.as_posix() == "integrity_manifest.json":
+            continue
+        if path.is_symlink():
+            raise RuntimeError("ICT 2.0 package must not contain symbolic links.")
+        if path.is_file():
+            actual_paths.add(relative.as_posix())
+    if actual_paths != expected_paths:
+        raise RuntimeError("ICT 2.0 package file inventory does not match its integrity manifest.")
+
+    for entry in entries:
+        path = source.joinpath(*PurePosixPath(entry["path"]).parts)
+        content = _normalize_lf_bytes(path.read_bytes())
+        if (len(content) != entry.get("size_bytes")
+                or hashlib.sha256(content).hexdigest() != entry.get("sha256")):
+            raise RuntimeError(f"ICT 2.0 packaged file failed integrity validation: {entry['path']}")
+    if "REVISION" not in expected_paths:
+        raise RuntimeError("ICT 2.0 integrity manifest does not cover its revision marker.")
+    return REVISION
+
+
 def read_bars(settings, symbol, timeframes):
     with connection(settings):
-        info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
+        info = checked(mt5.symbol_info(symbol), f"sÃƒÂ­mbolo {symbol}")
         rates = {
             tf: checked(mt5.copy_rates_from_pos(symbol, FRAMES[tf], 0, BAR_COUNT + 1), f"velas {symbol} {tf}")
             for tf in timeframes
@@ -203,10 +271,21 @@ def daily_break_studies(daily_rows, m15, cutoff, *, symbol=SYMBOL, digits=EURUSD
             continue
         for direction, level_name, level in ((1, "PDH", round(source[2], digits)),
                                              (-1, "PDL", round(source[3], digits))):
-            previous_side = 0
+            # If this slice begins mid-session, the first bar cannot itself
+            # prove a crossing: its preceding close has already left the cache.
+            # Begin comparisons with the second bar, using the first as the
+            # observed reference. Later genuine crossings remain detectable.
+            partial_session = int(session[0].opened) > int(day[0])
+            if partial_session:
+                first_close = float(session[0].close)
+                previous_side = 1 if first_close > level else -1 if first_close < level else 0
+                session_to_scan = session[1:]
+            else:
+                previous_side = 0
+                session_to_scan = session
             candidate = None
             accepted = None
-            for index, bar in enumerate(session):
+            for index, bar in enumerate(session_to_scan, start=1 if partial_session else 0):
                 side = 1 if bar.close > level else -1 if bar.close < level else 0
                 outside = side == direction
                 prior = session[max(0, index - 14):index]
@@ -328,11 +407,15 @@ def candidate_pois(objects, frames, annotated, snapshot, dealing_range, displace
     return sorted(found, key=lambda row: row["confirmed"], reverse=True)[:3]
 
 
-def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
+def ict3_payload(breaks, zones, m15, cutoff, *, symbol="", snapshot=None):
     """Versioned observation-only ICT 3.0 view built from causal links."""
     accepted = [event for event in breaks if event.get("state") == "ACCEPTED_BREAK_WAIT_RETEST"]
     links = link_breaks(accepted, zones, m15, cutoff)
     events = []
+    # Current HTF context is descriptive; a direction match is NOT approval.
+    context_direction = str((snapshot or {}).get("direction_label") or "").upper()
+    context_status = (snapshot or {}).get("status")
+    context_reason = ((snapshot or {}).get("context") or {}).get("reason")
     for event, link in zip(accepted, links):
         state = link.get("current_state")
         primary = link.get("primary_poi")
@@ -342,13 +425,30 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
         if state == "ACCEPTED_BREAK_WAIT_RETEST" and primary:
             pending.append("RETEST_NOT_OBSERVED")
         if state == "RETESTING_POI":
-            pending.extend(["M5_M1_CONFIRMATION_NOT_LOADED", "STRUCTURAL_STOP_NOT_DEFINED"])
+            pending.extend(["M15_ENTRY_CONDITION_NOT_DEFINED", "M15_STOP_NOT_DEFINED",
+                            "M15_TARGET_NOT_DEFINED", "RETEST_AGE_LIMIT_NOT_DEFINED"])
+        if state == "EVENT_HISTORY_UNAVAILABLE":
+            pending.append("EVENT_HISTORY_UNAVAILABLE")
         if state == "EXPANSION_NO_ENTRY":
             pending.append("NO_RETEST_WITHIN_COMPARABLE_WINDOWS")
         if state in ("ACCEPTANCE_LOST", "POI_INVALID"):
             pending.append("BREAK_INVALIDATED")
+        expected_direction = "BULLISH" if int(event.get("direction") or 0) == 1 else "BEARISH"
+        if context_direction not in ("BULLISH", "BEARISH"):
+            context_relation = "UNDETERMINED"
+        else:
+            context_relation = ("DIRECTION_MATCH_ONLY" if context_direction == expected_direction
+                                else "DIRECTION_CONFLICT")
         events.append({
             "event_id": event.get("event_id"),
+            "execution_timeframe": "M15",
+            "mode": "OBSERVE_ONLY_NO_ORDER",
+            "context_asof": int(cutoff),
+            "context_direction": context_direction or None,
+            "context_status": context_status,
+            "context_reason": context_reason,
+            "context_relation": context_relation,
+            "retest_age_m15": link.get("retest_age_m15"),
             "symbol": symbol,
             "session_open": event.get("session_open"),
             "observed_at": event.get("observed_at"),
@@ -369,6 +469,8 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             "retest_at": link.get("retest_at"),
             "poi_candidates": link.get("poi_candidates", []),
             "primary_poi": primary,
+            "primary_poi_key": link.get("primary_poi_key"),
+            "primary_poi_snapshot": link.get("primary_poi_snapshot"),
             "transition_history": link.get("transition_history", []),
             "window_results": link.get("window_results", {}),
             "observation_windows": link.get("observation_windows", []),
@@ -378,6 +480,7 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
         })
     return {
         "schema_version": "0.2-research",
+        "execution_timeframe": "M15",
         "mode": "OBSERVE_ONLY_NO_ORDER",
         "events": events,
     }
@@ -394,8 +497,7 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
     # unless reviewing a historical order at its own (server-clock) timestamp.
     decision = frames["M15"]["time"].iloc[-1] if cutoff is None else pd.Timestamp(cutoff, unit="s", tz="UTC")
     decision_epoch = timestamp(decision)
-    # Context and POI use the same as-of instant; M1/M5 may show later closed
-    # formations without altering the daily snapshot.
+    # Context and POI use the same as-of instant and only the closed profile bars.
     context_frames = {tf: frames[tf].loc[frames[tf]["closed"] <= decision_epoch].reset_index(drop=True)
                       for tf in PROFILE}
     annotated = {tf: detect_structure(frame).frame for tf, frame in context_frames.items()}
@@ -408,7 +510,7 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
     snapshot = daily(annotated, decision_time=decision, canonical_zones=objects,
                      sequence_snapshot=output["M15"]["sequence"])
     if snapshot["entry_authorized"] or snapshot["policy"] != "OBSERVE_ONLY_NO_ORDER":
-        raise RuntimeError("El motor de observación devolvió una política inesperada.")
+        raise RuntimeError("El motor de observaciÃƒÂ³n devolviÃƒÂ³ una polÃƒÂ­tica inesperada.")
 
     if selected in output and len(frames[selected]) == len(context_frames[selected]):
         selected_feed = output[selected]
@@ -459,28 +561,35 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
         "daily_liquidity": daily_liquidity(daily_rows, context_frames["M15"], level_cutoff, digits=digits),
         "ict3_breaks": breaks,
         "ict3": ict3_payload(breaks, objects["M15"], context_frames["M15"], level_cutoff,
-                             symbol=symbol),
+                             symbol=symbol, snapshot=snapshot),
         "book22": setups,
     }
 
 
 def ict_chart(settings, symbol, frame, cutoff=None):
+    """M15-only observation: never requests lower timeframe confirmations."""
     workspace_key(symbol, frame)
     if symbol not in MT5_SYMBOLS:
-        return {"enabled": False, "reason": "ICT automático se aplica al universo confirmado de MT5."}
-    source = read_bars(settings, symbol, tuple(dict.fromkeys((*PROFILE, frame))))
+        return {"enabled": False, "reason": "ICT automÃƒÂ¡tico se aplica al universo confirmado de MT5."}
+    if frame not in PROFILE:
+        return {"enabled": False, "reason": "Estrategia ICT3 limitada a D1/H4/H1/M15."}
+    source = read_bars(settings, symbol, PROFILE)
     result = analyze_bars(symbol, frame, source, cutoff)
-    needs_lower = any(event.get("current_state") == "RETESTING_POI"
-                      for event in result.get("ict3", {}).get("events", []))
-    as_of = cutoff if cutoff is not None else int(time.time())
-    if needs_lower:
-        try:
-            lower, loader_error = read_bars(settings, symbol, ("M5", "M1")), None
-        except Exception as error:
-            lower, loader_error = None, f"MT5 M5/M1: {error}"
-    else:
-        lower, loader_error = None, "NOT_REQUESTED_NO_M15_RETEST"
-    return attach_confirmations(result, lower, as_of, loader_error=loader_error)
+    block = result.get("ict3") or {}
+    for event in block.get("events", []):
+        event["entry_authorized"] = False
+        event["mode"] = "OBSERVE_ONLY_NO_ORDER"
+        event["execution_timeframe"] = "M15"
+    block["load"] = {
+        "m5_loaded": False, "m1_loaded": False,
+        "last_closed_m5": None, "last_closed_m1": None,
+        "coverage": {"m5_bars_closed": 0, "m1_bars_closed": 0,
+                     "m5_first_closed": None, "m1_first_closed": None,
+                     "events_requested": 0},
+        "load_reason": "M15_ONLY_LOWER_TIMEFRAMES_DISABLED",
+    }
+    result["ict3"] = block
+    return result
 
 
 def analyze_bars(symbol, frame, source, cutoff=None):

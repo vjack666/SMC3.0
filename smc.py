@@ -154,13 +154,17 @@ class LocalServer(HTTPServer):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="SMC 3.0 · diario local de MT5")
     parser.add_argument("command", choices=("sync", "serve"))
+    parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
     if args.command == "sync":
         journal = sync(config())
         print(json.dumps({key: value for key, value in journal.items()
                           if key not in {"deals", "closed"}}, ensure_ascii=False, indent=2))
     else:
+        if not 1024 <= args.port <= 65535 or args.port == 8766:
+            raise SystemExit("Puerto de prueba inválido: use un puerto libre distinto de 8766.")
+        LOCAL = f"127.0.0.1:{args.port}"
         market = MarketPanel(notices=MarketNotices())
-        with LocalServer(("127.0.0.1", PORT), Handler, market=market) as server, market:
+        with LocalServer(("127.0.0.1", args.port), Handler, market=market) as server, market:
             print(f"SMC 3.0 en http://{LOCAL}", flush=True)
             server.serve_forever()

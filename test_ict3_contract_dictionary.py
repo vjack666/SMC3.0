@@ -169,19 +169,59 @@ class WireContractTests(unittest.TestCase):
         finally:
             conn.close()
 
-    def test_wire_payload_validates_and_keeps_legacy_block(self):
-        full = run([complete_event()], bullish_bars(), m1_bullish_bars(), CUTOFF)
-        full["ict3_breaks"] = [complete_event()]
-        with patch.object(smc, "ict_chart", return_value=full):
+    def test_wire_payload_is_m15_only_and_keeps_legacy_block(self):
+        legacy_break = {
+            "event_id": "evt_wire",
+            "level_name": "PDH",
+            "level": 1.2,
+            "direction": 1,
+            "state": "ACCEPTED_BREAK_WAIT_RETEST",
+        }
+        full = {
+            "enabled": True,
+            "ict3_breaks": [legacy_break],
+            "ict3": {
+                "schema_version": SCHEMA_VERSION,
+                "execution_timeframe": "M15",
+                "mode": MODE,
+                "events": [{
+                    "event_id": "evt_wire",
+                    "symbol": "EURUSD",
+                    "current_state": "ACCEPTED_BREAK_WAIT_RETEST",
+                    "execution_timeframe": "M15",
+                    "mode": MODE,
+                    "entry_authorized": False,
+                    "pending_evidence": [],
+                }],
+                "load": {
+                    "m5_loaded": False,
+                    "m1_loaded": False,
+                    "last_closed_m5": None,
+                    "last_closed_m1": None,
+                    "coverage": {},
+                    "load_reason": "M15_ONLY_LOWER_TIMEFRAMES_DISABLED",
+                },
+            },
+        }
+        with patch.object(smc, "config", return_value={}), \
+             patch.object(smc, "ict_chart", return_value=full):
             status, headers, body = self.get(
                 f"/api/ict?symbol=EURUSD&tf=M15&at={CUTOFF}")
         self.assertEqual(status, 200)
         self.assertEqual(headers.get("Cache-Control"), "no-store")
         self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
         payload = json.loads(body)
-        assert_valid(payload["ict3"], cutoff=CUTOFF)
         self.assertIn("ict3_breaks", payload)
         self.assertEqual(payload["ict3"]["schema_version"], SCHEMA_VERSION)
+        self.assertEqual(payload["ict3"]["execution_timeframe"], "M15")
+        self.assertEqual(payload["ict3"]["mode"], MODE)
+        self.assertEqual(payload["ict3"]["load"]["load_reason"],
+                         "M15_ONLY_LOWER_TIMEFRAMES_DISABLED")
+        event = payload["ict3"]["events"][0]
+        self.assertIs(event["entry_authorized"], False)
+        self.assertNotIn("confirmation_state", event)
+        self.assertNotIn("m5_structure_kind", event)
+        self.assertNotIn("m1_structure_kind", event)
         self.assertEqual(forbidden_keys(payload), set())
 
     def test_invalid_cutoff_and_trading_routes_stay_closed(self):

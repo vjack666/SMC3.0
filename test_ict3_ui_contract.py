@@ -22,12 +22,12 @@ Contrato esperado de nombres claros
 ------------------------------------
 * Contenedor: ``#ict3Final`` con ``aria-live="polite"``.
 * Cada etapa: ``[data-ict3-stage="<clave>"]`` con clave en
-  ``ruptura | zona | retest | m5 | m1 | stop | objetivos | invalidacion``.
+  ``ruptura | zona | retest | m15 | m15-risk | invalidacion``.
 * Cada etapa expone estado, hora y motivo:
   ``[data-ict3-state]``, ``[data-ict3-time]``, ``[data-ict3-reason]``
   (o el texto visible equivalente en español).
 * Escenarios obligatorios con texto visible: evento sin zona, zona sin retest,
-  espera de M5, M1 ausente, POI invalidado y setup observable.
+  reglas M15 pendientes, POI invalidado y solo observación.
 """
 from __future__ import annotations
 
@@ -87,9 +87,7 @@ FORBIDDEN_PROFIT = (
 )
 
 # Claves canónicas del contrato de etapas (ver docstring).
-STAGE_KEYS = (
-    "ruptura", "zona", "retest", "m5", "m1", "stop", "objetivos", "invalidacion",
-)
+STAGE_KEYS = ("ruptura", "zona", "retest", "m15", "m15-risk", "invalidacion")
 
 
 class UiWiringContractTests(unittest.TestCase):
@@ -185,14 +183,14 @@ class Ict3DetailVocabularyTests(unittest.TestCase):
         cls.html = _read(INDEX)
         cls.source = cls.js + "\n" + cls.html
 
-    def test_all_six_scenarios_have_visible_spanish_vocabulary(self):
+    def test_m15_only_scenarios_have_visible_spanish_vocabulary(self):
         scenarios = {
             "evento sin zona": r"sin\s+(poi|fvg|zona)|sin\s+poi\s+candidato",
             "zona sin retest": r"sin\s+retest|falta\s+retorno|sin\s+retorno",
-            "espera M5": r"m5\s*/\s*m1|esper[^\n]{0,40}m5|m5[^\n]{0,40}(espera|pendiente|confirmación)",
-            "M1 ausente": r"sin\s+m1|falta\s+m1|m1[^\n]{0,40}(ausente|no\s+disponible)|m5\s*/\s*m1",
+            "confirmación final M15": r"confirmación final m15|criterio final pendiente",
+            "reglas M15 pendientes": r"reglas m15 pendientes|sin reglas m15 aprobadas",
             "POI invalidado": r"invalidaci|invalidado|pierde\s+validez|cuándo\s+descartar",
-            "setup observable": r"setup\s+observable|configuración\s+observable|\bobservable\b",
+            "solo observación": r"observación m15 únicamente|solo observación",
         }
         for name, pattern in scenarios.items():
             with self.subTest(escenario=name):
@@ -200,6 +198,14 @@ class Ict3DetailVocabularyTests(unittest.TestCase):
                     re.search(pattern, self.source, re.IGNORECASE),
                     "No aparece el vocabulario del escenario: " + name,
                 )
+
+    def test_active_ict3_copy_has_no_m5_m1_confirmation_or_fallback(self):
+        card_start = self.js.index("function ict3EventCard")
+        card_end = self.js.index("function renderIct3EventFicha", card_start)
+        detail_start = self.js.index("function renderIct3Detail")
+        detail_end = self.js.index("\nfunction ", detail_start + 1)
+        active_copy = self.js[card_start:card_end] + self.js[detail_start:detail_end]
+        self.assertNotRegex(active_copy, r"\bM[15]\b")
 
     def test_time_and_reason_are_rendered(self):
         self.assertIn("hora MT5", self.js)
@@ -231,14 +237,14 @@ class Ict3StructuredStageContractTests(unittest.TestCase):
         if not hook:
             self.skipTest(
                 "El agente de presentación aún no publicó los ganchos "
-                "data-ict3-stage='ruptura|zona|retest|m5|m1|stop|objetivos|"
+                "data-ict3-stage='ruptura|zona|retest|m15|m15-risk|"
                 "invalidacion' (ni ict3Stage*). No se puede verificar una "
                 "etapa por etapa; queda reportado como no verificado."
             )
         found = [key for key in STAGE_KEYS if key in self.js.lower()]
         self.assertGreaterEqual(
-            len(found), 6,
-            "El contrato exige al menos 6 de las 8 etapas claramente nombradas; "
+            len(found), 5,
+            "El contrato exige al menos 5 de las 6 etapas claramente nombradas; "
             "encontradas: " + ", ".join(found),
         )
 
