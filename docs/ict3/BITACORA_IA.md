@@ -10,6 +10,7 @@ Registrar una entrada al completar o bloquear cada tarea que lea o cambie el pro
 - **Backlog verificado:** (1) `DONE` — índice Graphify regenerado con 1.494 nodos, 3.805 aristas y 77 comunidades; (2) `DONE` — Codex completó OAuth y verificó la organización `v_jack666`, 5 resultados de búsqueda y la escritura `msg_eDjWgNO4i60kW3hAb_98q`; (3) `PARTIAL` — Hermes conectó por OAuth y descubrió 8 herramientas, pero no pudo ejecutar la prueba funcional porque el modelo configurado no tiene créditos; (4) inspeccionar y, solo con evidencia, reorganizar `herramientas/` en ICT 3.0; (5) añadir otros pares únicamente con selección explícita y sustentada.
 - **Conclusión:** VS Code y Codex verifican el mismo Engram Cloud. Hermes conserva un MCP operativo pero requiere créditos de modelo o un modelo disponible para completar la prueba funcional. El siguiente trabajo funcional es inspeccionar la estructura de ICT 3.0 antes de cualquier reorganización.
 - **Limitaciones:** no se modificó código operativo ni se validaron datos MT5. La identidad y la escritura funcional de Hermes no pudieron comprobarse en este turno.
+- **Publicación:** commit `7fb9ab3` publicado en `origin/ict3-ny-read-test-20261127`; la rama quedó sincronizada (`HEAD...@{u}: 0 0`).
 - **Siguiente paso:** habilitar créditos/modelo para Hermes y ejecutar allí `whoami`, búsqueda y guardado; después retomar la inspección de `herramientas/`.
 
 ## 2026-12-07 — Memoria Engram única y contrato entre agentes
