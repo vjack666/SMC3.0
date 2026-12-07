@@ -35,7 +35,7 @@ flowchart LR
 | `GRAPHIFY-LOCAL` | `graphify-out/graph.json`, mapa local regenerable. | Se consulta y actualiza con Graphify; la invocación fue bloqueada por App Control el 2026-12-07. |
 | `AI-LOG` | Bitácora de tareas IA en `docs/ict3/BITACORA_IA.md`. | Registra estado, cambios, comprobaciones, bloqueos y siguiente paso. |
 | `PROJECT-EVIDENCE` | Código y registros actuales del proyecto. | Autoridad para comportamiento y resultados; memoria y grafos solo orientan la búsqueda. |
-| `TASK-QUEUE` | Lista de pendientes vigentes a partir del contraste Engram + grafo + bitácora. | Prioriza la validación OAuth multicliente; después contempla la inspección/reorganización de `herramientas/`. |
+| `TASK-QUEUE` | Lista de pendientes vigentes a partir del contraste Engram + grafo + bitácora. | Prioriza cobertura real OOS; Hermes queda deshabilitado y no bloquea el trabajo con GPT/Codex y VS Code. |
 
 ## Criterio de frescura
 
@@ -45,9 +45,11 @@ El grafo fuente está actualizado hasta la fecha de la última entrada de la bit
 
 1. `DONE` — Regenerado `graphify-out/graph.json` tras comprobar que Graphify volvía a funcionar; el índice quedó en 1.494 nodos, 3.805 aristas y 77 comunidades.
 2. `DONE` — Codex completó OAuth y verificó `whoami`, búsqueda y guardado en la organización Engram `v_jack666` (mensaje `msg_eDjWgNO4i60kW3hAb_98q`). VS Code ya estaba verificado en la misma organización.
-3. `PARTIAL` — Hermes completó OAuth, conectó por HTTP y descubrió 8 herramientas, pero la prueba funcional de `whoami`, búsqueda y guardado quedó bloqueada por falta de créditos del modelo `anthropic/claude-opus-4.6`.
-4. Inspeccionar el repositorio real antes de reorganizar ICT 3.0, en especial cualquier carpeta `herramientas/`; no mover rutas ni crear sustitutos sin revisar dependencias y ejecutar pruebas.
-5. Añadir otros pares a `Pares seleccionados` solo con una selección explícita respaldada por evidencia vigente.
+3. `DEFERRED` — Hermes queda deshabilitado por decisión operativa actual. No reanudar su validación hasta que el usuario lo solicite.
+4. **SIGUIENTE TAREA DE TRADING** — sustituir `REAL_COVERAGE_PENDING` en el protocolo OOS por un inventario de datos reales reproducible: 26 pares, cuatro índices cuando corresponda y M1 separado, conservando fuentes, cierres, velas, huecos y exclusiones.
+5. Ejecutar replay/observación causal sobre esa cobertura, separar calibración y evaluación, verificar `prefix_to_t == full_series_at_t` y reportar estados sin fills, P&L, lotaje ni curva de capital.
+6. Inspeccionar el repositorio real antes de reorganizar ICT 3.0, en especial cualquier carpeta `herramientas/`; no mover rutas ni crear sustitutos sin revisar dependencias y ejecutar pruebas.
+7. Añadir otros pares a `Pares seleccionados` solo con una selección explícita respaldada por evidencia vigente.
 
 ## Relaciones de seguimiento de trading
 

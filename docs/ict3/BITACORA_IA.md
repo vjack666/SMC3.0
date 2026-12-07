@@ -13,6 +13,17 @@ Registrar una entrada al completar o bloquear cada tarea que lea o cambie el pro
 - **Publicación:** commit `7fb9ab3` publicado en `origin/ict3-ny-read-test-20261127`; la rama quedó sincronizada (`HEAD...@{u}: 0 0`).
 - **Siguiente paso:** habilitar créditos/modelo para Hermes y ejecutar allí `whoami`, búsqueda y guardado; después retomar la inspección de `herramientas/`.
 
+## 2026-12-07 — Siguiente mejora del sistema de trading
+
+- **Objetivo:** determinar la siguiente mejora funcional mediante Engram, Graphify, el protocolo OOS y la situación vigente de clientes.
+- **Estado:** `NEXT_TASK_DEFINED`.
+- **Contexto operativo:** GPT se usa en la app y en VS Code; Hermes queda deshabilitado por el momento. No se priorizarán trabajos para reactivarlo ni se tratará como bloqueo del sistema.
+- **Evidencia:** `ict3_oos.py` conserva `REAL_COVERAGE_PENDING`; `FASE_07_VALIDACION_OOS.md` exige inventario por activo/marco, cobertura común, separación calibración/evaluación, invariancia por prefijo y reporte de exclusiones. El protocolo supera las pruebas sintéticas, pero no demuestra cobertura real.
+- **Siguiente tarea:** construir y verificar un inventario OOS con velas reales y fuente declarada para el universo configurado, incluyendo 26 pares y cuatro índices cuando corresponda; M1 queda separado. Cada símbolo/marco debe registrar alias, fuente, primer/último cierre, cantidad, huecos y motivo de exclusión.
+- **Criterios de aceptación:** dataset reproducible y sin credenciales; partición cronológica sin solape; replay causal; `prefix_to_t == full_series_at_t`; denominadores visibles por símbolo y estado; sin fills, lotaje, P&L ni curva de capital; ninguna ausencia convertida en cobertura inventada.
+- **No hacer todavía:** añadir reglas de entrada o cambiar umbrales. Primero hay que conocer la cobertura y validación real del motor actual.
+- **Siguiente paso posterior:** cerrar cobertura OOS real antes de inspeccionar/reorganizar `herramientas/` o ampliar pares seleccionados.
+
 ## 2026-12-07 — Memoria Engram única y contrato entre agentes
 
 - **Objetivo:** resolver la divergencia entre Engram local y nube, y fijar una rutina común para Codex, VS Code, Hermes y otros agentes.
