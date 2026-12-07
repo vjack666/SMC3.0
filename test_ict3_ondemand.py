@@ -4,7 +4,7 @@ from unittest.mock import patch
 import ict
 
 
-class OnDemandLowerLoadTests(unittest.TestCase):
+class ActiveTimeframeRequestTests(unittest.TestCase):
     @staticmethod
     def result_with_state(state):
         return {
@@ -21,51 +21,35 @@ class OnDemandLowerLoadTests(unittest.TestCase):
     def base_source(self):
         return (2, 0.01, {tf: () for tf in ict.PROFILE}, ())
 
-    def lower_source(self):
-        return (2, 0.01, {"M5": (), "M1": ()}, ())
-
-    def test_no_load_when_no_m15_retest(self):
+    def test_base_analysis_requests_only_closed_profile_timeframes(self):
         calls = []
 
         def fake_read(settings, symbol, frames):
             calls.append(tuple(frames))
-            return self.lower_source() if "M5" in frames else self.base_source()
-
-        with patch.object(ict, "read_bars", side_effect=fake_read), \
-             patch.object(ict, "analyze_bars", return_value=self.result_with_state("ACCEPTED_BREAK_WAIT_RETEST")):
-            result = ict.ict_chart({}, "EURUSD", "M15", 1_700_000_000)
-        self.assertEqual(len(calls), 1)
-        self.assertNotIn("M5", calls[0])
-        self.assertNotIn("M1", calls[0])
-        self.assertEqual(result["ict3"]["load"]["load_reason"], "NOT_REQUESTED_NO_M15_RETEST")
-
-    def test_load_m5_m1_only_when_m15_retest(self):
-        calls = []
-
-        def fake_read(settings, symbol, frames):
-            calls.append(tuple(frames))
-            return self.lower_source() if "M5" in frames else self.base_source()
-
-        with patch.object(ict, "read_bars", side_effect=fake_read), \
-             patch.object(ict, "analyze_bars", return_value=self.result_with_state("RETESTING_POI")):
-            ict.ict_chart({}, "EURUSD", "M15", 1_700_000_000)
-        self.assertEqual(len(calls), 2)
-        self.assertEqual(calls[1], ("M5", "M1"))
-
-    def test_loader_error_is_explicit_and_never_fabricates(self):
-        def fake_read(settings, symbol, frames):
-            if "M5" in frames:
-                raise RuntimeError("MT5 sin historio")
             return self.base_source()
 
         with patch.object(ict, "read_bars", side_effect=fake_read), \
-             patch.object(ict, "analyze_bars", return_value=self.result_with_state("RETESTING_POI")):
-            result = ict.ict_chart({}, "EURUSD", "M15", 1_700_000_000)
-        event = result["ict3"]["events"][0]
-        self.assertEqual(event["confirmation_state"], "WAIT_M5_M1_CONFIRMATION")
-        self.assertIsNone(event["m5_structure_kind"])
-        self.assertIsNone(event["stop_price"])
-        self.assertIn("MT5 sin historio", result["ict3"]["load"]["load_reason"])
+             patch.object(ict, "analyze_bars",
+                          return_value=self.result_with_state("ACCEPTED_BREAK_WAIT_RETEST")):
+            ict.ict_chart({}, "EURUSD", "M15", 1_700_000_000)
+
+        self.assertEqual(calls, [("D1", "H4", "H1", "M15")])
+
+    def test_m15_retest_does_not_trigger_lower_timeframe_request(self):
+        calls = []
+
+        def fake_read(settings, symbol, frames):
+            calls.append(tuple(frames))
+            return self.base_source()
+
+        result = self.result_with_state("RETESTING_POI")
+        with patch.object(ict, "read_bars", side_effect=fake_read), \
+             patch.object(ict, "analyze_bars", return_value=result):
+            returned = ict.ict_chart({}, "EURUSD", "M15", 1_700_000_000)
+
+        self.assertIs(returned, result)
+        self.assertEqual(calls, [("D1", "H4", "H1", "M15")])
+        self.assertEqual(result["ict3"]["events"][0]["current_state"], "RETESTING_POI")
 
 
 if __name__ == "__main__":

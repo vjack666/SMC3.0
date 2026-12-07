@@ -1,7 +1,8 @@
-"""Replay causal parametrizado: prefijo truncationado == serie completa en ``t``.
+"""Replay causal histórico del adaptador M5/M1: prefijo == serie completa.
 
 Cada caso se evalúa con ``cutoff`` fijo usando (a) todas las velas y (b) solo
 el prefijo cerrado a ese corte. No hay MT5, servidor, credenciales ni escrituras.
+La suite conserva evidencia del adaptador retirado de la ruta activa.
 """
 import unittest
 

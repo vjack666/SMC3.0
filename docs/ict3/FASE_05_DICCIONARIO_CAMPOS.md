@@ -1,10 +1,19 @@
 # Fase 5 — Diccionario de campos del bloque `ict3`
 
-Contrato de solo lectura del bloque versionado expuesto por `GET /api/ict`.
-Describe el esquema **ya producido** por `ict.ict3_payload` +
+> **Referencia histórica de compatibilidad.** Las secciones que describen
+> confirmación M5/M1 corresponden a una salida anterior y se conservan para
+> interpretar esa evidencia. El flujo activo declara
+> `authority_timeframes=["D1", "H4", "H1", "M15"]`, no solicita M5/M1 y
+> conserva `load` con flags inferiores en `false`, coberturas en cero y
+> `load_reason=NOT_USED_M15_AUTHORITY`.
+
+Contrato histórico de solo lectura del bloque versionado expuesto por
+`GET /api/ict` en salidas anteriores a la autoridad M15-only. Describe el
+esquema producido entonces por `ict.ict3_payload` +
 `ict3_confirm.attach_confirmations` sobre los resultados de
-`ict.analyze_cached`. No define rutas nuevas y no modifica `ict.py`, `smc.py`
-ni `data/`.
+`ict.analyze_cached`; no describe el flujo activo, que devuelve la evidencia
+de `ict.analyze_bars` sin adjuntar confirmaciones M5/M1. No define rutas nuevas
+ni modifica `ict.py`, `smc.py` ni `data/`.
 
 - `schema_version`: `0.2-research`
 - `mode`: `OBSERVE_ONLY_NO_ORDER` (invariante en bloque y en cada evento)

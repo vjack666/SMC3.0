@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Revisión 2b75b99c: semántica de ``cutoff=asof`` en ``ict3_contract.validate``.
+"""Compatibilidad histórica de la semántica ``cutoff=asof`` para M5/M1.
 
 Aísla las cuatro incidencias observadas en US30 y deja constancia ejecutable de
-la regla causal que las explica: el bloque se construye con **dos relojes**.
+la regla causal de payloads anteriores, que se construían con **dos relojes**.
+El flujo activo M15 ya no carga ni valida estos campos inferiores.
 
 * Reloj M15 (``result['asof']`` / ``decision_epoch``): ancla la instantánea
   diaria y el contrato base. Con MT5 stale queda en el último cierre M15.

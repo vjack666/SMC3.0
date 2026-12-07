@@ -1,4 +1,4 @@
-"""Pruebas puras de ict3_confirm: sin MT5, sin servidor, sin data/."""
+"""Pruebas históricas de compatibilidad para ict3_confirm; no es la ruta activa."""
 import copy
 import unittest
 

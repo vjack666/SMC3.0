@@ -2,6 +2,8 @@
 
 Sin MT5, sin credenciales y sin escrituras en ``data/``. Los servidores que se
 levantan aqui son efimeros (puerto 0) y las lecturas se sustituyen por fixtures.
+Los casos M5/M1 prueban exclusivamente compatibilidad histórica; el flujo activo
+M15 se comprueba por separado en ``test_ict3_contract`` y ``test_ict3_link``.
 """
 import copy
 import http.client
@@ -163,9 +165,10 @@ class WireContractTests(unittest.TestCase):
     def get(self, path, host=LOCAL):
         conn = http.client.HTTPConnection(self.host, self.port, timeout=5)
         try:
-            conn.request("GET", path, headers={"Host": host})
-            response = conn.getresponse()
-            return response.status, dict(response.getheaders()), response.read()
+            with patch.object(smc, "config", return_value={}):
+                conn.request("GET", path, headers={"Host": host})
+                response = conn.getresponse()
+                return response.status, dict(response.getheaders()), response.read()
         finally:
             conn.close()
 

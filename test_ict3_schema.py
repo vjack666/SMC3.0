@@ -1,4 +1,4 @@
-"""Contrato de esquema del bloque ``ict3`` verificado sobre payloads reales.
+"""Compatibilidad histórica de esquema para campos M5/M1 del bloque ``ict3``.
 
 Fase 5, agente de contrato y esquema.  Los payloads NO se escriben a mano: se
 producen con las funciones reales del pipeline -- ``ict.analyze_cached`` (que
@@ -7,7 +7,8 @@ internamente usa ``ict.ict3_payload`` + ``ict3_link.link_breaks``) y
 estructuralmente válidas.  No se contacta MT5, no se escribe en ``data/`` y no
 se crean rutas de orden, cuenta ni posición.
 
-Se comprueba que:
+La ruta activa no usa ``attach_confirmations``; estas pruebas conservan la
+validación del subcontrato histórico. Se comprueba que:
   * los campos obligatorios están presentes y con el tipo declarado;
   * ``entry_authorized`` es ``False`` en TODOS los eventos;
   * no aparecen ``entry/order/fill/lots/volume/pnl`` en ningún nivel;

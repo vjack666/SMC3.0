@@ -20,6 +20,8 @@ from ict3_link import (  # noqa: E402
     CAUSAL_IMPULSE_RULE, DEFAULT_OBSERVATION_WINDOWS,
     advance_state, associate_pois, build_ict3_link,
 )
+from ict import ict3_payload
+from ict3_contract import assert_valid, classify_wait
 
 T0 = 1_700_000_000
 M15 = 900
@@ -209,6 +211,28 @@ class StateMachineTests(unittest.TestCase):
                          {"from": ACCEPTED, "to": RETESTING, "at": CLOSE(6),
                           "reason": "first_touch_after_confirmation"})
         self.assertEqual(link["retest_at"], CLOSE(6))
+
+    def test_active_payload_keeps_m15_retest_without_lower_timeframe_dependencies(self):
+        overrides = dict(BREAK)
+        overrides[6] = (1.214, 1.220, 1.210, 1.218)
+        overrides[7] = (1.218, 1.219, 1.213, 1.217)
+        frame, zones = self.frame_and_zones(8, overrides)
+        self.event["session_open"] = BAR(0)
+        block = ict3_payload([self.event], zones, frame, CLOSE(7))
+        event = block["events"][0]
+
+        assert_valid(block, cutoff=CLOSE(7))
+        self.assertEqual(event["current_state"], RETESTING)
+        self.assertEqual(event["retest_at"], CLOSE(6))
+        self.assertEqual(event["pending_evidence"], [])
+        self.assertEqual(event["wait_reason"], "OBSERVATION_ONLY")
+        self.assertIs(event["entry_authorized"], False)
+        self.assertNotIn("confirmation_state", event)
+        self.assertEqual(block["authority_timeframes"], ["D1", "H4", "H1", "M15"])
+        self.assertEqual(block["load"]["load_reason"], "NOT_USED_M15_AUTHORITY")
+        self.assertFalse(block["load"]["m5_loaded"])
+        self.assertFalse(block["load"]["m1_loaded"])
+        self.assertEqual(classify_wait(block), "M15_RETEST_OBSERVED")
 
     def test_gap_through_zone_invalidates_after_touch(self):
         frame, zones = self.frame_and_zones(10, self.full_overrides)

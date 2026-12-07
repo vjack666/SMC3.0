@@ -13,7 +13,6 @@ import pandas as pd
 from diario import ROOT, FRAMES, checked, connection, mt5_time, workspace_key
 from ict22 import book22_setups
 from ict3_link import link_breaks
-from ict3_confirm import attach_confirmations
 from motor_smc.instrumentos import MT5_SYMBOLS
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
@@ -341,8 +340,6 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             pending.append("CAUSAL_POI_NOT_CONFIRMED")
         if state == "ACCEPTED_BREAK_WAIT_RETEST" and primary:
             pending.append("RETEST_NOT_OBSERVED")
-        if state == "RETESTING_POI":
-            pending.extend(["M5_M1_CONFIRMATION_NOT_LOADED", "STRUCTURAL_STOP_NOT_DEFINED"])
         if state == "EXPANSION_NO_ENTRY":
             pending.append("NO_RETEST_WITHIN_COMPARABLE_WINDOWS")
         if state in ("ACCEPTANCE_LOST", "POI_INVALID"):
@@ -375,10 +372,22 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             "pending_evidence": pending,
             "wait_reason": "; ".join(pending) if pending else "OBSERVATION_ONLY",
             "entry_authorized": False,
+            "mode": "OBSERVE_ONLY_NO_ORDER",
         })
     return {
         "schema_version": "0.2-research",
         "mode": "OBSERVE_ONLY_NO_ORDER",
+        "authority_timeframes": ["D1", "H4", "H1", "M15"],
+        "load": {
+            "m5_loaded": False,
+            "m1_loaded": False,
+            "last_closed_m5": None,
+            "last_closed_m1": None,
+            "coverage": {"m5_bars_closed": 0, "m1_bars_closed": 0,
+                         "m5_first_closed": None, "m1_first_closed": None,
+                         "events_requested": 0},
+            "load_reason": "NOT_USED_M15_AUTHORITY",
+        },
         "events": events,
     }
 
@@ -394,8 +403,7 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
     # unless reviewing a historical order at its own (server-clock) timestamp.
     decision = frames["M15"]["time"].iloc[-1] if cutoff is None else pd.Timestamp(cutoff, unit="s", tz="UTC")
     decision_epoch = timestamp(decision)
-    # Context and POI use the same as-of instant; M1/M5 may show later closed
-    # formations without altering the daily snapshot.
+    # Context and POI use the same as-of instant and closed-candle profile.
     context_frames = {tf: frames[tf].loc[frames[tf]["closed"] <= decision_epoch].reset_index(drop=True)
                       for tf in PROFILE}
     annotated = {tf: detect_structure(frame).frame for tf, frame in context_frames.items()}
@@ -469,18 +477,7 @@ def ict_chart(settings, symbol, frame, cutoff=None):
     if symbol not in MT5_SYMBOLS:
         return {"enabled": False, "reason": "ICT automático se aplica al universo confirmado de MT5."}
     source = read_bars(settings, symbol, tuple(dict.fromkeys((*PROFILE, frame))))
-    result = analyze_bars(symbol, frame, source, cutoff)
-    needs_lower = any(event.get("current_state") == "RETESTING_POI"
-                      for event in result.get("ict3", {}).get("events", []))
-    as_of = cutoff if cutoff is not None else int(time.time())
-    if needs_lower:
-        try:
-            lower, loader_error = read_bars(settings, symbol, ("M5", "M1")), None
-        except Exception as error:
-            lower, loader_error = None, f"MT5 M5/M1: {error}"
-    else:
-        lower, loader_error = None, "NOT_REQUESTED_NO_M15_RETEST"
-    return attach_confirmations(result, lower, as_of, loader_error=loader_error)
+    return analyze_bars(symbol, frame, source, cutoff)
 
 
 def analyze_bars(symbol, frame, source, cutoff=None):

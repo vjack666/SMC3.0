@@ -1,10 +1,11 @@
 """Diccionario y validador del bloque ``ict3`` expuesto por ``GET /api/ict``.
 
-Fase 5 del plan continuo.  Este modulo es de solo lectura: describe y comprueba
-el contrato ya producido por ``ict.ict3_payload`` + ``ict3_confirm.attach_confirmations``.
+Este modulo es de solo lectura: describe el payload M15 activo y valida campos
+heredados de ``ict3_confirm.attach_confirmations`` por compatibilidad.
 No lee MT5, no escribe archivos y no anade rutas de orden, cuenta o posicion.
 
-El proposito es que un consumidor nuevo pueda distinguir sin adivinar entre:
+El contrato activo distingue la observación M15 de un retest observado; las
+categorías de datos ausentes e insuficientes se conservan para payloads antiguos:
 
 * sin retest (``SIN_RETEST``),
 * datos ausentes (``DATOS_AUSENTES``) y
@@ -18,6 +19,8 @@ from typing import Any
 CONTRACT_VERSION = "1.0"
 SCHEMA_VERSION = "0.2-research"
 MODE = "OBSERVE_ONLY_NO_ORDER"
+AUTHORITY_TIMEFRAMES = ("D1", "H4", "H1", "M15")
+OPTIONAL_TOP_LEVEL = frozenset({"authority_timeframes"})
 
 # Claves que nunca pueden aparecer en un bloque observacional.
 FORBIDDEN_KEYS = frozenset({
@@ -56,8 +59,10 @@ TOP_LEVEL: dict[str, Field] = {
     "mode": Field(str, False, "-", "interno", "Siempre OBSERVE_ONLY_NO_ORDER."),
     "events": Field(list, False, "-", "daily_break_studies + link_breaks",
                     "Expedientes causales, uno por ruptura aceptada."),
-    "load": Field(dict, False, "-", "attach_confirmations",
-                  "Estado de la carga M5/M1 bajo demanda."),
+    "load": Field(dict, False, "-", "perfil ICT",
+                  "Metadatos heredados de carga; el flujo activo no solicita M5/M1."),
+    "authority_timeframes": Field(list, False, "-", "perfil ICT activo",
+                                  "Marcos de velas cerradas requeridos por el flujo activo."),
 }
 
 EVENT: dict[str, Field] = {
@@ -85,35 +90,53 @@ EVENT: dict[str, Field] = {
     "wait_reason": Field(str, False, "-", "motor", "Union de pending_evidence o OBSERVATION_ONLY."),
     "entry_authorized": Field(bool, False, "-", "politica", "Siempre false."),
     "mode": Field(str, False, "-", "politica", "Siempre OBSERVE_ONLY_NO_ORDER."),
-    "confirmation_state": Field(str, False, "-", "M5/M1", "WAIT_M5_M1_CONFIRMATION o M5_STRUCTURE_CONFIRMED."),
-    "defense_at": Field(int, True, "epoch s", "M5 cerrada", "Cierre M5 de la primera defensa."),
-    "m5_structure_kind": Field(str, True, "BOS/CHOCH/MSS", "M5 cerrada", "Estructura M5 confirmada por cierre."),
-    "m5_structure_at": Field(int, True, "epoch s", "M5 cerrada", "Cierre de la vela de ruptura M5."),
-    "m1_structure_kind": Field(str, True, "BOS/CHOCH/MSS", "M1 cerrada", "Corroboracion M1, nunca sustituto de M5."),
-    "m1_structure_at": Field(int, True, "epoch s", "M1 cerrada", "Cierre de la vela de ruptura M1."),
-    "stop_basis": Field(str, False, "-", "swing causal", " Autoridad del stop estructural informativo."),
-    "stop_price": Field(NUMBER, True, "precio", "swing causal", "Precio informativo del stop; no es una entrada."),
-    "stop_observed_at": Field(int, True, "epoch s", "swing causal", "Instante en que el pivote era conocible."),
-    "target_policy_status": Field(str, False, "-", "liquidez conocida", "Estado de la politica TP1>=3R / TP2>=5R."),
-    "target_price": Field(NUMBER, True, "precio", "liquidez conocida", "Liquidez conocida mas cercana."),
-    "target_liquidity": Field(list, False, "-", "M5/M1 cerradas", "Niveles {kind, price, observed_at}."),
+    "confirmation_state": Field(str, False, "-", "evidencia historica",
+                                "Campo heredado M5/M1; no se genera en el flujo activo."),
+    "defense_at": Field(int, True, "epoch s", "evidencia historica",
+                        "Campo heredado de defensa M5; no se genera en el flujo activo."),
+    "m5_structure_kind": Field(str, True, "BOS/CHOCH/MSS", "evidencia historica",
+                               "Campo heredado M5; no se genera en el flujo activo."),
+    "m5_structure_at": Field(int, True, "epoch s", "evidencia historica",
+                             "Campo heredado M5; no se genera en el flujo activo."),
+    "m1_structure_kind": Field(str, True, "BOS/CHOCH/MSS", "evidencia historica",
+                               "Campo heredado M1; no se genera en el flujo activo."),
+    "m1_structure_at": Field(int, True, "epoch s", "evidencia historica",
+                             "Campo heredado M1; no se genera en el flujo activo."),
+    "stop_basis": Field(str, False, "-", "evidencia historica",
+                        "Campo heredado; la autoridad M15 activa no define stops."),
+    "stop_price": Field(NUMBER, True, "precio", "evidencia historica",
+                        "Campo heredado; no es una entrada ni se genera activamente."),
+    "stop_observed_at": Field(int, True, "epoch s", "evidencia historica",
+                              "Campo heredado; no se genera en el flujo activo."),
+    "target_policy_status": Field(str, False, "-", "evidencia historica",
+                                  "Campo heredado; la autoridad M15 activa no define objetivos."),
+    "target_price": Field(NUMBER, True, "precio", "evidencia historica",
+                          "Campo heredado; no se genera en el flujo activo."),
+    "target_liquidity": Field(list, False, "-", "evidencia historica",
+                              "Campo heredado M5/M1; no se genera en el flujo activo."),
 }
 
 LOAD: dict[str, Field] = {
-    "m5_loaded": Field(bool, False, "-", "M5 cerradas", "Existe al menos una vela M5 cerrada <= cutoff."),
-    "m1_loaded": Field(bool, False, "-", "M1 cerradas", "Existe al menos una vela M1 cerrada <= cutoff."),
-    "last_closed_m5": Field(int, True, "epoch s", "M5 cerradas", "Ultimo cierre M5 observable."),
-    "last_closed_m1": Field(int, True, "epoch s", "M1 cerradas", "Ultimo cierre M1 observable."),
-    "coverage": Field(dict, False, "-", "M5/M1 cerradas", "Conteo y primeros cierres observados."),
-    "load_reason": Field(str, False, "-", "carga bajo demanda", "Motivo de carga o espera."),
+    "m5_loaded": Field(bool, False, "-", "compatibilidad",
+                       "Siempre false en la salida activa; M5 no se solicita."),
+    "m1_loaded": Field(bool, False, "-", "compatibilidad",
+                       "Siempre false en la salida activa; M1 no se solicita."),
+    "last_closed_m5": Field(int, True, "epoch s", "evidencia historica",
+                            "Ultimo cierre heredado; null en la salida activa."),
+    "last_closed_m1": Field(int, True, "epoch s", "evidencia historica",
+                            "Ultimo cierre heredado; null en la salida activa."),
+    "coverage": Field(dict, False, "-", "compatibilidad",
+                      "Cobertura M5/M1 heredada; ceros en la salida activa."),
+    "load_reason": Field(str, False, "-", "perfil ICT",
+                         "NOT_USED_M15_AUTHORITY en la salida activa."),
 }
 
 COVERAGE: dict[str, Field] = {
-    "m5_bars_closed": Field(int, False, "velas", "M5 cerradas", "Velas M5 usadas."),
-    "m1_bars_closed": Field(int, False, "velas", "M1 cerradas", "Velas M1 usadas."),
-    "m5_first_closed": Field(int, True, "epoch s", "M5 cerradas", "Cierre M5 mas antiguo usado."),
-    "m1_first_closed": Field(int, True, "epoch s", "M1 cerradas", "Cierre M1 mas antiguo usado."),
-    "events_requested": Field(int, False, "eventos", "maquina de estados", "Eventos en RETESTING_POI que pidieron carga."),
+    "m5_bars_closed": Field(int, False, "velas", "compatibilidad", "Conteo historico; cero en el flujo activo."),
+    "m1_bars_closed": Field(int, False, "velas", "compatibilidad", "Conteo historico; cero en el flujo activo."),
+    "m5_first_closed": Field(int, True, "epoch s", "evidencia historica", "Cierre M5 mas antiguo; null en el flujo activo."),
+    "m1_first_closed": Field(int, True, "epoch s", "evidencia historica", "Cierre M1 mas antiguo; null en el flujo activo."),
+    "events_requested": Field(int, False, "eventos", "compatibilidad", "Solicitudes historicas; cero en el flujo activo."),
 }
 
 TRANSITION: dict[str, Field] = {
@@ -124,9 +147,12 @@ TRANSITION: dict[str, Field] = {
 }
 
 LIQUIDITY: dict[str, Field] = {
-    "kind": Field(str, False, "BROKEN_LEVEL/M5_SWING/M1_SWING", "estructura", "Tipo de liquidez."),
-    "price": Field(NUMBER, False, "precio", "estructura", "Precio de la liquidez."),
-    "observed_at": Field(int, False, "epoch s", "estructura", "Instante en que era conocible."),
+    "kind": Field(str, False, "BROKEN_LEVEL/M5_SWING/M1_SWING", "evidencia historica",
+                  "Tipo de liquidez conservada de payloads anteriores."),
+    "price": Field(NUMBER, False, "precio", "evidencia historica",
+                   "Precio de liquidez conservada de payloads anteriores."),
+    "observed_at": Field(int, False, "epoch s", "evidencia historica",
+                         "Instante de liquidez conservado de payloads anteriores."),
 }
 
 CATALOG = {
@@ -139,8 +165,8 @@ CATALOG = {
     },
 }
 
-# La evidencia M5/M1 es un subobjeto todo-o-nada: no existe para eventos que
-# nunca entraron en RETESTING_POI, y aparece completa para los que si entraron.
+# Campos históricos que pueden aparecer completos en payloads generados por
+# ict3_confirm. El productor activo M15 no los emite.
 CONFIRMATION_FIELDS = frozenset({
     "confirmation_state", "defense_at", "m5_structure_kind", "m5_structure_at",
     "m1_structure_kind", "m1_structure_at", "stop_basis", "stop_price",
@@ -164,19 +190,29 @@ LEGACY_BREAK_FIELDS = (
 
 # Casos de espera que un consumidor debe poder distinguir.
 WAIT_CASES = {
+    "M15_RETEST_OBSERVED": {
+        "description": "Retest observado con velas M15 cerradas; no se solicitan marcos inferiores.",
+        "wait_reason": "OBSERVATION_ONLY",
+        "load_reason": "NOT_USED_M15_AUTHORITY",
+    },
+    "OBSERVATION_ONLY": {
+        "description": "Lectura activa de solo observación, sin carga de M5/M1.",
+        "wait_reason": "OBSERVATION_ONLY",
+        "load_reason": "NOT_USED_M15_AUTHORITY",
+    },
     "SIN_RETEST": {
         "description": "Ruptura aceptada todavia sin retest observable.",
         "wait_reason": "RETEST_NOT_OBSERVED",
-        "load_reason": "NOT_REQUESTED_NO_M15_RETEST",
+        "load_reason": ("NOT_USED_M15_AUTHORITY", "NOT_REQUESTED_NO_M15_RETEST"),
     },
     "DATOS_AUSENTES": {
-        "description": "No hay velas M5/M1 cerradas utilizables al corte.",
+        "description": "Caso histórico: no hay velas M5/M1 cerradas utilizables al corte.",
         "wait_reason": "M5_M1_CONFIRMATION_NOT_LOADED",
         "load_reason": ("LOWER_SOURCE_UNAVAILABLE", "LOWER_SOURCE_MALFORMED",
                         "NO_CLOSED_M5_BARS_AT_CUTOFF", "M1_BARS_UNAVAILABLE_M5_USED"),
     },
     "EVIDENCIA_INSUFICIENTE": {
-        "description": "Datos cargados, pero falta defensa, estructura, stop o liquidez.",
+        "description": "Caso histórico: datos cargados, pero falta defensa, estructura, stop o liquidez.",
         "wait_reason": "M5_M1_CONFIRMATION_NOT_COMPLETE",
         "load_reason": "M5_M1_LOADED",
     },
@@ -212,14 +248,16 @@ def _type_ok(value, field):
     return isinstance(value, field.kind) and not isinstance(value, bool)
 
 
-def _check_section(node, fields, label, issues):
+def _check_section(node, fields, label, issues, *, optional=()):
     if not isinstance(node, dict):
         issues.append(f"{label}: esperado objeto, get {type(node).__name__}")
         return
     for key, field in fields.items():
         if key not in node:
-            issues.append(f"{label}.{key}: campo ausente")
-        elif not _type_ok(node[key], field):
+            if key not in optional:
+                issues.append(f"{label}.{key}: campo ausente")
+            continue
+        if not _type_ok(node[key], field):
             issues.append(f"{label}.{key}: tipo o nulabilidad invalida")
     for key in node:
         if key in FORBIDDEN_KEYS:
@@ -235,8 +273,10 @@ def _check_time(value, label, cutoff, issues):
 def validate(block, *, cutoff=None):
     """Comprueba un bloque ``ict3`` completo y devuelve lista de incidencias.
 
-    ``cutoff`` debe ser el MISMO instante con que se construyó el bloque. El
-    productor usa dos relojes (ver ``ict.ict_chart`` / ``ict3_confirm``):
+    ``cutoff`` debe ser el mismo instante con que se construyó el bloque.
+    El productor activo usa velas cerradas M15 y no carga marcos inferiores.
+    Para payloads históricos con campos de confirmación, se conserva la
+    validación del antiguo doble reloj (ver ``ict3_confirm``):
 
     1. Reloj M15: ``result['asof']`` = ``decision_epoch``; ancla la snapshot
        diaria y el contrato base. Con MT5 stale es el último cierre M15.
@@ -259,7 +299,9 @@ def validate(block, *, cutoff=None):
     issues = []
     if not isinstance(block, dict):
         return ["ict3: esperado objeto, get " + type(block).__name__]
-    _check_section(block, TOP_LEVEL, "ict3", issues)
+    _check_section(block, TOP_LEVEL, "ict3", issues, optional=OPTIONAL_TOP_LEVEL)
+    if "authority_timeframes" in block and block["authority_timeframes"] != list(AUTHORITY_TIMEFRAMES):
+        issues.append("ict3.authority_timeframes: perfil de autoridad inesperado")
     if block.get("schema_version") not in (None, SCHEMA_VERSION):
         issues.append("ict3.schema_version: version desconocida")
     if block.get("mode") not in (None, MODE):
@@ -304,6 +346,14 @@ def classify_wait(block):
     load = block.get("load") or {}
     reason = str(load.get("load_reason") or "")
     events = block.get("events") or []
+    if reason == "NOT_USED_M15_AUTHORITY":
+        if any(event.get("current_state") == "ACCEPTED_BREAK_WAIT_RETEST"
+               or "RETEST_NOT_OBSERVED" in (event.get("pending_evidence") or [])
+               for event in events):
+            return "SIN_RETEST"
+        if any(event.get("current_state") == "RETESTING_POI" for event in events):
+            return "M15_RETEST_OBSERVED"
+        return "OBSERVATION_ONLY"
     if reason == "NOT_REQUESTED_NO_M15_RETEST" or any(
             event.get("current_state") == "ACCEPTED_BREAK_WAIT_RETEST"
             for event in events):
@@ -323,7 +373,8 @@ def classify_wait(block):
 
 
 __all__ = [
-    "CONTRACT_VERSION", "SCHEMA_VERSION", "MODE", "FORBIDDEN_KEYS", "Field",
+    "CONTRACT_VERSION", "SCHEMA_VERSION", "MODE", "AUTHORITY_TIMEFRAMES",
+    "OPTIONAL_TOP_LEVEL", "FORBIDDEN_KEYS", "Field",
     "TOP_LEVEL", "EVENT", "LOAD", "COVERAGE", "TRANSITION", "LIQUIDITY",
     "CATALOG", "CONFIRMATION_FIELDS", "LEGACY_BREAK_FIELDS", "WAIT_CASES", "describe", "validate",
     "assert_valid", "classify_wait",

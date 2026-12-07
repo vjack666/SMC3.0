@@ -26,7 +26,7 @@ Abre MetaTrader 5 en la cuenta FundedNext configurada y ejecuta **abrir-smc.cmd*
 
 ## Gráfico y notas
 
-1. Carga un símbolo usando el nombre que aparece en MT5. La vista abre en D1 para comenzar por el contexto. El perfil diario usa D1 para sesgo, H4 para zona, H1 para contexto y M15 para observar la confirmación. M5 y M1 están disponibles para inspección de detalle.
+1. Carga un símbolo usando el nombre que aparece en MT5. La vista abre en D1 para comenzar por el contexto. El perfil ICT usa velas cerradas D1/H4/H1/M15; M15 es la autoridad para observar ruptura, POI y retest. M5 y M1 siguen disponibles si se seleccionan para inspección manual, pero el flujo ICT no los carga como confirmación ni depende de ellos después del retest.
 2. Usa **Usar ficha ICT** para registrar la lectura top-down. Para marcar un **POI candidato**, abre la temporalidad de la zona y haz clic en su inicio y en el otro límite de precio. La caja guarda una observación manual. Para un nivel o una idea basta un clic. Para una línea de tendencia usa dos.
 3. Activa **Ver operaciones** para ver entradas y salidas del símbolo que estás revisando. El diario registra cada posición y el gráfico muestra cada ejecución.
 4. Los marcajes quedan guardados en **data/marcajes.json**, por símbolo y temporalidad.
