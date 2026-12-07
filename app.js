@@ -123,8 +123,30 @@ let chartRequest = 0;
 let editing = false;
 let marketAvailable, requestedMarketScope, shownAnalysis;
 
+const sensitiveApiPaths = new Set([
+  '/api/journal', '/api/sync', '/api/notes',
+]);
+const fragment = new URLSearchParams(window.location.hash.slice(1));
+let localApiToken = fragment.get('token');
+if (localApiToken && /^[A-Za-z0-9_-]{43}$/.test(localApiToken)) {
+  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+} else {
+  localApiToken = window.prompt(
+    'SMC 3.0 requiere el token local de %LOCALAPPDATA%\\SMC3.0\\http-token para el diario y los marcajes.'
+  );
+  if (!localApiToken || !/^[A-Za-z0-9_-]{43}$/.test(localApiToken)) localApiToken = null;
+}
+
 async function api(path, options) {
-  const response = await fetch(path, options);
+  const pathname = new URL(path, window.location.origin).pathname;
+  const headers = new Headers(options?.headers);
+  if (sensitiveApiPaths.has(pathname)) {
+    if (!localApiToken) {
+      throw Object.assign(new Error('Falta el token de acceso local.'), {status: 401});
+    }
+    headers.set('Authorization', 'Bearer ' + localApiToken);
+  }
+  const response = await fetch(path, {...options, headers});
   const result = await response.json();
   if (!response.ok) throw Object.assign(new Error(result.error || 'No se pudo conectar.'), {status: response.status});
   return result;

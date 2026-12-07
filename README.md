@@ -42,6 +42,18 @@ Copia tus datos privados desde la PC anterior o crea **data/cuenta.json** a part
 
 ## Autoridad ICT y trazabilidad
 
+La línea base documental consolidada está en
+[`docs/specs/ict3_master/MASTER_SPEC.md`](docs/specs/ict3_master/MASTER_SPEC.md).
+Su [arquitectura](docs/specs/ict3_master/ARCHITECTURE.md),
+[estado](docs/specs/ict3_master/IMPLEMENTATION_STATUS.md),
+[auditoría de datos](docs/specs/ict3_master/DATA_AUDIT.md),
+[mapa de dependencias](docs/specs/ict3_master/DEPENDENCY_MAP.md) y
+[auditoría de detectores](docs/specs/ict3_master/DETECTOR_AUDIT.md) separan
+implementación, verificación y operación. La memoria compartida y el cierre
+de trabajo se rigen por [`docs/CONTRATO_MEMORIA_IA.md`](docs/CONTRATO_MEMORIA_IA.md),
+con trazabilidad en [`docs/AI_MEMORY_GRAPH.md`](docs/AI_MEMORY_GRAPH.md) y
+[`docs/ict3/BITACORA_IA.md`](docs/ict3/BITACORA_IA.md).
+
 - **Fuente principal.** `vjack666/ict2.0`, revisión de `main` en `f453bf2`. El índice define la jerarquía. La tesis firmada gobierna el modelo y la enmienda v1.1 retira OTE. EQ 50% y premium/discount se conservan como contexto. [Índice de autoridad](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/docs/INDICE_AUTORIDAD.md) · [Tesis firmada](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/docs/ict/SPEC_TESIS_FORMAL.md) · [Enmienda v1.1](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/docs/ict/SPEC_TESIS_FORMAL_V1.1_AMENDMENT_OTE_REMOVAL.md)
 - **Lectura diaria.** Sesgo HTF con velas cerradas → liquidez y barrido → desplazamiento y BOS/CHOCH → FVG/OB en contexto → retorno. La zona candidata, la confirmación y la ejecución son hitos distintos. El gráfico puede mostrar la vela en formación. El tablero registra observaciones y las ejecuciones que realmente devuelve MT5. [POI](https://github.com/vjack666/ict2.0/blob/main/docs/ict/21_POI.md) · [Capa diaria LTF/EXEC](https://github.com/vjack666/ict2.0/blob/main/docs/tesis/SDD_LTF_ENTRY_LAYER.md)
 - **Alcance de la evidencia.** El piloto independiente `c810374` verifica replay causal H4/M15 en los controles publicados. `5146055` certifica un control de anclas de seis temporalidades en otra rama. La rentabilidad y el uso en vivo requieren evidencia propia. Los commits `75de15f` y `080e52c` corresponden al parche de compatibilidad con pandas 3 y su bitácora. [Piloto H4/M15](https://github.com/vjack666/ict2.0/commit/c8103747956db13403fe8b42ce858288ba35c442) · [Control de anclas](https://github.com/vjack666/ict2.0/commit/5146055a5c9c94b7933e2b3252372ebd183cdc96) · [Bitácora pandas 3](https://github.com/vjack666/ict2.0/commit/080e52c6703c68386659c7736d66dc94fc69f0c8)

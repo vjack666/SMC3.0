@@ -4,6 +4,14 @@
 !/index.html
 !/style.css
 !/README.md
+!/AGENTS.md
+!/docs/
+/docs/*
+!/docs/AI_MEMORY_GRAPH.md
+!/docs/CONTRATO_MEMORIA_IA.md
+!/docs/ict3/
+/docs/ict3/*
+!/docs/ict3/BITACORA_IA.md
 !/motor_smc/
 /motor_smc/*
 !/motor_smc/*.py

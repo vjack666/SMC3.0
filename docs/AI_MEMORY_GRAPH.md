@@ -1,0 +1,70 @@
+# Grafo fuente de memoria y trazabilidad IA
+
+Este archivo es la relación documental compacta que deben conservar los
+agentes. El índice generado de Graphify es local y reproducible; un resultado
+antiguo no demuestra que el grafo siga actualizado.
+
+```mermaid
+flowchart LR
+  Agents["Codex · VS Code · otros agentes"]
+  Rules["AGENTS.md + CONTRATO_MEMORIA_IA.md"]
+  Engram["Engram Cloud"]
+  Source["AI_MEMORY_GRAPH.md"]
+  Graphify["graphify-out/graph.json"]
+  Log["docs/ict3/BITACORA_IA.md"]
+  Evidence["Código · tests · datasets · registros"]
+  Validation["VALIDATION-20261207"]
+  ICT2["motor_smc/fuentes/ict2 @ f453bf2"]
+  Canonical["docs/specs/ict3_master/"]
+  M15["Perfil D1/H4/H1/M15"]
+  Weekly["Informes semanales documentales"]
+
+  Agents -->|lee| Rules
+  Agents -->|busca y guarda handoff| Engram
+  Agents -->|verifica afirmaciones contra| Evidence
+  Agents -->|actualiza| Source
+  Agents -->|registra cierre| Log
+  Validation -->|registra evidencia| Log
+  Validation -->|contrasta| Evidence
+  Validation -->|ejecuta suites con| ICT2
+  Source -->|update cuando esté permitido| Graphify
+  Canonical -->|describe| M15
+  Canonical -->|cita| Evidence
+  Weekly -->|resume sin alterar fuentes| Log
+  Weekly -.->|estado de automatización debe verificarse| Evidence
+```
+
+## Nodos vigentes
+
+| Nodo | Autoridad | Relaciones |
+| --- | --- | --- |
+| `ENGRAM-CLOUD` | Memoria compartida activa por OAuth. | Contexto entre sesiones y handoffs; no sustituye evidencia local. |
+| `AI-GRAPH-SOURCE` | `docs/AI_MEMORY_GRAPH.md`. | Fuente de relaciones para Graphify y actualización por tarea. |
+| `AI-LOG` | `docs/ict3/BITACORA_IA.md`. | Registra cierres, evidencia, bloqueos y siguientes pasos. |
+| `ICT3-CANONICAL-DOCS` | `docs/specs/ict3_master/`. | Centraliza arquitectura, estado, datos, dependencias, detectores y especificación. |
+| `M15-ONLY-PROFILE` | `ict.py`, `ict3_contract.py` y tests del flujo activo. | D1/H4/H1/M15; M15 observa ruptura, POI y retest. M5/M1 no se solicitan en el flujo M15 activo. |
+| `OBSERVE-ONLY` | `ict3_contract.py` y payload ICT3. | `mode=OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`. No constituye autorización de trading. |
+| `WEEKLY-DOC-REPORT` | Bitácora y reportes semanales. | Puede resumir implementación, verificación y operación por separado. Su calendario o ID debe comprobarse antes de llamarlo activo. |
+| `ICT2-PINNED` | `motor_smc/fuentes/ict2`, HEAD `f453bf2a9d35997cec774048a7ead25237399ac9`. | Runtime externo presente y fijado en el árbol validado. |
+| `VALIDATION-20261207` | `docs/ict3/BITACORA_IA.md`, validación integral del diff no comprometido. | `pytest -q`: 222/222; `unittest discover -v`: 186/186; compileall, `node --check app.js` y `git diff --check`: PASS. Sin fallos ni skips; una advertencia no fatal de Pandas4 en ICT2. |
+
+## Relaciones de arquitectura
+
+- `diario.py` aporta lecturas MT5 cerradas.
+- `ict.py` fija el perfil D1/H4/H1/M15, el corte causal y el payload.
+- `ict3_link.py` conserva la identidad causal del POI y la máquina de estados.
+- `ict3_contract.py` publica y valida los invariantes observe-only.
+- `ict3_confirm.py` conserva compatibilidad histórica M5/M1, pero el productor
+  M15 activo no la usa para confirmar.
+- `ict3_oos.py` mantiene cobertura sintética y real pendiente; su implementación
+  todavía conoce segundos M5/M1, por lo que no se debe afirmar que rechaza esos
+  marcos sin una comprobación adicional.
+
+## Frescura
+
+Graphify `update .` se ejecutó el 2026-12-07 con código de salida 0 usando el
+binario del checkout vecino `SMC3.0\.venv\Scripts\graphify.exe`, pero no detectó
+cambios relevantes y dejó `graphify-out` intacto. `.graphifyignore` excluye
+`docs/`, por lo que la modificación de este grafo fuente no regeneró el índice.
+No se amplió la allowlist. Los conteos de otras ramas o chats no se tratan
+como estado actual.
