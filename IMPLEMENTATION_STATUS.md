@@ -11,7 +11,7 @@ Fecha de corte: `2026-12-06`. Worktree:
 ## Estado actual
 
 | Área | Estado | Evidencia verificable |
-|---|---|---|
+| --- | --- | --- |
 | Baseline aislado | VALIDATED | `ef5ecaa63fcccc951fce96d12ed9af24eeaa93a0` |
 | Perfil ICT | VALIDATED | D1/H4/H1/M15 en `ict.py:25` |
 | Protección de vela cerrada | VALIDATED | `closed_frame()` y pruebas de lifecycle |
@@ -53,4 +53,3 @@ cd C:\Users\v_jac\Desktop\MT5-POI-Compartido\SMC3.0-ict3-m15-isolated
 node --check app.js
 git diff --check
 ```
-

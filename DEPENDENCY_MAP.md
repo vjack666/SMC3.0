@@ -18,7 +18,7 @@ MT5
 ## Evidence and dependency table
 
 | Dependency | Upstream | Downstream | Status | Constraint |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | MT5 closed bars | MT5 terminal/account | `diario.py`, `ict.py` | VALIDATED | Live freshness is time-dependent |
 | D1/H4/H1/M15 profile | `ict.py:25` | chart and daily studies | VALIDATED | No M5/M1 request in verified M15 chart path |
 | Closed-candle cutoff | `closed_frame()` | all causal analysis | VALIDATED | Open candle cannot confirm |
@@ -47,4 +47,3 @@ cd C:\Users\v_jac\Desktop\MT5-POI-Compartido\SMC3.0-ict3-m15-isolated
 node --check app.js
 git diff --check
 ```
-

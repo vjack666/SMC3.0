@@ -27,7 +27,7 @@ lifecycle test verifies that M5 is not loaded for this path.
 ## Components
 
 | Component | Responsibility | Status |
-|---|---|---|
+| --- | --- | --- |
 | `diario.py` | MT5 connection, frame mapping, workspace identity | IMPLEMENTED |
 | `ict.py` | closed-bar framing, daily studies, payload, chart orchestration | VALIDATED |
 | `ict3_link.py` | causal FVG/OB association and M15 windows 4/8/16/32 | VALIDATED |
@@ -62,4 +62,3 @@ cd C:\Users\v_jac\Desktop\MT5-POI-Compartido\SMC3.0-ict3-m15-isolated
 node --check app.js
 git diff --check
 ```
-

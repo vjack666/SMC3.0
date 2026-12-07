@@ -14,7 +14,7 @@ until an explicit directive changes it.
 ## Roles
 
 | Agent/role | Allowed scope | Evidence obligation | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `Phase0Documenter` | Baseline documents in isolated root | Cite exact paths and commands; do not add code | VALIDATED |
 | `ICT3CoreMaintainer` | `ict.py`, `ict3_link.py`, `ict3_confirm.py`, `ict3_contract.py` | Run focused ICT tests and preserve causal/closed-candle invariants | NOT_STARTED |
 | `TestMaintainer` | `test_ict3_*.py` | Add only tests for verified behavior; report exact counts | NOT_STARTED |
@@ -47,4 +47,3 @@ Every handoff must state:
 - No verified real M15 historical dataset exists.
 - No M5/M1 active chart requests were verified in the M15 path.
 - `entry_authorized=false`; execution fields are not implemented.
-

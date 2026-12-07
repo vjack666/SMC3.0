@@ -64,7 +64,7 @@ Status: `VALIDATED`.
 ## Confirmed gaps
 
 | Gap | Status | Evidence |
-|---|---|---|
+| --- | --- | --- |
 | Weak and strong breaks share acceptance | INSUFFICIENT_EVIDENCE | Strongness is calculated, not required |
 | Retest is range overlap, not directional rejection | IMPLEMENTED gap | No confirmation state after contact |
 | Entry condition | NOT_STARTED | Explicit pending evidence in payload |
@@ -109,4 +109,3 @@ Not sufficient for statistical claims:
 - No real broker M15 dataset.
 - No entry, stop, target, or expiry rule.
 - No independent event profitability study.
-

@@ -38,7 +38,7 @@ No verified local SQL dump or complete EUR/USD M15 MT5 export was found.
 ## Dataset integrity status
 
 | Check | Status | Result |
-|---|---|---|
+| --- | --- | --- |
 | D1/H4/H1 file inventory | IMPLEMENTED | Counts and coverage are documented |
 | SHA-256 manifest present | IMPLEMENTED | `SHA256SUMS` exists |
 | SHA-256 values reverified | NOT_STARTED | No independent Phase 0 hash pass was run |
@@ -67,4 +67,3 @@ Required before a real-data quantitative claim:
 4. Broker symbol, digits, point, tick size, and timezone metadata.
 5. Dataset manifest, SHA-256 hashes, and reproducible restore command.
 6. Deterministic offline replay using no active MT5 connection.
-

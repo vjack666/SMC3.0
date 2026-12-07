@@ -47,7 +47,7 @@ engine.
 ## Requirements and status
 
 | Requirement | Status | Verified evidence |
-|---|---|---|
+| --- | --- | --- |
 | Isolated worktree at the stated path | VALIDATED | Audit and branch identity |
 | Baseline commit identity | VALIDATED | `git rev-parse HEAD` = `ef5ecaa63fcccc951fce96d12ed9af24eeaa93a0` |
 | Profile requests only D1/H4/H1/M15 | VALIDATED | `ict.py:25`, lifecycle test |
@@ -83,4 +83,3 @@ git diff --check
 ```
 
 The audit records the first command as `137 passed, 1 warning`.
-
