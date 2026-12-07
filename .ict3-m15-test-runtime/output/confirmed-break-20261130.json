@@ -1,0 +1,1017 @@
+﻿{
+    "enabled":  true,
+    "source":  "f453bf2a9d35997cec774048a7ead25237399ac9",
+    "symbol":  "EURUSD",
+    "frame":  "M15",
+    "time_basis":  "Reloj MT5",
+    "asof":  1796007600,
+    "latest_closed":  1796007600,
+    "bias":  "BEARISH",
+    "status":  "WAIT_CONTEXT",
+    "context_reason":  "short_in_discount",
+    "regime":  {
+                   "D1":  "BEARISH",
+                   "H1":  "BEARISH",
+                   "H4":  "BEARISH",
+                   "M15":  "BULLISH"
+               },
+    "structure":  {
+                      "bars":  83,
+                      "bos_dir":  -1,
+                      "momentum":  -1,
+                      "trend":  "BULLISH"
+                  },
+    "retest":  "OBSERVED",
+    "last_closed_by_tf":  {
+                              "D1":  1795824000,
+                              "H4":  1795824000,
+                              "H1":  1796007600,
+                              "M15":  1796007600
+                          },
+    "marks":  [
+                  {
+                      "id":  "M15-1795762800-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.0973,
+                      "high":  1.09733,
+                      "open":  1795761900,
+                      "confirmed":  1795762800,
+                      "touch":  1795763700,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795764600-FVG-1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  1,
+                      "low":  1.0973,
+                      "high":  1.09745,
+                      "open":  1795763700,
+                      "confirmed":  1795764600,
+                      "touch":  1795769100,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795765500-FVG-1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  1,
+                      "low":  1.09751,
+                      "high":  1.09804,
+                      "open":  1795764600,
+                      "confirmed":  1795765500,
+                      "touch":  1795766400,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795767300-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09796,
+                      "high":  1.09804,
+                      "open":  1795766400,
+                      "confirmed":  1795767300,
+                      "touch":  1795768200,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795772700-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09752,
+                      "high":  1.09766,
+                      "open":  1795771800,
+                      "confirmed":  1795772700,
+                      "touch":  1795773600,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795784400-FVG-1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  1,
+                      "low":  1.096,
+                      "high":  1.09615,
+                      "open":  1795783500,
+                      "confirmed":  1795784400,
+                      "touch":  1795786200,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795788900-FVG-1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  1,
+                      "low":  1.09633,
+                      "high":  1.09637,
+                      "open":  1795788000,
+                      "confirmed":  1795788900,
+                      "touch":  1795789800,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795793400-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09519,
+                      "high":  1.09608,
+                      "open":  1795792500,
+                      "confirmed":  1795793400,
+                      "touch":  1795795200,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795794300-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09476,
+                      "high":  1.0950199999999999,
+                      "open":  1795793400,
+                      "confirmed":  1795794300,
+                      "touch":  1795795200,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795800600-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09436,
+                      "high":  1.09484,
+                      "open":  1795799700,
+                      "confirmed":  1795800600,
+                      "touch":  1795801500,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795813200-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09339,
+                      "high":  1.09346,
+                      "open":  1795812300,
+                      "confirmed":  1795813200,
+                      "touch":  1795815900,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795822200-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.0934,
+                      "high":  1.09342,
+                      "open":  1795821300,
+                      "confirmed":  1795822200,
+                      "touch":  1795823100,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795997700-FVG-1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  1,
+                      "low":  1.09341,
+                      "high":  1.09364,
+                      "open":  1795996800,
+                      "confirmed":  1795997700,
+                      "touch":  1795998600,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1795998600-FVG-1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  1,
+                      "low":  1.0935,
+                      "high":  1.09363,
+                      "open":  1795997700,
+                      "confirmed":  1795998600,
+                      "touch":  1795999500,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1796001300-ORDER_BLOCK-1",
+                      "tf":  "M15",
+                      "kind":  "OB",
+                      "direction":  1,
+                      "low":  1.09331,
+                      "high":  1.09366,
+                      "open":  1796000400,
+                      "confirmed":  1796001300,
+                      "touch":  1796002200,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1796003100-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09335,
+                      "high":  1.09336,
+                      "open":  1796002200,
+                      "confirmed":  1796003100,
+                      "touch":  null,
+                      "related":  false
+                  },
+                  {
+                      "id":  "M15-1796007600-FVG--1",
+                      "tf":  "M15",
+                      "kind":  "FVG",
+                      "direction":  -1,
+                      "low":  1.09267,
+                      "high":  1.09279,
+                      "open":  1796006700,
+                      "confirmed":  1796007600,
+                      "touch":  null,
+                      "related":  false
+                  }
+              ],
+    "pois":  [
+
+             ],
+    "daily_liquidity":  {
+                            "pdh":  1.09866,
+                            "pdl":  1.09311,
+                            "source_open":  1795737600,
+                            "session_open":  1795996800,
+                            "pdh_m15_open":  1795764600,
+                            "pdl_m15_open":  1795823100,
+                            "m15_count":  12,
+                            "events":  [
+                                           {
+                                               "kind":  "sweep",
+                                               "level":  "PDL",
+                                               "high":  1.09335,
+                                               "low":  1.09301,
+                                               "close":  1.09314,
+                                               "close_side":  null,
+                                               "time":  1796003100
+                                           },
+                                           {
+                                               "kind":  "sweep",
+                                               "level":  "PDL",
+                                               "high":  1.09334,
+                                               "low":  1.0931,
+                                               "close":  1.09329,
+                                               "close_side":  null,
+                                               "time":  1796004000
+                                           },
+                                           {
+                                               "kind":  "sweep",
+                                               "level":  "PDL",
+                                               "high":  1.09329,
+                                               "low":  1.09283,
+                                               "close":  1.0932,
+                                               "close_side":  null,
+                                               "time":  1796004900
+                                           },
+                                           {
+                                               "kind":  "break",
+                                               "level":  "PDL",
+                                               "high":  1.09326,
+                                               "low":  1.09279,
+                                               "close":  1.09281,
+                                               "close_side":  "PDL",
+                                               "time":  1796005800
+                                           }
+                                       ]
+                        },
+    "ict3_breaks":  [
+                        {
+                            "session_open":  1795737600,
+                            "source_open":  1795651200,
+                            "level_name":  "PDL",
+                            "level":  1.09571,
+                            "direction":  -1,
+                            "signal_open":  1795791600,
+                            "signal_close":  1795792500,
+                            "body_ratio":  0.9051,
+                            "body_multiple":  2.7164,
+                            "close_extension":  1.1018,
+                            "close_location":  0.9304,
+                            "strong_body":  true,
+                            "strong_range":  true,
+                            "strong_extension":  true,
+                            "strong":  true,
+                            "state":  "ACCEPTED_BREAK_WAIT_RETEST",
+                            "event_id":  "evt_42f6086bc0b433da",
+                            "observed_at":  1795792500,
+                            "state_time":  1795793400,
+                            "accept_time":  1795793400,
+                            "accept_open":  1795792500
+                        },
+                        {
+                            "session_open":  1795996800,
+                            "source_open":  1795737600,
+                            "level_name":  "PDL",
+                            "level":  1.09311,
+                            "direction":  -1,
+                            "signal_open":  1796004900,
+                            "signal_close":  1796005800,
+                            "body_ratio":  0.8298,
+                            "body_multiple":  0.9915,
+                            "close_extension":  0.7627,
+                            "close_location":  0.9574,
+                            "strong_body":  true,
+                            "strong_range":  false,
+                            "strong_extension":  true,
+                            "strong":  false,
+                            "state":  "ACCEPTED_BREAK_WAIT_RETEST",
+                            "event_id":  "evt_b546fe46aae997e7",
+                            "observed_at":  1796005800,
+                            "state_time":  1796006700,
+                            "accept_time":  1796006700,
+                            "accept_open":  1796005800
+                        }
+                    ],
+    "ict3":  {
+                 "schema_version":  "0.2-research",
+                 "execution_timeframe":  "M15",
+                 "mode":  "OBSERVE_ONLY_NO_ORDER",
+                 "events":  [
+                                {
+                                    "event_id":  "evt_42f6086bc0b433da",
+                                    "execution_timeframe":  "M15",
+                                    "mode":  "OBSERVE_ONLY_NO_ORDER",
+                                    "context_asof":  1796007600,
+                                    "context_direction":  "BEARISH",
+                                    "context_status":  "WAIT_CONTEXT",
+                                    "context_reason":  "short_in_discount",
+                                    "context_relation":  "DIRECTION_MATCH_ONLY",
+                                    "retest_age_m15":  44,
+                                    "symbol":  "EURUSD",
+                                    "session_open":  1795737600,
+                                    "observed_at":  1795792500,
+                                    "state_time":  1795793400,
+                                    "accept_time":  1795793400,
+                                    "level_name":  "PDL",
+                                    "level":  1.09571,
+                                    "direction":  -1,
+                                    "force":  {
+                                                  "body_ratio":  0.9051,
+                                                  "body_multiple":  2.7164,
+                                                  "close_extension":  1.1018,
+                                                  "close_location":  0.9304,
+                                                  "strong":  true
+                                              },
+                                    "link_state":  "accepted_with_poi",
+                                    "current_state":  "POI_INVALID",
+                                    "retest_at":  1795795200,
+                                    "poi_candidates":  [
+                                                           {
+                                                               "zone_id":  "FVG_M15_2_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.0973,
+                                                               "high":  1.09733,
+                                                               "confirmed_at":  1795762800,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_4_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.0973,
+                                                               "high":  1.09745,
+                                                               "confirmed_at":  1795764600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_5_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.09751,
+                                                               "high":  1.09804,
+                                                               "confirmed_at":  1795765500,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_7_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09796,
+                                                               "high":  1.09804,
+                                                               "confirmed_at":  1795767300,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_13_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09752,
+                                                               "high":  1.09766,
+                                                               "confirmed_at":  1795772700,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_26_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.096,
+                                                               "high":  1.09615,
+                                                               "confirmed_at":  1795784400,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_31_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.09633,
+                                                               "high":  1.09637,
+                                                               "confirmed_at":  1795788900,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_36_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09519,
+                                                               "high":  1.09608,
+                                                               "confirmed_at":  1795793400,
+                                                               "first_touch_at":  1795795200,
+                                                               "association_reason":  "same_direction; impulse_bar=35 in_break_sequence=[35,36]; confirmed_at=1795793400\u003c=cutoff=1796007600",
+                                                               "rejected_reason":  null
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_37_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09476,
+                                                               "high":  1.0950199999999999,
+                                                               "confirmed_at":  1795794300,
+                                                               "first_touch_at":  1795795200,
+                                                               "association_reason":  "same_direction; impulse_bar=36 in_break_sequence=[35,36]; confirmed_at=1795794300\u003c=cutoff=1796007600",
+                                                               "rejected_reason":  null
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_44_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09436,
+                                                               "high":  1.09484,
+                                                               "confirmed_at":  1795800600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_58_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09339,
+                                                               "high":  1.09346,
+                                                               "confirmed_at":  1795813200,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_68_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.0934,
+                                                               "high":  1.09342,
+                                                               "confirmed_at":  1795822200,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_71_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.09341,
+                                                               "high":  1.09364,
+                                                               "confirmed_at":  1795997700,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_72_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.0935,
+                                                               "high":  1.09363,
+                                                               "confirmed_at":  1795998600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           },
+                                                           {
+                                                               "zone_id":  "OB_M15_75_BULL",
+                                                               "kind":  "OB",
+                                                               "direction":  1,
+                                                               "low":  1.09331,
+                                                               "high":  1.09366,
+                                                               "confirmed_at":  1796001300,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_77_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09335,
+                                                               "high":  1.09336,
+                                                               "confirmed_at":  1796003100,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_82_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09267,
+                                                               "high":  1.09279,
+                                                               "confirmed_at":  1796007600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "confirmed_too_late_for_original_causal_poi"
+                                                           }
+                                                       ],
+                                    "primary_poi":  "FVG_M15_37_BEAR",
+                                    "primary_poi_key":  "poi_b6faf60e7cd76a96124e",
+                                    "primary_poi_snapshot":  {
+                                                                 "zone_id":  "FVG_M15_37_BEAR",
+                                                                 "kind":  "FVG",
+                                                                 "direction":  -1,
+                                                                 "low":  1.09476,
+                                                                 "high":  1.0950199999999999,
+                                                                 "confirmed_at":  1795794300,
+                                                                 "first_touch_at":  1795795200,
+                                                                 "association_reason":  "same_direction; impulse_bar=36 in_break_sequence=[35,36]; confirmed_at=1795794300\u003c=cutoff=1796007600",
+                                                                 "rejected_reason":  null
+                                                             },
+                                    "transition_history":  [
+                                                               {
+                                                                   "from":  "ACCEPTED_BREAK_WAIT_RETEST",
+                                                                   "to":  "RETESTING_POI",
+                                                                   "at":  1795795200,
+                                                                   "reason":  "first_touch_after_confirmation"
+                                                               },
+                                                               {
+                                                                   "from":  "RETESTING_POI",
+                                                                   "to":  "POI_INVALID",
+                                                                   "at":  1795797900,
+                                                                   "reason":  "close_through_structural_boundary_against_direction"
+                                                               }
+                                                           ],
+                                    "window_results":  {
+                                                           "4":  {
+                                                                     "window_bars":  4,
+                                                                     "retest_within":  true,
+                                                                     "state":  "RETESTING_POI",
+                                                                     "bars_observed":  4,
+                                                                     "window_complete":  true,
+                                                                     "horizon":  1795797000
+                                                                 },
+                                                           "8":  {
+                                                                     "window_bars":  8,
+                                                                     "retest_within":  true,
+                                                                     "state":  "POI_INVALID",
+                                                                     "bars_observed":  8,
+                                                                     "window_complete":  true,
+                                                                     "horizon":  1795800600
+                                                                 },
+                                                           "16":  {
+                                                                      "window_bars":  16,
+                                                                      "retest_within":  true,
+                                                                      "state":  "POI_INVALID",
+                                                                      "bars_observed":  16,
+                                                                      "window_complete":  true,
+                                                                      "horizon":  1795807800
+                                                                  },
+                                                           "32":  {
+                                                                      "window_bars":  32,
+                                                                      "retest_within":  true,
+                                                                      "state":  "POI_INVALID",
+                                                                      "bars_observed":  32,
+                                                                      "window_complete":  true,
+                                                                      "horizon":  1795822200
+                                                                  }
+                                                       },
+                                    "observation_windows":  [
+                                                                4,
+                                                                8,
+                                                                16,
+                                                                32
+                                                            ],
+                                    "pending_evidence":  [
+                                                             "BREAK_INVALIDATED"
+                                                         ],
+                                    "wait_reason":  "BREAK_INVALIDATED",
+                                    "entry_authorized":  false
+                                },
+                                {
+                                    "event_id":  "evt_b546fe46aae997e7",
+                                    "execution_timeframe":  "M15",
+                                    "mode":  "OBSERVE_ONLY_NO_ORDER",
+                                    "context_asof":  1796007600,
+                                    "context_direction":  "BEARISH",
+                                    "context_status":  "WAIT_CONTEXT",
+                                    "context_reason":  "short_in_discount",
+                                    "context_relation":  "DIRECTION_MATCH_ONLY",
+                                    "retest_age_m15":  null,
+                                    "symbol":  "EURUSD",
+                                    "session_open":  1795996800,
+                                    "observed_at":  1796005800,
+                                    "state_time":  1796006700,
+                                    "accept_time":  1796006700,
+                                    "level_name":  "PDL",
+                                    "level":  1.09311,
+                                    "direction":  -1,
+                                    "force":  {
+                                                  "body_ratio":  0.8298,
+                                                  "body_multiple":  0.9915,
+                                                  "close_extension":  0.7627,
+                                                  "close_location":  0.9574,
+                                                  "strong":  false
+                                              },
+                                    "link_state":  "accepted_with_poi",
+                                    "current_state":  "ACCEPTED_BREAK_WAIT_RETEST",
+                                    "retest_at":  null,
+                                    "poi_candidates":  [
+                                                           {
+                                                               "zone_id":  "FVG_M15_2_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.0973,
+                                                               "high":  1.09733,
+                                                               "confirmed_at":  1795762800,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_4_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.0973,
+                                                               "high":  1.09745,
+                                                               "confirmed_at":  1795764600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_5_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.09751,
+                                                               "high":  1.09804,
+                                                               "confirmed_at":  1795765500,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_7_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09796,
+                                                               "high":  1.09804,
+                                                               "confirmed_at":  1795767300,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_13_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09752,
+                                                               "high":  1.09766,
+                                                               "confirmed_at":  1795772700,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_26_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.096,
+                                                               "high":  1.09615,
+                                                               "confirmed_at":  1795784400,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_31_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.09633,
+                                                               "high":  1.09637,
+                                                               "confirmed_at":  1795788900,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_36_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09519,
+                                                               "high":  1.09608,
+                                                               "confirmed_at":  1795793400,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_37_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09476,
+                                                               "high":  1.0950199999999999,
+                                                               "confirmed_at":  1795794300,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_44_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09436,
+                                                               "high":  1.09484,
+                                                               "confirmed_at":  1795800600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_58_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09339,
+                                                               "high":  1.09346,
+                                                               "confirmed_at":  1795813200,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_68_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.0934,
+                                                               "high":  1.09342,
+                                                               "confirmed_at":  1795822200,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_71_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.09341,
+                                                               "high":  1.09364,
+                                                               "confirmed_at":  1795997700,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_72_BULL",
+                                                               "kind":  "FVG",
+                                                               "direction":  1,
+                                                               "low":  1.0935,
+                                                               "high":  1.09363,
+                                                               "confirmed_at":  1795998600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "OB_M15_75_BULL",
+                                                               "kind":  "OB",
+                                                               "direction":  1,
+                                                               "low":  1.09331,
+                                                               "high":  1.09366,
+                                                               "confirmed_at":  1796001300,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "opposite_direction"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_77_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09335,
+                                                               "high":  1.09336,
+                                                               "confirmed_at":  1796003100,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  null,
+                                                               "rejected_reason":  "impulse_before_break_sequence"
+                                                           },
+                                                           {
+                                                               "zone_id":  "FVG_M15_82_BEAR",
+                                                               "kind":  "FVG",
+                                                               "direction":  -1,
+                                                               "low":  1.09267,
+                                                               "high":  1.09279,
+                                                               "confirmed_at":  1796007600,
+                                                               "first_touch_at":  null,
+                                                               "association_reason":  "same_direction; impulse_bar=81 in_break_sequence=[80,81]; confirmed_at=1796007600\u003c=cutoff=1796007600",
+                                                               "rejected_reason":  null
+                                                           }
+                                                       ],
+                                    "primary_poi":  "FVG_M15_82_BEAR",
+                                    "primary_poi_key":  "poi_03130aebbd6843d3f4b6",
+                                    "primary_poi_snapshot":  {
+                                                                 "zone_id":  "FVG_M15_82_BEAR",
+                                                                 "kind":  "FVG",
+                                                                 "direction":  -1,
+                                                                 "low":  1.09267,
+                                                                 "high":  1.09279,
+                                                                 "confirmed_at":  1796007600,
+                                                                 "first_touch_at":  null,
+                                                                 "association_reason":  "same_direction; impulse_bar=81 in_break_sequence=[80,81]; confirmed_at=1796007600\u003c=cutoff=1796007600",
+                                                                 "rejected_reason":  null
+                                                             },
+                                    "transition_history":  [
+
+                                                           ],
+                                    "window_results":  {
+                                                           "4":  {
+                                                                     "window_bars":  4,
+                                                                     "retest_within":  false,
+                                                                     "state":  "ACCEPTED_BREAK_WAIT_RETEST",
+                                                                     "bars_observed":  1,
+                                                                     "window_complete":  false,
+                                                                     "horizon":  null
+                                                                 },
+                                                           "8":  {
+                                                                     "window_bars":  8,
+                                                                     "retest_within":  false,
+                                                                     "state":  "ACCEPTED_BREAK_WAIT_RETEST",
+                                                                     "bars_observed":  1,
+                                                                     "window_complete":  false,
+                                                                     "horizon":  null
+                                                                 },
+                                                           "16":  {
+                                                                      "window_bars":  16,
+                                                                      "retest_within":  false,
+                                                                      "state":  "ACCEPTED_BREAK_WAIT_RETEST",
+                                                                      "bars_observed":  1,
+                                                                      "window_complete":  false,
+                                                                      "horizon":  null
+                                                                  },
+                                                           "32":  {
+                                                                      "window_bars":  32,
+                                                                      "retest_within":  false,
+                                                                      "state":  "ACCEPTED_BREAK_WAIT_RETEST",
+                                                                      "bars_observed":  1,
+                                                                      "window_complete":  false,
+                                                                      "horizon":  null
+                                                                  }
+                                                       },
+                                    "observation_windows":  [
+                                                                4,
+                                                                8,
+                                                                16,
+                                                                32
+                                                            ],
+                                    "pending_evidence":  [
+                                                             "RETEST_NOT_OBSERVED"
+                                                         ],
+                                    "wait_reason":  "RETEST_NOT_OBSERVED",
+                                    "entry_authorized":  false
+                                }
+                            ],
+                 "load":  {
+                              "m5_loaded":  false,
+                              "m1_loaded":  false,
+                              "last_closed_m5":  null,
+                              "last_closed_m1":  null,
+                              "coverage":  {
+                                               "m5_bars_closed":  0,
+                                               "m1_bars_closed":  0,
+                                               "m5_first_closed":  null,
+                                               "m1_first_closed":  null,
+                                               "events_requested":  0
+                                           },
+                              "load_reason":  "M15_ONLY_LOWER_TIMEFRAMES_DISABLED"
+                          }
+             },
+    "book22":  [
+                   {
+                       "id":  "1796002200-turtle_soup-PDL",
+                       "model":  "turtle_soup",
+                       "side":  "PDL",
+                       "direction":  1,
+                       "alignment":  "counter",
+                       "level":  1.09311,
+                       "h4_bias":  "BEARISH",
+                       "source_d1":  1795737600,
+                       "tick_size":  1E-05,
+                       "first_open":  1796002200,
+                       "signal_open":  1796002200,
+                       "signal_close":  1796003100,
+                       "stop_anchor":  1.09301,
+                       "stop_basis":  "sweep_wick",
+                       "sl":  1.09292,
+                       "status":  "discarded",
+                       "reason":  "stop_hit",
+                       "evaluated":  1796004900,
+                       "session_open":  1795996800
+                   },
+                   {
+                       "id":  "1796003100-turtle_soup-PDL",
+                       "model":  "turtle_soup",
+                       "side":  "PDL",
+                       "direction":  1,
+                       "alignment":  "counter",
+                       "level":  1.09311,
+                       "h4_bias":  "BEARISH",
+                       "source_d1":  1795737600,
+                       "tick_size":  1E-05,
+                       "first_open":  1796003100,
+                       "signal_open":  1796003100,
+                       "signal_close":  1796004000,
+                       "stop_anchor":  1.0931,
+                       "stop_basis":  "sweep_wick",
+                       "sl":  1.093,
+                       "status":  "discarded",
+                       "reason":  "stop_hit",
+                       "evaluated":  1796004900,
+                       "session_open":  1795996800
+                   },
+                   {
+                       "id":  "1796004000-turtle_soup-PDL",
+                       "model":  "turtle_soup",
+                       "side":  "PDL",
+                       "direction":  1,
+                       "alignment":  "counter",
+                       "level":  1.09311,
+                       "h4_bias":  "BEARISH",
+                       "source_d1":  1795737600,
+                       "tick_size":  1E-05,
+                       "first_open":  1796004000,
+                       "signal_open":  1796004000,
+                       "signal_close":  1796004900,
+                       "stop_anchor":  1.09283,
+                       "stop_basis":  "sweep_wick",
+                       "sl":  1.09273,
+                       "status":  "discarded",
+                       "reason":  "range_lost",
+                       "evaluated":  1796005800,
+                       "session_open":  1795996800
+                   },
+                   {
+                       "id":  "1796005800-continuation-PDL",
+                       "model":  "continuation",
+                       "side":  "PDL",
+                       "direction":  -1,
+                       "alignment":  "aligned",
+                       "level":  1.09311,
+                       "h4_bias":  "BEARISH",
+                       "source_d1":  1795737600,
+                       "tick_size":  1E-05,
+                       "first_open":  1796004900,
+                       "signal_open":  1796005800,
+                       "signal_close":  1796006700,
+                       "stop_anchor":  1.09399,
+                       "stop_basis":  "m15_swing",
+                       "sl":  1.0941,
+                       "status":  "waiting",
+                       "reason":  "no_displacement_zone",
+                       "evaluated":  1796007600,
+                       "session_open":  1795996800
+                   }
+               ],
+    "friday_reference":  {
+                             "high":  1.09866,
+                             "low":  1.09311,
+                             "source_open":  1795737600,
+                             "source_close":  1795824000
+                         }
+}

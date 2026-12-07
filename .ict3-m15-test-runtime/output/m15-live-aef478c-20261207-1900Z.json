@@ -1,0 +1,39 @@
+{
+  "revision": "aef478c",
+  "source": "MetaQuotes-Demo",
+  "mode": "OBSERVE_ONLY_NO_ORDER",
+  "at_utc": "2026-12-07T14:00:00-05:00",
+  "at_ec": "2026-12-07T14:00:00-05:00",
+  "offset_seconds": 7200,
+  "closed_m15_ohlc": [
+    1796676300,
+    1.08759,
+    1.08783,
+    1.0873,
+    1.08731
+  ],
+  "api_row": [
+    1796676300,
+    1.08759,
+    1.08783,
+    1.0873,
+    1.08731
+  ],
+  "api_close": 1796677200,
+  "frames": [
+    "D1",
+    "H4",
+    "H1",
+    "M15"
+  ],
+  "M1_and_M5": "HTTP 400",
+  "authorized_events": 0,
+  "rendered": {
+    "market_status": "Motor al día",
+    "actual": "FVG al cierre M15 1.08731",
+    "display": "EURUSD/M15",
+    "time_label": "07-dic, 09:00 p. m. MT5",
+    "candles": 550
+  },
+  "focused_tests": 6
+}
