@@ -35,7 +35,7 @@ jobs:
 
       - name: Install declared dependencies
         shell: pwsh
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements-dev.txt
 
       - name: Verify JavaScript syntax
         shell: pwsh

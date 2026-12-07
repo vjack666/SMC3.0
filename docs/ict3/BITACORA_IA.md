@@ -23,11 +23,13 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Corrección:** añadido `.github/workflows/ict3-validation.yml`, con eventos
   `pull_request` y `push` hacia `main`, restauración exacta de ICT2, instalación
   declarada, sintaxis JS, compilación Python y las suites completas pytest y
-  unittest.
+  unittest. El primer run remoto sí detectó el workflow y falló antes de
+  ejecutar tests porque `pytest` no formaba parte de `requirements.txt`.
+  `requirements-dev.txt` fija `pytest==8.3.5` y el workflow instala ese archivo.
 - **Comprobaciones externas:** el estado combinado está `pending` por ausencia
   de resultados remotos; no hay revisiones, comentarios ni comentarios de
   revisión adicionales.
-- **Siguiente paso:** esperar el check remoto del nuevo HEAD y no confundir
+- **Siguiente paso:** esperar el check remoto corregido y no confundir
   `mergeable_state=clean` con una protección o aprobación remota.
 
 ## 2026-12-07 17:30 — Validación integral con ICT2 fijado
