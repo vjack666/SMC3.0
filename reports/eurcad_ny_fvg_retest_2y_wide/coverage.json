@@ -1,0 +1,51 @@
+{
+  "data": {
+    "D1": {
+      "count": 525,
+      "first": 1731456000,
+      "last": 1795392000,
+      "sha256": "cb2d5ed65ed28f4e041b1dce76ba0d9f78ee2d562d0ac399548523af774b9304"
+    },
+    "M15": {
+      "count": 50274,
+      "first": 1731456000,
+      "last": 1795392000,
+      "sha256": "87a496bdbaaf8d0e3bbd496ac1cfd9303d870c44248369f71c5210a06a866524"
+    },
+    "M5": {
+      "count": 150788,
+      "first": 1731456000,
+      "last": 1795218900,
+      "sha256": "e319aebcdbe8dad9702fe234817c44435e875e39ef565c12a20b06565a00dfc4"
+    },
+    "M1": {
+      "count": 752475,
+      "first": 1731456060,
+      "last": 1795219140,
+      "sha256": "c3f8cda6a50cf7dde71993275c2ba0c0a21cbb596cbb81c2bc0b6917d54b00b8"
+    }
+  },
+  "failed_ranges": {},
+  "verified_offsets": {
+    "2026-11-23": [
+      7200,
+      "reports\\ict3_london\\snapshots\\2026-11-23\\london_0815\\freshness_report.json"
+    ],
+    "2026-11-24": [
+      7200,
+      "reports\\ict3_london\\snapshots\\2026-11-24\\london_0815\\freshness_report.json"
+    ],
+    "2026-11-25": [
+      7200,
+      "reports\\ict3_london\\snapshots\\2026-11-25\\london_0815\\freshness_report.json"
+    ],
+    "2026-11-26": [
+      7200,
+      "reports\\ict3_london\\snapshots\\2026-11-26\\london_0815\\freshness_report.json"
+    ],
+    "2026-11-27": [
+      7200,
+      "reports\\ict3_london\\snapshots\\2026-11-27\\london_0815\\freshness_report.json"
+    ]
+  }
+}

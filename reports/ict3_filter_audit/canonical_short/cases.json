@@ -1,0 +1,3154 @@
+[
+ {
+  "scenario": "verified",
+  "day": "2024-11-27",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-11-28",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-11-29",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-02",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-03",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-04",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-05",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-06",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-09",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-10",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-11",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-12",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-13",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-16",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-17",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-18",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-19",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-20",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-23",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-24",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-26",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-27",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-30",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2024-12-31",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-02",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-03",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-06",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-07",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-08",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-09",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-10",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-13",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-14",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-15",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-16",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-17",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-20",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-21",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-22",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-23",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-24",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-27",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-28",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-29",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-30",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-01-31",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-03",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-04",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-05",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-06",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-07",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-10",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-11",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-12",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-13",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-14",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-17",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-18",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-19",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-20",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-21",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-24",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-25",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-26",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-27",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-02-28",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-03",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-04",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-05",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-06",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-07",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-10",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-11",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-12",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-13",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-14",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-17",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-18",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-19",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-20",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-21",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-24",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-25",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-26",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-27",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-28",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-03-31",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-01",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-02",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-03",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-04",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-07",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-08",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-09",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-10",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-11",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-14",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-15",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-16",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-17",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-18",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-21",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-22",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-23",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-24",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-25",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-28",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-29",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-04-30",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-01",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-02",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-05",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-06",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-07",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-08",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-09",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-12",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-13",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-14",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-15",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-16",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-19",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-20",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-21",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-22",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-23",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-26",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-27",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-28",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-29",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-05-30",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-02",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-03",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-04",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-05",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-06",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-09",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-10",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-11",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-12",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-13",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-16",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-17",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-18",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-19",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-20",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-23",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-24",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-25",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-26",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-27",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-06-30",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-01",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-02",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-03",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-04",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-07",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-08",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-09",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-10",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-11",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-14",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-15",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-16",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-17",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-18",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-21",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-22",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-23",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-24",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-25",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-28",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-29",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-30",
+  "offset": 10800,
+  "classification": "NO_FVG_RETEST_DEFENSE_WITHIN_WINDOW",
+  "saw_fvg_retest": false,
+  "last_state": "ACCEPTED_BREAK_WAIT_RETEST",
+  "opening": 1753887600,
+  "event": "evt_51f4f68b2e32dd5b",
+  "pdl": 1.1519,
+  "signal": 1753888500,
+  "accepted": 1753889400,
+  "opening_ecuador": "2025-07-30T07:00:00-05:00",
+  "signal_ecuador": "2025-07-30T07:15:00-05:00",
+  "accepted_ecuador": "2025-07-30T07:30:00-05:00"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-07-31",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-01",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-04",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-05",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-06",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-07",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-08",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-11",
+  "offset": 10800,
+  "classification": "NO_FVG_RETEST_DEFENSE_WITHIN_WINDOW",
+  "saw_fvg_retest": false,
+  "last_state": "ACCEPTED_BREAK_WAIT_RETEST",
+  "opening": 1754924400,
+  "event": "evt_af15c38c97c0791b",
+  "pdl": 1.16288,
+  "signal": 1754925300,
+  "accepted": 1754926200,
+  "opening_ecuador": "2025-08-11T07:00:00-05:00",
+  "signal_ecuador": "2025-08-11T07:15:00-05:00",
+  "accepted_ecuador": "2025-08-11T07:30:00-05:00"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-12",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-13",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-14",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-15",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-18",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-19",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-20",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-21",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-22",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-25",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-26",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-27",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-28",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-08-29",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-01",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-02",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-03",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-04",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-05",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-08",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-09",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-10",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-11",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-12",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-15",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-16",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-17",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-18",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-19",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-22",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-23",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-24",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-25",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-26",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-29",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-09-30",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-01",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-02",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-03",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-06",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-07",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-08",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-09",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-10",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-13",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-14",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-15",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-16",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-17",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-20",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-21",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-22",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-23",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-24",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-27",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-28",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-29",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-30",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-10-31",
+  "offset": 10800,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-03",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-04",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-05",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-06",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-07",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-10",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-11",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-12",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-13",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-14",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-17",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-18",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-19",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-20",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-21",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-24",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-25",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-26",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-27",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-11-28",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-01",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-02",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-03",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-04",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-05",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-08",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-09",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-10",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-11",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-12",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-15",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-16",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-17",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-18",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-19",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-22",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-23",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-24",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-26",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-29",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-30",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2025-12-31",
+  "offset": 7200,
+  "classification": "NO_ACCEPTED_PDL_BREAK_IN_OPENING_WINDOW"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-07",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-08",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-14",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-15",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-21",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-22",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-28",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-29",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-01-30",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-04",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-11",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-18",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-02-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-04",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-11",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-18",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-30",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-03-31",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-07",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-08",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-14",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-15",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-21",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-22",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-28",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-29",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-04-30",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-04",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-07",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-08",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-11",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-14",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-15",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-18",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-21",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-22",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-28",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-05-29",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-04",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-08",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-11",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-15",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-18",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-22",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-29",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-06-30",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-07",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-08",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-14",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-15",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-21",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-22",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-28",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-29",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-30",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-07-31",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-04",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-07",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-11",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-14",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-18",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-21",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-28",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-08-31",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-04",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-07",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-08",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-11",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-14",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-15",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-18",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-21",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-22",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-28",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-29",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-09-30",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-01",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-07",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-08",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-14",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-15",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-21",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-22",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-27",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-28",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-29",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-10-30",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-02",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-03",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-04",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-05",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-06",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-09",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-10",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-11",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-12",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-13",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-16",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-17",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-18",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-19",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-20",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-23",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-24",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-25",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ },
+ {
+  "scenario": "verified",
+  "day": "2026-11-26",
+  "offset": null,
+  "classification": "UNVERIFIED_OFFSET"
+ }
+]

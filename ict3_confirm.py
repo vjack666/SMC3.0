@@ -1,13 +1,14 @@
-"""Confirmación observacional M5/M1 para eventos ICT 3.0 en ``RETESTING_POI``.
+"""Historical M5/M1 confirmation adapter for legacy ICT 3.0 payloads.
 
-Módulo puro: no importa MT5, pandas, ``ict.py`` ni ningún cliente de órdenes.
+The active ``ict.py`` flow does not import or call this adapter. This pure
+module does not import MT5, pandas, or any order client.
 Solo lee las velas que se le entregan y muta el dict de resultado que recibe.
 No crea ``entry``, ``order``, ``fill``, ``lots``, riesgo monetario ni usa ATR
 como sustituto de estructura. Todo evento conserva ``entry_authorized=False``
 y ``mode=OBSERVE_ONLY_NO_ORDER``.
 
-API
----
+Historical API
+--------------
 ``attach_confirmations(result, lower_source, cutoff, *, digits=2, loader_error=None)``
 
 * ``result``: dict devuelto por ``analyze_cached``; contiene ``result['ict3']['events']``.
@@ -66,8 +67,8 @@ C6. Objetivo: solo liquidez **conocida al corte** — nivel roto y pivotes M5/M1
     informativa ``R = |precio_de_referencia_estructural - stop|`` (referencia =
     cierre de defensa, o cierre M5 de estructura si no hay defensa; NO es una
     entrada), se exige liquidez conocida a ``>=3R`` para TP1 y ``>=5R`` para
-    TP2. Una liquidez a ``>=5R`` satisface ambas condiciones; no se inventa un
-    segundo nivel. Sin stop no hay ``R`` y el estado queda pendiente.
+    TP2. Se evalúan los dos primeros niveles distintos en dirección favorable;
+    no se salta estructura ni se reutiliza un precio como segundo objetivo. Sin stop no hay ``R`` y el estado queda pendiente.
 
 C7. ``OBSERVABLE_SETUP`` solo si hay retest + defensa + estructura M5 + stop
     estructural + política de objetivo satisfecha. M1 es corroboración
@@ -78,6 +79,8 @@ C8. Un estado terminal (``ACCEPTANCE_LOST``, ``POI_INVALID``,
     ``EXPANSION_NO_ENTRY``, y ``OBSERVABLE_SETUP`` ya alcanzado) no se
     reescribe. No se procesan M5/M1 para esos eventos.
 
+Grafo de trading: memoria ICT 3.0 del 2026-11-27. EURUSD muestra defensa sin ruptura M5; EURGBP confirma estructura con pip precision; GER30 recupera defensa con broker cutoff. TP1 y TP2 son estructuras distintas. Ver GRAFO_TRADING.md y las pruebas causales. No hay ejecucion de ordenes.
+
 La identidad del evento, ``observed_at`` y el ``transition_history`` previo se
 conservan; solo se anota una transición nueva cuando el estado cambia a
 ``OBSERVABLE_SETUP``, con``at`` = primer instante en que toda la evidencia es
@@ -85,6 +88,9 @@ conocida (siempre ``<= cutoff``).
 """
 
 from __future__ import annotations
+
+from ict3_rules import TARGETS_OK
+from motor_smc.grafo_trading import trace as decision_trace
 
 SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900, "M5": 300, "M1": 60}
 
@@ -95,7 +101,7 @@ OBSERVABLE = "OBSERVABLE_SETUP"
 NO_STOP = "NO_STRUCTURAL_STOP"
 MODE = "OBSERVE_ONLY_NO_ORDER"
 
-_TARGET_SATISFIED = "SATISFIED_TP1_3R_TP2_5R"
+_TARGET_SATISFIED = TARGETS_OK
 _PLACEHOLDERS = frozenset({"M5_M1_CONFIRMATION_NOT_LOADED", "STRUCTURAL_STOP_NOT_DEFINED"})
 _TERMINAL = frozenset({"ACCEPTANCE_LOST", "POI_INVALID", "EXPANSION_NO_ENTRY", OBSERVABLE})
 
@@ -294,26 +300,48 @@ def _known_liquidity(m5_bars, m1_bars, direction, level, accept_time,
 
 
 def _target_policy(liquidity, stop, reference, direction, digits):
-    """C6: TP1>=3R y TP2>=5R como observación, jamás como promesa."""
-    empty = {"status": "NO_STRUCTURAL_REFERENCE", "price": None, "at": None}
+    """Compare TP1 and TP2 against independent, distinct known structures."""
+    def result(status, first=None, second=None):
+        return {
+            "status": status, "price": first[0] if first else None,
+            "price_2": second[0] if second else None,
+            "r_1": first[2] if first else None, "r_2": second[2] if second else None,
+            "at": max(x[1] for x in (first, second) if x is not None)
+                  if first or second else None,
+        }
+
     if reference is None:
-        return empty
+        return result("NO_STRUCTURAL_REFERENCE")
     if stop["basis"] == NO_STOP or stop["price"] is None:
-        return {"status": "NO_STOP_NO_RISK_UNIT", "price": None, "at": None}
-    if not liquidity:
-        return {"status": "NO_KNOWN_LIQUIDITY_AT_CUTOFF", "price": None, "at": None}
-    risk = round(abs(reference - stop["price"]), digits)
+        return result("NO_STOP_NO_RISK_UNIT")
+    scale = 10 ** digits
+    ref_ticks = round(reference * scale)
+    risk = (ref_ticks - round(stop["price"] * scale)) * direction
     if risk <= 0:
-        return {"status": "NO_STOP_NO_RISK_UNIT", "price": None, "at": None}
-    nearest = liquidity[0]
-    distance = round((nearest["price"] - reference) * direction, digits)
-    if distance < 3 * risk:
+        return result("NO_STOP_NO_RISK_UNIT")
+
+    known = {}
+    for row in liquidity:
+        at = row.get("observed_at")
+        ticks = round(row["price"] * scale)
+        if at is not None and (ticks - ref_ticks) * direction > 0:
+            known[ticks] = min(known.get(ticks, at), at)
+    levels = sorted(known, key=lambda ticks: (ticks - ref_ticks) * direction)
+    if not levels:
+        return result("NO_KNOWN_LIQUIDITY_AT_CUTOFF")
+    def detail(ticks):
+        return (ticks / scale, known[ticks], (ticks - ref_ticks) * direction / risk)
+    first = detail(levels[0])
+    second = detail(levels[1]) if len(levels) > 1 else None
+    if first[2] < 3:
         status = "TP1_BELOW_3R"
-    elif distance < 5 * risk:
+    elif second is None:
+        status = "TP2_NOT_OBSERVED"
+    elif second[2] < 5:
         status = "TP2_BELOW_5R"
     else:
         status = _TARGET_SATISFIED
-    return {"status": status, "price": nearest["price"], "at": nearest["observed_at"]}
+    return result(status, first, second)
 
 
 # --------------------------------------------------------------------------- #
@@ -333,6 +361,9 @@ def _base_fields():
         "stop_observed_at": None,
         "target_policy_status": "NO_STRUCTURAL_REFERENCE",
         "target_price": None,
+        "target_price_2": None,
+        "target_r_1": None,
+        "target_r_2": None,
         "target_liquidity": [],
     }
 
@@ -347,6 +378,8 @@ def _finish(event, fields, pending, reason):
     event["pending_evidence"] = kept
     event["wait_reason"] = "; ".join(kept) if kept else "OBSERVATION_ONLY"
     event["reason"] = reason
+    event["decision_trace"] = decision_trace(
+        event, lower_ready="M5_M1_CONFIRMATION_NOT_LOADED" not in pending)
 
 
 def _wait(event, cause, *, extra=()):
@@ -357,7 +390,7 @@ def _wait(event, cause, *, extra=()):
 
 
 def attach_confirmations(result, lower_source, cutoff, *, digits=2, loader_error=None):
-    """Añade confirmación M5/M1 observacional a ``result`` y lo devuelve.
+    """Añade confirmación histórica M5/M1 a un resultado heredado.
 
     Solo los eventos en ``current_state == RETESTING_POI`` se analizan. Los
     estados terminales y los eventos sin retest no se tocan salvo por los
@@ -374,6 +407,8 @@ def attach_confirmations(result, lower_source, cutoff, *, digits=2, loader_error
     for event in events:
         event["entry_authorized"] = False
         event["mode"] = MODE
+        event["decision_trace"] = decision_trace(
+            event, lower_ready=event.get("current_state") == OBSERVABLE)
 
     load = {
         "m5_loaded": False,
@@ -437,6 +472,9 @@ def attach_confirmations(result, lower_source, cutoff, *, digits=2, loader_error
         if direction == 0 or level is None or retest_at is None:
             _wait(event, "RETEST_EVIDENCE_INCOMPLETE")
             continue
+        if m5_bars[-1]["closed"] < retest_at:
+            _wait(event, "M5_COVERAGE_ENDS_BEFORE_RETEST")
+            continue
         level = float(level)
         poi = _primary_poi(event)
 
@@ -472,6 +510,9 @@ def attach_confirmations(result, lower_source, cutoff, *, digits=2, loader_error
             "stop_observed_at": stop["at"],
             "target_policy_status": target["status"],
             "target_price": target["price"],
+            "target_price_2": target["price_2"],
+            "target_r_1": target["r_1"],
+            "target_r_2": target["r_2"],
             "target_liquidity": liquidity,
         })
 
@@ -487,10 +528,7 @@ def attach_confirmations(result, lower_source, cutoff, *, digits=2, loader_error
         if fields["confirmation_state"] == WAIT:
             pending.append("M5_M1_CONFIRMATION_NOT_COMPLETE")
 
-        complete = (defense_at is not None and m5_structure is not None
-                    and stop["basis"] != NO_STOP and stop["price"] is not None
-                    and target["status"] == _TARGET_SATISFIED
-                    and target["price"] is not None)
+        complete = decision_trace(event | fields, lower_ready=True)["outcome"] == "OBSERVABLE"
         if complete:
             known = [value for value in (defense_at, fields["m5_structure_at"],
                                          stop["at"], target["at"]) if value is not None]

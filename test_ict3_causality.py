@@ -1,6 +1,7 @@
-"""Validación causal de las correcciones del Lote Hermes 03.
+"""Historical causal compatibility tests for the Lote Hermes 03.
 
-Pruebas puras: sin MT5, sin servidor, sin escrituras en ``data/``.
+Estas pruebas no describen la ruta activa M15. Son puras: sin MT5, sin
+servidor, sin escrituras en ``data/``.
 Un pivote formado antes del retest pero confirmado después no es conocible
 en el retest y, por tanto, no puede alterar retrospectivamente el stop.
 """

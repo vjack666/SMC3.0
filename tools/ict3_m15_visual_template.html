@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICT 3.0 · Simulador M15</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#13243a;font:15px system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:26px 18px 50px}header,section{background:#fff;border:1px solid #d3dce6;border-radius:14px;padding:19px;margin-bottom:16px}header h1{margin:5px 0 8px;font-size:clamp(28px,5vw,46px);letter-spacing:-.045em}header p{margin:0 0 8px}.sub{color:#43576f}a{color:#145b99}.controls,.legend{display:flex;gap:13px;align-items:center;flex-wrap:wrap}label{display:inline-flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}button,select{border:1px solid #a1b3c6;border-radius:8px;padding:8px 11px;background:#fff;color:#13243a;font:inherit}button:hover{background:#eef6fc}button:disabled{opacity:.48}button:focus-visible,select:focus-visible{outline:2px solid #0962ad}.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.metric{background:#edf4fa;border-radius:10px;padding:9px 12px;flex:1 1 130px}.metric strong{display:block;font-size:22px}.box{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid #e4eaf0}th{font-size:13px}.pos{color:#126751}.neg{color:#a52e42}svg{width:100%;min-width:670px;display:block}svg text{font:12px system-ui;fill:#344d62}.tag{display:inline-block;padding:4px 7px;background:#eef3f8;border-radius:6px}.small{font-size:13px}#eventstate{min-height:1.5em}#chart{outline-offset:4px}</style><script id="replay-fvg-logic">
+function replayFvgZones(bars) {
+ const zones=[];
+ for(let i=0;i<bars.length;i++){
+  const b=bars[i];
+  const adjacent=i===0||b[0]-bars[i-1][0]===900;
+  for(const z of zones){
+   if(z.invalid!==null)continue;
+   if(!adjacent){z.gap=i-1;z.invalid=i-1;z.state='Datos interrumpidos';continue;}
+   const crossed=z.up?b[4]<z.lo:b[4]>z.hi;
+   if(crossed){z.invalid=i;z.state='Invalidado por cierre';continue;}
+   if(b[3]<=z.hi&&b[2]>=z.lo){
+     if(z.touch===null)z.touch=i;
+     if(z.fill===null&&(z.up?b[3]<=z.lo:b[2]>=z.hi))z.fill=i;
+     z.state=z.fill!==null?'Rellenado sin invalidar':'Toque parcial';
+   }
+  }
+  if(i<2||!adjacent||bars[i-1][0]-bars[i-2][0]!==900)continue;
+  const first=bars[i-2];
+  const up=b[3]>first[2], dn=b[2]<first[3];
+  if(up||dn)zones.push({start:i,up,lo:up?first[2]:b[2],hi:up?b[3]:first[3],touch:null,fill:null,invalid:null,state:'Sin toque'});
+ }
+ return zones;
+}
+function replayFvgOverlay(bars, x, y, top, bottom, timeLabel, fmt, showInvalidated, halfWidth) {
+ const zones=replayFvgZones(bars).filter(z=>{
+   if(z.invalid!==null&&!showInvalidated)return false;
+   return y(z.lo)>=top&&y(z.hi)<=bottom;
+ }).slice(-14);
+ return {
+  markup:zones.map(z=>{
+    const first=x(z.start)-halfWidth,last=x(z.invalid??bars.length-1)+halfWidth;
+    const yy=Math.max(top,y(z.hi)), depth=Math.max(2,Math.min(bottom,y(z.lo))-yy);
+    const faded=z.invalid!==null;
+    const side=z.up?'alcista':'bajista';
+    const color=faded?'#677587':z.up?'#087757':'#b34450';
+    const desc='FVG '+side+' '+fmt(z.lo)+'–'+fmt(z.hi)+' · Cierre de formación '+timeLabel(bars[z.start][0]+900)+' · '+z.state;
+    return '<g data-fvg="'+z.lo.toFixed(5)+'|'+z.hi.toFixed(5)+'" data-state="'+z.state+'"><title>'+desc+'</title><rect x="'+first+'" y="'+yy+'" width="'+Math.max(3,last-first)+'" height="'+depth+'" fill="'+color+'" fill-opacity="'+(faded?'.08':z.touch!==null?'.22':'.15')+'" stroke="'+color+'" stroke-width="1.05"'+(faded?' stroke-dasharray="3 3"':'')+'/></g>';
+  }).join(''), zones
+ };
+}
+</script></head>
+<body><main>
+<header><a href="index.html">‹ Estudios visuales ICT 3.0</a><h1>Simulador M15</h1><p>EUR/CAD y EUR/USD · aperturas de Londres y Nueva York ICT · 283 fechas con reloj cotejado en EUR/USD</p><p class="sub small">EUR/CAD usa el mismo reloj de MT5 cotejado mediante EUR/USD, sin validaci&oacute;n independiente para el par.</p><p class="sub small">27 nov 2024 – 31 dic 2025. Solo comportamiento del precio. No calcula ganancias ni pérdidas, no cambia reglas ni envía órdenes. El preset «24 / high-1-HTDM» no se aplicó: no se identificó con certeza.</p></header>
+<section aria-labelledby="study"><h2 id="study">¿Qué aportó cada filtro?</h2>
+<div class="controls"><label>Par<select id="pair"><option value="EURCAD">EUR/CAD</option><option value="EURUSD">EUR/USD</option></select></label>
+<label>Sesión<select id="session"><option value="ALL">Ambas</option><option>Londres</option><option>Nueva York</option></select></label>
+<label>Patrón<select id="kind"><option value="ALL">Todos</option><option value="BREAK">Ruptura</option><option value="SWEEP">Barrido</option></select></label>
+<label>Periodo<select id="period"><option value="all">Todo</option><option value="earlier">Antes de julio 2025</option><option value="later">Desde julio 2025</option></select></label></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="box"><table><thead><tr><th>Contexto evaluado</th><th>Con él</th><th>Sin él</th><th>No aplica o faltan datos</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="sub small">Confirmó = dos horas después del corte de observación, el cierre quedó más allá del extremo de la vela inicial en el sentido esperado. «Dentro» no es pérdida. Las columnas no son probabilidades validadas. Los patrones de Londres y NY se muestran juntos solo si eliges «Ambas».</p></section>
+<section aria-labelledby="rep"><h2 id="rep">Replay sin mirar el futuro</h2>
+<div class="controls"><label>Fecha, sesión y patrón<select id="case"></select></label>
+<button type="button" id="back">‹ Vela</button><button type="button" id="next">Vela ›</button><button type="button" id="cut">Ir al corte</button><button type="button" id="end">Ver desenlace</button></div>
+<div class="controls"><label><span><input id="hist-fvg" type="checkbox" checked> Mostrar FVG M15</span></label><label><span><input id="hist-expired" type="checkbox"> Incluir invalidados</span></label></div>
+<p id="eventstate" aria-live="polite"></p><div class="box" id="chart"></div><p class="small sub" id="filters"></p>
+<p class="small sub">Líneas discontinuas: alto/bajo previo (PDH/PDL), rango de apertura y extremos de la vela del evento. Azul: %K; naranja: %D (14-3-3). Pasa el mouse sobre una vela para ver OHLC y estocástico. Hora Ecuador.</p></section></main>
+<script id="payload" type="application/json">__PAYLOAD__</script><script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent), $=id=>document.getElementById(id);
+const labels={two_close:'Segundo cierre M15 fuera',retest:'Retesteo del nivel diario',m5_structure:'Ruptura de pivote M5 (aprox.)',m15_fvg:'FVG M15 activo (aprox.)',h4_fvg:'FVG H4 cercano (aprox.)',d1_direction:'Cuerpo D1 en la dirección',stoch:'Estocástico a favor',tick_vol:'Actividad de ticks sobre media'};
+const result={CONFIRMS:'Confirmó',INSIDE:'Dentro del rango',CONTRARY:'Salió por el lado contrario'};
+const fmt=new Intl.DateTimeFormat('es-EC',{timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const time=(t,o)=>fmt.format(new Date((t-o)*1000));
+const pct=x=>x.n ? (100*x.y/x.n).toFixed(0)+'% · '+x.y+'/'+x.n : 'Sin muestra';
+const num=x=>x.toFixed(5), day=x=>x.date+' · '+x.session+' · '+(x.family==='BREAK'?'Ruptura':'Barrido');
+let rows=[], r, step;
+function filter(){
+ const d=data[$('pair').value], s=$('session').value, k=$('kind').value, p=$('period').value;
+ const g=d.cuts[[p,s,k].join('/')], o=g.baseline.outcomes||{};
+ $('metrics').innerHTML=[['Casos',g.baseline.n],['Confirmó',o.CONFIRMS||0],['Dentro',o.INSIDE||0],['Contrario',o.CONTRARY||0]].map(([k,v])=>'<div class="metric"><strong>'+v+'</strong>'+k+'</div>').join('');
+ $('stats').innerHTML=Object.entries(labels).map(([k,label])=>{const x=g.filters[k]; return '<tr><th scope="row">'+label+'</th><td>'+pct(x.yes)+'</td><td>'+pct(x.no)+'</td><td>'+x.unknown+'</td></tr>'}).join('');
+ rows=d.rows.filter(x=>(s==='ALL'||x.session===s)&&(k==='ALL'||x.family===k)&&(p==='all'||(x.date>='2025-07-01')===(p==='later'))).sort((a,b)=>b.date.localeCompare(a.date));
+ $('case').replaceChildren(...rows.map((x,i)=>new Option(day(x),i)));
+ $('case').disabled=!rows.length; selectCase();
+}
+function selectCase(){r=rows[+$('case').value];step=r? r.bars.findIndex(b=>b[0]+900===r.known)+1:0;draw()}
+function move(i){if(!r)return;step=Math.min(r.bars.length,Math.max(1,i));draw()}
+function draw(){
+ if(!r){$('chart').textContent='Sin casos para esta selección.';$('eventstate').textContent='';$('filters').textContent='';for(const id of ['back','next','cut','end'])$(id).disabled=true;return}
+ const bar=r.bars.slice(0,step), last=bar.at(-1)[0]+900, status=last>=r.end?result[r.noon_result]:last>=r.cut?'Corte de observación listo':'Observando velas cerradas';
+ $('eventstate').textContent=day(r)+' · '+time(last,r.offset)+' · '+status;
+ $('filters').textContent=last>=r.cut?'Al corte: '+Object.entries(labels).map(([k,label])=>label+' '+(r.qualifiers[k]===null?'N/A':r.qualifiers[k]?'Sí':'No')).join(' · ')+(r.day_range_at_cut?' · Día al corte '+r.day_range_at_cut.map(num).join('–'):''):'Los filtros del corte y el desenlace se revelan al avanzar.';
+ $('back').disabled=step<=1;$('next').disabled=step===r.bars.length;$('cut').disabled=false;$('end').disabled=false;
+ const lv=[['PDH',r.pdh,'#725b9b'],['PDL',r.pdl,'#725b9b']];
+ if(last>=r.session_open_m15[0]+900) lv.push(['Apert. alto',r.session_open_m15[2],'#48677e'],['Apert. bajo',r.session_open_m15[3],'#48677e']);
+ if(last>=r.known) lv.push(['Evento alto',r.event_m15[2],'#ad6300'],['Evento bajo',r.event_m15[3],'#ad6300']);
+ const prices=bar.flatMap(b=>[b[2],b[3]]), lo=Math.min(...prices), hi=Math.max(...prices), pad=(hi-lo)*.15||.0001;
+ const y=v=>30+(hi+pad-v)/(hi-lo+2*pad)*245, sy=v=>412-v*1.03;
+ const x=i=>44+(i+.5)*810/r.bars.length, xw=Math.max(2,Math.min(12,510/r.bars.length));
+ const lines=(a,b,c,d,color,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+ const tt=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+ let svg='<svg viewBox="0 0 1010 458" role="img" aria-label="Velas M15 con niveles y estocástico">';
+ svg+='<rect x="44" y="307" width="810" height="105" fill="#eef4f8"/>';
+ for(const n of [0,20,80,100])svg+=lines(44,sy(n),854,sy(n),'#9bafbe','4 3')+tt(861,sy(n)+4,n);
+ const rendered=[]; for(const [tag,v,color] of lv){const py=y(v); if(py<22||py>282)continue;
+   svg+=lines(44,py,854,py,color,'5 4');let ty=py;while(rendered.some(n=>Math.abs(n-ty)<14)&&ty<289)ty+=14;
+   rendered.push(ty);svg+=tt(861,ty+4,tag+' '+num(v));}
+ if($('hist-fvg').checked)svg+=replayFvgOverlay(bar,x,y,24,274,t=>time(t,r.offset),num,$('hist-expired').checked,xw/2).markup;
+ bar.forEach((b,i)=>{const col=b[4]>=b[1]?'#158369':'#c34752', cx=x(i), a=y(Math.max(b[1],b[4])), h=Math.max(1,Math.abs(y(b[1])-y(b[4])));
+ svg+='<g><title>'+time(b[0],r.offset)+' · O '+num(b[1])+' H '+num(b[2])+' L '+num(b[3])+' C '+num(b[4])+
+  (b[5]===null?'':' · %K '+b[5].toFixed(1))+(b[6]===null?'':' · %D '+b[6].toFixed(1))+'</title><rect x="'+(cx-xw/2)+'" y="26" width="'+xw+'" height="249" fill="transparent"/>'+
+  lines(cx,y(b[2]),cx,y(b[3]),col)+'<rect x="'+(cx-xw/2)+'" y="'+a+'" width="'+xw+'" height="'+h+'" fill="'+col+'"/></g>';
+ if(i%8===0)svg+=tt(cx-12,438,time(b[0],r.offset));});
+ for(const [col,j] of [['#1266ad',5],['#b05d0a',6]]) for(let i=1;i<bar.length;i++)if(bar[i][j]!==null&&bar[i-1][j]!==null)svg+=lines(x(i-1),sy(bar[i-1][j]),x(i),sy(bar[i][j]),col);
+ const missing=lv.filter(q=>y(q[1])<22||y(q[1])>282);
+ if(missing.length)svg+=tt(44,18,'Fuera de escala: '+missing.map(q=>q[0]+' '+num(q[1])).join(' · '));
+ $('chart').innerHTML=svg+'</svg>';
+}
+for(const id of ['pair','session','kind','period'])$(id).addEventListener('change',filter);
+$('hist-fvg').onchange=draw;$('hist-expired').onchange=draw;$('case').addEventListener('change',selectCase);$('back').onclick=()=>move(step-1);$('next').onclick=()=>move(step+1);
+$('cut').onclick=()=>move(r.bars.findIndex(b=>b[0]+900===r.cut)+1);$('end').onclick=()=>move(r.bars.length);filter();
+</script></body></html>

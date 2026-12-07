@@ -1,0 +1,137 @@
+<section id="oct-month" aria-labelledby="month-title"><p id="stop-buffer-study" class="small"><a href="../ict3_stop_1_vs_5/index.html">Comparativo histórico de stops: 1 vs 5 puntos (dos años)</a></p><p id="audit-stops"><a href="../ict3_stop_1_vs_5/replay.html"><strong>Ver la simulación vela por vela: entrada, FVG y stop</strong></a></p>
+<h2 id="month-title">Octubre 2026 · Mes completo</h2>
+<p class="sub">Todos los días y velas M15 disponibles de MT5, incluso si no hubo barrido ni ruptura. Las aperturas marcadas usan zonas horarias de Londres y Nueva York ICT; la correspondencia con el reloj MT5 de octubre aún es estimada.</p>
+<div class="controls"><label>Par<select id="month-pair"><option value="EURCAD">EUR/CAD</option><option value="EURUSD">EUR/USD</option></select></label>
+<label>Fecha del servidor MT5<select id="month-day"></select></label>
+<label>Reloj del bróker (hipótesis)<select id="month-clock"><option value="ny_policy">UTC+3 · horario de Nueva York</option><option value="eu_alt">Sensibilidad · UTC+2 desde 26 oct</option></select></label>
+<button type="button" id="month-prev-day" aria-label="Día anterior">‹ Día</button><button type="button" id="month-next-day" aria-label="Día siguiente">Día ›</button></div>
+<p id="month-coverage" class="small sub"></p>
+<div class="controls"><button type="button" id="month-replay">Iniciar replay</button><button type="button" id="month-prev">‹ Vela</button><button type="button" id="month-next">Vela ›</button><button type="button" id="month-london">Londres</button><button type="button" id="month-ny">Nueva York</button><button type="button" id="month-all">Día completo</button></div>
+<div class="controls"><label><span><input id="month-fvg" type="checkbox" checked> Mostrar FVG M15</span></label><label><span><input id="month-expired" type="checkbox"> Incluir invalidados</span></label></div>
+<div class="controls" id="month-idea-controls" hidden style="display:none"><label><span><input id="month-idea" type="checkbox" checked> Mostrar venta simulada 1:2</span></label><button type="button" id="month-plan-jump">Ir al plan de Londres</button></div>
+<p id="month-plan-status" aria-live="polite" class="small" hidden></p>
+<div id="month-ny-variant-controls" class="controls" hidden style="display:none"><label><span><input type="checkbox" id="month-ny-variant" checked> Mostrar variantes de stop NY</span></label><button id="month-ny-jump" type="button">Ir a la ruptura NY (64)</button></div>
+<p id="month-ny-variant-status" class="small" aria-live="polite" hidden></p>
+<p id="month-state" aria-live="polite"></p><div class="box" id="month-chart"></div>
+<p id="month-context" class="small sub"></p>
+<p class="small sub">Trazos: PDH/PDL morados; apertura Londres azul y NY naranja; %K azul, %D naranja. Desliza el mouse sobre la vela para ver OHLC. Los horarios mostrados son Ecuador bajo la hipótesis seleccionada. FVG: verde alcista y rojo bajista; aparece al cierre de su tercera vela y el gris indica invalidación o interrupción de datos. Se muestran hasta 14 zonas recientes de la jornada.</p>
+</section>
+<script id="month-data" type="application/json">__MONTH__</script>
+<script>
+(() => {
+ const $=id=>document.getElementById('month-'+id), data=JSON.parse($('data').textContent);
+ const dt=new Intl.DateTimeFormat('es-EC',{timeZone:'America/Guayaquil',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const hr=new Intl.DateTimeFormat('es-EC',{timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const label=(t,o,f=hr)=>f.format(new Date((t-o)*1000));
+ const price=p=>p.toFixed(5);
+ let step=0;
+ const pack=()=>data[$('pair').value], monthDay=()=>pack().days[Number($('day').value)], theme=()=> $('clock').value;
+ function rebuild(){
+   const before=$('day').value||'0';
+   $('day').replaceChildren(...pack().days.map((d,i)=>new Option(d.date+' · '+(d.bars.length?d.bars.length+' velas':'sin velas'),i)));
+   $('day').value=before;
+   reset();
+ }
+ function reset(){const d=monthDay();step=d.bars.length;draw()}
+ function move(n){step=Math.min(monthDay().bars.length,Math.max(1,n));draw()}
+ function go(j){const d=monthDay(), t=d.opening[theme()][j].brokerOpen, i=d.bars.findIndex(b=>b[0]===t);if(i>=0)move(i+1)}
+ // Historical example; tick evidence is evaluated only once its M15 candle is revealed.
+ const londonPlan={date:'2026-10-01',entry:1.61010,sl:1.61114,tp:1.60802,
+   fvgLo:1.61010,fvgHi:1.61028,formed:43,filled:44,bidOnly:48,exited:49,entryTick:'10:53:14',exitTick:'12:01:46'};
+ function planStatus(p){
+    if(step<p.formed)return 'Venta simulada: en espera del cierre de la vela 43, que confirma el FVG.';
+    const setup='Venta simulada 1:2 · Entrada 1.61010 · SL 1.61114 (1 punto sobre el alto de Londres) · TP 1.60802 · ';
+    if(step<p.filled)return setup+'Pendiente de retesteo. FVG bajista 1.61010–1.61028.';
+    if(step>=p.exited)return setup+'Entrada: vela 44, '+p.entryTick+' MT5 (Bid). TP: vela 49, '+p.exitTick+' MT5 (Ask). Sin comisión, deslizamiento ni ejecución real.';
+    if(step>=p.bidOnly)return setup+'Activa desde vela 44. La vela 48 tocó el TP con Bid, no con Ask; sigue abierta.';
+    return setup+'Activada en la vela 44 a las '+p.entryTick+' MT5 (Bid).';
+ }
+ function planOverlay(p,x,y,stroke,tx,count){
+    const left=x(p.formed-1)-4, end=x((step>=p.exited?p.exited:step)-1)+5;
+    const right=Math.min(894,Math.max(left+32,end));
+    const rect=(id,top,bottom,color)=>'<rect data-plan-zone="'+id+'" x="'+left+'" y="'+y(top)+'" width="'+(right-left)+'" height="'+(y(bottom)-y(top))+'" fill="'+color+'" fill-opacity=".20" stroke="'+color+'" stroke-width="1"/>';
+    return '<g data-trade-idea="eurcad-london-short"><title>Venta de replay 1:2: riesgo 10,4 pips / objetivo 20,8 pips</title>'+
+       rect('risk',p.sl,p.entry,'#c74551')+rect('reward',p.entry,p.tp,'#17825f')+
+       stroke(left,y(p.entry),right,y(p.entry),'#293d54')+
+       tx(903,y(p.sl)+4,'SL '+price(p.sl))+tx(903,y(p.entry)+4,'Entrada '+price(p.entry))+tx(903,y(p.tp)+4,'TP '+price(p.tp))+'</g>';
+ }
+ const nyIdeas=[{formed:64,visit:65,sl:1.59900,label:'SL A · vela 64',outcome:'Vela 65: segundo cierre sobre el techo NY, sin toque del FVG 1.59893–1.59905. Sin activación.'},
+   {formed:65,visit:66,sl:1.60069,label:'SL B · vela 65',outcome:'Vela 66: el Ask tocó 1.60070, pero el Bid ya estaba en 1.60056. Retesteo confirmado; descartada por spread.'}];
+ function nyVariantStatus(){
+   if(step<64)return 'Espera el cierre de la vela 64.';
+   return nyIdeas.filter(a=>step>=a.formed).map(a=>a.label+' = '+price(a.sl)+' · '+(step>=a.visit?a.outcome:'Nivel fijado al cierre; se evalúa en la vela '+a.visit+'.')).join(' | ');
+ }
+ function draw(){
+   const d=monthDay(), scenario=pack().scenarios[theme()], i=Number($('day').value), o=d.offsets[theme()], bars=d.bars.slice(0,step), count=d.bars.length;
+   $('coverage').textContent='22 días laborables × 2 aperturas = 44 ventanas. '+(scenario.coverage.ELIGIBLE||0)+' casos con seguimiento; '+(scenario.coverage.NO_EVENT||0)+' sin evento; '+(44-(scenario.coverage.ELIGIBLE||0)-(scenario.coverage.NO_EVENT||0))+' ambiguas o incompletas. No se mezclan con la muestra histórica.';
+   $('prev-day').disabled=i===0;$('next-day').disabled=i===30;
+   for(const id of ['replay','all'])$(id).disabled=!count;
+   $('prev').disabled=step<=1;$('next').disabled=step>=count;
+   ['london','ny'].forEach((id,j)=>{$(id).disabled=!d.bars.some(b=>b[0]===d.opening[theme()][j].brokerOpen)});
+   const usePlan=$('pair').value==='EURCAD'&&d.date===londonPlan.date;
+   $('idea-controls').hidden=!usePlan;$('idea-controls').style.display=usePlan?'flex':'none';
+   const showPlan=usePlan&&$('idea').checked;
+   $('plan-status').hidden=!showPlan;
+   $('plan-status').textContent=showPlan?planStatus(londonPlan):'';
+   const showNyControls=$('pair').value==='EURCAD'&&d.date==='2026-10-02';
+   $('ny-variant-controls').hidden=!showNyControls;
+   $('ny-variant-controls').style.display=showNyControls?'flex':'none';
+   const showNy=showNyControls&&$('ny-variant').checked;
+   $('ny-variant-status').hidden=!showNy;
+   $('ny-variant-status').textContent=showNy?nyVariantStatus():'';
+   const visibleNy=showNy?nyIdeas.filter(a=>step>=a.formed):[];
+   if(!count){$('state').textContent=d.date+' · Sin velas MT5';$('chart').textContent='No se rellena la jornada con datos inventados.';$('context').textContent='';return;}
+   const last=bars.at(-1)[0]+900, hi=Math.max(...bars.map(b=>b[2])), lo=Math.min(...bars.map(b=>b[3])), pad=(hi-lo)*.12||.0001;
+   $('state').textContent=label(last,o,dt)+' Ecuador · '+step+'/'+count+' velas · Alto y bajo acumulados de esta jornada MT5: '+price(hi)+' / '+price(lo);
+   const prev=d.previous? 'Día previo PDH '+price(d.previous[0])+' · PDL '+price(d.previous[1])+' • ':'';
+   const shownCases=scenario.cases.filter(r=>r.date===d.date&&r.known<=last).map(r=> {
+      const kind=r.family==='BREAK'?'ruptura':'barrido';
+      const detail=last<r.cut?'observando':r.qualifiers.retest?'retesteo sostenido al corte':'sin retesteo sostenido al corte';
+      const result=last<r.end?'': ' · '+({CONFIRMS:'confirmó',INSIDE:'dentro',CONTRARY:'lado contrario'})[r.noon_result];
+      return r.session+': '+kind+' · '+detail+result;
+   });
+   $('context').textContent=prev+d.opening[theme()].map(z=>z.name+' '+label(z.brokerOpen,o)+(d.bars.some(b=>b[0]===z.brokerOpen)?'':' (sin vela exacta)')).join(' · ')+(shownCases.length?' • '+shownCases.join(' | '):'')+' • Estocástico al cierre: %K '+(bars.at(-1)[5]??'N/A')+' / %D '+(bars.at(-1)[6]??'N/A');
+   const visiblePlan=showPlan&&step>=londonPlan.formed;
+   const plotHi=visiblePlan?Math.max(hi,londonPlan.sl):hi;
+   const plotLo=Math.min(visiblePlan?Math.min(lo,londonPlan.tp):lo,...visibleNy.map(a=>a.sl));
+   const chartPad=(visiblePlan||visibleNy.length)?(plotHi-plotLo)*.12||.0001:pad;
+   const x=j=>45+(j+.5)*850/count, y=v=>36+(plotHi+chartPad-v)/(plotHi-plotLo+2*chartPad)*224, osc=v=>395-v*.91;
+   const stroke=(a,b,c,d,col,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+   const tx=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
+   let s='<svg viewBox="0 0 1010 435" role="img" aria-label="Velas M15 de octubre y estocástico"><rect x="45" y="303" width="850" height="93" fill="#eef4f8"/>';
+   for(const v of [0,20,80,100])s+=stroke(45,osc(v),895,osc(v),'#9bafbe','4 3')+tx(903,osc(v)+4,v);
+   for(const [j,z] of d.opening[theme()].entries()){
+     const at=bars.findIndex(b=>b[0]===z.brokerOpen);
+     if(at>=0){const c=j===0?'#2765a0':'#aa590d', b=bars[at];s+=stroke(x(at),31,x(at),395,c,'5 3')+tx(x(at)+3,21,j===0?'Londres':'NY ICT');
+     s+='<rect x="'+(x(at)-1)+'" y="'+y(b[2])+'" width="'+Math.max(7,850/count)+'" height="'+Math.max(1,y(b[3])-y(b[2]))+'" fill="none" stroke="'+c+'"/>';}
+   }
+   if(d.previous)for(const [j,v] of d.previous.entries())if(y(v)>=34&&y(v)<=262)
+      s+=stroke(45,y(v),895,y(v),'#7854a0','5 3')+tx(903,y(v)+4,j===0?'PDH':'PDL');
+   if(visiblePlan)s+=planOverlay(londonPlan,x,y,stroke,tx,count);
+   for(const a of visibleNy){
+     const yy=y(a.sl), from=x(a.formed-1)-3, end=Math.min(895,Math.max(from+26,x(Math.min(a.visit,step)-1)+7));
+     const color=a.formed===64?'#b22f42':'#b25523';
+     s+='<g data-ny-stop="'+a.formed+'"><title>'+a.label+' '+price(a.sl)+'; no es una orden.</title>'+stroke(from,yy,end,yy,color,'4 3')+tx(Math.min(795,end+4),yy-5,a.label+' · '+price(a.sl))+'</g>';
+   }
+   const w=Math.max(2,510/count);
+   if($('fvg').checked){
+     const view=replayFvgOverlay(bars,x,y,31,267,t=>label(t,o),price,$('expired').checked,w/2);
+     s+=view.markup;
+     const latest=view.zones.filter(z=>z.invalid===null).slice(-4).map(z=>price(z.lo)+'–'+price(z.hi)+' ('+z.state+')');
+     if(latest.length)$('context').textContent+=' • FVG recientes visibles: '+latest.join(' · ');
+   }
+   bars.forEach((b,j)=>{const a=x(j),cl=b[4]>=b[1]?'#138367':'#be4550',top=y(Math.max(b[1],b[4]));
+     s+='<g><title>'+label(b[0],o)+' · O '+price(b[1])+' H '+price(b[2])+' L '+price(b[3])+' C '+price(b[4])+(b[5]==null?'':' · K '+b[5])+(b[6]==null?'':' · D '+b[6])+'</title><rect x="'+(a-w/2)+'" y="31" width="'+w+'" height="236" fill="transparent"/>'+stroke(a,y(b[2]),a,y(b[3]),cl)+'<rect x="'+(a-w/2)+'" y="'+top+'" width="'+w+'" height="'+Math.max(1,Math.abs(y(b[4])-y(b[1])))+'" fill="'+cl+'"/></g>';
+     if(j%8===0)s+=tx(a-11,422,label(b[0],o));
+     if(j>0&&b[0]-bars[j-1][0]!==900)s+=stroke(a-4,31,a-4,267,'#c6a053','3 4');
+   });
+   for(const [j,c] of [[5,'#1266ad'],[6,'#b05d0a']])for(let n=1;n<bars.length;n++)
+     if(bars[n][0]-bars[n-1][0]===900&&bars[n][j]!=null&&bars[n-1][j]!=null)s+=stroke(x(n-1),osc(bars[n-1][j]),x(n),osc(bars[n][j]),c);
+   $('chart').innerHTML=s+'</svg>';
+ }
+ $('pair').onchange=rebuild;$('day').onchange=reset;$('clock').onchange=draw;
+ $('prev-day').onclick=()=>{$('day').selectedIndex--;reset()};$('next-day').onclick=()=>{$('day').selectedIndex++;reset()};
+ $('replay').onclick=()=>move(1);$('all').onclick=reset;$('prev').onclick=()=>move(step-1);$('next').onclick=()=>move(step+1);
+ $('london').onclick=()=>go(0);$('ny').onclick=()=>go(1);$('fvg').onchange=draw;$('expired').onchange=draw;$('idea').onchange=draw;$('plan-jump').onclick=()=>move(londonPlan.formed);$('ny-variant').onchange=draw;$('ny-jump').onclick=()=>move(64);rebuild();
+})();
+</script>

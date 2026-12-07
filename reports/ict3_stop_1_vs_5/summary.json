@@ -1,0 +1,529 @@
+[
+  {
+    "track": "fixed2",
+    "symbol": "EURCAD",
+    "pattern": "LONDON",
+    "total": 522,
+    "coverage": {
+      "PAIRED_TICKS": 211,
+      "NO_SETUP": 307,
+      "M15_OR_D1_MISSING": 4
+    },
+    "paired": 211,
+    "one": {
+      "OPEN": 22,
+      "STOP": 38,
+      "NO_EXECUTABLE_TOUCH": 138,
+      "TP": 13
+    },
+    "five": {
+      "OPEN": 22,
+      "STOP": 38,
+      "NO_EXECUTABLE_TOUCH": 138,
+      "TP": 13
+    },
+    "transitions": {
+      "OPEN -> OPEN": 22,
+      "STOP -> STOP": 38,
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 138,
+      "TP -> TP": 13
+    },
+    "visual_no": 121,
+    "visual_retest_no_exec": 17
+  },
+  {
+    "track": "fixed2",
+    "symbol": "EURCAD",
+    "pattern": "NY_A",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 443,
+      "PAIRED_TICKS": 75,
+      "M15_OR_D1_MISSING": 4
+    },
+    "paired": 75,
+    "one": {
+      "SPREAD_DISCARD": 21,
+      "NO_EXECUTABLE_TOUCH": 54
+    },
+    "five": {
+      "SPREAD_DISCARD": 21,
+      "NO_EXECUTABLE_TOUCH": 54
+    },
+    "transitions": {
+      "SPREAD_DISCARD -> SPREAD_DISCARD": 21,
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 54
+    },
+    "visual_no": 49,
+    "visual_retest_no_exec": 5
+  },
+  {
+    "track": "fixed2",
+    "symbol": "EURCAD",
+    "pattern": "NY_B",
+    "total": 522,
+    "coverage": {
+      "PAIRED_TICKS": 186,
+      "NO_SETUP": 332,
+      "M15_OR_D1_MISSING": 4
+    },
+    "paired": 186,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 124,
+      "SPREAD_DISCARD": 62
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 124,
+      "SPREAD_DISCARD": 62
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 124,
+      "SPREAD_DISCARD -> SPREAD_DISCARD": 62
+    },
+    "visual_no": 114,
+    "visual_retest_no_exec": 10
+  },
+  {
+    "track": "fixed2",
+    "symbol": "EURUSD",
+    "pattern": "LONDON",
+    "total": 522,
+    "coverage": {
+      "NO_TICKS": 134,
+      "NO_SETUP": 299,
+      "M15_OR_D1_MISSING": 4,
+      "PAIRED_TICKS": 85
+    },
+    "paired": 85,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 46,
+      "STOP": 23,
+      "OPEN": 8,
+      "TP": 8
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 46,
+      "STOP": 22,
+      "OPEN": 10,
+      "TP": 7
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 46,
+      "STOP -> STOP": 22,
+      "OPEN -> OPEN": 8,
+      "TP -> OPEN": 1,
+      "TP -> TP": 7,
+      "STOP -> OPEN": 1
+    },
+    "visual_no": 46,
+    "visual_retest_no_exec": 0
+  },
+  {
+    "track": "fixed2",
+    "symbol": "EURUSD",
+    "pattern": "NY_A",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 457,
+      "NO_TICKS": 36,
+      "M15_OR_D1_MISSING": 4,
+      "PAIRED_TICKS": 25
+    },
+    "paired": 25,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 17,
+      "SPREAD_DISCARD": 5,
+      "STOP": 2,
+      "TP": 1
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 17,
+      "STOP": 7,
+      "SPREAD_DISCARD": 1
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 17,
+      "SPREAD_DISCARD -> STOP": 4,
+      "STOP -> STOP": 2,
+      "SPREAD_DISCARD -> SPREAD_DISCARD": 1,
+      "TP -> STOP": 1
+    },
+    "visual_no": 17,
+    "visual_retest_no_exec": 0
+  },
+  {
+    "track": "fixed2",
+    "symbol": "EURUSD",
+    "pattern": "NY_B",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 344,
+      "NO_TICKS": 106,
+      "M15_OR_D1_MISSING": 4,
+      "PAIRED_TICKS": 68
+    },
+    "paired": 68,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 46,
+      "STOP": 5,
+      "SPREAD_DISCARD": 14,
+      "TP": 3
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 46,
+      "STOP": 18,
+      "TP": 4
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 46,
+      "STOP -> STOP": 3,
+      "SPREAD_DISCARD -> STOP": 13,
+      "STOP -> TP": 2,
+      "TP -> TP": 1,
+      "TP -> STOP": 2,
+      "SPREAD_DISCARD -> TP": 1
+    },
+    "visual_no": 46,
+    "visual_retest_no_exec": 0
+  },
+  {
+    "track": "principal",
+    "symbol": "EURCAD",
+    "pattern": "LONDON",
+    "total": 522,
+    "coverage": {
+      "PAIRED_TICKS": 109,
+      "NO_SETUP": 178,
+      "CLOCK_UNKNOWN": 235
+    },
+    "paired": 109,
+    "one": {
+      "OPEN": 11,
+      "STOP": 16,
+      "NO_EXECUTABLE_TOUCH": 75,
+      "TP": 7
+    },
+    "five": {
+      "OPEN": 11,
+      "STOP": 16,
+      "NO_EXECUTABLE_TOUCH": 75,
+      "TP": 7
+    },
+    "transitions": {
+      "OPEN -> OPEN": 11,
+      "STOP -> STOP": 16,
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 75,
+      "TP -> TP": 7
+    },
+    "visual_no": 68,
+    "visual_retest_no_exec": 7
+  },
+  {
+    "track": "principal",
+    "symbol": "EURCAD",
+    "pattern": "NY_A",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 253,
+      "PAIRED_TICKS": 34,
+      "CLOCK_UNKNOWN": 235
+    },
+    "paired": 34,
+    "one": {
+      "SPREAD_DISCARD": 13,
+      "NO_EXECUTABLE_TOUCH": 21
+    },
+    "five": {
+      "SPREAD_DISCARD": 13,
+      "NO_EXECUTABLE_TOUCH": 21
+    },
+    "transitions": {
+      "SPREAD_DISCARD -> SPREAD_DISCARD": 13,
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 21
+    },
+    "visual_no": 20,
+    "visual_retest_no_exec": 1
+  },
+  {
+    "track": "principal",
+    "symbol": "EURCAD",
+    "pattern": "NY_B",
+    "total": 522,
+    "coverage": {
+      "PAIRED_TICKS": 113,
+      "NO_SETUP": 174,
+      "CLOCK_UNKNOWN": 235
+    },
+    "paired": 113,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 77,
+      "SPREAD_DISCARD": 36
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 77,
+      "SPREAD_DISCARD": 36
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 77,
+      "SPREAD_DISCARD -> SPREAD_DISCARD": 36
+    },
+    "visual_no": 70,
+    "visual_retest_no_exec": 7
+  },
+  {
+    "track": "principal",
+    "symbol": "EURUSD",
+    "pattern": "LONDON",
+    "total": 522,
+    "coverage": {
+      "NO_TICKS": 126,
+      "NO_SETUP": 159,
+      "CLOCK_UNKNOWN": 235,
+      "PAIRED_TICKS": 2
+    },
+    "paired": 2,
+    "one": {
+      "STOP": 1,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "five": {
+      "STOP": 1,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "transitions": {
+      "STOP -> STOP": 1,
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 1
+    },
+    "visual_no": 1,
+    "visual_retest_no_exec": 0
+  },
+  {
+    "track": "principal",
+    "symbol": "EURUSD",
+    "pattern": "NY_A",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 257,
+      "NO_TICKS": 30,
+      "CLOCK_UNKNOWN": 235
+    },
+    "paired": 0,
+    "one": {},
+    "five": {},
+    "transitions": {},
+    "visual_no": 0,
+    "visual_retest_no_exec": 0
+  },
+  {
+    "track": "principal",
+    "symbol": "EURUSD",
+    "pattern": "NY_B",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 198,
+      "NO_TICKS": 88,
+      "CLOCK_UNKNOWN": 235,
+      "PAIRED_TICKS": 1
+    },
+    "paired": 1,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 1
+    },
+    "visual_no": 1,
+    "visual_retest_no_exec": 0
+  },
+  {
+    "track": "seasonal",
+    "symbol": "EURCAD",
+    "pattern": "LONDON",
+    "total": 522,
+    "coverage": {
+      "PAIRED_TICKS": 203,
+      "NO_SETUP": 315,
+      "M15_OR_D1_MISSING": 4
+    },
+    "paired": 203,
+    "one": {
+      "OPEN": 22,
+      "STOP": 31,
+      "NO_EXECUTABLE_TOUCH": 136,
+      "TP": 14
+    },
+    "five": {
+      "OPEN": 23,
+      "STOP": 32,
+      "NO_EXECUTABLE_TOUCH": 136,
+      "TP": 12
+    },
+    "transitions": {
+      "OPEN -> OPEN": 22,
+      "STOP -> STOP": 31,
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 136,
+      "TP -> TP": 12,
+      "TP -> STOP": 1,
+      "TP -> OPEN": 1
+    },
+    "visual_no": 120,
+    "visual_retest_no_exec": 16
+  },
+  {
+    "track": "seasonal",
+    "symbol": "EURCAD",
+    "pattern": "NY_A",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 462,
+      "PAIRED_TICKS": 56,
+      "M15_OR_D1_MISSING": 4
+    },
+    "paired": 56,
+    "one": {
+      "SPREAD_DISCARD": 18,
+      "NO_EXECUTABLE_TOUCH": 38
+    },
+    "five": {
+      "SPREAD_DISCARD": 18,
+      "NO_EXECUTABLE_TOUCH": 38
+    },
+    "transitions": {
+      "SPREAD_DISCARD -> SPREAD_DISCARD": 18,
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 38
+    },
+    "visual_no": 34,
+    "visual_retest_no_exec": 4
+  },
+  {
+    "track": "seasonal",
+    "symbol": "EURCAD",
+    "pattern": "NY_B",
+    "total": 522,
+    "coverage": {
+      "PAIRED_TICKS": 183,
+      "NO_SETUP": 335,
+      "M15_OR_D1_MISSING": 4
+    },
+    "paired": 183,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 125,
+      "SPREAD_DISCARD": 58
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 125,
+      "SPREAD_DISCARD": 58
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 125,
+      "SPREAD_DISCARD -> SPREAD_DISCARD": 58
+    },
+    "visual_no": 113,
+    "visual_retest_no_exec": 12
+  },
+  {
+    "track": "seasonal",
+    "symbol": "EURUSD",
+    "pattern": "LONDON",
+    "total": 522,
+    "coverage": {
+      "NO_TICKS": 134,
+      "NO_SETUP": 302,
+      "M15_OR_D1_MISSING": 4,
+      "PAIRED_TICKS": 82
+    },
+    "paired": 82,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 47,
+      "STOP": 16,
+      "OPEN": 9,
+      "TP": 10
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 47,
+      "STOP": 13,
+      "OPEN": 11,
+      "TP": 11
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 47,
+      "STOP -> STOP": 13,
+      "OPEN -> OPEN": 9,
+      "TP -> TP": 10,
+      "STOP -> TP": 1,
+      "STOP -> OPEN": 2
+    },
+    "visual_no": 46,
+    "visual_retest_no_exec": 1
+  },
+  {
+    "track": "seasonal",
+    "symbol": "EURUSD",
+    "pattern": "NY_A",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 461,
+      "NO_TICKS": 36,
+      "M15_OR_D1_MISSING": 4,
+      "PAIRED_TICKS": 21
+    },
+    "paired": 21,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 15,
+      "SPREAD_DISCARD": 4,
+      "TP": 1,
+      "STOP": 1
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 15,
+      "TP": 2,
+      "STOP": 4
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 15,
+      "SPREAD_DISCARD -> TP": 2,
+      "SPREAD_DISCARD -> STOP": 2,
+      "TP -> STOP": 1,
+      "STOP -> STOP": 1
+    },
+    "visual_no": 15,
+    "visual_retest_no_exec": 0
+  },
+  {
+    "track": "seasonal",
+    "symbol": "EURUSD",
+    "pattern": "NY_B",
+    "total": 522,
+    "coverage": {
+      "NO_SETUP": 342,
+      "NO_TICKS": 106,
+      "M15_OR_D1_MISSING": 4,
+      "PAIRED_TICKS": 70
+    },
+    "paired": 70,
+    "one": {
+      "NO_EXECUTABLE_TOUCH": 43,
+      "SPREAD_DISCARD": 20,
+      "STOP": 6,
+      "TP": 1
+    },
+    "five": {
+      "NO_EXECUTABLE_TOUCH": 43,
+      "STOP": 21,
+      "TP": 6
+    },
+    "transitions": {
+      "NO_EXECUTABLE_TOUCH -> NO_EXECUTABLE_TOUCH": 43,
+      "SPREAD_DISCARD -> STOP": 17,
+      "SPREAD_DISCARD -> TP": 3,
+      "STOP -> STOP": 4,
+      "TP -> TP": 1,
+      "STOP -> TP": 2
+    },
+    "visual_no": 43,
+    "visual_retest_no_exec": 0
+  }
+]

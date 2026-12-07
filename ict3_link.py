@@ -38,11 +38,12 @@ se recompute sobre velas cerradas con índice estrictamente posterior a la
 confirmación, sin fiarse de un ``first_touch_time`` heredado del objeto que
 pudiera provenir de un corte posterior.
 
-La zona primaria se elige por prioridad causal explícita: la de impulso más
-reciente dentro de la secuencia (desempate por confirmación y ``zone_id``).
-Nunca por precio. ``accepted_without_poi`` / ``accepted_with_poi`` son campos
-descriptivos alongside ``link_state``; el estado principal ``state`` del evento
-no se reemplaza.
+La primaria queda fijada por el primer cierre en que una POI era elegible
+para la ruptura ya aceptada. Solo entre POIs elegibles en el mismo cierre,
+se conserva el desempate por impulso mas reciente y una identidad de mercado.
+Las nuevas POIs vinculadas son secundarias con un ciclo de vida independiente.
+Si falta el prefijo que permite reconstruir la asignacion, el enlace queda
+sin primaria y explicita la ausencia de historial, en vez de promover otra.
 
 Tarea 3 -- máquina de estados M15
 ---------------------------------
@@ -88,6 +89,7 @@ posterior a su propio horizonte.
 from __future__ import annotations
 
 from copy import deepcopy
+from hashlib import sha256
 import pandas as pd
 
 M15_SECONDS = 900
@@ -107,7 +109,6 @@ CAUSAL_IMPULSE_RULE = (
 
 _REJECT_NOT_M15 = "not_m15_zone"
 _REJECT_NO_CONFIRMATION = "confirmation_time_unavailable"
-_REJECT_AFTER_CUTOFF = "confirmed_after_cutoff"
 _REJECT_OPPOSITE = "opposite_direction"
 _REJECT_NO_IMPULSE = "impulse_bar_unavailable"
 _REJECT_NO_SEQUENCE = "break_sequence_unavailable"
@@ -180,28 +181,66 @@ def _zone_kind(obj):
     return str(value or "")
 
 
-def _impulse_bar(obj, kind, confirmation_bar):
+def _impulse_in_frame(obj, kind, confirmation_bar, frame):
+    # The canonical object's indexes can be relative to a different window.
+    # Translate the impulse using its small offset from the confirmation
+    # timestamp, which was resolved against the current input by epoch.
     meta = getattr(obj, "meta", None) or {}
-    field = "middle_bar" if kind == "FVG" else "followthrough"
-    value = meta.get(field)
-    if value is None:
-        value = getattr(obj, "confirmation_bar", None)
-    if value is None:
-        value = confirmation_bar
-    return int(value) if value is not None else None
+    obj_confirmation = getattr(obj, "confirmation_bar", None)
+    relative_impulse = meta.get("middle_bar" if kind == "FVG" else "followthrough")
+    if relative_impulse is None:
+        index = confirmation_bar
+    elif obj_confirmation is None:
+        return None
+    else:
+        index = confirmation_bar + int(relative_impulse) - int(obj_confirmation)
+    return index if 0 <= index < len(frame) else None
 
 
-def _touch(frame, zone_low, zone_high, confirmation_bar):
-    """First closed bar strictly after confirmation overlapping the zone."""
-    if confirmation_bar is None or confirmation_bar >= len(frame) - 1:
-        return None, None
-    for index in range(confirmation_bar + 1, len(frame)):
-        row = frame.iloc[index]
-        low = float(row["low"])
-        high = float(row["high"])
-        if low <= zone_high and high >= zone_low:
-            return int(row["_closed_epoch"]), index
-    return None, None
+def _zone_id(obj, candidate):
+    # Use market data, never canonical bar index (which changes every refresh).
+    # Normalise floating-point arithmetic noise around exact quoted bounds.
+    seed = "|".join(map(str, (str(getattr(obj, "symbol", "")).upper(), "M15",
+                              candidate["kind"], candidate["direction"],
+                              candidate["confirmed_at"], format(candidate["low"], ".12g"),
+                              format(candidate["high"], ".12g"))))
+    return "poi_" + sha256(seed.encode("utf-8")).hexdigest()[:20]
+
+
+def _through(close, candidate):
+    return (float(close) < candidate["low"] if candidate["direction"] == 1
+            else float(close) > candidate["high"])
+
+
+def _zone_lifecycle(frame, candidate):
+    # Use post-confirmation closes; adverse-close wins over retest on the parent.
+    first_touch = invalidated = None
+    later = frame.loc[frame["_closed_epoch"] > candidate["confirmed_at"]]
+    for at, lo, hi, close in later[["_closed_epoch", "low", "high", "close"]].itertuples(index=False, name=None):
+        if first_touch is None and lo <= candidate["high"] and hi >= candidate["low"]:
+            first_touch = int(at)  # geometric observation, not an authorized retest
+        if _through(close, candidate):
+            invalidated = int(at)
+            break
+    return {
+        "first_touch_at": first_touch,
+        "invalidated_at": invalidated,
+        "invalidation_reason": "close_through_structural_boundary_against_direction"
+        if invalidated is not None else None,
+        "lifecycle_state": ("INVALIDATED" if invalidated is not None else
+                            "TOUCHED" if first_touch is not None else "CONFIRMED_UNTOUCHED"),
+    }
+
+
+def _history_reason(frame, signal, accept, accept_time):
+    if accept is None or signal is None or signal < 1 or accept < signal:
+        return "break_or_zone_formation_prefix_missing"
+    seen = frame.iloc[signal - 1:accept + 1]["_closed_epoch"].tolist()
+    if seen[-1] != int(accept_time):
+        return "acceptance_close_missing"
+    if any(b - a != M15_SECONDS for a, b in zip(seen, seen[1:])):
+        return "gap_in_break_or_zone_formation_prefix"
+    return None
 
 
 def _overlaps(row, low, high):
@@ -213,20 +252,26 @@ def _reject(candidate, reason):
     return candidate
 
 
-def _new_candidate(obj, kind, direction):
-    zone_low = float(getattr(obj, "zone_low", 0.0))
-    zone_high = float(getattr(obj, "zone_high", 0.0))
-    return {
-        "zone_id": str(getattr(obj, "id", "")),
+def _new_candidate(obj, kind):
+    candidate = {
+        "source_zone_id": str(getattr(obj, "id", "")),  # legacy diagnostic only
         "kind": kind,
         "direction": int(getattr(obj, "direction", 0)),
-        "low": zone_low,
-        "high": zone_high,
+        "low": float(getattr(obj, "zone_low", 0.0)),
+        "high": float(getattr(obj, "zone_high", 0.0)),
         "confirmed_at": _epoch(getattr(obj, "confirmation_time", None)),
         "first_touch_at": None,
+        "invalidated_at": None,
+        "invalidation_reason": None,
+        "lifecycle_state": None,
+        "role": "not_linked",
+        "impulse_at": None,
+        "eligible_at": None,
         "association_reason": None,
         "rejected_reason": None,
     }
+    candidate["zone_id"] = _zone_id(obj, candidate)
+    return candidate
 
 
 # --------------------------------------------------------------------------- #
@@ -249,56 +294,60 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
     accept_open = event.get("accept_open")
     signal_bar = _bar_index(frame, opened=signal_open, closed=event.get("signal_close"))
     accept_bar = _bar_index(frame, opened=accept_open, closed=accept_time)
-    if accept_bar is None and len(frame):
-        # An accepted break always has a second closed outside bar; this is a
-        # defensive fallback for hand-made events so replay never reads ahead.
-        accept_bar = len(frame) - 1
+    missing_history = _history_reason(frame, signal_bar, accept_bar, accept_time)
+    if not missing_history and accept_time + M15_SECONDS <= cutoff:
+        # The impulse at acceptance can first yield an FVG on the next close.
+        # If that close is missing, its primary/wait transitions cannot be
+        # safely reconstructed for this event.
+        if _bar_index(frame, closed=accept_time + M15_SECONDS) is None:
+            missing_history = "first_post_acceptance_close_missing"
 
     candidates = []
-    impulse_by_id = {}
+    seen = set()
     for obj in zones or ():
         if str(getattr(obj, "origin_tf", "")).upper() != "M15":
             continue
         kind = _zone_kind(obj)
-        candidate = _new_candidate(obj, kind, direction)
+        candidate = _new_candidate(obj, kind)
         confirmed_at = candidate["confirmed_at"]
-        confirmation_bar = getattr(obj, "confirmation_bar", None)
-        if confirmation_bar is None:
-            confirmation_bar = _bar_index(frame, closed=confirmed_at)
-        else:
-            confirmation_bar = int(confirmation_bar)
+        if confirmed_at is not None and confirmed_at > cutoff:
+            continue  # not yet knowable: do not publish geometry or identity
+        key = candidate["zone_id"]
+        if key in seen:
+            continue
+        seen.add(key)
+        confirmation_bar = _bar_index(frame, closed=confirmed_at)
 
         if confirmed_at is None:
             _reject(candidate, _REJECT_NO_CONFIRMATION)
-        elif confirmed_at > cutoff:
-            _reject(candidate, _REJECT_AFTER_CUTOFF)
-        elif confirmation_bar is None or confirmation_bar >= len(frame):
-            _reject(candidate, _REJECT_AFTER_CUTOFF)
-        elif int(candidate["direction"]) != direction:
+        elif missing_history:
+            _reject(candidate, _REJECT_NO_SEQUENCE)
+        elif confirmation_bar is None:
+            _reject(candidate, "confirmation_candle_not_in_closed_history")
+        elif candidate["direction"] != direction:
             _reject(candidate, _REJECT_OPPOSITE)
         else:
-            impulse = _impulse_bar(obj, kind, confirmation_bar)
+            impulse = _impulse_in_frame(obj, kind, confirmation_bar, frame)
             if impulse is None:
                 _reject(candidate, _REJECT_NO_IMPULSE)
-            elif signal_bar is None:
-                _reject(candidate, _REJECT_NO_SEQUENCE)
             elif impulse < signal_bar:
                 _reject(candidate, _REJECT_BEFORE)
             elif impulse > accept_bar:
                 _reject(candidate, _REJECT_AFTER)
             else:
-                touch_at, _ = _touch(frame, candidate["low"], candidate["high"], confirmation_bar)
-                candidate["first_touch_at"] = touch_at
+                candidate["impulse_at"] = int(frame.iloc[impulse]["_closed_epoch"])
+                candidate["eligible_at"] = max(accept_time, confirmed_at)
+                candidate.update(_zone_lifecycle(frame, candidate))
                 candidate["association_reason"] = (
                     f"same_direction; impulse_bar={impulse} in_break_sequence=[{signal_bar},{accept_bar}]; "
                     f"confirmed_at={confirmed_at}<=cutoff={cutoff}"
                 )
-                impulse_by_id[candidate["zone_id"]] = (impulse, confirmed_at or 0)
         candidates.append(candidate)
 
-    valid = [row for row in candidates if row["association_reason"]]
-    ordered = sorted(valid, key=lambda row: (
-        -impulse_by_id[row["zone_id"]][0], -impulse_by_id[row["zone_id"]][1], row["zone_id"]))
+    ordered = sorted((row for row in candidates if row["association_reason"]), key=lambda row: (
+        row["eligible_at"], -row["impulse_at"], row["zone_id"]))
+    for index, row in enumerate(ordered):
+        row["role"] = "primary" if not index else "secondary"
     primary = ordered[0]["zone_id"] if ordered else None
     with_poi = primary is not None
 
@@ -306,7 +355,11 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
         "event_id": event.get("event_id"),
         # estado principal intacto: el enlace no lo promueve ni lo sustituye.
         "state": event.get("state", ACCEPTED),
-        "link_state": "accepted_with_poi" if with_poi else "accepted_without_poi",
+        "link_state": ("history_unavailable" if missing_history else
+                       "accepted_with_poi" if with_poi else "accepted_without_poi"),
+        "continuity_status": ("PRIMARY_HISTORY_UNAVAILABLE" if missing_history else
+                              "RECONSTRUCTED_FROM_CLOSED_HISTORY"),
+        "continuity_reason": missing_history,
         "accepted_with_poi": with_poi,
         "accepted_without_poi": not with_poi,
         "mode": "OBSERVE_ONLY_NO_ORDER",
@@ -325,7 +378,7 @@ def associate_pois(event, zones, m15_frame, cutoff, *, observation_windows=DEFAU
         },
         "poi_candidates": candidates,
         "primary_poi": primary,
-        "selection_reason": "latest_causal_impulse_in_break_sequence" if primary else None,
+        "selection_reason": "first_causally_eligible_zone" if primary else None,
         "observation_windows": [int(w) for w in observation_windows],
         "transition_history": [],
         "current_state": event.get("state", ACCEPTED),
@@ -360,9 +413,8 @@ def advance_state(link, m15_frame, cutoff, *, observation_windows=None):
     frame = _closed_frame(m15_frame, cutoff)
     state = result["state"]
     accept_bar = _bar_index(frame, opened=result.get("accept_open"), closed=result.get("accept_time"))
-    if accept_bar is None and len(frame):
-        accept_bar = len(frame) - 1
     level = float(result["level"])
+    direction = int(result["direction"])
     primary = next((row for row in result["poi_candidates"]
                     if row["zone_id"] == result.get("primary_poi")), None)
     history = []
@@ -372,64 +424,51 @@ def advance_state(link, m15_frame, cutoff, *, observation_windows=None):
         history.append({"from": state, "to": to, "at": int(at), "reason": reason})
         state = to
 
-    # Exact close bar of the widest window (all bars after the acceptance bar).
     max_width = max(windows) if windows else None
     max_horizon_index = (accept_bar + max_width
                          if accept_bar is not None and max_width is not None else None)
-    max_horizon_complete = max_horizon_index is not None and max_horizon_index < len(frame)
     expansion_reason = "no_retest_within_max_observation_window_comparable_results"
 
-    if primary:
-        zlo, zhi = float(primary["low"]), float(primary["high"])
-        zdir = int(primary["direction"])
-        confirmation_bar = _bar_index(frame, closed=primary["confirmed_at"])
-        start = accept_bar + 1 if accept_bar is not None else 0
-        if confirmation_bar is not None:
-            start = max(start, confirmation_bar + 1)
-
-        # A zone confirmed beyond the widest horizon can never be retested in
-        # that window; still close the case at the horizon (no look-ahead).
-        if (max_horizon_index is not None and max_horizon_complete
+    # Preserve the established no-POI behavior: without an attached primary
+    # the accepted break is still waiting, not a new terminal/entry policy.
+    if primary is not None and accept_bar is not None:
+        confirmed_index = _bar_index(frame, closed=primary["confirmed_at"])
+        start = max(accept_bar + 1, confirmed_index + 1)
+        if (max_horizon_index is not None and max_horizon_index < len(frame)
                 and max_horizon_index < start and state == ACCEPTED):
             transition(EXPANSION, int(frame.iloc[max_horizon_index]["_closed_epoch"]), expansion_reason)
-
-        # Single chronological pass. Terminal states end the pass immediately,
-        # so nothing after the horizon can reopen the setup (C4).
-        index = start
-        while index < len(frame) and state not in (ACCEPTANCE_LOST, POI_INVALID, EXPANSION):
+        for index in range(start, len(frame)):
+            if state in (ACCEPTANCE_LOST, POI_INVALID, EXPANSION):
+                break
             row = frame.iloc[index]
             closed = int(row["_closed_epoch"])
             close = float(row["close"])
-            back_inside = close <= level if zdir == 1 else close >= level
-            through = close < zlo if zdir == 1 else close > zhi
-
-            if state == ACCEPTED:
-                # Deterministic precedence (C6): losing the broken daily level
-                # before any retest outranks the zone boundary.
-                if back_inside:
-                    transition(ACCEPTANCE_LOST, closed, "m15_close_back_inside_level_before_retest")
-                    break
-                # Structural invalidity holds from confirmation even with no
-                # prior geometric contact: a gap that skips the zone counts.
-                if through:
+            back_inside = close <= level if direction == 1 else close >= level
+            if state == ACCEPTED and back_inside:
+                transition(ACCEPTANCE_LOST, closed, "m15_close_back_inside_level_before_retest")
+                break
+            if closed > primary["confirmed_at"]:
+                if _through(close, primary):
                     transition(POI_INVALID, closed, "close_through_structural_boundary_against_direction")
                     break
-                if _overlaps(row, zlo, zhi):
+                if state == ACCEPTED and _overlaps(row, primary["low"], primary["high"]):
                     result["retest_at"] = closed
                     transition(RETESTING, closed, "first_touch_after_confirmation")
-                    index += 1
-                    continue
-            elif state == RETESTING:
-                if through:
-                    transition(POI_INVALID, closed, "close_through_structural_boundary_against_direction")
-                    break
-
-            # Terminal at the exact close of the widest window: no retest by
-            # then means expansion, and later contacts cannot change it (C4).
-            if state == ACCEPTED and max_horizon_complete and index == max_horizon_index:
+            if state == ACCEPTED and index == max_horizon_index:
                 transition(EXPANSION, closed, expansion_reason)
                 break
-            index += 1
+
+    if history and state in (ACCEPTANCE_LOST, EXPANSION):
+        terminal = history[-1]["at"]
+        # Loss/expiry at or before a candidate becomes eligible cannot assign
+        # it retrospectively. An established primary is never promoted away.
+        for candidate in result["poi_candidates"]:
+            if candidate["eligible_at"] is not None and candidate["eligible_at"] > terminal:
+                candidate["role"] = "after_terminal"
+        if primary is not None and primary["role"] == "after_terminal":
+            primary = None
+            result.update(primary_poi=None, accepted_with_poi=False, accepted_without_poi=True,
+                          link_state="accepted_without_poi", selection_reason=None)
 
     # Comparable observation windows, all measured in closed M15 bars after
     # the acceptance bar. No window is declared normative by this module.
@@ -444,11 +483,10 @@ def advance_state(link, m15_frame, cutoff, *, observation_windows=None):
         touch_within = any(item["to"] == RETESTING and item["at"] <= effective_horizon
                            for item in history)
         within = [item for item in history if item["at"] <= effective_horizon]
-        if not primary:
-            window_state = result["state"]
-        elif within:
+        if within:
             window_state = within[-1]["to"]
-        elif complete and not touch_within:
+        elif (complete and primary is not None and not touch_within
+              and primary["eligible_at"] <= effective_horizon):
             # No transition yet at this horizon but the window is complete and
             # untouched: the comparable "no entry here" state, with no future
             # evidence involved.

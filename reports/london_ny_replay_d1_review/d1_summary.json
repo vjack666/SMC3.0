@@ -1,0 +1,118 @@
+{
+  "counts": {
+    "EXPLORATORY_FIXED_PLUS2_cutoffs": 1500,
+    "EXPLORATORY_FIXED_PLUS2_rows": 183588,
+    "VERIFIED_cutoffs": 4,
+    "VERIFIED_rows": 960
+  },
+  "d1_closed": 753,
+  "d1_open_ignored": 1,
+  "evidence": {
+    "2026-11-23": {
+      "offset": 7200,
+      "sha256": "918fe15587ce2702f7fc8dca3abc8e440bc74ee50d7a7c12c9050f71df22db9e",
+      "source": "reports\\ict3_london\\snapshots\\2026-11-23\\london_0815\\freshness_report.json"
+    },
+    "2026-11-24": {
+      "offset": 7200,
+      "sha256": "3872a74c6fead1818a4ce1ef568a161fcd9a4d0d5d92969be8aef64498c7eb1c",
+      "source": "reports\\ict3_london\\snapshots\\2026-11-24\\london_0815\\freshness_report.json"
+    }
+  },
+  "exclusions": {
+    "LONDON_AFTER_FREEZE": 1,
+    "LONDON_NO_PREVIOUS_CLOSED_D1": 1,
+    "NEW_YORK_AFTER_FREEZE": 1,
+    "NEW_YORK_NO_PREVIOUS_CLOSED_D1": 1,
+    "NO_NATIVE_D1_FOR_SESSION_DATE": 4
+  },
+  "first_d1_open_broker": 1704067200,
+  "freeze_broker": 1795568400,
+  "inventory_counts": {
+    "FVG": 131,
+    "OB": 93,
+    "SWING_HIGH": 8,
+    "SWING_LOW": 6
+  },
+  "last_d1_open_broker": 1795478400,
+  "limits": [
+    "Native MT5 D1 with start-of-day raw broker labels and nominal 24h close.",
+    "Unverified historical dates are exported separately under hypothetical fixed +2, not primary.",
+    "Swings confirmed at close of 30th subsequent available D1 candle; validity is subsequent D1 close through level, not BOS.",
+    "FVG/OB use the existing ICT2 detector. Bodies and wicks are exported separately; no trading signal.",
+    "Day gap flag is descriptive and can include weekends; no missing bars are fabricated."
+  ],
+  "market_data_sha256": "bb11d285c374fd283a7ded53cf4d23cfe31bc67395e877feb7d4d75dbf3665bb",
+  "mode": "MISSION_1_ONLY_NO_ORDER",
+  "symbol": "EURCAD",
+  "verified_examples": [
+    {
+      "active": {
+        "FVG": 18,
+        "OB": 5,
+        "PRIOR_DAY_HIGH": 1,
+        "PRIOR_DAY_LOW": 1,
+        "SWING_HIGH": 3,
+        "SWING_LOW": 2
+      },
+      "cutoff": "LONDON",
+      "d1_close": 1.57268,
+      "d1_open": 1.57257,
+      "pdh": 1.57442,
+      "pdl": 1.56946,
+      "prior_day_source": 1795132800,
+      "session": "2026-11-23"
+    },
+    {
+      "active": {
+        "FVG": 18,
+        "OB": 5,
+        "PRIOR_DAY_HIGH": 1,
+        "PRIOR_DAY_LOW": 1,
+        "SWING_HIGH": 3,
+        "SWING_LOW": 2
+      },
+      "cutoff": "NEW_YORK",
+      "d1_close": 1.57268,
+      "d1_open": 1.57257,
+      "pdh": 1.57442,
+      "pdl": 1.56946,
+      "prior_day_source": 1795132800,
+      "session": "2026-11-23"
+    },
+    {
+      "active": {
+        "FVG": 18,
+        "OB": 5,
+        "PRIOR_DAY_HIGH": 1,
+        "PRIOR_DAY_LOW": 1,
+        "SWING_HIGH": 3,
+        "SWING_LOW": 2
+      },
+      "cutoff": "LONDON",
+      "d1_close": 1.56545,
+      "d1_open": 1.57241,
+      "pdh": 1.57542,
+      "pdl": 1.56389,
+      "prior_day_source": 1795392000,
+      "session": "2026-11-24"
+    },
+    {
+      "active": {
+        "FVG": 18,
+        "OB": 5,
+        "PRIOR_DAY_HIGH": 1,
+        "PRIOR_DAY_LOW": 1,
+        "SWING_HIGH": 3,
+        "SWING_LOW": 2
+      },
+      "cutoff": "NEW_YORK",
+      "d1_close": 1.56545,
+      "d1_open": 1.57241,
+      "pdh": 1.57542,
+      "pdl": 1.56389,
+      "prior_day_source": 1795392000,
+      "session": "2026-11-24"
+    }
+  ]
+}

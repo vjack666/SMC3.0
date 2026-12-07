@@ -1,0 +1,81 @@
+{
+  "contact_count": 732,
+  "exclusions": [
+    {
+      "id": "z_ee4df8a266e3",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_91cd144ce245",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_d75a3e39519c",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_e061d99488cc",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_7369888ceb42",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_d15472fd2d03",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_90afa319543d",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_21c46c68a6ca",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_7cc782576e20",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_841330714d4a",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_64439dd3664a",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_5ce6d2f13d5c",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_3348b765e600",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_51cd4c2b8b15",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_25a0480aa6d4",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_c86c4a3cbf0b",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_e582a34b0598",
+      "reason": "NO_FIRST_CONTACT"
+    },
+    {
+      "id": "z_979687d82378",
+      "reason": "NO_FIRST_CONTACT"
+    }
+  ],
+  "rule": "three contiguous closed H4 candles; first contact at/after confirmation; M15 only reconciles intrabar order",
+  "schema_version": "london-ny-h4/1.0",
+  "symbol": "EURCAD",
+  "zone_count": 750
+}

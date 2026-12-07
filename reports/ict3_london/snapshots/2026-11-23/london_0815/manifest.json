@@ -882,7 +882,7 @@
     "0.2-research"
   ],
   "expected_cutoff_from_date": 1795421700,
-  "file_count": 202,
+  "file_count": 203,
   "files": [
     {
       "bytes": 20070,
@@ -1893,6 +1893,11 @@
       "bytes": 1165,
       "path": "validation.json",
       "sha256": "694d7cffe883c6964b97ed6dd9fffba9273dfa976dc8e8ca49c387bc9dcca0d9"
+    },
+    {
+      "bytes": 1788,
+      "path": "watchlist.json",
+      "sha256": "7cb28b58ed88919fa0d99774247eb12e058ddd3a3103d1dbb81f483fa01a5802"
     }
   ],
   "freshness": {
@@ -2592,7 +2597,7 @@
   ],
   "symbols_stale": [],
   "symbols_unavailable": [],
-  "total_bytes": 24441733,
+  "total_bytes": 24443521,
   "validation_ok": true,
   "validation_status": "PASS"
 }

@@ -1,7 +1,7 @@
-"""Replay causal parametrizado: prefijo truncationado == serie completa en ``t``.
+"""Historical M5/M1 causal replay: closed prefix == complete series at ``t``.
 
-Cada caso se evalúa con ``cutoff`` fijo usando (a) todas las velas y (b) solo
-el prefijo cerrado a ese corte. No hay MT5, servidor, credenciales ni escrituras.
+Cada caso valida compatibilidad histórica con un ``cutoff`` fijo. No hay MT5,
+servidor, credenciales ni escrituras.
 """
 import unittest
 
@@ -153,7 +153,7 @@ class PrefixReplayTests(unittest.TestCase):
         scenarios = (
             ("complete", FULL, "SATISFIED_TP1_3R_TP2_5R"),
             ("near_liquidity", FULL, "TP1_BELOW_3R"),
-            ("late_confirmation", T0 + 11 * SECONDS["M5"], "TP2_BELOW_5R"),
+            ("late_confirmation", T0 + 11 * SECONDS["M5"], "SATISFIED_TP1_3R_TP2_5R"),
         )
         for name, cutoff, expected in scenarios:
             with self.subTest(case=name, status=expected):

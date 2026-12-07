@@ -1,0 +1,4 @@
+{
+  "rules": "Use same clock-aligned days and frozen London pattern, families pooled for headline and separate as diagnostic. NY opening close at 08:15 ET, before a fixed 09:30 ET retest observation cutoff. Retest of correct external range edge includes a touch and strictly beyond close with no closing loss through 09:30. Compare final NY 12:00 close outside London box expected side; no entry/P&L. No thresholds tuned.",
+  "temporal_cut": "2025-07-01"
+}

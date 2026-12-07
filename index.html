@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SMC 3.0 · Mesa de análisis</title>
+  <title>app-ict3.0 · Mesa de análisis</title>
   <link rel="stylesheet" href="/style.css">
   <script id="mt5Catalog" type="application/json">
     {
@@ -13,7 +13,7 @@
         "GBPCHF", "GBPJPY", "GBPNZD", "NZDCAD", "NZDCHF", "NZDJPY", "NZDUSD",
         "USDCAD", "USDCHF", "USDJPY", "CADCHF", "CADJPY"
       ],
-      "indices": {"GER40": "GER30", "NAS100": "NDX100", "SPX": "SPX500", "US30": "US30"},
+      "indices": {"GER40": "GER30", "NAS100": "NDX100", "SPX": "SPX500", "US Wall Street 30 Index": "US30"},
       "commodities": {"Oro": "XAUUSD", "Brent": "UKOUSD", "US Oil · WTI": "USOUSD"}
     }
   </script>
@@ -22,7 +22,9 @@
 <body>
 <main>
   <header class="masthead">
-    <div><h1>SMC <span>3.0</span></h1><p id="account">Cargando cuenta…</p></div>
+    <div><h1>app-ict<span>3.0</span></h1><p id="account">Cargando cuenta…</p>
+      <p id="weeklyState" role="status" hidden></p>
+    </div>
     <div class="sync"><button id="sync">Sincronizar MT5</button><small id="syncStatus" role="status"></small></div>
   </header>
   <section class="metrics" aria-label="Estado de la cuenta">
@@ -31,7 +33,7 @@
     <div><p>Resultado neto</p><strong id="net">—</strong></div>
     <div><p>Posiciones cerradas</p><strong id="closedCount">—</strong></div>
   </section>
-  <nav class="app-tabs" role="tablist" aria-label="Secciones de SMC 3.0">
+  <nav class="app-tabs" role="tablist" aria-label="Secciones de app-ict3.0">
     <button type="button" class="app-tab" id="marketTab" role="tab" aria-selected="true" aria-controls="marketPanel">Mercado</button>
     <button type="button" class="app-tab" id="analysisTab" role="tab" aria-selected="false" aria-controls="analysisPanel" tabindex="-1">Análisis detallado</button>
     <button type="button" class="app-tab" id="journalTab" role="tab" aria-selected="false" aria-controls="journalPanel" tabindex="-1">Diario de MT5</button>
@@ -44,6 +46,14 @@
         <span id="chartStatus" role="status">Cargando velas…</span>
         <button type="button" id="chartFullscreen">Pantalla completa</button>
       </div>
+      <section id="narrativeFocus" class="ict-panel" hidden aria-label="Seguimiento de la señal">
+        <div class="section-title"><h3>Seguimiento ICT 3.0</h3><button id="narrativeClear" type="button">Quitar seguimiento</button></div>
+        <p id="narrativeTitle" class="status"></p>
+        <p id="narrativeContext" class="status"></p>
+        <p id="narrativeState" class="status" aria-live="polite"></p>
+        <div id="narrativeStages" class="toolbar" aria-label="Saltar a una etapa en el gráfico"></div>
+        <p id="narrativeWindow" class="status" aria-live="polite"></p>
+      </section>
       <p id="marketStatus" class="status" role="status">Conectando con el motor local…</p>
       <form id="chartForm" class="toolbar">
         <label>Símbolo<select id="symbol" required aria-label="Símbolo Forex"></select></label>
@@ -56,6 +66,7 @@
         <button type="button" id="resetPriceScale" disabled>Ajustar precio</button>
         <label class="check"><input type="checkbox" id="fitDailyLevels"> Incluir PDH/PDL en la escala</label>
         <label class="check"><input type="checkbox" id="showDeals" checked> Ver operaciones</label>
+        <label class="check" id="stochasticControl" hidden><input type="checkbox" id="showStochastic" checked> Estoc&aacute;stico M15</label>
       </form>
       <div class="ict-panel">
         <div class="ict-controls">
@@ -70,6 +81,7 @@
         </div>
         <p id="ictStatus" class="status" role="status">Esperando velas cerradas de EURUSD…</p>
         <p id="ictZones" class="status"></p>
+        <p id="fvgContext" class="status"></p>
         <p id="dailyLevels" class="status"></p>
         <p id="fridayLevels" class="status"></p>
         <p id="dailyEvents" class="status"></p>
@@ -141,7 +153,16 @@
         <label>Mercado<select id="analysisSymbol" aria-label="Mercado para analizar"></select></label>
       </div>
       <p id="ict3DetailStatus" class="status" role="status">Preparando el análisis de EURUSD…</p>
-      <p id="ict3Legend" class="analysis-legend">Notación: <strong>observado</strong> = velas cerradas · <strong>hipótesis</strong> = lectura condicional · <strong>simulación</strong> = objetivo 3R/5R informativo. Una zona candidata nunca es una entrada y el motor no autoriza órdenes.</p>
+      <p id="ict3Legend" class="analysis-legend">Notación: <strong>observado</strong> = velas cerradas · <strong>hipótesis</strong> = lectura condicional. Una zona candidata nunca es una entrada y el motor no autoriza órdenes.</p>
+      <details class="trading-brain">
+        <summary id="graphStatus">Grafo ICT3: cargando regla activa</summary>
+        <p id="graphSummary" class="status"></p>
+        <ol id="graphStages"></ol>
+        <ul id="graphMemory"></ul>
+        <p id="graphMapStatus" class="status"></p>
+        <p class="server-job-heading">Servicio del servidor Nueva York</p>
+        <p id="nySnapshotStatus" class="status" role="status">Consultando el servicio.</p>
+      </details>
       <div id="ict3Final" class="final-analysis" aria-live="polite"></div>
       <p class="analysis-footnote">El servidor conserva los cálculos técnicos para la IA. Esta página muestra únicamente la conclusión; es observación de mercado, no una orden.</p>
     </article>

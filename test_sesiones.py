@@ -1,14 +1,31 @@
 from datetime import date, timedelta
+from contextlib import contextmanager
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
+from uuid import uuid4
 
 from sesiones import BAR, OpeningMonitor, assess_openings, mt5_offset, opening_schedule, utc_seconds
 
 
 DAY = date(2026, 11, 19)
 OFFSET = 7200
+
+
+@contextmanager
+def temporary_json_path(label):
+    """Create one unique workspace file and remove only that exact file."""
+    root = Path(__file__).resolve().parent
+    path = root / f".ict3-test-{label}-{uuid4().hex}.json"
+    if path.exists():
+        raise RuntimeError(f"Refusing to overwrite existing test artifact: {path}")
+    try:
+        yield path
+    finally:
+        if path.exists():
+            if path.resolve().parent != root or not path.is_file():
+                raise RuntimeError(f"Refusing unsafe test cleanup: {path}")
+            path.unlink()
 
 
 def fixture(day=DAY):
@@ -58,8 +75,7 @@ class SessionOpenTests(TestCase):
         now = london + timedelta(seconds=2 * BAR + 1)
         notifier = Mock()
         source = Mock(return_value=(frames, utc_seconds(now) + OFFSET))
-        with TemporaryDirectory() as workspace, patch("sesiones.config", return_value={}):
-            path = Path(workspace) / "alerts.json"
+        with temporary_json_path("range-alerts") as path, patch("sesiones.config", return_value={}):
             monitor = OpeningMonitor(source, notifier, path)
             monitor.poll(now)
             monitor.poll(now + timedelta(seconds=10))
@@ -141,8 +157,7 @@ class SessionOpenTests(TestCase):
         now = london + timedelta(seconds=BAR + 1)
         notifier = Mock()
         source = Mock(return_value=(fixture(), utc_seconds(now) + OFFSET))
-        with TemporaryDirectory() as workspace, patch("sesiones.config", return_value={}):
-            path = Path(workspace) / "alerts.json"
+        with temporary_json_path("opening-alerts") as path, patch("sesiones.config", return_value={}):
             monitor = OpeningMonitor(source, notifier, path)
             monitor.poll(now)
             monitor.poll(now + timedelta(seconds=12))

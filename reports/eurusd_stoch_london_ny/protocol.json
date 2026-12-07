@@ -1,0 +1,12 @@
+{
+  "symbol": "EURUSD",
+  "from_inclusive": "2024-11-27",
+  "to_exclusive": "2026-11-27",
+  "holdout_from": "2026-06-01",
+  "days": "Mon-Fri, daily levels from preceding existing MT5 D1",
+  "clock": "Date-stamped evidence only in verified track; +2 and seasonal +2/+3 as separate hypothetical tracks with dated evidence overriding",
+  "session": "08:00 Europe/London, 08:00 America/New_York ICT (not NYSE); separately 17:00 local each as a study cutoff; primary NY 12:00 local",
+  "rules": "Price pattern frozen as of NY 08:00. First pre-NY PDH/PDL event from London, excluding same-bar two-sided sweeps and days where both sides had an event. Sweep requires close strictly back; break requires prior close not outside and new close beyond. Failed break closes back within 4 subsequent M15 before NY; retest touches level and remains beyond on the close. No look-ahead.",
+  "stoch": "14,3,3 simple; report prior-day proportions K>=80/K<=20; compare presence/absence of context on identical price-event families. Context for sweep/failure: prior proportion >=25% on swept side plus K at NY open moved away by >=5 points over 3 bars. For break: K moved along >=5 over 3 bars and is on directional side of 50. Thresholds fixed, not optimized.",
+  "outcome": "NY noon close beyond pre-NY London box extreme in expected direction = confirms; beyond opposite extreme = contrary; otherwise inside. Expected direction: opposite side for sweeps and failed breaks, same side for breaks. Also record 17:00 and 08:15 NY. No P&L or calls."
+}

@@ -18,7 +18,9 @@ import re
 from contextlib import contextmanager
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
-from tempfile import TemporaryDirectory
+import os
+import shutil
+import uuid
 from zoneinfo import ZoneInfo
 
 UTC = timezone.utc
@@ -455,5 +457,11 @@ def sandbox_dir():
     """A temporary directory INSIDE work_tests -- no writes outside the folder."""
     base = Path(__file__).resolve().parent / ".sandbox"
     base.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=str(base), prefix="case_") as path:
-        yield Path(path)
+    path = base / ("case_" + uuid.uuid4().hex)
+    # Python TemporaryDirectory requests mode 0700. The managed Windows test
+    # runner denies traversal of those directories, so inherit the normal ACL.
+    os.mkdir(path, 0o777)
+    try:
+        yield path
+    finally:
+        shutil.rmtree(path)

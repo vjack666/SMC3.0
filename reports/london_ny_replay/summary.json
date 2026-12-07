@@ -1,0 +1,106 @@
+{
+  "entry_authorized": false,
+  "exclusions": {
+    "incomplete_coverage": 6,
+    "no_fvg": 625
+  },
+  "exploratory_sessions": 755,
+  "frozen_rules": {
+    "first_bar": "first M15 strictly after the session open candle",
+    "horizon": "4 closed M15 bars after NY open",
+    "london_outcome": "first contact close vs FVG using v5 direction-aware categories",
+    "ny_verdict": "SUSTAINED if all first-hour closes remain out on London reaction side; REVERSED if any close beyond far edge; else RANGE",
+    "retest": "later closed M15 touches broken level and closes on broken side"
+  },
+  "later_date_split": "2025-07-01",
+  "later_dates": {
+    "ny_reversed": {
+      "ci95": [
+        0.022919812601137173,
+        0.06317542384603372
+      ],
+      "hits": 14,
+      "n": 366,
+      "p": 0.03825136612021858
+    },
+    "ny_sustained": {
+      "ci95": [
+        0.09078424316980285,
+        0.15754260810923118
+      ],
+      "hits": 44,
+      "n": 366,
+      "p": 0.12021857923497267
+    },
+    "sessions": 366
+  },
+  "mode": "OBSERVE_ONLY_NO_ORDER",
+  "primary_verified_sessions": 2,
+  "rates": {
+    "london_ambiguity": {
+      "ci95": [
+        0,
+        0.6576280471103807
+      ],
+      "hits": 0,
+      "n": 2,
+      "p": 0.0
+    },
+    "london_rejection": {
+      "ci95": [
+        0,
+        0.6576280471103807
+      ],
+      "hits": 0,
+      "n": 2,
+      "p": 0.0
+    },
+    "ny_retest": {
+      "ci95": [
+        0,
+        0.6576280471103807
+      ],
+      "hits": 0,
+      "n": 2,
+      "p": 0.0
+    },
+    "ny_reversed": {
+      "ci95": [
+        0,
+        0.6576280471103807
+      ],
+      "hits": 0,
+      "n": 2,
+      "p": 0.0
+    },
+    "ny_sustained": {
+      "ci95": [
+        0.09452865480086614,
+        0.9054713451991339
+      ],
+      "hits": 1,
+      "n": 2,
+      "p": 0.5
+    },
+    "ny_sustained_with_d1_overlap": {
+      "ci95": [
+        null,
+        null
+      ],
+      "hits": 0,
+      "n": 0,
+      "p": null
+    },
+    "ny_sustained_without_d1_overlap": {
+      "ci95": [
+        0.20654329147389294,
+        1
+      ],
+      "hits": 1,
+      "n": 1,
+      "p": 1.0
+    }
+  },
+  "schema_version": "london-ny-quant/1.0",
+  "symbol": "EURCAD"
+}

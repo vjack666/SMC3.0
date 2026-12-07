@@ -1,0 +1,290 @@
+[
+  {
+    "pair": "EURUSD",
+    "date": "2026-11-26",
+    "baseline": "NO_EXECUTABLE_TOUCH",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2026-11-26T16:00:00+00:00",
+    "api_to": "2026-11-26T18:00:00+00:00",
+    "count": 11909,
+    "first": "2026-11-26T16:00:00.180000+00:00",
+    "last": "2026-11-26T17:59:59.855000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURUSD",
+    "date": "2026-11-26",
+    "baseline": "NO_EXECUTABLE_TOUCH",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2026-11-26T14:00:00+00:00",
+    "api_to": "2026-11-26T16:00:00+00:00",
+    "count": 10844,
+    "first": "2026-11-26T14:00:00.040000+00:00",
+    "last": "2026-11-26T15:59:59.064000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURUSD",
+    "date": "2024-12-03",
+    "baseline": "NO_TICKS",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2024-12-03T16:00:00+00:00",
+    "api_to": "2024-12-03T18:00:00+00:00",
+    "count": null,
+    "first": null,
+    "last": null,
+    "error": [
+      -1,
+      "Terminal: Call failed"
+    ]
+  },
+  {
+    "pair": "EURUSD",
+    "date": "2024-12-03",
+    "baseline": "NO_TICKS",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2024-12-03T14:00:00+00:00",
+    "api_to": "2024-12-03T16:00:00+00:00",
+    "count": null,
+    "first": null,
+    "last": null,
+    "error": [
+      -1,
+      "Terminal: Call failed"
+    ]
+  },
+  {
+    "pair": "EURUSD",
+    "date": "2025-12-31",
+    "baseline": "NO_TICKS",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2025-12-31T16:00:00+00:00",
+    "api_to": "2025-12-31T18:00:00+00:00",
+    "count": 10790,
+    "first": "2025-12-31T16:00:00.211000+00:00",
+    "last": "2025-12-31T17:59:59.837000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURUSD",
+    "date": "2025-12-31",
+    "baseline": "NO_TICKS",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2025-12-31T14:00:00+00:00",
+    "api_to": "2025-12-31T16:00:00+00:00",
+    "count": 6960,
+    "first": "2025-12-31T14:00:00.875000+00:00",
+    "last": "2025-12-31T15:59:57.637000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "GBPUSD",
+    "date": "2026-11-26",
+    "baseline": "NO_EXECUTABLE_TOUCH",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2026-11-26T16:00:00+00:00",
+    "api_to": "2026-11-26T18:00:00+00:00",
+    "count": 10485,
+    "first": "2026-11-26T16:00:00.134000+00:00",
+    "last": "2026-11-26T17:59:59.655000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "GBPUSD",
+    "date": "2026-11-26",
+    "baseline": "NO_EXECUTABLE_TOUCH",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2026-11-26T14:00:00+00:00",
+    "api_to": "2026-11-26T16:00:00+00:00",
+    "count": 9841,
+    "first": "2026-11-26T14:00:00.040000+00:00",
+    "last": "2026-11-26T15:59:59.678000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "GBPUSD",
+    "date": "2024-11-27",
+    "baseline": "NO_TICKS",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2024-11-27T16:00:00+00:00",
+    "api_to": "2024-11-27T18:00:00+00:00",
+    "count": null,
+    "first": null,
+    "last": null,
+    "error": [
+      -1,
+      "Terminal: Call failed"
+    ]
+  },
+  {
+    "pair": "GBPUSD",
+    "date": "2024-11-27",
+    "baseline": "NO_TICKS",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2024-11-27T14:00:00+00:00",
+    "api_to": "2024-11-27T16:00:00+00:00",
+    "count": 0,
+    "first": null,
+    "last": null,
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "GBPUSD",
+    "date": "2025-12-31",
+    "baseline": "NO_TICKS",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2025-12-31T16:00:00+00:00",
+    "api_to": "2025-12-31T18:00:00+00:00",
+    "count": 18744,
+    "first": "2025-12-31T16:00:00.059000+00:00",
+    "last": "2025-12-31T17:59:59.707000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "GBPUSD",
+    "date": "2025-12-31",
+    "baseline": "NO_TICKS",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2025-12-31T14:00:00+00:00",
+    "api_to": "2025-12-31T16:00:00+00:00",
+    "count": 13915,
+    "first": "2025-12-31T14:00:00.882000+00:00",
+    "last": "2025-12-31T15:59:57.637000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURGBP",
+    "date": "2026-11-26",
+    "baseline": "STOP",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2026-11-26T16:00:00+00:00",
+    "api_to": "2026-11-26T18:00:00+00:00",
+    "count": 9351,
+    "first": "2026-11-26T16:00:02.685000+00:00",
+    "last": "2026-11-26T17:59:59.914000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURGBP",
+    "date": "2026-11-26",
+    "baseline": "STOP",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2026-11-26T14:00:00+00:00",
+    "api_to": "2026-11-26T16:00:00+00:00",
+    "count": 8645,
+    "first": "2026-11-26T14:00:00.040000+00:00",
+    "last": "2026-11-26T15:59:59.015000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURGBP",
+    "date": "2024-11-28",
+    "baseline": "NO_TICKS",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2024-11-28T16:00:00+00:00",
+    "api_to": "2024-11-28T18:00:00+00:00",
+    "count": null,
+    "first": null,
+    "last": null,
+    "error": [
+      -1,
+      "Terminal: Call failed"
+    ]
+  },
+  {
+    "pair": "EURGBP",
+    "date": "2024-11-28",
+    "baseline": "NO_TICKS",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2024-11-28T14:00:00+00:00",
+    "api_to": "2024-11-28T16:00:00+00:00",
+    "count": 0,
+    "first": null,
+    "last": null,
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURGBP",
+    "date": "2025-12-30",
+    "baseline": "NO_TICKS",
+    "probe": "pipeline",
+    "broker_offset": 7200,
+    "api_from": "2025-12-30T15:45:00+00:00",
+    "api_to": "2025-12-30T17:45:00+00:00",
+    "count": 9007,
+    "first": "2025-12-30T15:45:00.350000+00:00",
+    "last": "2025-12-30T17:44:58.170000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  },
+  {
+    "pair": "EURGBP",
+    "date": "2025-12-30",
+    "baseline": "NO_TICKS",
+    "probe": "shifted_minus_offset_control",
+    "broker_offset": 7200,
+    "api_from": "2025-12-30T13:45:00+00:00",
+    "api_to": "2025-12-30T15:45:00+00:00",
+    "count": 5540,
+    "first": "2025-12-30T13:45:01.442000+00:00",
+    "last": "2025-12-30T15:44:59.446000+00:00",
+    "error": [
+      1,
+      "Success"
+    ]
+  }
+]

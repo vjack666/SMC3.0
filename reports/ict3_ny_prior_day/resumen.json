@@ -1,0 +1,1202 @@
+[
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "BOX_ONLY",
+    "cases": 89,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 64,
+      "STOP": 18,
+      "OPEN": 3,
+      "TP": 4
+    },
+    "resolved": 22,
+    "win_ci95": [
+      0.0731,
+      0.3852
+    ],
+    "marked_r": -10.082,
+    "mfe_stop_median_r": 0.3574957542071947
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "ALREADY_BEYOND_TODAY",
+    "cases": 18,
+    "counts": {
+      "OPEN": 2,
+      "STOP": 5,
+      "NO_EXECUTABLE_TOUCH": 10,
+      "TP": 1
+    },
+    "resolved": 6,
+    "win_ci95": [
+      0.0301,
+      0.5635
+    ],
+    "marked_r": -2.138,
+    "mfe_stop_median_r": 0.4393939393939394
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "NEW_BODY_BREAK",
+    "cases": 6,
+    "counts": {
+      "OPEN": 2,
+      "NO_EXECUTABLE_TOUCH": 3,
+      "STOP": 1
+    },
+    "resolved": 1,
+    "win_ci95": [
+      0.0,
+      0.7935
+    ],
+    "marked_r": -0.424,
+    "mfe_stop_median_r": 0.07692307692307693
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "beyond",
+    "group": "False",
+    "cases": 89,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 64,
+      "STOP": 18,
+      "OPEN": 3,
+      "TP": 4
+    },
+    "resolved": 22,
+    "win_ci95": [
+      0.0731,
+      0.3852
+    ],
+    "marked_r": -10.082,
+    "mfe_stop_median_r": 0.3574957542071947
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "beyond",
+    "group": "True",
+    "cases": 24,
+    "counts": {
+      "OPEN": 4,
+      "STOP": 6,
+      "NO_EXECUTABLE_TOUCH": 13,
+      "TP": 1
+    },
+    "resolved": 7,
+    "win_ci95": [
+      0.0257,
+      0.5131
+    ],
+    "marked_r": -2.562,
+    "mfe_stop_median_r": 0.2589126559714795
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "near_5points",
+    "group": "False",
+    "cases": 113,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 77,
+      "STOP": 24,
+      "OPEN": 7,
+      "TP": 5
+    },
+    "resolved": 29,
+    "win_ci95": [
+      0.076,
+      0.3455
+    ],
+    "marked_r": -12.644,
+    "mfe_stop_median_r": 0.3574957542071947
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AHEAD_AFTER_TARGET",
+    "cases": 74,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 54,
+      "STOP": 15,
+      "OPEN": 3,
+      "TP": 2
+    },
+    "resolved": 17,
+    "win_ci95": [
+      0.0329,
+      0.3434
+    ],
+    "marked_r": -11.082,
+    "mfe_stop_median_r": 0.4318181818181818
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AHEAD_BEFORE_OR_AT_TARGET",
+    "cases": 19,
+    "counts": {
+      "STOP": 3,
+      "NO_EXECUTABLE_TOUCH": 14,
+      "TP": 2
+    },
+    "resolved": 5,
+    "win_ci95": [
+      0.1176,
+      0.7693
+    ],
+    "marked_r": 1.0,
+    "mfe_stop_median_r": 0.02564102564102564
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AT_OR_BEHIND_ENTRY",
+    "cases": 20,
+    "counts": {
+      "OPEN": 4,
+      "STOP": 6,
+      "NO_EXECUTABLE_TOUCH": 9,
+      "TP": 1
+    },
+    "resolved": 7,
+    "win_ci95": [
+      0.0257,
+      0.5131
+    ],
+    "marked_r": -2.562,
+    "mfe_stop_median_r": 0.2589126559714795
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "close_beyond_at_break",
+    "group": "False",
+    "cases": 93,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 68,
+      "STOP": 18,
+      "OPEN": 3,
+      "TP": 4
+    },
+    "resolved": 22,
+    "win_ci95": [
+      0.0731,
+      0.3852
+    ],
+    "marked_r": -10.082,
+    "mfe_stop_median_r": 0.3574957542071947
+  },
+  {
+    "track": "principal",
+    "pair": "EURCAD",
+    "metric": "close_beyond_at_break",
+    "group": "True",
+    "cases": 20,
+    "counts": {
+      "OPEN": 4,
+      "STOP": 6,
+      "NO_EXECUTABLE_TOUCH": 9,
+      "TP": 1
+    },
+    "resolved": 7,
+    "win_ci95": [
+      0.0257,
+      0.5131
+    ],
+    "marked_r": -2.562,
+    "mfe_stop_median_r": 0.2589126559714795
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "BOX_ONLY",
+    "cases": 60,
+    "counts": {
+      "NO_TICKS": 59,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "ALREADY_BEYOND_TODAY",
+    "cases": 20,
+    "counts": {
+      "NO_TICKS": 20
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "NEW_BODY_BREAK",
+    "cases": 9,
+    "counts": {
+      "NO_TICKS": 9
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "beyond",
+    "group": "False",
+    "cases": 60,
+    "counts": {
+      "NO_TICKS": 59,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "beyond",
+    "group": "True",
+    "cases": 29,
+    "counts": {
+      "NO_TICKS": 29
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "near_5points",
+    "group": "False",
+    "cases": 89,
+    "counts": {
+      "NO_TICKS": 88,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AHEAD_AFTER_TARGET",
+    "cases": 52,
+    "counts": {
+      "NO_TICKS": 51,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AT_OR_BEHIND_ENTRY",
+    "cases": 25,
+    "counts": {
+      "NO_TICKS": 25
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AHEAD_BEFORE_OR_AT_TARGET",
+    "cases": 12,
+    "counts": {
+      "NO_TICKS": 12
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "close_beyond_at_break",
+    "group": "False",
+    "cases": 62,
+    "counts": {
+      "NO_TICKS": 61,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "principal",
+    "pair": "EURUSD",
+    "metric": "close_beyond_at_break",
+    "group": "True",
+    "cases": 27,
+    "counts": {
+      "NO_TICKS": 27
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "BOX_ONLY",
+    "cases": 137,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 97,
+      "STOP": 29,
+      "OPEN": 6,
+      "TP": 5
+    },
+    "resolved": 34,
+    "win_ci95": [
+      0.0645,
+      0.3013
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "ALREADY_BEYOND_TODAY",
+    "cases": 34,
+    "counts": {
+      "OPEN": 2,
+      "STOP": 10,
+      "NO_EXECUTABLE_TOUCH": 20,
+      "TP": 2
+    },
+    "resolved": 12,
+    "win_ci95": [
+      0.047,
+      0.448
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "NEW_BODY_BREAK",
+    "cases": 12,
+    "counts": {
+      "OPEN": 2,
+      "NO_EXECUTABLE_TOUCH": 8,
+      "STOP": 2
+    },
+    "resolved": 2,
+    "win_ci95": [
+      0.0,
+      0.6576
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "beyond",
+    "group": "False",
+    "cases": 137,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 97,
+      "STOP": 29,
+      "OPEN": 6,
+      "TP": 5
+    },
+    "resolved": 34,
+    "win_ci95": [
+      0.0645,
+      0.3013
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "beyond",
+    "group": "True",
+    "cases": 46,
+    "counts": {
+      "OPEN": 4,
+      "STOP": 12,
+      "NO_EXECUTABLE_TOUCH": 28,
+      "TP": 2
+    },
+    "resolved": 14,
+    "win_ci95": [
+      0.0401,
+      0.3994
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "near_5points",
+    "group": "False",
+    "cases": 183,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 125,
+      "STOP": 41,
+      "OPEN": 10,
+      "TP": 7
+    },
+    "resolved": 48,
+    "win_ci95": [
+      0.0725,
+      0.2717
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AHEAD_AFTER_TARGET",
+    "cases": 114,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 83,
+      "STOP": 23,
+      "OPEN": 5,
+      "TP": 3
+    },
+    "resolved": 26,
+    "win_ci95": [
+      0.04,
+      0.2898
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AHEAD_BEFORE_OR_AT_TARGET",
+    "cases": 33,
+    "counts": {
+      "STOP": 7,
+      "NO_EXECUTABLE_TOUCH": 23,
+      "TP": 2,
+      "OPEN": 1
+    },
+    "resolved": 9,
+    "win_ci95": [
+      0.0632,
+      0.5474
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AT_OR_BEHIND_ENTRY",
+    "cases": 36,
+    "counts": {
+      "OPEN": 4,
+      "STOP": 11,
+      "NO_EXECUTABLE_TOUCH": 19,
+      "TP": 2
+    },
+    "resolved": 13,
+    "win_ci95": [
+      0.0433,
+      0.4223
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "close_beyond_at_break",
+    "group": "False",
+    "cases": 145,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 105,
+      "STOP": 29,
+      "OPEN": 6,
+      "TP": 5
+    },
+    "resolved": 34,
+    "win_ci95": [
+      0.0645,
+      0.3013
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURCAD",
+    "metric": "close_beyond_at_break",
+    "group": "True",
+    "cases": 38,
+    "counts": {
+      "OPEN": 4,
+      "STOP": 12,
+      "NO_EXECUTABLE_TOUCH": 20,
+      "TP": 2
+    },
+    "resolved": 14,
+    "win_ci95": [
+      0.0401,
+      0.3994
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "BOX_ONLY",
+    "cases": 115,
+    "counts": {
+      "NO_TICKS": 69,
+      "NO_EXECUTABLE_TOUCH": 30,
+      "STOP": 8,
+      "TP": 5,
+      "OPEN": 3
+    },
+    "resolved": 13,
+    "win_ci95": [
+      0.1771,
+      0.6448
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "ALREADY_BEYOND_TODAY",
+    "cases": 43,
+    "counts": {
+      "NO_TICKS": 27,
+      "NO_EXECUTABLE_TOUCH": 8,
+      "TP": 2,
+      "STOP": 5,
+      "OPEN": 1
+    },
+    "resolved": 7,
+    "win_ci95": [
+      0.0822,
+      0.6411
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "NEW_BODY_BREAK",
+    "cases": 18,
+    "counts": {
+      "NO_TICKS": 10,
+      "NO_EXECUTABLE_TOUCH": 5,
+      "STOP": 1,
+      "OPEN": 2
+    },
+    "resolved": 1,
+    "win_ci95": [
+      0.0,
+      0.7935
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "beyond",
+    "group": "False",
+    "cases": 115,
+    "counts": {
+      "NO_TICKS": 69,
+      "NO_EXECUTABLE_TOUCH": 30,
+      "STOP": 8,
+      "TP": 5,
+      "OPEN": 3
+    },
+    "resolved": 13,
+    "win_ci95": [
+      0.1771,
+      0.6448
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "beyond",
+    "group": "True",
+    "cases": 61,
+    "counts": {
+      "NO_TICKS": 37,
+      "NO_EXECUTABLE_TOUCH": 13,
+      "TP": 2,
+      "STOP": 6,
+      "OPEN": 3
+    },
+    "resolved": 8,
+    "win_ci95": [
+      0.0715,
+      0.5907
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "near_5points",
+    "group": "False",
+    "cases": 174,
+    "counts": {
+      "NO_TICKS": 105,
+      "NO_EXECUTABLE_TOUCH": 42,
+      "TP": 7,
+      "STOP": 14,
+      "OPEN": 6
+    },
+    "resolved": 21,
+    "win_ci95": [
+      0.1719,
+      0.5463
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "near_5points",
+    "group": "True",
+    "cases": 2,
+    "counts": {
+      "NO_TICKS": 1,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AHEAD_AFTER_TARGET",
+    "cases": 100,
+    "counts": {
+      "NO_TICKS": 60,
+      "NO_EXECUTABLE_TOUCH": 30,
+      "TP": 4,
+      "STOP": 5,
+      "OPEN": 1
+    },
+    "resolved": 9,
+    "win_ci95": [
+      0.1888,
+      0.7333
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AT_OR_BEHIND_ENTRY",
+    "cases": 53,
+    "counts": {
+      "NO_TICKS": 33,
+      "NO_EXECUTABLE_TOUCH": 9,
+      "TP": 2,
+      "STOP": 6,
+      "OPEN": 3
+    },
+    "resolved": 8,
+    "win_ci95": [
+      0.0715,
+      0.5907
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AHEAD_BEFORE_OR_AT_TARGET",
+    "cases": 23,
+    "counts": {
+      "NO_TICKS": 13,
+      "NO_EXECUTABLE_TOUCH": 4,
+      "STOP": 3,
+      "OPEN": 2,
+      "TP": 1
+    },
+    "resolved": 4,
+    "win_ci95": [
+      0.0456,
+      0.6994
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "close_beyond_at_break",
+    "group": "False",
+    "cases": 121,
+    "counts": {
+      "NO_TICKS": 71,
+      "NO_EXECUTABLE_TOUCH": 34,
+      "STOP": 8,
+      "TP": 5,
+      "OPEN": 3
+    },
+    "resolved": 13,
+    "win_ci95": [
+      0.1771,
+      0.6448
+    ]
+  },
+  {
+    "track": "seasonal",
+    "pair": "EURUSD",
+    "metric": "close_beyond_at_break",
+    "group": "True",
+    "cases": 55,
+    "counts": {
+      "NO_TICKS": 35,
+      "NO_EXECUTABLE_TOUCH": 9,
+      "TP": 2,
+      "STOP": 6,
+      "OPEN": 3
+    },
+    "resolved": 8,
+    "win_ci95": [
+      0.0715,
+      0.5907
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "BOX_ONLY",
+    "cases": 140,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 99,
+      "STOP": 32,
+      "OPEN": 3,
+      "TP": 6
+    },
+    "resolved": 38,
+    "win_ci95": [
+      0.0744,
+      0.3042
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "ALREADY_BEYOND_TODAY",
+    "cases": 36,
+    "counts": {
+      "OPEN": 3,
+      "STOP": 12,
+      "NO_EXECUTABLE_TOUCH": 19,
+      "TP": 1,
+      "SPREAD_DISCARD": 1
+    },
+    "resolved": 13,
+    "win_ci95": [
+      0.0137,
+      0.3331
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "group",
+    "group": "NEW_BODY_BREAK",
+    "cases": 10,
+    "counts": {
+      "OPEN": 2,
+      "NO_EXECUTABLE_TOUCH": 6,
+      "STOP": 2
+    },
+    "resolved": 2,
+    "win_ci95": [
+      0.0,
+      0.6576
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "beyond",
+    "group": "False",
+    "cases": 140,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 99,
+      "STOP": 32,
+      "OPEN": 3,
+      "TP": 6
+    },
+    "resolved": 38,
+    "win_ci95": [
+      0.0744,
+      0.3042
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "beyond",
+    "group": "True",
+    "cases": 46,
+    "counts": {
+      "OPEN": 5,
+      "STOP": 14,
+      "NO_EXECUTABLE_TOUCH": 25,
+      "TP": 1,
+      "SPREAD_DISCARD": 1
+    },
+    "resolved": 15,
+    "win_ci95": [
+      0.0119,
+      0.2982
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "near_5points",
+    "group": "False",
+    "cases": 185,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 123,
+      "STOP": 46,
+      "OPEN": 8,
+      "TP": 7,
+      "SPREAD_DISCARD": 1
+    },
+    "resolved": 53,
+    "win_ci95": [
+      0.0655,
+      0.2484
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "near_5points",
+    "group": "True",
+    "cases": 1,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AHEAD_AFTER_TARGET",
+    "cases": 115,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 83,
+      "STOP": 26,
+      "OPEN": 3,
+      "TP": 3
+    },
+    "resolved": 29,
+    "win_ci95": [
+      0.0358,
+      0.2639
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AHEAD_BEFORE_OR_AT_TARGET",
+    "cases": 35,
+    "counts": {
+      "STOP": 7,
+      "NO_EXECUTABLE_TOUCH": 24,
+      "TP": 3,
+      "SPREAD_DISCARD": 1
+    },
+    "resolved": 10,
+    "win_ci95": [
+      0.1078,
+      0.6032
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "barrier",
+    "group": "AT_OR_BEHIND_ENTRY",
+    "cases": 36,
+    "counts": {
+      "OPEN": 5,
+      "STOP": 13,
+      "NO_EXECUTABLE_TOUCH": 17,
+      "TP": 1
+    },
+    "resolved": 14,
+    "win_ci95": [
+      0.0127,
+      0.3147
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "close_beyond_at_break",
+    "group": "False",
+    "cases": 146,
+    "counts": {
+      "NO_EXECUTABLE_TOUCH": 105,
+      "STOP": 32,
+      "OPEN": 3,
+      "TP": 6
+    },
+    "resolved": 38,
+    "win_ci95": [
+      0.0744,
+      0.3042
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURCAD",
+    "metric": "close_beyond_at_break",
+    "group": "True",
+    "cases": 40,
+    "counts": {
+      "OPEN": 5,
+      "STOP": 14,
+      "NO_EXECUTABLE_TOUCH": 19,
+      "TP": 1,
+      "SPREAD_DISCARD": 1
+    },
+    "resolved": 15,
+    "win_ci95": [
+      0.0119,
+      0.2982
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "BOX_ONLY",
+    "cases": 113,
+    "counts": {
+      "NO_TICKS": 69,
+      "NO_EXECUTABLE_TOUCH": 29,
+      "STOP": 12,
+      "OPEN": 1,
+      "TP": 2
+    },
+    "resolved": 14,
+    "win_ci95": [
+      0.0401,
+      0.3994
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "ALREADY_BEYOND_TODAY",
+    "cases": 47,
+    "counts": {
+      "NO_TICKS": 27,
+      "NO_EXECUTABLE_TOUCH": 14,
+      "STOP": 3,
+      "TP": 2,
+      "OPEN": 1
+    },
+    "resolved": 5,
+    "win_ci95": [
+      0.1176,
+      0.7693
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "group",
+    "group": "NEW_BODY_BREAK",
+    "cases": 14,
+    "counts": {
+      "NO_TICKS": 10,
+      "NO_EXECUTABLE_TOUCH": 3,
+      "STOP": 1
+    },
+    "resolved": 1,
+    "win_ci95": [
+      0.0,
+      0.7935
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "beyond",
+    "group": "False",
+    "cases": 113,
+    "counts": {
+      "NO_TICKS": 69,
+      "NO_EXECUTABLE_TOUCH": 29,
+      "STOP": 12,
+      "OPEN": 1,
+      "TP": 2
+    },
+    "resolved": 14,
+    "win_ci95": [
+      0.0401,
+      0.3994
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "beyond",
+    "group": "True",
+    "cases": 61,
+    "counts": {
+      "NO_TICKS": 37,
+      "NO_EXECUTABLE_TOUCH": 17,
+      "STOP": 4,
+      "TP": 2,
+      "OPEN": 1
+    },
+    "resolved": 6,
+    "win_ci95": [
+      0.0968,
+      0.7
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "near_5points",
+    "group": "False",
+    "cases": 172,
+    "counts": {
+      "NO_TICKS": 105,
+      "NO_EXECUTABLE_TOUCH": 45,
+      "STOP": 16,
+      "TP": 4,
+      "OPEN": 2
+    },
+    "resolved": 20,
+    "win_ci95": [
+      0.0807,
+      0.416
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "near_5points",
+    "group": "True",
+    "cases": 2,
+    "counts": {
+      "NO_TICKS": 1,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AHEAD_AFTER_TARGET",
+    "cases": 102,
+    "counts": {
+      "NO_TICKS": 60,
+      "NO_EXECUTABLE_TOUCH": 27,
+      "STOP": 12,
+      "OPEN": 1,
+      "TP": 2
+    },
+    "resolved": 14,
+    "win_ci95": [
+      0.0401,
+      0.3994
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AT_OR_BEHIND_ENTRY",
+    "cases": 53,
+    "counts": {
+      "NO_TICKS": 33,
+      "NO_EXECUTABLE_TOUCH": 13,
+      "STOP": 4,
+      "TP": 2,
+      "OPEN": 1
+    },
+    "resolved": 6,
+    "win_ci95": [
+      0.0968,
+      0.7
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "barrier",
+    "group": "AHEAD_BEFORE_OR_AT_TARGET",
+    "cases": 19,
+    "counts": {
+      "NO_TICKS": 13,
+      "NO_EXECUTABLE_TOUCH": 6
+    },
+    "resolved": 0,
+    "win_ci95": null
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "close_beyond_at_break",
+    "group": "False",
+    "cases": 118,
+    "counts": {
+      "NO_TICKS": 71,
+      "NO_EXECUTABLE_TOUCH": 32,
+      "STOP": 12,
+      "OPEN": 1,
+      "TP": 2
+    },
+    "resolved": 14,
+    "win_ci95": [
+      0.0401,
+      0.3994
+    ]
+  },
+  {
+    "track": "fixed2",
+    "pair": "EURUSD",
+    "metric": "close_beyond_at_break",
+    "group": "True",
+    "cases": 56,
+    "counts": {
+      "NO_TICKS": 35,
+      "NO_EXECUTABLE_TOUCH": 14,
+      "STOP": 4,
+      "TP": 2,
+      "OPEN": 1
+    },
+    "resolved": 6,
+    "win_ci95": [
+      0.0968,
+      0.7
+    ]
+  }
+]

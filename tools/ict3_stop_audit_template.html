@@ -1,0 +1,87 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auditoría del stop · ICT 3.0</title>
+<style>
+:root{color:#172337;background:#f4f7fb;font:16px system-ui}body{margin:auto;max-width:1180px;padding:20px}section{background:#fff;border:1px solid #d7e0ed;border-radius:12px;margin:14px 0;padding:14px}a{color:#1550a0}h1{margin:.5rem 0}h2{font-size:1.1rem}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{display:grid;gap:4px;font-size:.9rem}select,button{font:inherit;padding:7px;border:1px solid #aebed3;background:white;border-radius:6px;color:#172337}button{cursor:pointer}svg{display:block;width:100%;height:auto}small{color:#475b73}.key{display:inline-block;margin-right:14px}.bad{color:#9f2633}.alt{color:#6239ab}.n{font-variant-numeric:tabular-nums}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;margin-top:9px}th,td{text-align:left;padding:6px;border-bottom:1px solid #e0e7ef}#stats[hidden]{display:none}
+</style></head><body>
+<nav><a href="../ict3_visual/simulador-m15.html">Simulador M15</a> · <a href="index.html">Resumen 1 vs 5 puntos</a></nav>
+<h1>¿De qué vela sale el stop?</h1>
+<p>En la corrida anterior de Nueva York, la entrada estaba en el borde del FVG que coincide con el mínimo o máximo de la vela que lo confirmó. Usar ese mismo extremo como ancla deja un stop a <strong>exactamente 1 o 5 puntos de la entrada</strong>. Eso no comprueba el stop bajo la estructura de ruptura.</p>
+<p>La línea violeta ensaya una alternativa: <strong>conservar la primera vela que rompió la caja</strong>, aunque un FVG posterior dé la entrada. No sustituye los resultados originales. Si la entrada coincide con ese extremo, se señala que no hay separación estructural, en vez de inventar otro nivel.</p>
+<section class="tools">
+<label>Par<select id="pair"><option>EURCAD</option><option>EURUSD</option></select></label>
+<label>Reloj<select id="track"><option value="principal">Contrastado por fecha</option><option value="seasonal" selected>Sensibilidad estacional (Oct. 2026 incluido)</option><option value="fixed2">Sensibilidad +2 fijo</option></select></label>
+<label>Modelo<select id="pattern"><option value="LONDON">Londres: apertura</option><option value="NY_A">NY A: FVG de ruptura</option><option value="NY_B" selected>NY B: FVG posterior</option></select></label>
+<label>Fecha con setup<select id="day"></select></label>
+</section>
+<section>
+<div class="tools"><button id="prev">← Vela</button><button id="next">Vela →</button><button id="confirm">Ir a confirmación</button><button id="all">Ver ventana completa</button><span id="clock" class="n"></span></div>
+<div id="chart"></div><div id="labels"></div><p id="status" aria-live="polite"></p><div class="wrap" id="stats" hidden></div>
+</section>
+<small>Historial de simulación, no señales. La ventana muestra velas cerradas del bróker. Los stops, entradas y objetivos se deciden al confirmar el FVG; el resultado se revela al llegar al tick correspondiente o al cierre de la ventana necesaria. La línea en la gráfica no representa una ejecución.</small>
+<script type="application/json" id="payload">__CASE_DATA__</script>
+<script>
+const q=x=>document.getElementById(x), rows=JSON.parse(q('payload').textContent), F=x=>(x/100000).toFixed(5);
+const names={NO_EXECUTABLE_TOUCH:'Sin toque ejecutable',SPREAD_DISCARD:'Descartada por spread',STOP_INVALID:'Stop inválido',STOP:'Stop alcanzado',TP:'Objetivo alcanzado',OPEN:'Sin resolver a las 2 h',AMBIGUOUS_TICK:'Orden de ticks ambiguo',NO_TICKS:'No hay ticks',SIN_SEPARACION:'Sin separación estructural',ANCLA_LADO_INCORRECTO:'El ancla queda del lado incorrecto',M15_HORIZON_MISSING:'Faltan velas del horizonte',TICK_BAR_MISMATCH:'Los ticks no coinciden con las velas'};
+const T=t=>new Date(t*1000).toISOString().slice(11,16);
+const MS=t=>new Date(t).toISOString().slice(11,23);
+let pick=[],r=null,n=0;
+function choices(initial=false){
+ pick=rows.filter(x=>x.symbol===q('pair').value&&x.track===q('track').value&&x.pattern===q('pattern').value);
+ q('day').replaceChildren(...pick.map((x,i)=>new Option(x.date,i)));
+ if(initial){const i=pick.findIndex(x=>x.date==='2026-10-02');if(i>=0)q('day').selectedIndex=i}
+ load();
+}
+function confirmed(){return r.bars.filter(b=>b[0]<r.confirmed).length}
+function load(){r=pick[Number(q('day').value)];n=r?confirmed():0;draw()}
+function outcome(a,until){
+ if(!a)return names[r.status]||r.status;
+ if(a.status==='SIN_SEPARACION'||a.status==='ANCLA_LADO_INCORRECTO'||a.status==='STOP_INVALID')return names[a.status];
+ if(a.exit_tick!==undefined && a.exit_tick<until*1000)return names[a.status]+' · '+MS(a.exit_tick)+' MT5';
+ if(a.status==='SPREAD_DISCARD'&&a.future_entry_tick<until*1000)return names[a.status]+' · '+MS(a.future_entry_tick)+' MT5';
+ if(a.status==='NO_EXECUTABLE_TOUCH'&&until>=r.confirmed+900)return names[a.status];
+ if(until>=r.confirmed+7200)return names[a.status]||a.status;
+ if(!['OPEN','NO_EXECUTABLE_TOUCH','SPREAD_DISCARD','STOP','TP','AMBIGUOUS_TICK'].includes(a.status))return names[a.status]||a.status;
+ return 'Pendiente en esta vela';
+}
+function draw(){
+ const svg=q('chart'), info=q('status'), stats=q('stats'), clock=q('clock');
+ if(!r){svg.innerHTML='';q('labels').textContent='';info.textContent='No hay setups para esta combinación.';stats.hidden=true;clock.textContent='';return}
+ const b=r.bars.slice(0,n), until=b.at(-1)[0]+900, visible=until>=r.confirmed, side=r.side;
+ const gap=side*(r.entry-r.structural), orig1=r.anchor-side,orig5=r.anchor-side*5, struct=r.structural-side*5;
+ const vals=b.flatMap(x=>[x[2],x[3]]).concat(visible?[r.entry,orig1,orig5,...r.fvg,...(gap>0&&r.pattern!=='LONDON'?[struct]:[])]:[]);
+ const lo=Math.min(...vals)-8,hi=Math.max(...vals)+8;
+ const Y=p=>350-305*(p-lo)/(hi-lo), X=i=>50+(i+.5)*825/r.bars.length;
+ let s='<svg viewBox="0 0 1120 400" role="img" aria-label="Velas M15 y niveles de la simulación"><rect width="1120" height="400" fill="#fff"/>';
+ for(let j=0;j<=6;j++){const p=lo+(hi-lo)*j/6;s+='<line x1="48" x2="875" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#e3e9f0"/><text x="1038" y="'+(Y(p)+4)+'" fill="#52647b" font-size="13">'+F(p)+'</text>'}
+ if(visible){const a=X(Math.max(0,confirmed()-3))-10; s+='<rect x="'+a+'" y="'+Y(r.fvg[1])+'" width="'+Math.max(20,X(n-1)+14-a)+'" height="'+Math.max(1,Y(r.fvg[0])-Y(r.fvg[1]))+'" fill="#1e65b9" opacity=".15"/>'}
+ for(const [i,[t,o,h,l,c]] of b.entries()){
+   const confirm=t+900===r.confirmed, anchor=t===r.breakCandle, open=t===r.open;
+   if(confirm||anchor||open){const color=anchor?'#eee2ff':confirm?'#e1eeff':'#f3f6f9';s+='<rect x="'+(X(i)-14)+'" y="30" width="28" height="330" fill="'+color+'" opacity=".65"/>'}
+   const color=c>=o?'#167b61':'#b74151';
+   s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y(h)+'" y2="'+Y(l)+'" stroke="'+color+'" stroke-width="2"/><rect x="'+(X(i)-8)+'" width="16" y="'+Y(Math.max(o,c))+'" height="'+Math.max(1,Math.abs(Y(o)-Y(c)))+'" rx="1" fill="'+color+'"><title>'+T(t)+' MT5: O '+F(o)+' H '+F(h)+' L '+F(l)+' C '+F(c)+'</title></rect>';
+   if(i%2===0||anchor||confirm)s+='<text x="'+X(i)+'" y="378" text-anchor="middle" font-size="11" fill="#42526a">'+T(t)+'</text>';
+ }
+ if(visible){
+  const a=X(confirmed()-1), lev=[[r.entry,'Entrada','#175eaa'],[orig5,'SL original 5','#aa2c3d'],[orig1,'SL original 1','#c45e6a']];
+  if(r.pattern!=='LONDON'&&gap>0)lev.push([struct,'SL estructural 5','#6936af']);
+  let prevY=-99;
+  for(const [p,name,color] of lev.sort((a,b)=>Y(a[0])-Y(b[0]))){
+   const py=Y(p), ly=Math.max(py,prevY+15);prevY=ly;
+   s+='<path d="M '+a+' '+py+' H 865 L 895 '+ly+'" fill="none" stroke="'+color+'" stroke-width="1.65" stroke-dasharray="'+(name==='Entrada'?'0':'5 4')+'"/><text x="898" y="'+(ly+4)+'" fill="'+color+'" font-size="11" font-weight="700">'+name+'</text>';
+  }
+ }
+ svg.innerHTML=s+'</svg>';
+ clock.textContent=T(b.at(-1)[0])+'–'+T(until)+' MT5 · vela '+n+'/'+r.bars.length;
+ q('labels').innerHTML='<small><span class="key">■ Violeta: vela de ruptura (apertura si es Londres)</span><span class="key">■ Azul: vela que confirma el FVG</span> Sombreado horizontal: FVG.</small>';
+ stats.hidden=!visible;
+ if(!visible){info.textContent='Aún no hay setup confirmado. No se revelan entrada, stop ni resultado.';return}
+ const openNote=r.pattern==='LONDON'?'Vela de apertura':'Vela que rompió con cuerpo';
+ info.innerHTML='<strong>'+(side===1?'Compra':'Venta')+'</strong> · '+openNote+': '+T(r.breakCandle)+' · confirmación: '+T(r.confirmed)+' · FVG '+r.fvg.map(F).join(' a ')+' · entrada '+F(r.entry)+'.';
+ const row=(label,a,sl,anchor)=>'<tr><td>'+label+'</td><td>'+F(anchor)+'</td><td>'+F(sl)+'</td><td>'+Math.abs(r.entry-sl)+' pts</td><td>'+(a?.tp!==undefined?F(a.tp):'—')+'</td><td>'+outcome(a,until)+'</td></tr>';
+ const test=r.test;
+ stats.innerHTML='<table><thead><tr><th>Variante</th><th>Extremo ancla</th><th>Stop</th><th>Entrada→stop</th><th>Objetivo 2R</th><th>Resultado</th></tr></thead><tbody>'+row('Original · 1 punto',r.arms['1'],orig1,r.anchor)+row('Original · 5 puntos',r.arms['5'],orig5,r.anchor)+(r.pattern==='LONDON'?'':gap>0?row('Prueba · ruptura ±5',test,struct,r.structural):'<tr><td>Prueba · ruptura ±5</td><td>'+F(r.structural)+'</td><td colspan="4">'+outcome(test,until)+'</td></tr>')+'</tbody></table>';
+}
+for(const id of ['pair','track','pattern'])q(id).onchange=()=>choices();
+q('day').onchange=load;q('prev').onclick=()=>{if(r&&n>1)n--;draw()};q('next').onclick=()=>{if(r&&n<r.bars.length)n++;draw()};
+q('all').onclick=()=>{if(r)n=r.bars.length;draw()};q('confirm').onclick=()=>{if(r)n=confirmed();draw()};
+choices(true);
+</script></body></html>

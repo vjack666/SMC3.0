@@ -1,4 +1,4 @@
-"""Pruebas puras de ict3_confirm: sin MT5, sin servidor, sin data/."""
+"""Historical compatibility tests for the inactive M5/M1 confirmation adapter."""
 import copy
 import unittest
 
@@ -372,6 +372,37 @@ class TargetAndSetupTests(unittest.TestCase):
         self.assertEqual(result["stop_price"], 0.800)
         self.assertEqual(result["current_state"], OBSERVABLE)
         self.assertIs(result["entry_authorized"], False)
+
+
+class DistinctTargetPolicyTests(unittest.TestCase):
+    def test_short_three_point_five_and_five_point_five_r_use_distinct_levels(self):
+        from ict3_confirm import _target_policy
+        stop = {"basis": "ORIGIN_SWING_INTACT", "price": 1.101}
+        rows = [{"price": 1.0945, "observed_at": 40},
+                {"price": 1.0965, "observed_at": 30},
+                {"price": 1.0965, "observed_at": 25}]
+        out = _target_policy(rows, stop, 1.100, -1, 5)
+        self.assertEqual((out["status"], out["price"], out["price_2"], out["r_1"], out["r_2"], out["at"]),
+                         ("SATISFIED_TP1_3R_TP2_5R", 1.0965, 1.0945, 3.5, 5.5, 40))
+
+    def test_one_level_or_duplicate_cannot_fill_both_targets(self):
+        from ict3_confirm import _target_policy
+        row = {"price": 1.1055, "observed_at": 30}
+        out = _target_policy([row, row], {"basis": "ORIGIN_SWING_INTACT", "price": 1.099}, 1.100, 1, 5)
+        self.assertEqual(out["status"], "TP2_NOT_OBSERVED")
+        self.assertIsNone(out["price_2"])
+
+    def test_next_structure_below_threshold_is_not_skipped(self):
+        from ict3_confirm import _target_policy
+        rows = [{"price": x, "observed_at": 30} for x in (1.103, 1.1049, 1.106)]
+        out = _target_policy(rows, {"basis": "ORIGIN_SWING_INTACT", "price": 1.099}, 1.100, 1, 5)
+        self.assertEqual((out["status"], out["price_2"]), ("TP2_BELOW_5R", 1.1049))
+
+    def test_wrong_side_stop_cannot_qualify(self):
+        from ict3_confirm import _target_policy
+        rows = [{"price": x, "observed_at": 30} for x in (1.103, 1.105)]
+        out = _target_policy(rows, {"basis": "ORIGIN_SWING_INTACT", "price": 1.101}, 1.100, 1, 5)
+        self.assertEqual(out["status"], "NO_STOP_NO_RISK_UNIT")
 
 
 if __name__ == "__main__":

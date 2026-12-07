@@ -1,5 +1,11 @@
 # Plan de trabajo ICT 3.0
 
+> **Alcance vigente:** este plan conserva propuestas históricas para
+> trazabilidad. El flujo activo usa velas cerradas D1/H4/H1/M15 y M15 es la
+> autoridad para ruptura, POI y retest. M5/M1 no se solicitan ni condicionan
+> el flujo, incluso después del retest. Las propuestas históricas de entrada,
+> stop, objetivo y expiración tampoco son reglas activas.
+
 ## Objetivo
 
 Extender ICT 2.0 sin romper su autoridad: mejorar la lectura de rupturas de
@@ -10,7 +16,7 @@ la IA explique por qué una ruptura fue aceptada, falló o continuó sin entrada
 
 Se mantienen como contrato:
 
-- D1/H4/H1 aportan contexto; M15/M5/M1 confirman.
+- D1/H4/H1 aportan contexto; M15 aporta la evidencia activa de ruptura, POI y retest.
 - Sweep: rompe el nivel y cierra de vuelta dentro en la misma vela.
 - Displacement: cuerpo dominante y desplazamiento observable.
 - BOS/CHOCH/MSS requieren estructura cerrada y confirmada.
@@ -50,7 +56,7 @@ INSIDE_RANGE
 ```
 
 - Correlacionar con FVG/OB canónico.
-- Bajar la confirmación de entrada a M5/M1.
+- Registrar los estados de ruptura, asociación causal del POI y retest con evidencia M15 cerrada; no inferir reglas de entrada, stop ni objetivo.
 - Registrar el motivo exacto de cada espera o descarte.
 
 ### Fase 3 — Simulación causal de observación

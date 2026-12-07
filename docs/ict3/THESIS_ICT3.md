@@ -1,4 +1,4 @@
-# Tesis ICT 3.0 — borrador normativo de investigación
+# Tesis ICT 3.0 — observación M15
 
 ## Principio
 
@@ -6,11 +6,14 @@ ICT 3.0 conserva la cadena de ICT 2.0:
 
 ```text
 HTF bias → liquidez → sweep o ruptura → displacement → BOS/CHOCH
-→ FVG/OB → retest → confirmación M5/M1 → setup observable
+→ FVG/OB → retest M15 → observación solamente
 ```
 
 La novedad es que una ruptura aceptada se conserva como evidencia aunque aún
-no exista entrada, stop o retest.
+no exista un retest. El flujo activo solicita velas cerradas D1/H4/H1/M15;
+M5/M1 no son confirmaciones requeridas ni dependencias después del retest.
+`OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false` se mantienen en todos los
+eventos.
 
 ## Mapa de máximos y mínimos del día anterior
 
@@ -53,10 +56,13 @@ Una mecha fuera con cierre dentro permanece como sweep.
 - `BREAK_CANDIDATE`: primer cierre cruzando el nivel.
 - `FAILED_BREAK`: vuelve al rango antes de aceptación.
 - `ACCEPTED_BREAK_WAIT_RETEST`: dos cierres fuera; lectura válida, sin entrada.
-- `RETESTING_POI`: el precio regresa a FVG/OB.
-- `OBSERVABLE_SETUP`: retest, defensa, M5/M1, stop y objetivo causales.
+- `RETESTING_POI`: primer retest observable en una vela M15 cerrada; no implica
+  defensa, setup ejecutable ni autorización de entrada.
+- `OBSERVABLE_SETUP`: estado histórico del flujo anterior; no lo produce la
+  autoridad M15 activa.
 - `EXPANSION_NO_ENTRY`: continúa sin volver al POI.
-- `INVALIDATED`: pierde la aceptación o invalida el POI/stop.
+- `INVALIDATED`: etiqueta agregada histórica para pérdida de aceptación o
+  invalidez del POI; el flujo activo conserva los estados específicos.
 
 ## Seguridad epistemológica
 
@@ -69,7 +75,8 @@ Una mecha fuera con cierre dentro permanece como sweep.
 
 ## Estado de implementación
 
-La primera implementación añade el detector causal y el vector de fuerza al
-payload del motor. La máquina completa de retest M5/M1 queda como la siguiente
-fase, sujeta a la simulación de 26 pares y a validación fuera de muestra.
+La implementación activa añade el detector causal, el vector de fuerza, la
+asociación POI y los estados M15 al payload del motor. La evidencia histórica
+de confirmación M5/M1 se conserva en sus módulos y pruebas de compatibilidad,
+pero no forma parte del flujo activo.
 

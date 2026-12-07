@@ -1,18 +1,17 @@
-"""Contrato de esquema del bloque ``ict3`` verificado sobre payloads reales.
+"""Active M15 and historical schema compatibility checks for ``ict3`` payloads.
 
-Fase 5, agente de contrato y esquema.  Los payloads NO se escriben a mano: se
-producen con las funciones reales del pipeline -- ``ict.analyze_cached`` (que
-internamente usa ``ict.ict3_payload`` + ``ict3_link.link_breaks``) y
-``ict3_confirm.attach_confirmations`` -- a partir de velas cerradas sintéticas
-estructuralmente válidas.  No se contacta MT5, no se escribe en ``data/`` y no
-se crean rutas de orden, cuenta ni posición.
+Los payloads activos se producen con ``ict.analyze_cached`` y
+``ict3_link.link_breaks``; los campos M5/M1 históricos usan
+``ict3_confirm.attach_confirmations``. Todos los datos son sintéticos, sin MT5
+ni acceso a ``data/``.
 
 Se comprueba que:
   * los campos obligatorios están presentes y con el tipo declarado;
   * ``entry_authorized`` es ``False`` en TODOS los eventos;
   * no aparecen ``entry/order/fill/lots/volume/pnl`` en ningún nivel;
-  * los casos de espera legítima (sin retest, sin M5, sin stop, sin liquidez)
-    se explican con un motivo explícito y sin inventar evidencia.
+  * el retest M15 permanece en observación y no genera confirmación, stop u
+    objetivo;
+  * los casos históricos de espera se explican sin inventar evidencia.
 
 Este archivo es autónomo: no importa ``ict3_contract`` (que puede cambiar en
 paralelo) para que la verificación del esquema no dependa de otro agente.
@@ -139,7 +138,7 @@ def _causal_zone():
         direction = 1
         zone_low = 1.34
         zone_high = 1.36
-        confirmation_time = BASE + 15 * 900  # cierre de la vela de aceptación
+        confirmation_time = BASE + 16 * 900  # cierre de la vela de aceptación
         confirmation_bar = 60                # índice M15 de esa vela
         meta = {"middle_bar": 59}            # índice de la vela de señal
 

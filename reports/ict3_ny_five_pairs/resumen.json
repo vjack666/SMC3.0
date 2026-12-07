@@ -1,0 +1,1477 @@
+{
+  "m15": {
+    "EURCAD": {
+      "m15": 49697,
+      "first": "2024-11-27T00:00:00+00:00",
+      "last": "2026-11-26T23:45:00+00:00",
+      "bars_dates": 518
+    },
+    "EURUSD": {
+      "m15": 49727,
+      "first": "2024-11-27T00:00:00+00:00",
+      "last": "2026-11-26T23:45:00+00:00",
+      "bars_dates": 518
+    },
+    "GBPUSD": {
+      "m15": 49726,
+      "first": "2024-11-27T00:00:00+00:00",
+      "last": "2026-11-26T23:45:00+00:00",
+      "bars_dates": 518
+    },
+    "EURGBP": {
+      "m15": 49710,
+      "first": "2024-11-27T00:00:00+00:00",
+      "last": "2026-11-26T23:45:00+00:00",
+      "bars_dates": 518
+    },
+    "USDCAD": {
+      "m15": 49705,
+      "first": "2024-11-27T00:00:00+00:00",
+      "last": "2026-11-26T23:45:00+00:00",
+      "bars_dates": 518
+    }
+  },
+  "summary": [
+    {
+      "pair": "EURCAD",
+      "clock": "principal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 113,
+      "kept": 113,
+      "checked": 113,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 77,
+        "STOP": 24,
+        "OPEN": 7,
+        "TP": 5
+      },
+      "removed": {},
+      "resolved_R": -14,
+      "horizon_R": -12.644
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "principal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 113,
+      "kept": 100,
+      "checked": 100,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 68,
+        "OPEN": 7,
+        "STOP": 20,
+        "TP": 5
+      },
+      "removed": {
+        "STOP": 4,
+        "NO_EXECUTABLE_TOUCH": 9
+      },
+      "resolved_R": -10,
+      "horizon_R": -8.644
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "principal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 113,
+      "kept": 97,
+      "checked": 97,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 64,
+        "STOP": 22,
+        "OPEN": 7,
+        "TP": 4
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 13,
+        "STOP": 2,
+        "TP": 1
+      },
+      "resolved_R": -14,
+      "horizon_R": -12.644
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "principal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 113,
+      "kept": 84,
+      "checked": 84,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 55,
+        "OPEN": 7,
+        "STOP": 18,
+        "TP": 4
+      },
+      "removed": {
+        "STOP": 6,
+        "NO_EXECUTABLE_TOUCH": 22,
+        "TP": 1
+      },
+      "resolved_R": -10,
+      "horizon_R": -8.644
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "seasonal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 183,
+      "kept": 183,
+      "checked": 183,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 125,
+        "STOP": 41,
+        "OPEN": 10,
+        "TP": 7
+      },
+      "removed": {},
+      "resolved_R": -27,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "seasonal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 183,
+      "kept": 167,
+      "checked": 167,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 114,
+        "OPEN": 10,
+        "STOP": 36,
+        "TP": 7
+      },
+      "removed": {
+        "STOP": 5,
+        "NO_EXECUTABLE_TOUCH": 11
+      },
+      "resolved_R": -22,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "seasonal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 183,
+      "kept": 160,
+      "checked": 160,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 107,
+        "STOP": 37,
+        "OPEN": 10,
+        "TP": 6
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 18,
+        "STOP": 4,
+        "TP": 1
+      },
+      "resolved_R": -25,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "seasonal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 183,
+      "kept": 144,
+      "checked": 144,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 96,
+        "OPEN": 10,
+        "STOP": 32,
+        "TP": 6
+      },
+      "removed": {
+        "STOP": 9,
+        "NO_EXECUTABLE_TOUCH": 29,
+        "TP": 1
+      },
+      "resolved_R": -20,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "fixed2",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 186,
+      "kept": 186,
+      "checked": 186,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 124,
+        "STOP": 46,
+        "OPEN": 8,
+        "TP": 7,
+        "SPREAD_DISCARD": 1
+      },
+      "removed": {},
+      "resolved_R": -32,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "fixed2",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 186,
+      "kept": 170,
+      "checked": 170,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 112,
+        "OPEN": 8,
+        "STOP": 42,
+        "TP": 7,
+        "SPREAD_DISCARD": 1
+      },
+      "removed": {
+        "STOP": 4,
+        "NO_EXECUTABLE_TOUCH": 12
+      },
+      "resolved_R": -28,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "fixed2",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 186,
+      "kept": 158,
+      "checked": 158,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 104,
+        "STOP": 39,
+        "OPEN": 8,
+        "TP": 6,
+        "SPREAD_DISCARD": 1
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 20,
+        "STOP": 7,
+        "TP": 1
+      },
+      "resolved_R": -27,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURCAD",
+      "clock": "fixed2",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 186,
+      "kept": 142,
+      "checked": 142,
+      "tick_or_geometry_unknown": 0,
+      "counts": {
+        "NO_EXECUTABLE_TOUCH": 92,
+        "OPEN": 8,
+        "STOP": 35,
+        "TP": 6,
+        "SPREAD_DISCARD": 1
+      },
+      "removed": {
+        "STOP": 11,
+        "NO_EXECUTABLE_TOUCH": 32,
+        "TP": 1
+      },
+      "resolved_R": -23,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "principal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 89,
+      "kept": 89,
+      "checked": 1,
+      "tick_or_geometry_unknown": 88,
+      "counts": {
+        "NO_TICKS": 88,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "removed": {},
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "principal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 89,
+      "kept": 85,
+      "checked": 1,
+      "tick_or_geometry_unknown": 84,
+      "counts": {
+        "NO_TICKS": 84,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "removed": {
+        "NO_TICKS": 4
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "principal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 89,
+      "kept": 73,
+      "checked": 0,
+      "tick_or_geometry_unknown": 73,
+      "counts": {
+        "NO_TICKS": 73
+      },
+      "removed": {
+        "NO_TICKS": 15,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "principal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 89,
+      "kept": 69,
+      "checked": 0,
+      "tick_or_geometry_unknown": 69,
+      "counts": {
+        "NO_TICKS": 69
+      },
+      "removed": {
+        "NO_TICKS": 19,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "seasonal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 176,
+      "kept": 176,
+      "checked": 70,
+      "tick_or_geometry_unknown": 106,
+      "counts": {
+        "NO_TICKS": 106,
+        "NO_EXECUTABLE_TOUCH": 43,
+        "TP": 7,
+        "STOP": 14,
+        "OPEN": 6
+      },
+      "removed": {},
+      "resolved_R": 0,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "seasonal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 176,
+      "kept": 170,
+      "checked": 68,
+      "tick_or_geometry_unknown": 102,
+      "counts": {
+        "NO_TICKS": 102,
+        "NO_EXECUTABLE_TOUCH": 43,
+        "TP": 6,
+        "STOP": 14,
+        "OPEN": 5
+      },
+      "removed": {
+        "NO_TICKS": 4,
+        "OPEN": 1,
+        "TP": 1
+      },
+      "resolved_R": -2,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "seasonal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 176,
+      "kept": 145,
+      "checked": 57,
+      "tick_or_geometry_unknown": 88,
+      "counts": {
+        "NO_TICKS": 88,
+        "NO_EXECUTABLE_TOUCH": 34,
+        "TP": 6,
+        "STOP": 11,
+        "OPEN": 6
+      },
+      "removed": {
+        "NO_TICKS": 18,
+        "NO_EXECUTABLE_TOUCH": 9,
+        "TP": 1,
+        "STOP": 3
+      },
+      "resolved_R": 1,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "seasonal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 176,
+      "kept": 139,
+      "checked": 55,
+      "tick_or_geometry_unknown": 84,
+      "counts": {
+        "NO_TICKS": 84,
+        "NO_EXECUTABLE_TOUCH": 34,
+        "TP": 5,
+        "STOP": 11,
+        "OPEN": 5
+      },
+      "removed": {
+        "NO_TICKS": 22,
+        "NO_EXECUTABLE_TOUCH": 9,
+        "TP": 2,
+        "OPEN": 1,
+        "STOP": 3
+      },
+      "resolved_R": -1,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "fixed2",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 174,
+      "kept": 174,
+      "checked": 68,
+      "tick_or_geometry_unknown": 106,
+      "counts": {
+        "NO_TICKS": 106,
+        "NO_EXECUTABLE_TOUCH": 46,
+        "STOP": 16,
+        "TP": 4,
+        "OPEN": 2
+      },
+      "removed": {},
+      "resolved_R": -8,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "fixed2",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 174,
+      "kept": 169,
+      "checked": 67,
+      "tick_or_geometry_unknown": 102,
+      "counts": {
+        "NO_TICKS": 102,
+        "NO_EXECUTABLE_TOUCH": 45,
+        "STOP": 16,
+        "TP": 4,
+        "OPEN": 2
+      },
+      "removed": {
+        "NO_TICKS": 4,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "resolved_R": -8,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "fixed2",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 174,
+      "kept": 145,
+      "checked": 57,
+      "tick_or_geometry_unknown": 88,
+      "counts": {
+        "NO_TICKS": 88,
+        "NO_EXECUTABLE_TOUCH": 38,
+        "STOP": 14,
+        "TP": 3,
+        "OPEN": 2
+      },
+      "removed": {
+        "NO_TICKS": 18,
+        "NO_EXECUTABLE_TOUCH": 8,
+        "STOP": 2,
+        "TP": 1
+      },
+      "resolved_R": -8,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURUSD",
+      "clock": "fixed2",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 174,
+      "kept": 140,
+      "checked": 56,
+      "tick_or_geometry_unknown": 84,
+      "counts": {
+        "NO_TICKS": 84,
+        "NO_EXECUTABLE_TOUCH": 37,
+        "STOP": 14,
+        "TP": 3,
+        "OPEN": 2
+      },
+      "removed": {
+        "NO_TICKS": 22,
+        "NO_EXECUTABLE_TOUCH": 9,
+        "STOP": 2,
+        "TP": 1
+      },
+      "resolved_R": -8,
+      "horizon_R": null
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "principal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 108,
+      "kept": 108,
+      "checked": 1,
+      "tick_or_geometry_unknown": 107,
+      "counts": {
+        "NO_TICKS": 107,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "removed": {},
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "principal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 108,
+      "kept": 104,
+      "checked": 1,
+      "tick_or_geometry_unknown": 103,
+      "counts": {
+        "NO_TICKS": 103,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "removed": {
+        "NO_TICKS": 4
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "principal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 108,
+      "kept": 101,
+      "checked": 1,
+      "tick_or_geometry_unknown": 100,
+      "counts": {
+        "NO_TICKS": 100,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "removed": {
+        "NO_TICKS": 7
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "principal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 108,
+      "kept": 97,
+      "checked": 1,
+      "tick_or_geometry_unknown": 96,
+      "counts": {
+        "NO_TICKS": 96,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "removed": {
+        "NO_TICKS": 11
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "seasonal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 187,
+      "checked": 59,
+      "tick_or_geometry_unknown": 128,
+      "counts": {
+        "NO_TICKS": 128,
+        "NO_EXECUTABLE_TOUCH": 33,
+        "TP": 8,
+        "STOP": 12,
+        "OPEN": 6
+      },
+      "removed": {},
+      "resolved_R": 4,
+      "horizon_R": 6.5014
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "seasonal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 178,
+      "checked": 58,
+      "tick_or_geometry_unknown": 120,
+      "counts": {
+        "NO_TICKS": 120,
+        "NO_EXECUTABLE_TOUCH": 32,
+        "TP": 8,
+        "STOP": 12,
+        "OPEN": 6
+      },
+      "removed": {
+        "NO_TICKS": 8,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "resolved_R": 4,
+      "horizon_R": 6.5014
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "seasonal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 169,
+      "checked": 53,
+      "tick_or_geometry_unknown": 116,
+      "counts": {
+        "NO_TICKS": 116,
+        "NO_EXECUTABLE_TOUCH": 30,
+        "TP": 8,
+        "OPEN": 6,
+        "STOP": 9
+      },
+      "removed": {
+        "NO_TICKS": 12,
+        "STOP": 3,
+        "NO_EXECUTABLE_TOUCH": 3
+      },
+      "resolved_R": 7,
+      "horizon_R": 9.5014
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "seasonal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 162,
+      "checked": 52,
+      "tick_or_geometry_unknown": 110,
+      "counts": {
+        "NO_TICKS": 110,
+        "NO_EXECUTABLE_TOUCH": 29,
+        "TP": 8,
+        "OPEN": 6,
+        "STOP": 9
+      },
+      "removed": {
+        "NO_TICKS": 18,
+        "STOP": 3,
+        "NO_EXECUTABLE_TOUCH": 4
+      },
+      "resolved_R": 7,
+      "horizon_R": 9.5014
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "fixed2",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 187,
+      "checked": 62,
+      "tick_or_geometry_unknown": 125,
+      "counts": {
+        "NO_TICKS": 125,
+        "NO_EXECUTABLE_TOUCH": 42,
+        "STOP": 13,
+        "TP": 7
+      },
+      "removed": {},
+      "resolved_R": 1,
+      "horizon_R": 1
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "fixed2",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 178,
+      "checked": 61,
+      "tick_or_geometry_unknown": 117,
+      "counts": {
+        "NO_TICKS": 117,
+        "NO_EXECUTABLE_TOUCH": 42,
+        "STOP": 13,
+        "TP": 6
+      },
+      "removed": {
+        "NO_TICKS": 8,
+        "TP": 1
+      },
+      "resolved_R": -1,
+      "horizon_R": -1
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "fixed2",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 163,
+      "checked": 51,
+      "tick_or_geometry_unknown": 112,
+      "counts": {
+        "NO_TICKS": 112,
+        "NO_EXECUTABLE_TOUCH": 33,
+        "STOP": 13,
+        "TP": 5
+      },
+      "removed": {
+        "NO_TICKS": 13,
+        "NO_EXECUTABLE_TOUCH": 9,
+        "TP": 2
+      },
+      "resolved_R": -3,
+      "horizon_R": -3
+    },
+    {
+      "pair": "GBPUSD",
+      "clock": "fixed2",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 187,
+      "kept": 156,
+      "checked": 50,
+      "tick_or_geometry_unknown": 106,
+      "counts": {
+        "NO_TICKS": 106,
+        "NO_EXECUTABLE_TOUCH": 33,
+        "STOP": 13,
+        "TP": 4
+      },
+      "removed": {
+        "NO_TICKS": 19,
+        "NO_EXECUTABLE_TOUCH": 9,
+        "TP": 3
+      },
+      "resolved_R": -5,
+      "horizon_R": -5
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "principal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 91,
+      "kept": 91,
+      "checked": 1,
+      "tick_or_geometry_unknown": 90,
+      "counts": {
+        "NO_TICKS": 90,
+        "STOP": 1
+      },
+      "removed": {},
+      "resolved_R": -1,
+      "horizon_R": -1
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "principal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 91,
+      "kept": 88,
+      "checked": 1,
+      "tick_or_geometry_unknown": 87,
+      "counts": {
+        "NO_TICKS": 87,
+        "STOP": 1
+      },
+      "removed": {
+        "NO_TICKS": 3
+      },
+      "resolved_R": -1,
+      "horizon_R": -1
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "principal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 91,
+      "kept": 74,
+      "checked": 0,
+      "tick_or_geometry_unknown": 74,
+      "counts": {
+        "NO_TICKS": 74
+      },
+      "removed": {
+        "NO_TICKS": 16,
+        "STOP": 1
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "principal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 91,
+      "kept": 72,
+      "checked": 0,
+      "tick_or_geometry_unknown": 72,
+      "counts": {
+        "NO_TICKS": 72
+      },
+      "removed": {
+        "NO_TICKS": 18,
+        "STOP": 1
+      },
+      "resolved_R": null,
+      "horizon_R": null
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "seasonal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 149,
+      "kept": 149,
+      "checked": 46,
+      "tick_or_geometry_unknown": 103,
+      "counts": {
+        "NO_TICKS": 103,
+        "NO_EXECUTABLE_TOUCH": 30,
+        "STOP": 12,
+        "OPEN": 2,
+        "TP": 2
+      },
+      "removed": {},
+      "resolved_R": -8,
+      "horizon_R": -7.5417
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "seasonal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 149,
+      "kept": 145,
+      "checked": 45,
+      "tick_or_geometry_unknown": 100,
+      "counts": {
+        "NO_TICKS": 100,
+        "NO_EXECUTABLE_TOUCH": 29,
+        "STOP": 12,
+        "OPEN": 2,
+        "TP": 2
+      },
+      "removed": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 1
+      },
+      "resolved_R": -8,
+      "horizon_R": -7.5417
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "seasonal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 149,
+      "kept": 122,
+      "checked": 37,
+      "tick_or_geometry_unknown": 85,
+      "counts": {
+        "NO_TICKS": 85,
+        "NO_EXECUTABLE_TOUCH": 23,
+        "STOP": 11,
+        "TP": 2,
+        "OPEN": 1
+      },
+      "removed": {
+        "NO_TICKS": 18,
+        "OPEN": 1,
+        "NO_EXECUTABLE_TOUCH": 7,
+        "STOP": 1
+      },
+      "resolved_R": -7,
+      "horizon_R": -7.2639
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "seasonal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 149,
+      "kept": 119,
+      "checked": 36,
+      "tick_or_geometry_unknown": 83,
+      "counts": {
+        "NO_TICKS": 83,
+        "NO_EXECUTABLE_TOUCH": 22,
+        "STOP": 11,
+        "TP": 2,
+        "OPEN": 1
+      },
+      "removed": {
+        "NO_TICKS": 20,
+        "OPEN": 1,
+        "NO_EXECUTABLE_TOUCH": 8,
+        "STOP": 1
+      },
+      "resolved_R": -7,
+      "horizon_R": -7.2639
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "fixed2",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 165,
+      "kept": 165,
+      "checked": 62,
+      "tick_or_geometry_unknown": 103,
+      "counts": {
+        "NO_TICKS": 103,
+        "NO_EXECUTABLE_TOUCH": 33,
+        "STOP": 19,
+        "TP": 6,
+        "OPEN": 3,
+        "SPREAD_DISCARD": 1
+      },
+      "removed": {},
+      "resolved_R": -7,
+      "horizon_R": -4.3327
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "fixed2",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 165,
+      "kept": 160,
+      "checked": 60,
+      "tick_or_geometry_unknown": 100,
+      "counts": {
+        "NO_TICKS": 100,
+        "NO_EXECUTABLE_TOUCH": 31,
+        "STOP": 19,
+        "TP": 6,
+        "OPEN": 3,
+        "SPREAD_DISCARD": 1
+      },
+      "removed": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 2
+      },
+      "resolved_R": -7,
+      "horizon_R": -4.3327
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "fixed2",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 165,
+      "kept": 138,
+      "checked": 52,
+      "tick_or_geometry_unknown": 86,
+      "counts": {
+        "NO_TICKS": 86,
+        "NO_EXECUTABLE_TOUCH": 29,
+        "STOP": 16,
+        "TP": 4,
+        "SPREAD_DISCARD": 1,
+        "OPEN": 2
+      },
+      "removed": {
+        "NO_TICKS": 17,
+        "NO_EXECUTABLE_TOUCH": 4,
+        "TP": 2,
+        "OPEN": 1,
+        "STOP": 3
+      },
+      "resolved_R": -8,
+      "horizon_R": -6.0184
+    },
+    {
+      "pair": "EURGBP",
+      "clock": "fixed2",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 165,
+      "kept": 134,
+      "checked": 50,
+      "tick_or_geometry_unknown": 84,
+      "counts": {
+        "NO_TICKS": 84,
+        "NO_EXECUTABLE_TOUCH": 27,
+        "STOP": 16,
+        "TP": 4,
+        "SPREAD_DISCARD": 1,
+        "OPEN": 2
+      },
+      "removed": {
+        "NO_TICKS": 19,
+        "NO_EXECUTABLE_TOUCH": 6,
+        "TP": 2,
+        "OPEN": 1,
+        "STOP": 3
+      },
+      "resolved_R": -8,
+      "horizon_R": -6.0184
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "principal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 106,
+      "kept": 106,
+      "checked": 103,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 63,
+        "TP": 15,
+        "STOP": 20,
+        "OPEN": 5
+      },
+      "removed": {},
+      "resolved_R": 10,
+      "horizon_R": 12.0469
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "principal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 106,
+      "kept": 102,
+      "checked": 99,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 60,
+        "TP": 14,
+        "STOP": 20,
+        "OPEN": 5
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 3,
+        "TP": 1
+      },
+      "resolved_R": 8,
+      "horizon_R": 10.0469
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "principal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 106,
+      "kept": 91,
+      "checked": 88,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 50,
+        "TP": 15,
+        "STOP": 18,
+        "OPEN": 5
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 13,
+        "STOP": 2
+      },
+      "resolved_R": 12,
+      "horizon_R": 14.0469
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "principal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 287,
+      "missing_bars": 0,
+      "candidates": 106,
+      "kept": 87,
+      "checked": 84,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 47,
+        "TP": 14,
+        "STOP": 18,
+        "OPEN": 5
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 16,
+        "STOP": 2,
+        "TP": 1
+      },
+      "resolved_R": 10,
+      "horizon_R": 12.0469
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "seasonal",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 197,
+      "kept": 197,
+      "checked": 194,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 125,
+        "TP": 22,
+        "STOP": 38,
+        "OPEN": 9
+      },
+      "removed": {},
+      "resolved_R": 6,
+      "horizon_R": 10.6662
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "seasonal",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 197,
+      "kept": 187,
+      "checked": 184,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 121,
+        "TP": 18,
+        "STOP": 37,
+        "OPEN": 8
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 4,
+        "TP": 4,
+        "STOP": 1,
+        "OPEN": 1
+      },
+      "resolved_R": -1,
+      "horizon_R": 3.3193
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "seasonal",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 197,
+      "kept": 168,
+      "checked": 165,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 103,
+        "TP": 20,
+        "STOP": 35,
+        "OPEN": 7
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 22,
+        "STOP": 3,
+        "TP": 2,
+        "OPEN": 2
+      },
+      "resolved_R": 5,
+      "horizon_R": 8.3993
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "seasonal",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 197,
+      "kept": 161,
+      "checked": 158,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 99,
+        "TP": 18,
+        "STOP": 34,
+        "OPEN": 7
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 26,
+        "STOP": 4,
+        "TP": 4,
+        "OPEN": 2
+      },
+      "resolved_R": 2,
+      "horizon_R": 5.3993
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "fixed2",
+      "variant": "base",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 209,
+      "kept": 209,
+      "checked": 206,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 127,
+        "TP": 25,
+        "STOP": 47,
+        "OPEN": 7
+      },
+      "removed": {},
+      "resolved_R": 3,
+      "horizon_R": 5.3135
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "fixed2",
+      "variant": "barrido",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 209,
+      "kept": 201,
+      "checked": 198,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 123,
+        "TP": 21,
+        "STOP": 47,
+        "OPEN": 7
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 4,
+        "TP": 4
+      },
+      "resolved_R": -5,
+      "horizon_R": -2.6865
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "fixed2",
+      "variant": "margen_25",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 209,
+      "kept": 178,
+      "checked": 175,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 104,
+        "TP": 23,
+        "STOP": 41,
+        "OPEN": 7
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 23,
+        "STOP": 6,
+        "TP": 2
+      },
+      "resolved_R": 5,
+      "horizon_R": 7.3135
+    },
+    {
+      "pair": "USDCAD",
+      "clock": "fixed2",
+      "variant": "ambas",
+      "days": 522,
+      "clock_days": 522,
+      "missing_bars": 4,
+      "candidates": 209,
+      "kept": 172,
+      "checked": 169,
+      "tick_or_geometry_unknown": 3,
+      "counts": {
+        "NO_TICKS": 3,
+        "NO_EXECUTABLE_TOUCH": 100,
+        "TP": 21,
+        "STOP": 41,
+        "OPEN": 7
+      },
+      "removed": {
+        "NO_EXECUTABLE_TOUCH": 27,
+        "STOP": 6,
+        "TP": 4
+      },
+      "resolved_R": 1,
+      "horizon_R": 3.3135
+    }
+  ]
+}

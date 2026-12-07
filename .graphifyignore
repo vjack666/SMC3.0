@@ -7,3 +7,13 @@
 !/motor_smc/
 /motor_smc/*
 !/motor_smc/*.py
+
+!/GRAFO_TRADING.md
+!/AGENTS.md
+!/docs/
+/docs/*
+!/docs/CONTRATO_MEMORIA_IA.md
+!/docs/AI_MEMORY_GRAPH.md
+!/docs/ict3/
+/docs/ict3/*
+!/docs/ict3/BITACORA_IA.md

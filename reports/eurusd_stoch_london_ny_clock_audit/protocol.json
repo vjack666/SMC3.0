@@ -1,0 +1,7 @@
+{
+  "reference": "Local Dukascopy EURUSD bid H1, UTC hour opening, used only for time alignment",
+  "method": "Aggregate four contiguous MT5 M15 to H1. Compare 06:00-18:59 UTC hours, matched set across -1h through +5h shifts. >=12 hours, <=1 pip for best median mean absolute OHLC error, >=1 pip gap and at least double error for next shift. Accepted best offsets 0/+2/+3 only. No propagation to other days. Dated direct evidence remains separate.",
+  "retrospective_check": "2025-07-01",
+  "invariance": "Fixed +2 and seasonal +2/+3 agree on pattern, side, context, PDH/PDL and opening geometry classifications, and NY opening/noon/closing labels. Descriptive robustness only: selection conditions on aftermath. Track differs from verified replay.",
+  "constraints": "Frozen strategy and classification unchanged, not an entry, no gains or losses. Original June 2026 holdout preserved; H1 file ends in 2025."
+}

@@ -1,0 +1,18 @@
+{
+  "aligned": true,
+  "box": {
+    "body": 0.00012999999999996348,
+    "close": 1795526100,
+    "high": 1.5692,
+    "low": 1.5687799999999998,
+    "mid": 1.5689899999999999,
+    "open": 1795525200,
+    "session_end": 1795557600
+  },
+  "date": "2026-11-24",
+  "open_broker_encoded": 1795532400,
+  "open_real_utc": 1795525200,
+  "purpose": "TIMING_FIXTURE_ONLY_NOT_EVIDENCE",
+  "symbol": "EURCAD",
+  "verified_offset_seconds": 7200
+}

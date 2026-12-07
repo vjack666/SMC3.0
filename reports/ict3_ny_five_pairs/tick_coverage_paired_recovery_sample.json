@@ -1,0 +1,35 @@
+[
+  {
+    "pair": "EURUSD",
+    "date": "2025-12-31",
+    "count": 10790,
+    "error": [
+      1,
+      "Success"
+    ],
+    "paired_error": null,
+    "historical_outcome": "NO_EXECUTABLE_TOUCH"
+  },
+  {
+    "pair": "GBPUSD",
+    "date": "2025-12-31",
+    "count": 18744,
+    "error": [
+      1,
+      "Success"
+    ],
+    "paired_error": null,
+    "historical_outcome": "NO_EXECUTABLE_TOUCH"
+  },
+  {
+    "pair": "EURGBP",
+    "date": "2025-12-30",
+    "count": 9007,
+    "error": [
+      1,
+      "Success"
+    ],
+    "paired_error": null,
+    "historical_outcome": "NO_EXECUTABLE_TOUCH"
+  }
+]

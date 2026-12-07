@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Revisión 2b75b99c: semántica de ``cutoff=asof`` en ``ict3_contract.validate``.
+"""Fixtures históricos 2b75b99c y regresión vigente: semántica de ``cutoff=asof`` en ``ict3_contract.validate``.
 
 Aísla las cuatro incidencias observadas en US30 y deja constancia ejecutable de
 la regla causal que las explica: el bloque se construye con **dos relojes**.
 
 * Reloj M15 (``result['asof']`` / ``decision_epoch``): ancla la instantánea
   diaria y el contrato base. Con MT5 stale queda en el último cierre M15.
-* Reloj de pared (``int(time.time())`` en ``ict_chart``): se pasa a
+* Reloj de pared (regla anterior, ya corregida en ``ict_chart``): se pasaba a
   ``attach_confirmations`` y filtra M5/M1. Por eso ``last_closed_m5``,
   ``last_closed_m1`` y ``target_liquidity[].observed_at`` pueden ser más
   recientes que el ancla M15 sin ser velas futuras: todos son ``<=`` el
@@ -90,6 +90,30 @@ class CutoffAsOfContractTests(unittest.TestCase):
         self.assertEqual(len(flagged), len(issues))
         self.assertTrue(all(value <= BUILD_CUTOFF for value in flagged))
         self.assertEqual(validate(block, cutoff=BUILD_CUTOFF), [])
+
+
+class ChartClockTests(unittest.TestCase):
+    def test_active_chart_requests_only_the_m15_authority_profile(self):
+        from unittest.mock import patch
+        from ict import ict_chart
+        anchor = 1795800600
+        upper = (5, 0.00001, {}, ())
+        reads, cutoffs = [], []
+
+        def fake_read(settings, symbol, frames):
+            reads.append(tuple(frames))
+            return upper
+
+        def fake_analyze(symbol, frame, source, cutoff=None):
+            cutoffs.append(cutoff)
+            return {"asof": anchor}
+
+        with patch("ict.read_bars", side_effect=fake_read), \
+             patch("ict.analyze_bars", side_effect=fake_analyze):
+            for cutoff in (None, anchor + 300):
+                ict_chart(None, "EURUSD", "M15", cutoff)
+        self.assertEqual(reads, [("D1", "H4", "H1", "M15")] * 2)
+        self.assertEqual(cutoffs, [None, anchor + 300])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2905 @@
+[
+ {
+  "date": "2026-06-09",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.15548,
+  "PDL": 1.14996,
+  "openings": {
+   "London": {
+    "time_ec": "2026-06-09T02:00:00-05:00",
+    "cut_ec": "2026-06-09T02:15:00-05:00",
+    "ohlc": [
+     1.15448,
+     1.15501,
+     1.15431,
+     1.15499
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.15268,
+     1.15501
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     68.88888888888707,
+     60.82304526748965
+    ],
+    "stoch_at_close": [
+     84.25845759178608,
+     69.97915664582136
+    ],
+    "recent_k_delta": -2.165242165245729
+   },
+   "NY": {
+    "time_ec": "2026-06-09T07:00:00-05:00",
+    "cut_ec": "2026-06-09T07:15:00-05:00",
+    "ohlc": [
+     1.15653,
+     1.15696,
+     1.15652,
+     1.15685
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "OUTSIDE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.15268,
+     1.15696
+    ],
+    "london_high": "SWEEP",
+    "london_low": "NONE",
+    "stoch_before": [
+     94.62821264372425,
+     95.46514144763593
+    ],
+    "stoch_at_close": [
+     94.53055937386415,
+     95.44928314425124
+    ],
+    "recent_k_delta": -0.2508027922397247
+   }
+  },
+  "pre_NY_london_range": [
+   1.15365,
+   1.15694
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.15548,
+    "kind": "BREAK",
+    "when": 1781007300,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.20833333333333334,
+  "prior_k_le20": 0.15625,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-06-09T11:00:00-05:00",
+   "close": 1.15623,
+   "range": [
+    1.15365,
+    1.15781
+   ],
+   "stoch": [
+    22.445561139027465,
+    18.071583973504737
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-06-09T11:00:00-05:00",
+   "close": 1.15623,
+   "range": [
+    1.15582,
+    1.15781
+   ],
+   "stoch": [
+    22.445561139027465,
+    18.071583973504737
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-06-09T16:00:00-05:00",
+   "close": 1.1541299999999999,
+   "range": [
+    1.15286,
+    1.15781
+   ],
+   "stoch": [
+    51.11376745598005,
+    55.28987241760591
+   ]
+  },
+  "family": "BREAK",
+  "side": 1,
+  "pattern_time_ec": "2026-06-09T05:15:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "INSIDE",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-06-11",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.15731,
+  "PDL": 1.15329,
+  "openings": {
+   "London": {
+    "time_ec": "2026-06-11T02:00:00-05:00",
+    "cut_ec": "2026-06-11T02:15:00-05:00",
+    "ohlc": [
+     1.15472,
+     1.15473,
+     1.15423,
+     1.15462
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.1525400000000001,
+     1.1556
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     63.44535094535584,
+     60.70606348384719
+    ],
+    "stoch_at_close": [
+     56.23737373737151,
+     61.22140205473804
+    ],
+    "recent_k_delta": 16.332340499009725
+   },
+   "NY": {
+    "time_ec": "2026-06-11T07:00:00-05:00",
+    "cut_ec": "2026-06-11T07:15:00-05:00",
+    "ohlc": [
+     1.15313,
+     1.15395,
+     1.15313,
+     1.15387
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": true,
+    "PDH": "NONE",
+    "PDL": "SWEEP",
+    "day_range_at_cut": [
+     1.15231,
+     1.1556
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     15.036403925295264,
+     10.047349795859114
+    ],
+    "stoch_at_close": [
+     33.825661018645214,
+     18.60222714320707
+    ],
+    "recent_k_delta": 4.171429172853232
+   }
+  },
+  "pre_NY_london_range": [
+   1.15231,
+   1.15555
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.15329,
+    "kind": "FAILED_BREAK",
+    "when": 1781179200,
+    "fail": 1781180100,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.16666666666666666,
+  "prior_k_le20": 0.15625,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "PDL": "2026-06-11T08:45:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-06-11T11:00:00-05:00",
+   "close": 1.1519300000000001,
+   "range": [
+    1.15147,
+    1.15555
+   ],
+   "stoch": [
+    14.462503283424521,
+    20.912244987302117
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-06-11T11:00:00-05:00",
+   "close": 1.1519300000000001,
+   "range": [
+    1.15147,
+    1.15435
+   ],
+   "stoch": [
+    14.462503283424521,
+    20.912244987302117
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-06-11T16:00:00-05:00",
+   "close": 1.15785,
+   "range": [
+    1.15029,
+    1.1589800000000001
+   ],
+   "stoch": [
+    91.41661535085017,
+    93.8695022331238
+   ]
+  },
+  "family": "FAILED_BREAK",
+  "side": -1,
+  "pattern_time_ec": "2026-06-11T05:00:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "CONTRARY",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-06-23",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.14738,
+  "PDL": 1.14189,
+  "openings": {
+   "London": {
+    "time_ec": "2026-06-23T02:00:00-05:00",
+    "cut_ec": "2026-06-23T02:15:00-05:00",
+    "ohlc": [
+     1.14229,
+     1.14262,
+     1.14219,
+     1.14256
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.14185,
+     1.1432
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     38.11728395061669,
+     32.376543209879664
+    ],
+    "stoch_at_close": [
+     44.198595146868186,
+     38.22051936994501
+    ],
+    "recent_k_delta": 9.228395061724143
+   },
+   "NY": {
+    "time_ec": "2026-06-23T07:00:00-05:00",
+    "cut_ec": "2026-06-23T07:15:00-05:00",
+    "ohlc": [
+     1.14006,
+     1.14024,
+     1.13984,
+     1.1402
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "OUTSIDE",
+    "day_range_at_cut": [
+     1.13955,
+     1.14391
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     4.9106331510385965,
+     6.176274685194505
+    ],
+    "stoch_at_close": [
+     14.068946798913842,
+     7.677517821064859
+    ],
+    "recent_k_delta": -7.746371679876554
+   }
+  },
+  "pre_NY_london_range": [
+   1.13955,
+   1.14391
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.14189,
+    "kind": "BREAK",
+    "when": 1782211500,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.03125,
+  "prior_k_le20": 0.3229166666666667,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "London_L": "2026-06-23T07:45:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-06-23T11:00:00-05:00",
+   "close": 1.1381999999999999,
+   "range": [
+    1.13757,
+    1.14391
+   ],
+   "stoch": [
+    18.65464259949465,
+    16.09092147114024
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-06-23T11:00:00-05:00",
+   "close": 1.1381999999999999,
+   "range": [
+    1.13757,
+    1.14028
+   ],
+   "stoch": [
+    18.65464259949465,
+    16.09092147114024
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-06-23T16:00:00-05:00",
+   "close": 1.13787,
+   "range": [
+    1.13757,
+    1.14028
+   ],
+   "stoch": [
+    52.32067510548618,
+    58.12076460810711
+   ]
+  },
+  "family": "BREAK",
+  "side": -1,
+  "pattern_time_ec": "2026-06-23T03:45:00-05:00",
+  "context": true,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "CONFIRMS",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-06-26",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.1388,
+  "PDL": 1.1333199999999999,
+  "openings": {
+   "London": {
+    "time_ec": "2026-06-26T02:00:00-05:00",
+    "cut_ec": "2026-06-26T02:15:00-05:00",
+    "ohlc": [
+     1.13786,
+     1.13797,
+     1.13729,
+     1.1375
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.13542,
+     1.1381999999999999
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     92.51974074066605,
+     94.33848648204942
+    ],
+    "stoch_at_close": [
+     84.58413621997349,
+     90.64156196211003
+    ],
+    "recent_k_delta": -0.8120095531061224
+   },
+   "NY": {
+    "time_ec": "2026-06-26T07:00:00-05:00",
+    "cut_ec": "2026-06-26T07:15:00-05:00",
+    "ohlc": [
+     1.14048,
+     1.14058,
+     1.14007,
+     1.1402
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "OUTSIDE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.13542,
+     1.14121
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     77.83505203383207,
+     79.49409185210105
+    ],
+    "stoch_at_close": [
+     73.70164820970822,
+     76.63797961632359
+    ],
+    "recent_k_delta": -9.758800934350973
+   }
+  },
+  "pre_NY_london_range": [
+   1.13713,
+   1.14121
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.1388,
+    "kind": "SWEEP",
+    "when": 1782470700,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.23958333333333334,
+  "prior_k_le20": 0.125,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "London_H": "2026-06-26T09:30:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-06-26T11:00:00-05:00",
+   "close": 1.13941,
+   "range": [
+    1.13713,
+    1.1434
+   ],
+   "stoch": [
+    38.71733287585107,
+    56.29991803434932
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-06-26T11:00:00-05:00",
+   "close": 1.13941,
+   "range": [
+    1.13934,
+    1.1434
+   ],
+   "stoch": [
+    38.71733287585107,
+    56.29991803434932
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-06-26T16:00:00-05:00",
+   "close": 1.13869,
+   "range": [
+    1.13808,
+    1.1434
+   ],
+   "stoch": [
+    18.34273771083769,
+    11.875017276545158
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-06-26T03:45:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "INSIDE",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-07-13",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.14607,
+  "PDL": 1.14113,
+  "openings": {
+   "London": {
+    "time_ec": "2026-07-13T02:00:00-05:00",
+    "cut_ec": "2026-07-13T02:15:00-05:00",
+    "ohlc": [
+     1.13981,
+     1.13995,
+     1.13958,
+     1.1396600000000001
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "OUTSIDE",
+    "day_range_at_cut": [
+     1.13842,
+     1.14092
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     52.941176470588005,
+     68.14620446334149
+    ],
+    "stoch_at_close": [
+     44.20677361853938,
+     55.67439096850941
+    ],
+    "recent_k_delta": -39.68913652417686
+   },
+   "NY": {
+    "time_ec": "2026-07-13T07:00:00-05:00",
+    "cut_ec": "2026-07-13T07:15:00-05:00",
+    "ohlc": [
+     1.14357,
+     1.14374,
+     1.14276,
+     1.143
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.13842,
+     1.14458
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     64.74820824531126,
+     64.99677354954895
+    ],
+    "stoch_at_close": [
+     59.05462017618021,
+     62.35248677029236
+    ],
+    "recent_k_delta": -3.53885344626687
+   }
+  },
+  "pre_NY_london_range": [
+   1.13958,
+   1.14458
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.14113,
+    "kind": "SWEEP",
+    "when": 1783939500,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.22916666666666666,
+  "prior_k_le20": 0.3333333333333333,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-07-13T11:00:00-05:00",
+   "close": 1.1406100000000001,
+   "range": [
+    1.13958,
+    1.14458
+   ],
+   "stoch": [
+    17.198195259838478,
+    13.842402075686534
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-07-13T11:00:00-05:00",
+   "close": 1.1406100000000001,
+   "range": [
+    1.13982,
+    1.14374
+   ],
+   "stoch": [
+    17.198195259838478,
+    13.842402075686534
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-07-13T16:00:00-05:00",
+   "close": 1.13833,
+   "range": [
+    1.13816,
+    1.14374
+   ],
+   "stoch": [
+    10.293650793650414,
+    8.109813317360185
+   ]
+  },
+  "family": "SWEEP",
+  "side": -1,
+  "pattern_time_ec": "2026-07-13T03:45:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "CONTRARY",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-07-27",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.1401,
+  "PDL": 1.13648,
+  "openings": {
+   "London": {
+    "time_ec": "2026-07-27T02:00:00-05:00",
+    "cut_ec": "2026-07-27T02:15:00-05:00",
+    "ohlc": [
+     1.1406100000000001,
+     1.14137,
+     1.14054,
+     1.1412200000000001
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "OUTSIDE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.13867,
+     1.14143
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     43.611528822064464,
+     39.03258145364001
+    ],
+    "stoch_at_close": [
+     59.97527282775025,
+     47.82968576297309
+    ],
+    "recent_k_delta": 17.546365914793533
+   },
+   "NY": {
+    "time_ec": "2026-07-27T07:00:00-05:00",
+    "cut_ec": "2026-07-27T07:15:00-05:00",
+    "ohlc": [
+     1.13953,
+     1.1396,
+     1.1391499999999999,
+     1.13918
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.13867,
+     1.14182
+    ],
+    "london_high": "NONE",
+    "london_low": "BREAK",
+    "stoch_before": [
+     27.33659363800014,
+     22.079620537356767
+    ],
+    "stoch_at_close": [
+     19.894101489630337,
+     24.23223709912874
+    ],
+    "recent_k_delta": 18.510853732332112
+   }
+  },
+  "pre_NY_london_range": [
+   1.13934,
+   1.14182
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.1401,
+    "kind": "SWEEP",
+    "when": 1785150000,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.1875,
+  "prior_k_le20": 0.21875,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "London_L": "2026-07-27T07:30:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-07-27T11:00:00-05:00",
+   "close": 1.1372200000000001,
+   "range": [
+    1.13689,
+    1.14182
+   ],
+   "stoch": [
+    6.119791666667188,
+    7.255763389056793
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-07-27T11:00:00-05:00",
+   "close": 1.1372200000000001,
+   "range": [
+    1.13689,
+    1.1396
+   ],
+   "stoch": [
+    6.119791666667188,
+    7.255763389056793
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-07-27T16:00:00-05:00",
+   "close": 1.13697,
+   "range": [
+    1.1367099999999999,
+    1.1396
+   ],
+   "stoch": [
+    20.257826887670177,
+    14.982265875460692
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-07-27T04:00:00-05:00",
+  "context": false,
+  "ny_opening_result": "CONFIRMS",
+  "noon_result": "CONFIRMS",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-08-12",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.15497,
+  "PDL": 1.15313,
+  "openings": {
+   "London": {
+    "time_ec": "2026-08-12T02:00:00-05:00",
+    "cut_ec": "2026-08-12T02:15:00-05:00",
+    "ohlc": [
+     1.15338,
+     1.15355,
+     1.15334,
+     1.15349
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.15321,
+     1.1544699999999999
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     20.779220779214413,
+     18.61471861471391
+    ],
+    "stoch_at_close": [
+     29.350649350643504,
+     21.760461760455943
+    ],
+    "recent_k_delta": -7.792207792221024
+   },
+   "NY": {
+    "time_ec": "2026-08-12T07:00:00-05:00",
+    "cut_ec": "2026-08-12T07:15:00-05:00",
+    "ohlc": [
+     1.15349,
+     1.1537,
+     1.15339,
+     1.15346
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.15321,
+     1.1549800000000001
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     17.124277456649562,
+     16.79682544776358
+    ],
+    "stoch_at_close": [
+     13.933678125950482,
+     16.00551810290595
+    ],
+    "recent_k_delta": -1.5900864686303677
+   }
+  },
+  "pre_NY_london_range": [
+   1.1532499999999999,
+   1.1549800000000001
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.15497,
+    "kind": "SWEEP",
+    "when": 1786537800,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.08333333333333333,
+  "prior_k_le20": 0.08333333333333333,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "PDH": "2026-08-12T09:30:00-05:00",
+   "London_H": "2026-08-12T09:30:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-08-12T11:00:00-05:00",
+   "close": 1.1543,
+   "range": [
+    1.1532499999999999,
+    1.15629
+   ],
+   "stoch": [
+    42.79427942794343,
+    50.649209657808456
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-08-12T11:00:00-05:00",
+   "close": 1.1543,
+   "range": [
+    1.15326,
+    1.15629
+   ],
+   "stoch": [
+    42.79427942794343,
+    50.649209657808456
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-08-12T16:00:00-05:00",
+   "close": 1.15223,
+   "range": [
+    1.15197,
+    1.15629
+   ],
+   "stoch": [
+    15.643556155511693,
+    12.691728786815508
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-08-12T05:30:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-08-21",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.17106,
+  "PDL": 1.16692,
+  "openings": {
+   "London": {
+    "time_ec": "2026-08-21T02:00:00-05:00",
+    "cut_ec": "2026-08-21T02:15:00-05:00",
+    "ohlc": [
+     1.1698,
+     1.16983,
+     1.16917,
+     1.1692
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.16757,
+     1.17008
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     53.128546934237335,
+     42.65095349642158
+    ],
+    "stoch_at_close": [
+     50.778816199368286,
+     48.293849163221076
+    ],
+    "recent_k_delta": 13.63986681718552
+   },
+   "NY": {
+    "time_ec": "2026-08-21T07:00:00-05:00",
+    "cut_ec": "2026-08-21T07:15:00-05:00",
+    "ohlc": [
+     1.17019,
+     1.17045,
+     1.17,
+     1.1703999999999999
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.16757,
+     1.17115
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     77.4193548387093,
+     74.77598566308245
+    ],
+    "stoch_at_close": [
+     71.6397849462337,
+     75.80645161290211
+    ],
+    "recent_k_delta": 13.844086021504587
+   }
+  },
+  "pre_NY_london_range": [
+   1.16867,
+   1.17115
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.17106,
+    "kind": "SWEEP",
+    "when": 1787314500,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.21875,
+  "prior_k_le20": 0.20833333333333334,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-08-21T11:00:00-05:00",
+   "close": 1.1673,
+   "range": [
+    1.16687,
+    1.17115
+   ],
+   "stoch": [
+    6.132003684567332,
+    6.119864791523382
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-08-21T11:00:00-05:00",
+   "close": 1.1673,
+   "range": [
+    1.16687,
+    1.17097
+   ],
+   "stoch": [
+    6.132003684567332,
+    6.119864791523382
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-08-21T16:00:00-05:00",
+   "close": 1.16787,
+   "range": [
+    1.16687,
+    1.17097
+   ],
+   "stoch": [
+    16.880341880332193,
+    23.20895003821063
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-08-21T05:15:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "CONFIRMS",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-08-24",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.17115,
+  "PDL": 1.16687,
+  "openings": {
+   "London": {
+    "time_ec": "2026-08-24T02:00:00-05:00",
+    "cut_ec": "2026-08-24T02:15:00-05:00",
+    "ohlc": [
+     1.16803,
+     1.16808,
+     1.16767,
+     1.1678600000000001
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.16721,
+     1.16871
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     38.62179487178928,
+     42.85078347577451
+    ],
+    "stoch_at_close": [
+     39.95726495726776,
+     37.4198717948665
+    ],
+    "recent_k_delta": -22.489316239315407
+   },
+   "NY": {
+    "time_ec": "2026-08-24T07:00:00-05:00",
+    "cut_ec": "2026-08-24T07:15:00-05:00",
+    "ohlc": [
+     1.16641,
+     1.16656,
+     1.16628,
+     1.16642
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "OUTSIDE",
+    "day_range_at_cut": [
+     1.16602,
+     1.16871
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     23.00840921530467,
+     23.634373289543134
+    ],
+    "stoch_at_close": [
+     28.030303030302722,
+     24.822361546497973
+    ],
+    "recent_k_delta": 3.632382942730768
+   }
+  },
+  "pre_NY_london_range": [
+   1.16602,
+   1.16808
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.16687,
+    "kind": "BREAK",
+    "when": 1787568300,
+    "fail": null,
+    "retest": 1787569200
+   }
+  ],
+  "prior_k_ge80": 0.21875,
+  "prior_k_le20": 0.19791666666666666,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-08-24T11:00:00-05:00",
+   "close": 1.16655,
+   "range": [
+    1.16602,
+    1.16808
+   ],
+   "stoch": [
+    48.17708333333288,
+    50.173611111110326
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-08-24T11:00:00-05:00",
+   "close": 1.16655,
+   "range": [
+    1.16619,
+    1.16747
+   ],
+   "stoch": [
+    48.17708333333288,
+    50.173611111110326
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-08-24T16:00:00-05:00",
+   "close": 1.16612,
+   "range": [
+    1.16552,
+    1.16747
+   ],
+   "stoch": [
+    41.55011655012515,
+    41.918244357275626
+   ]
+  },
+  "family": "BREAK",
+  "side": -1,
+  "pattern_time_ec": "2026-08-24T03:45:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "INSIDE",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-09-07",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.1633,
+  "PDL": 1.15849,
+  "openings": {
+   "London": {
+    "time_ec": "2026-09-07T02:00:00-05:00",
+    "cut_ec": "2026-09-07T02:15:00-05:00",
+    "ohlc": [
+     1.16143,
+     1.16143,
+     1.16103,
+     1.16115
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.1605699999999999,
+     1.16202
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     69.46364834349096,
+     52.71435020713585
+    ],
+    "stoch_at_close": [
+     73.92649628459716,
+     63.70725560926381
+    ],
+    "recent_k_delta": 37.32383589677117
+   },
+   "NY": {
+    "time_ec": "2026-09-07T07:00:00-05:00",
+    "cut_ec": "2026-09-07T07:15:00-05:00",
+    "ohlc": [
+     1.16242,
+     1.16256,
+     1.1622,
+     1.16234
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.1605699999999999,
+     1.16358
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     50.5336857369492,
+     48.25471549339934
+    ],
+    "stoch_at_close": [
+     47.2605303209349,
+     49.22364510151162
+    ],
+    "recent_k_delta": 7.714638117903377
+   }
+  },
+  "pre_NY_london_range": [
+   1.16103,
+   1.16358
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.1633,
+    "kind": "SWEEP",
+    "when": 1788780600,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.10416666666666667,
+  "prior_k_le20": 0.20833333333333334,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-09-07T11:00:00-05:00",
+   "close": 1.1631,
+   "range": [
+    1.16103,
+    1.16358
+   ],
+   "stoch": [
+    78.5123966942136,
+    82.17634260414651
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-09-07T11:00:00-05:00",
+   "close": 1.1631,
+   "range": [
+    1.16209,
+    1.1633
+   ],
+   "stoch": [
+    78.5123966942136,
+    82.17634260414651
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-09-07T16:00:00-05:00",
+   "close": 1.16221,
+   "range": [
+    1.16209,
+    1.1633
+   ],
+   "stoch": [
+    6.062378167630902,
+    4.515537209033549
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-09-07T04:30:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "INSIDE",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-10-19",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.12694,
+  "PDL": 1.12079,
+  "openings": {
+   "London": {
+    "time_ec": "2026-10-19T02:00:00-05:00",
+    "cut_ec": "2026-10-19T02:15:00-05:00",
+    "ohlc": [
+     1.1226,
+     1.12267,
+     1.12194,
+     1.12196
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.11806,
+     1.12347
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     44.44444444444444,
+     58.62691960253127
+    ],
+    "stoch_at_close": [
+     29.97502524045074,
+     45.58336433037672
+    ],
+    "recent_k_delta": -38.9227642276432
+   },
+   "NY": {
+    "time_ec": "2026-10-19T07:00:00-05:00",
+    "cut_ec": "2026-10-19T07:15:00-05:00",
+    "ohlc": [
+     1.12174,
+     1.12241,
+     1.12174,
+     1.12234
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.11806,
+     1.12347
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     73.39575577130108,
+     60.5962401701131
+    ],
+    "stoch_at_close": [
+     89.08720659257429,
+     73.84964263156034
+    ],
+    "recent_k_delta": 19.238986175103157
+   }
+  },
+  "pre_NY_london_range": [
+   1.11864,
+   1.12285
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.12079,
+    "kind": "SWEEP",
+    "when": 1792405800,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.19791666666666666,
+  "prior_k_le20": 0.14583333333333334,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-10-19T11:00:00-05:00",
+   "close": 1.12174,
+   "range": [
+    1.11864,
+    1.12311
+   ],
+   "stoch": [
+    24.42890442890525,
+    22.35930341193776
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-10-19T11:00:00-05:00",
+   "close": 1.12174,
+   "range": [
+    1.12102,
+    1.12311
+   ],
+   "stoch": [
+    24.42890442890525,
+    22.35930341193776
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-10-19T16:00:00-05:00",
+   "close": 1.12113,
+   "range": [
+    1.12026,
+    1.12311
+   ],
+   "stoch": [
+    44.51358379251908,
+    49.05571139233625
+   ]
+  },
+  "family": "SWEEP",
+  "side": -1,
+  "pattern_time_ec": "2026-10-19T03:30:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "INSIDE",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-10-28",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.11769,
+  "PDL": 1.11216,
+  "openings": {
+   "London": {
+    "time_ec": "2026-10-28T03:00:00-05:00",
+    "cut_ec": "2026-10-28T03:15:00-05:00",
+    "ohlc": [
+     1.11153,
+     1.11159,
+     1.1113,
+     1.11151
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "OUTSIDE",
+    "day_range_at_cut": [
+     1.1113,
+     1.1132
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     19.99474786188765,
+     23.60979943313817
+    ],
+    "stoch_at_close": [
+     15.574042633466883,
+     20.79557577830432
+    ],
+    "recent_k_delta": -1.875149112671295
+   },
+   "NY": {
+    "time_ec": "2026-10-28T07:00:00-05:00",
+    "cut_ec": "2026-10-28T07:15:00-05:00",
+    "ohlc": [
+     1.11231,
+     1.11254,
+     1.11209,
+     1.11254
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": true,
+    "PDH": "NONE",
+    "PDL": "SWEEP",
+    "day_range_at_cut": [
+     1.1113,
+     1.1132
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     66.7030183866899,
+     72.4169684328608
+    ],
+    "stoch_at_close": [
+     64.71697201141053,
+     68.15261238311538
+    ],
+    "recent_k_delta": -18.638347075163963
+   }
+  },
+  "pre_NY_london_range": [
+   1.1113,
+   1.11296
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.11216,
+    "kind": "SWEEP",
+    "when": 1793185200,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.03125,
+  "prior_k_le20": 0.3020833333333333,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "London_H": "2026-10-28T08:00:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-10-28T12:00:00-05:00",
+   "close": 1.11395,
+   "range": [
+    1.1113,
+    1.11399
+   ],
+   "stoch": [
+    79.8817417262313,
+    74.09512328138456
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-10-28T11:00:00-05:00",
+   "close": 1.11352,
+   "range": [
+    1.11209,
+    1.11388
+   ],
+   "stoch": [
+    48.155590944257085,
+    44.50824217474799
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-10-28T16:00:00-05:00",
+   "close": 1.1158,
+   "range": [
+    1.11209,
+    1.11693
+   ],
+   "stoch": [
+    74.05828002842865,
+    75.38497986259195
+   ]
+  },
+  "family": "SWEEP",
+  "side": -1,
+  "pattern_time_ec": "2026-10-28T04:00:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "CONFIRMS",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-10-30",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.11853,
+  "PDL": 1.11045,
+  "openings": {
+   "London": {
+    "time_ec": "2026-10-30T03:00:00-05:00",
+    "cut_ec": "2026-10-30T03:15:00-05:00",
+    "ohlc": [
+     1.11797,
+     1.11883,
+     1.11791,
+     1.11852
+    ],
+    "prior_high_inside": true,
+    "prior_low_inside": false,
+    "PDH": "SWEEP",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.11715,
+     1.12148
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     22.418814163000203,
+     22.866005540424453
+    ],
+    "stoch_at_close": [
+     27.75491949910529,
+     23.85938711520123
+    ],
+    "recent_k_delta": 5.90229764648468
+   },
+   "NY": {
+    "time_ec": "2026-10-30T07:00:00-05:00",
+    "cut_ec": "2026-10-30T07:15:00-05:00",
+    "ohlc": [
+     1.1201,
+     1.12032,
+     1.11967,
+     1.11998
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "OUTSIDE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.11715,
+     1.12148
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     82.86717622655338,
+     87.27196533722264
+    ],
+    "stoch_at_close": [
+     75.7575757575775,
+     81.91256081881232
+    ],
+    "recent_k_delta": -2.4260273019392287
+   }
+  },
+  "pre_NY_london_range": [
+   1.11791,
+   1.12059
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.11853,
+    "kind": "SWEEP",
+    "when": 1793355300,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.21875,
+  "prior_k_le20": 0.11458333333333333,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-10-30T12:00:00-05:00",
+   "close": 1.1163,
+   "range": [
+    1.11364,
+    1.12059
+   ],
+   "stoch": [
+    39.253896375990436,
+    29.811061036228445
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-10-30T11:00:00-05:00",
+   "close": 1.11561,
+   "range": [
+    1.11364,
+    1.12032
+   ],
+   "stoch": [
+    25.55062578033112,
+    17.79069092368247
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-10-30T16:00:00-05:00",
+   "close": 1.11677,
+   "range": [
+    1.11364,
+    1.12032
+   ],
+   "stoch": [
+    75.65475908657392,
+    73.8191904717918
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-10-30T03:15:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "CONFIRMS",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-02",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.12148,
+  "PDL": 1.11364,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-02T03:00:00-05:00",
+    "cut_ec": "2026-11-02T03:15:00-05:00",
+    "ohlc": [
+     1.1197,
+     1.12019,
+     1.1193,
+     1.1201699999999999
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.11486,
+     1.12019
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     94.14727094851405,
+     92.4097886677714
+    ],
+    "stoch_at_close": [
+     95.36586580333413,
+     94.03242272649156
+    ],
+    "recent_k_delta": 7.626388548169913
+   },
+   "NY": {
+    "time_ec": "2026-11-02T08:00:00-05:00",
+    "cut_ec": "2026-11-02T08:15:00-05:00",
+    "ohlc": [
+     1.12117,
+     1.12176,
+     1.12116,
+     1.12175
+    ],
+    "prior_high_inside": true,
+    "prior_low_inside": false,
+    "PDH": "BREAK",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.11486,
+     1.12371
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     41.400491400490324,
+     33.623396123395445
+    ],
+    "stoch_at_close": [
+     53.85337615940981,
+     43.49371342905756
+    ],
+    "recent_k_delta": 20.462967666915056
+   }
+  },
+  "pre_NY_london_range": [
+   1.1193,
+   1.12371
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.12148,
+    "kind": "BREAK",
+    "when": 1793616300,
+    "fail": null,
+    "retest": 1793629800
+   }
+  ],
+  "prior_k_ge80": 0.16666666666666666,
+  "prior_k_le20": 0.1875,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-11-02T12:00:00-05:00",
+   "close": 1.12031,
+   "range": [
+    1.11899,
+    1.12371
+   ],
+   "stoch": [
+    27.525252525253673,
+    20.56949422541005
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-02T12:00:00-05:00",
+   "close": 1.12031,
+   "range": [
+    1.11899,
+    1.12295
+   ],
+   "stoch": [
+    27.525252525253673,
+    20.56949422541005
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-02T17:00:00-05:00",
+   "close": 1.11871,
+   "range": [
+    1.11868,
+    1.12295
+   ],
+   "stoch": [
+    6.356547393103454,
+    7.447386663139953
+   ]
+  },
+  "family": "BREAK",
+  "side": 1,
+  "pattern_time_ec": "2026-11-02T03:45:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "CONTRARY",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-10",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.12247,
+  "PDL": 1.11347,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-10T03:00:00-05:00",
+    "cut_ec": "2026-11-10T03:15:00-05:00",
+    "ohlc": [
+     1.12414,
+     1.12472,
+     1.12362,
+     1.12406
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "OUTSIDE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.12161,
+     1.12472
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     89.9776820348056,
+     83.07266078857862
+    ],
+    "stoch_at_close": [
+     87.88637530982339,
+     87.324180666142
+    ],
+    "recent_k_delta": 18.592521130190633
+   },
+   "NY": {
+    "time_ec": "2026-11-10T08:00:00-05:00",
+    "cut_ec": "2026-11-10T08:15:00-05:00",
+    "ohlc": [
+     1.12142,
+     1.1215600000000001,
+     1.1212,
+     1.12125
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.1212,
+     1.12514
+    ],
+    "london_high": "NONE",
+    "london_low": "BREAK",
+    "stoch_before": [
+     7.477830102133573,
+     9.0036586969713
+    ],
+    "stoch_at_close": [
+     5.13656026086595,
+     7.2514427100516645
+    ],
+    "recent_k_delta": 0.32133685635543596
+   }
+  },
+  "pre_NY_london_range": [
+   1.12128,
+   1.12514
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.12247,
+    "kind": "SWEEP",
+    "when": 1794312900,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.6354166666666666,
+  "prior_k_le20": 0.020833333333333332,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "London_L": "2026-11-10T08:30:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-11-10T12:00:00-05:00",
+   "close": 1.11523,
+   "range": [
+    1.1145100000000001,
+    1.12514
+   ],
+   "stoch": [
+    5.873289350945871,
+    3.98351776040335
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-10T12:00:00-05:00",
+   "close": 1.11523,
+   "range": [
+    1.1145100000000001,
+    1.1215600000000001
+   ],
+   "stoch": [
+    5.873289350945871,
+    3.98351776040335
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-10T17:00:00-05:00",
+   "close": 1.11634,
+   "range": [
+    1.1145100000000001,
+    1.1215600000000001
+   ],
+   "stoch": [
+    72.03458331012018,
+    74.57409169695613
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-11-10T05:15:00-05:00",
+  "context": false,
+  "ny_opening_result": "CONFIRMS",
+  "noon_result": "CONFIRMS",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-11",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.12514,
+  "PDL": 1.1145100000000001,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-11T03:00:00-05:00",
+    "cut_ec": "2026-11-11T03:15:00-05:00",
+    "ohlc": [
+     1.1155,
+     1.11575,
+     1.1147,
+     1.11477
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.1147,
+     1.11701
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     22.00406564529521,
+     25.30451022195561
+    ],
+    "stoch_at_close": [
+     13.494146107185166,
+     19.788841503226813
+    ],
+    "recent_k_delta": 0.02941720005723525
+   },
+   "NY": {
+    "time_ec": "2026-11-11T08:00:00-05:00",
+    "cut_ec": "2026-11-11T08:15:00-05:00",
+    "ohlc": [
+     1.11318,
+     1.1132,
+     1.11259,
+     1.11271
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "OUTSIDE",
+    "day_range_at_cut": [
+     1.11259,
+     1.11701
+    ],
+    "london_high": "NONE",
+    "london_low": "BREAK",
+    "stoch_before": [
+     25.03672366178736,
+     29.968855094988097
+    ],
+    "stoch_at_close": [
+     15.740919318546114,
+     24.707376960152423
+    ],
+    "recent_k_delta": -5.029867270396103
+   }
+  },
+  "pre_NY_london_range": [
+   1.11307,
+   1.11575
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.1145100000000001,
+    "kind": "FAILED_BREAK",
+    "when": 1794393000,
+    "fail": 1794393900,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.17708333333333334,
+  "prior_k_le20": 0.3333333333333333,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-11-11T12:00:00-05:00",
+   "close": 1.10934,
+   "range": [
+    1.10824,
+    1.11575
+   ],
+   "stoch": [
+    25.685078812757784,
+    25.831334311660036
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-11T12:00:00-05:00",
+   "close": 1.10934,
+   "range": [
+    1.10824,
+    1.1132
+   ],
+   "stoch": [
+    25.685078812757784,
+    25.831334311660036
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-11T17:00:00-05:00",
+   "close": 1.10889,
+   "range": [
+    1.10824,
+    1.1132
+   ],
+   "stoch": [
+    30.588235294107708,
+    22.011935208860443
+   ]
+  },
+  "family": "FAILED_BREAK",
+  "side": -1,
+  "pattern_time_ec": "2026-11-11T03:30:00-05:00",
+  "context": false,
+  "ny_opening_result": "CONTRARY",
+  "noon_result": "CONTRARY",
+  "closing_result": "CONTRARY",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-12",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.11701,
+  "PDL": 1.10824,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-12T03:00:00-05:00",
+    "cut_ec": "2026-11-12T03:15:00-05:00",
+    "ohlc": [
+     1.10853,
+     1.10918,
+     1.10852,
+     1.10877
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.10663,
+     1.11003
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     71.73828881145465,
+     54.9533273110441
+    ],
+    "stoch_at_close": [
+     84.80707188024165,
+     71.3175893663654
+    ],
+    "recent_k_delta": 32.041825430786126
+   },
+   "NY": {
+    "time_ec": "2026-11-12T08:00:00-05:00",
+    "cut_ec": "2026-11-12T08:15:00-05:00",
+    "ohlc": [
+     1.10879,
+     1.10932,
+     1.10757,
+     1.10766
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": true,
+    "PDH": "NONE",
+    "PDL": "BREAK",
+    "day_range_at_cut": [
+     1.10663,
+     1.11027
+    ],
+    "london_high": "NONE",
+    "london_low": "BREAK",
+    "stoch_before": [
+     17.952168173047895,
+     18.49273956900141
+    ],
+    "stoch_at_close": [
+     18.869480834547087,
+     17.397705592737477
+    ],
+    "recent_k_delta": -14.008616140676928
+   }
+  },
+  "pre_NY_london_range": [
+   1.10798,
+   1.11027
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.10824,
+    "kind": "SWEEP",
+    "when": 1794494700,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.07291666666666667,
+  "prior_k_le20": 0.22916666666666666,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-11-12T12:00:00-05:00",
+   "close": 1.10561,
+   "range": [
+    1.10535,
+    1.11027
+   ],
+   "stoch": [
+    7.703703703701628,
+    15.283950617282278
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-12T12:00:00-05:00",
+   "close": 1.10561,
+   "range": [
+    1.10535,
+    1.10985
+   ],
+   "stoch": [
+    7.703703703701628,
+    15.283950617282278
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-12T17:00:00-05:00",
+   "close": 1.1054599999999999,
+   "range": [
+    1.10457,
+    1.10985
+   ],
+   "stoch": [
+    70.68387479601544,
+    73.29257044819097
+   ]
+  },
+  "family": "SWEEP",
+  "side": -1,
+  "pattern_time_ec": "2026-11-12T07:45:00-05:00",
+  "context": false,
+  "ny_opening_result": "CONTRARY",
+  "noon_result": "CONTRARY",
+  "closing_result": "CONTRARY",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-13",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.11027,
+  "PDL": 1.10457,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-13T03:00:00-05:00",
+    "cut_ec": "2026-11-13T03:15:00-05:00",
+    "ohlc": [
+     1.10591,
+     1.10648,
+     1.1057,
+     1.10647
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.10474,
+     1.1072899999999999
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     37.99283154122536,
+     50.87165766402987
+    ],
+    "stoch_at_close": [
+     41.756272401441244,
+     43.01075268817855
+    ],
+    "recent_k_delta": -32.18486546518679
+   },
+   "NY": {
+    "time_ec": "2026-11-13T08:00:00-05:00",
+    "cut_ec": "2026-11-13T08:15:00-05:00",
+    "ohlc": [
+     1.10504,
+     1.10558,
+     1.10496,
+     1.10514
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.10442,
+     1.1072899999999999
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     31.73535933220784,
+     28.344722053477685
+    ],
+    "stoch_at_close": [
+     38.48482744789999,
+     32.212433026525794
+    ],
+    "recent_k_delta": 5.029509096946185
+   }
+  },
+  "pre_NY_london_range": [
+   1.10442,
+   1.10684
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.10457,
+    "kind": "SWEEP",
+    "when": 1794582000,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.13541666666666666,
+  "prior_k_le20": 0.19791666666666666,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-11-13T12:00:00-05:00",
+   "close": 1.10333,
+   "range": [
+    1.1025800000000001,
+    1.10696
+   ],
+   "stoch": [
+    18.41704718416849,
+    16.692034500251594
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-13T12:00:00-05:00",
+   "close": 1.10333,
+   "range": [
+    1.1025800000000001,
+    1.10696
+   ],
+   "stoch": [
+    18.41704718416849,
+    16.692034500251594
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-13T17:00:00-05:00",
+   "close": 1.10213,
+   "range": [
+    1.10194,
+    1.10696
+   ],
+   "stoch": [
+    10.936633912822328,
+    13.829155118834285
+   ]
+  },
+  "family": "SWEEP",
+  "side": -1,
+  "pattern_time_ec": "2026-11-13T08:00:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "CONTRARY",
+  "closing_result": "CONTRARY",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-16",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.1072899999999999,
+  "PDL": 1.10194,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-16T03:00:00-05:00",
+    "cut_ec": "2026-11-16T03:15:00-05:00",
+    "ohlc": [
+     1.10169,
+     1.10172,
+     1.10113,
+     1.10133
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "OUTSIDE",
+    "day_range_at_cut": [
+     1.10108,
+     1.10279
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     56.249999999997755,
+     50.62163102069185
+    ],
+    "stoch_at_close": [
+     41.20370370369935,
+     51.85185185184957
+    ],
+    "recent_k_delta": 33.244258059845095
+   },
+   "NY": {
+    "time_ec": "2026-11-16T08:00:00-05:00",
+    "cut_ec": "2026-11-16T08:15:00-05:00",
+    "ohlc": [
+     1.10141,
+     1.10153,
+     1.10109,
+     1.10144
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "OUTSIDE",
+    "day_range_at_cut": [
+     1.1002399999999999,
+     1.10306
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     52.01835989070075,
+     41.19359757657877
+    ],
+    "stoch_at_close": [
+     68.33127942617035,
+     52.662574091368704
+    ],
+    "recent_k_delta": 26.959258235850747
+   }
+  },
+  "pre_NY_london_range": [
+   1.1002399999999999,
+   1.10306
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.10194,
+    "kind": "SWEEP",
+    "when": 1794826800,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.052083333333333336,
+  "prior_k_le20": 0.34375,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-11-16T12:00:00-05:00",
+   "close": 1.10034,
+   "range": [
+    1.09979,
+    1.10306
+   ],
+   "stoch": [
+    40.0311526479739,
+    43.97715472481637
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-16T12:00:00-05:00",
+   "close": 1.10034,
+   "range": [
+    1.09979,
+    1.10193
+   ],
+   "stoch": [
+    40.0311526479739,
+    43.97715472481637
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-16T17:00:00-05:00",
+   "close": 1.09964,
+   "range": [
+    1.09906,
+    1.10193
+   ],
+   "stoch": [
+    32.0788530465947,
+    29.345443156906292
+   ]
+  },
+  "family": "SWEEP",
+  "side": -1,
+  "pattern_time_ec": "2026-11-16T04:00:00-05:00",
+  "context": true,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "CONTRARY",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-17",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.10306,
+  "PDL": 1.09906,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-17T03:00:00-05:00",
+    "cut_ec": "2026-11-17T03:15:00-05:00",
+    "ohlc": [
+     1.09959,
+     1.1001400000000001,
+     1.09933,
+     1.10002
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.0985,
+     1.10129
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     14.672210745629515,
+     20.511973915760237
+    ],
+    "stoch_at_close": [
+     15.930714146987288,
+     16.2984024409448
+    ],
+    "recent_k_delta": -22.153186079768318
+   },
+   "NY": {
+    "time_ec": "2026-11-17T08:00:00-05:00",
+    "cut_ec": "2026-11-17T08:15:00-05:00",
+    "ohlc": [
+     1.09927,
+     1.09956,
+     1.09878,
+     1.09887
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": true,
+    "PDH": "NONE",
+    "PDL": "BREAK",
+    "day_range_at_cut": [
+     1.0985,
+     1.10129
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     31.981852807742506,
+     29.26374334008705
+    ],
+    "stoch_at_close": [
+     27.308561630387736,
+     29.5188605913686
+    ],
+    "recent_k_delta": 4.015751112828102
+   }
+  },
+  "pre_NY_london_range": [
+   1.09855,
+   1.10094
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.09906,
+    "kind": "SWEEP",
+    "when": 1794918600,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.052083333333333336,
+  "prior_k_le20": 0.19791666666666666,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "PDL": "2026-11-17T09:15:00-05:00",
+   "London_H": "2026-11-17T11:30:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-11-17T12:00:00-05:00",
+   "close": 1.1015,
+   "range": [
+    1.0968,
+    1.10187
+   ],
+   "stoch": [
+    92.68934109459413,
+    92.64023544890544
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-17T12:00:00-05:00",
+   "close": 1.1015,
+   "range": [
+    1.0968,
+    1.10187
+   ],
+   "stoch": [
+    92.68934109459413,
+    92.64023544890544
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-17T17:00:00-05:00",
+   "close": 1.0998,
+   "range": [
+    1.0968,
+    1.10234
+   ],
+   "stoch": [
+    1.8962493958492068,
+    4.0151940559190775
+   ]
+  },
+  "family": "SWEEP",
+  "side": -1,
+  "pattern_time_ec": "2026-11-17T05:30:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "CONFIRMS",
+  "closing_result": "INSIDE",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-18",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.10234,
+  "PDL": 1.0968,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-18T03:00:00-05:00",
+    "cut_ec": "2026-11-18T03:15:00-05:00",
+    "ohlc": [
+     1.09728,
+     1.09791,
+     1.09709,
+     1.09714
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.09698,
+     1.09988
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     18.284606866002136,
+     21.471943558240984
+    ],
+    "stoch_at_close": [
+     9.865353037767616,
+     16.138799988493613
+    ],
+    "recent_k_delta": -1.7232860115882893
+   },
+   "NY": {
+    "time_ec": "2026-11-18T08:00:00-05:00",
+    "cut_ec": "2026-11-18T08:15:00-05:00",
+    "ohlc": [
+     1.09628,
+     1.09724,
+     1.09628,
+     1.09698
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": true,
+    "PDH": "NONE",
+    "PDL": "SWEEP",
+    "day_range_at_cut": [
+     1.09533,
+     1.09988
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     26.52594797160878,
+     26.6623688659826
+    ],
+    "stoch_at_close": [
+     39.60969701974248,
+     30.68957124335026
+    ],
+    "recent_k_delta": 1.497590561226474
+   }
+  },
+  "pre_NY_london_range": [
+   1.09533,
+   1.09791
+  ],
+  "patterns": [
+   {
+    "side": -1,
+    "level": 1.0968,
+    "kind": "FAILED_BREAK",
+    "when": 1794997800,
+    "fail": 1795001400,
+    "retest": 1794998700
+   }
+  ],
+  "prior_k_ge80": 0.3020833333333333,
+  "prior_k_le20": 0.21875,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {},
+  "london_17": {
+   "time_ec": "2026-11-18T12:00:00-05:00",
+   "close": 1.09676,
+   "range": [
+    1.09533,
+    1.09818
+   ],
+   "stoch": [
+    18.445885509835986,
+    26.058197944672326
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-18T12:00:00-05:00",
+   "close": 1.09676,
+   "range": [
+    1.09603,
+    1.09818
+   ],
+   "stoch": [
+    18.445885509835986,
+    26.058197944672326
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-18T17:00:00-05:00",
+   "close": 1.09725,
+   "range": [
+    1.09603,
+    1.09818
+   ],
+   "stoch": [
+    58.55543404676417,
+    61.01025881372685
+   ]
+  },
+  "family": "FAILED_BREAK",
+  "side": -1,
+  "pattern_time_ec": "2026-11-18T03:30:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "INSIDE",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ },
+ {
+  "date": "2026-11-19",
+  "offset": 7200,
+  "split": "holdout",
+  "status": "OK",
+  "PDH": 1.09988,
+  "PDL": 1.09533,
+  "openings": {
+   "London": {
+    "time_ec": "2026-11-19T03:00:00-05:00",
+    "cut_ec": "2026-11-19T03:15:00-05:00",
+    "ohlc": [
+     1.09826,
+     1.0989,
+     1.09792,
+     1.09838
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.09555,
+     1.0989
+    ],
+    "london_high": null,
+    "london_low": null,
+    "stoch_before": [
+     82.86023652540038,
+     87.76474849802914
+    ],
+    "stoch_at_close": [
+     79.13582847839805,
+     83.41088187173989
+    ],
+    "recent_k_delta": -8.629125176728735
+   },
+   "NY": {
+    "time_ec": "2026-11-19T08:00:00-05:00",
+    "cut_ec": "2026-11-19T08:15:00-05:00",
+    "ohlc": [
+     1.09976,
+     1.09984,
+     1.09912,
+     1.0994
+    ],
+    "prior_high_inside": false,
+    "prior_low_inside": false,
+    "PDH": "NONE",
+    "PDL": "NONE",
+    "day_range_at_cut": [
+     1.09555,
+     1.10101
+    ],
+    "london_high": "NONE",
+    "london_low": "NONE",
+    "stoch_before": [
+     21.46759478985361,
+     17.265258231861313
+    ],
+    "stoch_at_close": [
+     33.59173126614869,
+     22.15463940126959
+    ],
+    "recent_k_delta": -12.726842048443931
+   }
+  },
+  "pre_NY_london_range": [
+   1.09792,
+   1.10101
+  ],
+  "patterns": [
+   {
+    "side": 1,
+    "level": 1.09988,
+    "kind": "SWEEP",
+    "when": 1795087800,
+    "fail": null,
+    "retest": null
+   }
+  ],
+  "prior_k_ge80": 0.0625,
+  "prior_k_le20": 0.2604166666666667,
+  "prior_m15_stoch_n": 96,
+  "ny_retests_until_noon": {
+   "PDH": "2026-11-19T09:15:00-05:00",
+   "London_L": "2026-11-19T11:30:00-05:00"
+  },
+  "london_17": {
+   "time_ec": "2026-11-19T12:00:00-05:00",
+   "close": 1.09802,
+   "range": [
+    1.09731,
+    1.10101
+   ],
+   "stoch": [
+    14.704301075269818,
+    13.466621863801015
+   ]
+  },
+  "ny_12": {
+   "time_ec": "2026-11-19T12:00:00-05:00",
+   "close": 1.09802,
+   "range": [
+    1.09731,
+    1.10051
+   ],
+   "stoch": [
+    14.704301075269818,
+    13.466621863801015
+   ]
+  },
+  "ny_17": {
+   "time_ec": "2026-11-19T17:00:00-05:00",
+   "close": 1.09664,
+   "range": [
+    1.09659,
+    1.10051
+   ],
+   "stoch": [
+    7.817362037217682,
+    14.555610346243451
+   ]
+  },
+  "family": "SWEEP",
+  "side": 1,
+  "pattern_time_ec": "2026-11-19T04:30:00-05:00",
+  "context": false,
+  "ny_opening_result": "INSIDE",
+  "noon_result": "INSIDE",
+  "closing_result": "CONFIRMS",
+  "track": "fixed_plus2",
+  "clock_evidence": false
+ }
+]

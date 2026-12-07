@@ -1,0 +1,525 @@
+{
+  "broker_clock_offset_seconds": 7200,
+  "candle_counts": {
+    "M15": 71985,
+    "M5": 215911
+  },
+  "dates": {
+    "end": "2026-11-24",
+    "split": "2025-10-01",
+    "start": "2024-01-02"
+  },
+  "dev": {
+    "eligible_windows": 415,
+    "labels": {
+      "BREAK": 218,
+      "LATERAL": 18,
+      "REJECTION": 179
+    },
+    "p_no_confirmed_break": {
+      "ci95": [
+        0.4271064555577824,
+        0.5227552582738905
+      ],
+      "hits": 197,
+      "n": 415,
+      "p": 0.4746987951807229
+    },
+    "p_reclaim_given_b": {
+      "ci95": [
+        0.11394991594498799,
+        0.3981276005869738
+      ],
+      "hits": 7,
+      "n": 31,
+      "p": 0.22580645161290322
+    },
+    "p_reclaim_unconditional_same_hour": {
+      "ci95": [
+        0.6437871936872517,
+        0.7694738040343359
+      ],
+      "hits": 140,
+      "n": 197,
+      "p": 0.7106598984771574
+    },
+    "p_rejection": {
+      "ci95": [
+        0.3845196398564955,
+        0.47939072625804524
+      ],
+      "hits": 179,
+      "n": 415,
+      "p": 0.43132530120481927
+    }
+  },
+  "eligible_sessions": 756,
+  "entry_authorized": false,
+  "excluded_sessions": 81,
+  "exclusions": [
+    {
+      "date": "2024-01-03",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-01-19",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-02-21",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-02-22",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-03-18",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-03-26",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-04-18",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-05-02",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-05-03",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-05-07",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-05-08",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-05-10",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-05-16",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-05-27",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-07-30",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-07-31",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-08-15",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-10-01",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-10-14",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-10-22",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-11-08",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-11-15",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-11-26",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-12-24",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2024-12-25",
+      "reason": "MISSING_OPEN_CANDLE"
+    },
+    {
+      "date": "2024-12-30",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-01-01",
+      "reason": "MISSING_OPEN_CANDLE"
+    },
+    {
+      "date": "2025-03-12",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-03-17",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-03-24",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-04-09",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-05-19",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-06-03",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-06-26",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-07-03",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-07-10",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-07-22",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-07-29",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-07-30",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-09-18",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-09-25",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-10-17",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-10-21",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-10-28",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-10-29",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-11-05",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-11-07",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-11-24",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-12-02",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-12-04",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-12-09",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2025-12-25",
+      "reason": "MISSING_OPEN_CANDLE"
+    },
+    {
+      "date": "2025-12-26",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-01-01",
+      "reason": "MISSING_OPEN_CANDLE"
+    },
+    {
+      "date": "2026-01-08",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-01-15",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-01-28",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-01-29",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-02-02",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-02-05",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-02-27",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-04-16",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-04-22",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-05-06",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-05-15",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-06-12",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-06-22",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-06-23",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-07-01",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-07-10",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-07-17",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-07-23",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-07-27",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-08-26",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-08-27",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-08-31",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-09-29",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-10-13",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-10-16",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-10-22",
+      "reason": "NO_FIRST_TOUCH"
+    },
+    {
+      "date": "2026-11-11",
+      "reason": "NO_FIRST_TOUCH"
+    }
+  ],
+  "first_touch_rows": 675,
+  "gaps": {
+    "M15": 171,
+    "M5": 180,
+    "samples": {
+      "M15": [
+        [
+          1704487500,
+          1704664800
+        ],
+        [
+          1705092300,
+          1705269600
+        ],
+        [
+          1705697100,
+          1705874400
+        ],
+        [
+          1706301900,
+          1706479200
+        ],
+        [
+          1706906700,
+          1707084000
+        ],
+        [
+          1707511500,
+          1707688800
+        ],
+        [
+          1708116300,
+          1708293600
+        ],
+        [
+          1708721100,
+          1708898400
+        ],
+        [
+          1709325900,
+          1709503200
+        ],
+        [
+          1709930700,
+          1710108000
+        ]
+      ],
+      "M5": [
+        [
+          1704488100,
+          1704664800
+        ],
+        [
+          1705092900,
+          1705269600
+        ],
+        [
+          1705697700,
+          1705874400
+        ],
+        [
+          1706302500,
+          1706479200
+        ],
+        [
+          1706907300,
+          1707084000
+        ],
+        [
+          1707512100,
+          1707688800
+        ],
+        [
+          1708116900,
+          1708293600
+        ],
+        [
+          1708721700,
+          1708898400
+        ],
+        [
+          1709326500,
+          1709503200
+        ],
+        [
+          1709931300,
+          1710108000
+        ]
+      ]
+    }
+  },
+  "holdout": {
+    "eligible_windows": 260,
+    "labels": {
+      "BREAK": 120,
+      "LATERAL": 13,
+      "REJECTION": 127
+    },
+    "p_no_confirmed_break": {
+      "ci95": [
+        0.47774475359067287,
+        0.598058304001458
+      ],
+      "hits": 140,
+      "n": 260,
+      "p": 0.5384615384615384
+    },
+    "p_reclaim_given_b": {
+      "ci95": [
+        0.0757124833691637,
+        0.4758972377320828
+      ],
+      "hits": 3,
+      "n": 14,
+      "p": 0.21428571428571427
+    },
+    "p_reclaim_unconditional_same_hour": {
+      "ci95": [
+        0.6345141722154733,
+        0.7826113325063874
+      ],
+      "hits": 100,
+      "n": 140,
+      "p": 0.7142857142857143
+    },
+    "p_rejection": {
+      "ci95": [
+        0.42831244133513,
+        0.5489466413872306
+      ],
+      "hits": 127,
+      "n": 260,
+      "p": 0.48846153846153845
+    }
+  },
+  "mode": "OBSERVE_ONLY_NO_ORDER",
+  "note": "Labels frozen before aggregation; no ATR, no trade or TP inference.",
+  "schema_version": "ny-box-backtest/1.0",
+  "source": "MetaTrader5 local history (FundedNext-Server 3)",
+  "symbol": "EURCAD"
+}

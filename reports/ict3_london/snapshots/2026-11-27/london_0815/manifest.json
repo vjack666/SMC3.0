@@ -1,0 +1,2603 @@
+{
+  "bar_count": 550,
+  "broker_clock_offset_seconds": 7200,
+  "coverage": {
+    "coverage_by_symbol_tf": {
+      "AUDCAD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "AUDCHF": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "AUDJPY": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "AUDUSD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "CADCHF": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "CADJPY": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "EURAUD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "EURCAD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "EURCHF": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "EURGBP": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "EURJPY": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "EURNZD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "EURUSD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "GBPAUD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "GBPCAD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "GBPCHF": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "GBPJPY": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "GBPNZD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "GBPUSD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "GER30": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "NDX100": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "NZDCAD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "NZDCHF": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "NZDJPY": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "NZDUSD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "SPX500": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "UKOUSD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "US30": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "USDCAD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "USDCHF": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "USDJPY": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "USOUSD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      },
+      "XAUUSD": {
+        "D1": {
+          "last_closed": 1795737600,
+          "last_closed_engine_utc": "2026-11-27T00:00:00Z",
+          "last_closed_utc": "2026-11-26T22:00:00Z",
+          "present": true
+        },
+        "H1": {
+          "last_closed": 1795773600,
+          "last_closed_engine_utc": "2026-11-27T10:00:00Z",
+          "last_closed_utc": "2026-11-27T08:00:00Z",
+          "present": true
+        },
+        "H4": {
+          "last_closed": 1795766400,
+          "last_closed_engine_utc": "2026-11-27T08:00:00Z",
+          "last_closed_utc": "2026-11-27T06:00:00Z",
+          "present": true
+        },
+        "M15": {
+          "last_closed": 1795774500,
+          "last_closed_engine_utc": "2026-11-27T10:15:00Z",
+          "last_closed_utc": "2026-11-27T08:15:00Z",
+          "present": true
+        }
+      }
+    },
+    "hook": "coverage_by_symbol_tf[symbol][tf] = {last_closed, last_closed_utc, present}",
+    "profile": [
+      "M15",
+      "H4",
+      "H1",
+      "D1"
+    ],
+    "snapshot_id": "london0815_20261127_1795767300_0d126a1885",
+    "symbols_expected": 33,
+    "symbols_with_engine_data": 33
+  },
+  "cutoff_matches_date": true,
+  "engine_cutoff": 1795774500,
+  "engine_cutoff_clock": "MT5 encoded clock; real UTC = engine_cutoff - broker_clock_offset_seconds",
+  "engine_mode": "OBSERVE_ONLY_NO_ORDER",
+  "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+  "engine_schema_version": [
+    "0.2-research"
+  ],
+  "expected_cutoff_from_date": 1795767300,
+  "file_count": 203,
+  "files": [
+    {
+      "bytes": 20107,
+      "path": "data_quality.json",
+      "sha256": "d28ae3d9ecb24569b22df9dc3ba177a24b7ebf61b9bd3c7e52748d4f3f6c3a06"
+    },
+    {
+      "bytes": 132561,
+      "path": "freshness_report.json",
+      "sha256": "985abad0072b9c027efc7c2e7269d10fd30d39e597f50ec71c015ca849627522"
+    },
+    {
+      "bytes": 236664,
+      "path": "instruments/AUDCAD/analysis.json",
+      "sha256": "add30578296d0157a5877ba35ecef7f4f5a660d5e35adcb291d0ded58a90de6d"
+    },
+    {
+      "bytes": 1556,
+      "path": "instruments/AUDCAD/analysis.md",
+      "sha256": "e6a287c01a86bbbc66c97140167d32103ccf4dcc58660335ad1687ce0ff315e8"
+    },
+    {
+      "bytes": 166906,
+      "path": "instruments/AUDCAD/chart_objects.json",
+      "sha256": "47e70e54ad00f98d90cafa994e63144642900258d90e4f5150b4316711ed3f52"
+    },
+    {
+      "bytes": 165872,
+      "path": "instruments/AUDCAD/events.json",
+      "sha256": "6cfe4750268056d2d8d49fab059ec029c19e75ca6b55a41ffffcee7df4f40a61"
+    },
+    {
+      "bytes": 6577,
+      "path": "instruments/AUDCAD/liquidity.json",
+      "sha256": "5a679a9be3fbd05eb0c4ff09ce23238f4e0a53ee4cb0cc4550198dad7c072d6c"
+    },
+    {
+      "bytes": 245108,
+      "path": "instruments/AUDCAD/poi.json",
+      "sha256": "0dddd0a45ea444cfe9d5a396c995e85600bbc87ea29f079eb6ed9f1a7a4218e0"
+    },
+    {
+      "bytes": 232056,
+      "path": "instruments/AUDCHF/analysis.json",
+      "sha256": "2947c707b7b9731213f0d8080a4fb7d5fb93ccfc6310bbcc384baeb89038389a"
+    },
+    {
+      "bytes": 1569,
+      "path": "instruments/AUDCHF/analysis.md",
+      "sha256": "22110ffcfe7ffa6c0de6cfb740c342ca57bcd1afddcbbbf3169d21ca08f489da"
+    },
+    {
+      "bytes": 172955,
+      "path": "instruments/AUDCHF/chart_objects.json",
+      "sha256": "04633d728b50ee1be5ab0722383e37813a15cec8bbb77231c302cad37d4df350"
+    },
+    {
+      "bytes": 158354,
+      "path": "instruments/AUDCHF/events.json",
+      "sha256": "b6d2efa15b2b8a1bc0072a320522c2d4b4a0b7ae61e425b626781b43fb78090b"
+    },
+    {
+      "bytes": 6858,
+      "path": "instruments/AUDCHF/liquidity.json",
+      "sha256": "d41c5df8ec751ef6bd0bc11bb92f2328f51777f29b3c11aa4d0caec57e21f1dc"
+    },
+    {
+      "bytes": 249644,
+      "path": "instruments/AUDCHF/poi.json",
+      "sha256": "f352d9d5b86c1167fe484f3a5b5486f6b725e22b0a81e22529f1787aa63f39b4"
+    },
+    {
+      "bytes": 188754,
+      "path": "instruments/AUDJPY/analysis.json",
+      "sha256": "d32a35ab4ff39d54b8680060b24fb278e8783324fa097ad1a6b22e3e63fb6179"
+    },
+    {
+      "bytes": 1553,
+      "path": "instruments/AUDJPY/analysis.md",
+      "sha256": "8a7260278ab8673cc057139ad6ded55ffaac7eb817f9922f754bbface28a1432"
+    },
+    {
+      "bytes": 174855,
+      "path": "instruments/AUDJPY/chart_objects.json",
+      "sha256": "de2544ca5812412b8e0e56405e8413aa3e4064128148f954d341fc0d01121445"
+    },
+    {
+      "bytes": 124928,
+      "path": "instruments/AUDJPY/events.json",
+      "sha256": "7a754aaca64d0f58afa82694a9c83a06801e06dd1bfd62bc6a8e43a410abf628"
+    },
+    {
+      "bytes": 4378,
+      "path": "instruments/AUDJPY/liquidity.json",
+      "sha256": "ae741d38d5fadd66aabf766c939c0958c9fe4f3bd78aa13c175bf5db34b275c2"
+    },
+    {
+      "bytes": 249828,
+      "path": "instruments/AUDJPY/poi.json",
+      "sha256": "4935388325c5ab606a9783c7b397fa5c325faeb6abd737ea26ee914ed40e05ca"
+    },
+    {
+      "bytes": 216305,
+      "path": "instruments/AUDUSD/analysis.json",
+      "sha256": "d5b0afd984cd7d33d934405cbd86aa5fb249c2ba4a2e5c68eeb9f422bff51a7f"
+    },
+    {
+      "bytes": 1558,
+      "path": "instruments/AUDUSD/analysis.md",
+      "sha256": "cd02b30b09b5b532b7313703d835ef662228699e91940a11aba17036f1f7e56f"
+    },
+    {
+      "bytes": 174874,
+      "path": "instruments/AUDUSD/chart_objects.json",
+      "sha256": "e77579ae1d29f1f3a5d7684e5884237a0a1b11882d508eb787bd5bc1caf67ff1"
+    },
+    {
+      "bytes": 141636,
+      "path": "instruments/AUDUSD/events.json",
+      "sha256": "abe3a6e23109ca3a2951c0245db509d06a0e3227b14d2211f069d5c31a3ec588"
+    },
+    {
+      "bytes": 3935,
+      "path": "instruments/AUDUSD/liquidity.json",
+      "sha256": "53773a3ea17fe041fcf8743a19368eaef8ea907c8bef2b3c4673e135551c7688"
+    },
+    {
+      "bytes": 257068,
+      "path": "instruments/AUDUSD/poi.json",
+      "sha256": "78db01d4b5cf502f88eb27a9f965903c921794ef3d0c0801a6835530a8fd39e2"
+    },
+    {
+      "bytes": 237695,
+      "path": "instruments/CADCHF/analysis.json",
+      "sha256": "6f2cf4c31b1dac3976c38d8043bc58c3a28b1f4c7ec653488e1cfabfe524536a"
+    },
+    {
+      "bytes": 1554,
+      "path": "instruments/CADCHF/analysis.md",
+      "sha256": "6da29b05b2e93cd229a906e0a649651090240d6507eea17acfda1d7e5b44db27"
+    },
+    {
+      "bytes": 157323,
+      "path": "instruments/CADCHF/chart_objects.json",
+      "sha256": "f74a4ff5a59cf6115ac6c72f900ed8cff394fde20c1328378527fe65828e6169"
+    },
+    {
+      "bytes": 170618,
+      "path": "instruments/CADCHF/events.json",
+      "sha256": "8c2ecee83f4183ff258600aa90859290bd5a1d2d58a5c91e4869bc36412d3b83"
+    },
+    {
+      "bytes": 6806,
+      "path": "instruments/CADCHF/liquidity.json",
+      "sha256": "db10c9a78ed2775496b5dc5073dd8d8f83841bfd195cd6aafaf5e6bb28604e42"
+    },
+    {
+      "bytes": 226840,
+      "path": "instruments/CADCHF/poi.json",
+      "sha256": "674a6f8ae594474fdd1c4d680d4a3ab36136813066bcaed2f4fb7ad158211916"
+    },
+    {
+      "bytes": 205521,
+      "path": "instruments/CADJPY/analysis.json",
+      "sha256": "b5b534309741371fce82b13801c5967cf85c84d15f7a422caeda3d6db16191af"
+    },
+    {
+      "bytes": 1552,
+      "path": "instruments/CADJPY/analysis.md",
+      "sha256": "482abf30844a5d294c9c8c2a97a9cf339c1681f406fcf8333b6065f86c3a4046"
+    },
+    {
+      "bytes": 183395,
+      "path": "instruments/CADJPY/chart_objects.json",
+      "sha256": "55e8751370c1f6e38bea6f0fff46144f68a90274d1c63262b682f0fb90fd1074"
+    },
+    {
+      "bytes": 127007,
+      "path": "instruments/CADJPY/events.json",
+      "sha256": "43b604d7eb395df0c015c493635be49f60b6f08fccad0ac88ef28568ee50d907"
+    },
+    {
+      "bytes": 6345,
+      "path": "instruments/CADJPY/liquidity.json",
+      "sha256": "84f5ad2d3ad7d043b4428b610e20f698bdb4fb063c3ed4813b864f11c1d2de9d"
+    },
+    {
+      "bytes": 259401,
+      "path": "instruments/CADJPY/poi.json",
+      "sha256": "86718a2f00208047cd5742ea3734136689cd986aa8efb67546ed643d3ff0b823"
+    },
+    {
+      "bytes": 229297,
+      "path": "instruments/EURAUD/analysis.json",
+      "sha256": "c353d17a0074936d48daaf8e8cd5aa1730d3a432178c61161366adef3a2d8014"
+    },
+    {
+      "bytes": 1571,
+      "path": "instruments/EURAUD/analysis.md",
+      "sha256": "7a4ddaac59ef2087831154e5b32ab29361fe765ec854af76574e196cfc1b9224"
+    },
+    {
+      "bytes": 174154,
+      "path": "instruments/EURAUD/chart_objects.json",
+      "sha256": "98bc916e8606d68d5fa343a83b1788aba1a003fa273faa7c75fa07e718cb052b"
+    },
+    {
+      "bytes": 157916,
+      "path": "instruments/EURAUD/events.json",
+      "sha256": "f2822bb396bf45ced9749a184703bfe0f246de9c8685251bae5c2e5184531cc8"
+    },
+    {
+      "bytes": 5701,
+      "path": "instruments/EURAUD/liquidity.json",
+      "sha256": "1630665c8a396e01585488bbd0a21322b0909182da293864b74adace5e30d8d1"
+    },
+    {
+      "bytes": 250045,
+      "path": "instruments/EURAUD/poi.json",
+      "sha256": "26e473493865b0e02e26ecb62eb35b3a783d6f92a6b5d8086466f86795704d7f"
+    },
+    {
+      "bytes": 227818,
+      "path": "instruments/EURCAD/analysis.json",
+      "sha256": "68541bb3e9df9edfa6bc8dd0ba9368291ce107b15a3fd5b8be947de4c6138a04"
+    },
+    {
+      "bytes": 1572,
+      "path": "instruments/EURCAD/analysis.md",
+      "sha256": "8952d4d5a1ca196ecc90e53d2164e30e5e97e2aa65ef5f3dff711e9fd36a18c5"
+    },
+    {
+      "bytes": 172482,
+      "path": "instruments/EURCAD/chart_objects.json",
+      "sha256": "3355567595a1c7434b7930cce2775756d71e101bda61ecda915a37007939a750"
+    },
+    {
+      "bytes": 154449,
+      "path": "instruments/EURCAD/events.json",
+      "sha256": "1ce290d08276de4b8a5847ba7fc2e28cf150c0a3ec8c94021c16a45b223cfb09"
+    },
+    {
+      "bytes": 6346,
+      "path": "instruments/EURCAD/liquidity.json",
+      "sha256": "b204c952ab7a2ef51842a7bd1e41f1760a1cd3c88b01baf7030ac42dc0da9d10"
+    },
+    {
+      "bytes": 245933,
+      "path": "instruments/EURCAD/poi.json",
+      "sha256": "9f62357a95159560f138786c9a516add09b5c4d125969b755212841ed83c3c5f"
+    },
+    {
+      "bytes": 208847,
+      "path": "instruments/EURCHF/analysis.json",
+      "sha256": "ac5b8ab5e2900906e2b91e5d3d729c87f6ec8fc7df0ffa310ce2f4b6ff1068e8"
+    },
+    {
+      "bytes": 1569,
+      "path": "instruments/EURCHF/analysis.md",
+      "sha256": "167dd25f9fa9861ce0f320e05c8fdad6093e4720f2cba6e83600bf8cd1003f37"
+    },
+    {
+      "bytes": 150714,
+      "path": "instruments/EURCHF/chart_objects.json",
+      "sha256": "239593282a4ce499b413822884eca8033459f74afab108ecd4505e3dc0abdf23"
+    },
+    {
+      "bytes": 145486,
+      "path": "instruments/EURCHF/events.json",
+      "sha256": "e5148d7d90ae898b8822b3bd32f0dfd222ebdd7c3e2153c24164b08ab72cf63d"
+    },
+    {
+      "bytes": 6394,
+      "path": "instruments/EURCHF/liquidity.json",
+      "sha256": "e9c22aecb5150ee0189bb3c819ce656e2167505480bd545d4b75f32e8d464d48"
+    },
+    {
+      "bytes": 218838,
+      "path": "instruments/EURCHF/poi.json",
+      "sha256": "50111137d976e1ed26c719abca56217be377f64e4af3a103a7f89f6d1f5f5cb6"
+    },
+    {
+      "bytes": 127137,
+      "path": "instruments/EURGBP/analysis.json",
+      "sha256": "ee87133ca495262fece8bc6e4cb61907102e647cf91f99f2c735df67978bc1b1"
+    },
+    {
+      "bytes": 1529,
+      "path": "instruments/EURGBP/analysis.md",
+      "sha256": "4f2d41f02d62cf8d5bb87dd5df415bac129c00d6108c701e7b33c564f99677da"
+    },
+    {
+      "bytes": 130922,
+      "path": "instruments/EURGBP/chart_objects.json",
+      "sha256": "dca223aced47008849d8e288e619c087fca1c9a6b52297d52b67ee101b8c04e0"
+    },
+    {
+      "bytes": 52264,
+      "path": "instruments/EURGBP/events.json",
+      "sha256": "b9a0564a3ddb644e12703e4498262afa0baf0cd3ab2371296d23b46c38657acd"
+    },
+    {
+      "bytes": 5467,
+      "path": "instruments/EURGBP/liquidity.json",
+      "sha256": "f43feb16c7b92c11e772df33c22f30d5e3fa5ec18a529922886c1bcf352dffb1"
+    },
+    {
+      "bytes": 183661,
+      "path": "instruments/EURGBP/poi.json",
+      "sha256": "213d6d41ce78ff98b93962f97a440c3c5a3c1ad508f77aedb64b4c33833ebc1b"
+    },
+    {
+      "bytes": 279047,
+      "path": "instruments/EURJPY/analysis.json",
+      "sha256": "cbe0ffca5af0f6e2cf441682b5f259453e763ab86a81cb5b2d32d039d558a575"
+    },
+    {
+      "bytes": 1552,
+      "path": "instruments/EURJPY/analysis.md",
+      "sha256": "8d8086cb2e10051e9ebb3350fa9985d3c853b9d3903a71b7a8a4d87fe9351090"
+    },
+    {
+      "bytes": 185859,
+      "path": "instruments/EURJPY/chart_objects.json",
+      "sha256": "778b0f5a82950a6b6c9923666ea23dafb90986fda6ca57f242fbd0a68d051ea8"
+    },
+    {
+      "bytes": 204610,
+      "path": "instruments/EURJPY/events.json",
+      "sha256": "5a3f99c428f8e60c865087eea935ff1b40b1e0d8c1a93e580e9f599534feb2fd"
+    },
+    {
+      "bytes": 7096,
+      "path": "instruments/EURJPY/liquidity.json",
+      "sha256": "90c0922f9856c34755f147c1dc4adceccefe46228dbd7d2c82bafa49687dbe8d"
+    },
+    {
+      "bytes": 273239,
+      "path": "instruments/EURJPY/poi.json",
+      "sha256": "7a8ddd32cf6c7e16bb83bbaa0982800e6cc15670115d5bec5a196557ef091d19"
+    },
+    {
+      "bytes": 210234,
+      "path": "instruments/EURNZD/analysis.json",
+      "sha256": "b2bb92800f873406e47df78ac45a1d9142fe0b034bdb5c5935e03256ddc05f1e"
+    },
+    {
+      "bytes": 1555,
+      "path": "instruments/EURNZD/analysis.md",
+      "sha256": "415f80a7b9a9d7a75e2358631e064d8a5af0d446d4675468900f7a3d5c134e45"
+    },
+    {
+      "bytes": 148402,
+      "path": "instruments/EURNZD/chart_objects.json",
+      "sha256": "a3529b8c379e17abde029ce207c4411bb47f4c3f4d08256e405288422132459c"
+    },
+    {
+      "bytes": 130692,
+      "path": "instruments/EURNZD/events.json",
+      "sha256": "07a4094a333513ffe5c9ca94ca76717ba1aa5a6e1385b551ca41d56b01173641"
+    },
+    {
+      "bytes": 8811,
+      "path": "instruments/EURNZD/liquidity.json",
+      "sha256": "7dc1c1200e4858d6862b08aa260fdd8973782844975ac7a9f270dbd676ee42b4"
+    },
+    {
+      "bytes": 208958,
+      "path": "instruments/EURNZD/poi.json",
+      "sha256": "bed74bd97bdd484eb23437930aadc228bd80df2b13954c60245c8c9af083f74c"
+    },
+    {
+      "bytes": 176775,
+      "path": "instruments/EURUSD/analysis.json",
+      "sha256": "e93b1687af7418b1478a997dbc61feb8216e16250091c5e13041c5e29a25f49c"
+    },
+    {
+      "bytes": 1552,
+      "path": "instruments/EURUSD/analysis.md",
+      "sha256": "54d75592d70ce258060e19b2bee64a8720e31037497e31983b5b7bd7d0f749b7"
+    },
+    {
+      "bytes": 183053,
+      "path": "instruments/EURUSD/chart_objects.json",
+      "sha256": "4b02a242948d3e27d6ee6f58565de7c080eacc9eff857b23d49e6fa9d922f1ea"
+    },
+    {
+      "bytes": 94389,
+      "path": "instruments/EURUSD/events.json",
+      "sha256": "947451ec0090473c2dbdb8925e3cd184ef4cc4d1cfeaeb07d2499ec0d8d51b46"
+    },
+    {
+      "bytes": 3242,
+      "path": "instruments/EURUSD/liquidity.json",
+      "sha256": "b8c10ee52c9ead16dfcdb77f1b83c1eda06da6fc3a88545b0d0c0901a09a3877"
+    },
+    {
+      "bytes": 258054,
+      "path": "instruments/EURUSD/poi.json",
+      "sha256": "2aa37c56d7b2b0a8157f915b77854360155a9d87e50c0912cab6f1d71622bf46"
+    },
+    {
+      "bytes": 180222,
+      "path": "instruments/GBPAUD/analysis.json",
+      "sha256": "b1da269fbfc77537ef7684b85efecf0497f2b3b8114d05dd8ee28af5ccc11086"
+    },
+    {
+      "bytes": 1541,
+      "path": "instruments/GBPAUD/analysis.md",
+      "sha256": "59ccde220dd916bd06817ab7a28c868ff0a9401aa563e8f89dc132b3c2eb585e"
+    },
+    {
+      "bytes": 165250,
+      "path": "instruments/GBPAUD/chart_objects.json",
+      "sha256": "fb6a0b9d6a984c2406fbd6366b2f8e04c11322673e4948facb3484f0b5add5bf"
+    },
+    {
+      "bytes": 118257,
+      "path": "instruments/GBPAUD/events.json",
+      "sha256": "1015bd140c08a67a2ce6ab05f3e2f82c7b6d2ae098bac1415ec64f1b05828429"
+    },
+    {
+      "bytes": 4808,
+      "path": "instruments/GBPAUD/liquidity.json",
+      "sha256": "7cbd2f706bdae21f8ca87bd8e855f2faee99b4524b357a9a10f17334fa7689cf"
+    },
+    {
+      "bytes": 233628,
+      "path": "instruments/GBPAUD/poi.json",
+      "sha256": "083a5ef5c8b09a729914c1c37ec791535590247e9f8c3e94fb48ca5e0166d7cb"
+    },
+    {
+      "bytes": 229401,
+      "path": "instruments/GBPCAD/analysis.json",
+      "sha256": "10cd73c76f4f126a122a3ca3244e78b93dec77a57a7828af014ec59bef51cc33"
+    },
+    {
+      "bytes": 1572,
+      "path": "instruments/GBPCAD/analysis.md",
+      "sha256": "314ffd97206a666f2948a4b0d0c6689af45df975eaad63fa8fb15d2995ad1158"
+    },
+    {
+      "bytes": 160994,
+      "path": "instruments/GBPCAD/chart_objects.json",
+      "sha256": "709a286dd436e9ff281b2089a3392afc4ee9ec308111107cc0821461ea313c03"
+    },
+    {
+      "bytes": 158295,
+      "path": "instruments/GBPCAD/events.json",
+      "sha256": "ba4380664347b755dba8c625a4d8150a804bd6ca268a234cde0f048696693eda"
+    },
+    {
+      "bytes": 9944,
+      "path": "instruments/GBPCAD/liquidity.json",
+      "sha256": "fca10cf6c31d9f0efcb7c7f48c3a8e2758719c2479585e3c9939fbdb0c7d2461"
+    },
+    {
+      "bytes": 232569,
+      "path": "instruments/GBPCAD/poi.json",
+      "sha256": "03feca1e0847e4e89e5917724ddfc24626b384dae99677bb06eef40e9151ff0b"
+    },
+    {
+      "bytes": 252355,
+      "path": "instruments/GBPCHF/analysis.json",
+      "sha256": "8b30741344d685cd6736543115a90c1810a7ef624ae4804358a2832c5a846618"
+    },
+    {
+      "bytes": 1574,
+      "path": "instruments/GBPCHF/analysis.md",
+      "sha256": "76de67bb4842d2c0f8a33cfb8780b089eb5eda101377d435bed85a6a4e81dcc6"
+    },
+    {
+      "bytes": 157550,
+      "path": "instruments/GBPCHF/chart_objects.json",
+      "sha256": "b2edda59225ebe0f7e478042d050176785a72886b5f625efa29e3589bcbcabe3"
+    },
+    {
+      "bytes": 180122,
+      "path": "instruments/GBPCHF/events.json",
+      "sha256": "7770866bdb7a12c44c635fedf4696093195a7001b9d20cf5b7b654095531aebd"
+    },
+    {
+      "bytes": 10776,
+      "path": "instruments/GBPCHF/liquidity.json",
+      "sha256": "f1b33d05b4228bdafba7dea1889df7141643cc6c2d342a117acdd79c4e0eee81"
+    },
+    {
+      "bytes": 227361,
+      "path": "instruments/GBPCHF/poi.json",
+      "sha256": "bec3adaa7ff6fd9371c26c0c3b4d0f7c349e005895598fa3321adf022992eb9a"
+    },
+    {
+      "bytes": 187778,
+      "path": "instruments/GBPJPY/analysis.json",
+      "sha256": "643a5b3a97dc02f0183e537a0a048e77363fa955739d5c845f911cc6116faa84"
+    },
+    {
+      "bytes": 1534,
+      "path": "instruments/GBPJPY/analysis.md",
+      "sha256": "f466cebc478a53c603b559e2a8baedd67a380c0107bdd5fb79d77c4d4ae185c6"
+    },
+    {
+      "bytes": 174798,
+      "path": "instruments/GBPJPY/chart_objects.json",
+      "sha256": "26751ce5e59da3664dd9972bfca88c153262517f48c563cb37e2899642bbfdfb"
+    },
+    {
+      "bytes": 116628,
+      "path": "instruments/GBPJPY/events.json",
+      "sha256": "d72d4c4227716714b1a4a48e8fcf5422f4abb3f173675de80f102bb73745a4ab"
+    },
+    {
+      "bytes": 4841,
+      "path": "instruments/GBPJPY/liquidity.json",
+      "sha256": "1bc6dc1c314eeb001a5aae84b3be40ddba0a1ac3e3c59486c42b524d876587c7"
+    },
+    {
+      "bytes": 246461,
+      "path": "instruments/GBPJPY/poi.json",
+      "sha256": "7e2109cf4d42dad0be8ae2a8feceec1115e2af5d2ef24c5043a737536c23b479"
+    },
+    {
+      "bytes": 202400,
+      "path": "instruments/GBPNZD/analysis.json",
+      "sha256": "aa0f8e541fd9cf3066b442841d92e7f315eeef266c58d3ffd61a6912c7ab9424"
+    },
+    {
+      "bytes": 1538,
+      "path": "instruments/GBPNZD/analysis.md",
+      "sha256": "62248438d7db80e4c5278e627aceadc40a5c93f94c7fc673899a0bd8383419fb"
+    },
+    {
+      "bytes": 146944,
+      "path": "instruments/GBPNZD/chart_objects.json",
+      "sha256": "a9581fee8e84ef1b02d7137c8e2114497f733a1eb368f1cb3fca6a46edfa7113"
+    },
+    {
+      "bytes": 135157,
+      "path": "instruments/GBPNZD/events.json",
+      "sha256": "e70a642523a5ac381ebb520a47d7009ef2733606c5052464a70083bde8c7d282"
+    },
+    {
+      "bytes": 6410,
+      "path": "instruments/GBPNZD/liquidity.json",
+      "sha256": "4fb34e1ae6dde0d41b35e336beb3834416391753b8323661e9ca1e8c349fc802"
+    },
+    {
+      "bytes": 210957,
+      "path": "instruments/GBPNZD/poi.json",
+      "sha256": "997eae68f2889a2fa93de5d6f7eb45c951b47800dea548e161bcc4b5f90c5e75"
+    },
+    {
+      "bytes": 283126,
+      "path": "instruments/GBPUSD/analysis.json",
+      "sha256": "41bc1bc846854c614025d34e127136c0f907c1e1c7711bb9f6119102ac271469"
+    },
+    {
+      "bytes": 1554,
+      "path": "instruments/GBPUSD/analysis.md",
+      "sha256": "7c4e6ea13da2a8811777bba2d9fc02eb866792bd76b2c9187f061904101fdddb"
+    },
+    {
+      "bytes": 187460,
+      "path": "instruments/GBPUSD/chart_objects.json",
+      "sha256": "70345fd3a0d2f6498a3c973dd0c72448c34423b144d5cbd1daafdc86766640c4"
+    },
+    {
+      "bytes": 209865,
+      "path": "instruments/GBPUSD/events.json",
+      "sha256": "07961155e09af00ed2c58fdf28d9f1adadf36878fba6099d07e1bd041a087b13"
+    },
+    {
+      "bytes": 8440,
+      "path": "instruments/GBPUSD/liquidity.json",
+      "sha256": "7a3bd1c7b8c01bdb55c76e06166e59ff434713d89f29dad67dd0e9af329691d5"
+    },
+    {
+      "bytes": 275195,
+      "path": "instruments/GBPUSD/poi.json",
+      "sha256": "9f098c1d62d256d00bc85bd037b13e09df116e973c614a1bdf76fdc37063bf4f"
+    },
+    {
+      "bytes": 410805,
+      "path": "instruments/GER30/analysis.json",
+      "sha256": "517d4c37aefc305f8ed1e01f5c8a31a6d5184f5b90b6a6699ba5ce4eae5c38c1"
+    },
+    {
+      "bytes": 1569,
+      "path": "instruments/GER30/analysis.md",
+      "sha256": "b83f3de191a0e5319e29d998a6c32fa6e8e9de118755f5edb2a96b518e2dfc6d"
+    },
+    {
+      "bytes": 247637,
+      "path": "instruments/GER30/chart_objects.json",
+      "sha256": "472d1bbfb0ee7f81c75f5888ef5f930efbe178004ae41bd1e83ff0ff143489ec"
+    },
+    {
+      "bytes": 340613,
+      "path": "instruments/GER30/events.json",
+      "sha256": "dfc48ef285d2d4aa4f4080dec8fe0e94dbf2acfd59fae2182a88c6e82791f154"
+    },
+    {
+      "bytes": 7078,
+      "path": "instruments/GER30/liquidity.json",
+      "sha256": "2d8d53b4f77f913224cc80527cffb73df7bec150fd4847f48b99ba59f19db0e8"
+    },
+    {
+      "bytes": 351141,
+      "path": "instruments/GER30/poi.json",
+      "sha256": "6aac627c755ead0f2d8fb5531b9ba3f87d6119e133e452194230bea6fef56177"
+    },
+    {
+      "bytes": 285838,
+      "path": "instruments/NDX100/analysis.json",
+      "sha256": "aa7e7329b63f4581508bc449f8f9a03a3f1b066ea632988f023c8414344bcecd"
+    },
+    {
+      "bytes": 1537,
+      "path": "instruments/NDX100/analysis.md",
+      "sha256": "b8f117e1a28ee80decbf6c70d75bae0bc54ecdf2a5012aecfffddf23610ee67d"
+    },
+    {
+      "bytes": 200719,
+      "path": "instruments/NDX100/chart_objects.json",
+      "sha256": "b4fd5439c21a0943dfcf542124df93a25d2c507e534dc259c18c30e8a7c57be1"
+    },
+    {
+      "bytes": 219136,
+      "path": "instruments/NDX100/events.json",
+      "sha256": "7dfa54fb81d91571b29325fe76875b0eb67b79440de3a99fe3fa1b6893a67de1"
+    },
+    {
+      "bytes": 6620,
+      "path": "instruments/NDX100/liquidity.json",
+      "sha256": "bca02ce406c1cabc8118c2fdf64d6229989c93d0c118f70232d0f5a44ed97d42"
+    },
+    {
+      "bytes": 286481,
+      "path": "instruments/NDX100/poi.json",
+      "sha256": "fd45e07b2fc796ccd0f9cea81bb19db07ad8d0acf80ff8c7c0fe6831eb4c1fad"
+    },
+    {
+      "bytes": 187336,
+      "path": "instruments/NZDCAD/analysis.json",
+      "sha256": "ad2c117b11b119d40a3bb3694e2ebf4b81fcddb6796adde4ae0abe7ac95752a4"
+    },
+    {
+      "bytes": 1555,
+      "path": "instruments/NZDCAD/analysis.md",
+      "sha256": "e8a416f1b619c62b6aae0ae1b10455b8c68ff6280a04568e48620d13f33c3c5d"
+    },
+    {
+      "bytes": 148614,
+      "path": "instruments/NZDCAD/chart_objects.json",
+      "sha256": "229a96aa8999a24a60172e28a31fc25d833c038ea54ded4e2ba0cfbfae9d18ce"
+    },
+    {
+      "bytes": 126533,
+      "path": "instruments/NZDCAD/events.json",
+      "sha256": "22c2f445880bba5ec8693f507d03876e83d5b54f17bbe9d160922e0f5c2c15a7"
+    },
+    {
+      "bytes": 8383,
+      "path": "instruments/NZDCAD/liquidity.json",
+      "sha256": "4a19df59685033aec1288ed5567403fc3c725643dd1588da356e3d32acb5a2b7"
+    },
+    {
+      "bytes": 208512,
+      "path": "instruments/NZDCAD/poi.json",
+      "sha256": "a689d450e89da55215a27730526321e6c643ddde34f62d36d6ce7f429dbed8c5"
+    },
+    {
+      "bytes": 220927,
+      "path": "instruments/NZDCHF/analysis.json",
+      "sha256": "0544365ba479ce01ac6e02b9c9b5d4efd9ef9bc08ddf2f50295af9868116de0c"
+    },
+    {
+      "bytes": 1539,
+      "path": "instruments/NZDCHF/analysis.md",
+      "sha256": "d4d0d8c80b32e373ba404bba907ce3684253fc9d357a52df436b7db4a5827c56"
+    },
+    {
+      "bytes": 150540,
+      "path": "instruments/NZDCHF/chart_objects.json",
+      "sha256": "4a78f875c225ec30c6a4c80796cd44be4e2d2e8fe139cb6c45277e896490739c"
+    },
+    {
+      "bytes": 143239,
+      "path": "instruments/NZDCHF/events.json",
+      "sha256": "1f0d4237f2bc9508ddb67b3feadbc5f284de6c53f24db00998756d7adbe221cb"
+    },
+    {
+      "bytes": 6140,
+      "path": "instruments/NZDCHF/liquidity.json",
+      "sha256": "3670f38130660d6bd65eda89826765184c89342805e991aeae91bf54c32e06b4"
+    },
+    {
+      "bytes": 217140,
+      "path": "instruments/NZDCHF/poi.json",
+      "sha256": "dffe34a762461375267acff4daf888a5f073794864342377e9d7479eefc2d672"
+    },
+    {
+      "bytes": 269795,
+      "path": "instruments/NZDJPY/analysis.json",
+      "sha256": "13ac71f701993f83abad17934443a46dc0ff8aec9c53ac526b5c0f268c827b12"
+    },
+    {
+      "bytes": 1553,
+      "path": "instruments/NZDJPY/analysis.md",
+      "sha256": "c4a4306b42444abc83175f13980359d2ecf81530d952069998aa52b0f1c880ff"
+    },
+    {
+      "bytes": 178605,
+      "path": "instruments/NZDJPY/chart_objects.json",
+      "sha256": "52de1797a15e664affcc595911a3e5386f1d140123ceb62507fafeb1d6f4d01a"
+    },
+    {
+      "bytes": 197465,
+      "path": "instruments/NZDJPY/events.json",
+      "sha256": "1134ba67b864446166c5ecd8a0dce9cff63e5dc0443681c4d1a744eded9c7cff"
+    },
+    {
+      "bytes": 9224,
+      "path": "instruments/NZDJPY/liquidity.json",
+      "sha256": "5f5bb2fdc9a8ac7e3db4619d5024a292b342456d053bff16024d3c11b147062e"
+    },
+    {
+      "bytes": 260795,
+      "path": "instruments/NZDJPY/poi.json",
+      "sha256": "836fa423b848d07eba5b26e6e97c4f464daddc22ea18a8736532d6df4cd46c51"
+    },
+    {
+      "bytes": 318933,
+      "path": "instruments/NZDUSD/analysis.json",
+      "sha256": "08ff8536fa54403b99bd640a5d575850ca34618e9ce8da9bf9964a5f2531f832"
+    },
+    {
+      "bytes": 1574,
+      "path": "instruments/NZDUSD/analysis.md",
+      "sha256": "d080153e7eeabf4ea0a06c092a382849dbb887138a1a599e3ae555f886dea689"
+    },
+    {
+      "bytes": 180236,
+      "path": "instruments/NZDUSD/chart_objects.json",
+      "sha256": "77b0146dffefc8de8b7091ac2e71e6e881a6ea3196e7c1e6b98b4d5b83889c19"
+    },
+    {
+      "bytes": 249426,
+      "path": "instruments/NZDUSD/events.json",
+      "sha256": "bb23041d8bd4f267eb41920a7a74e1ae81b1875abe5554bb9a46c7dec0b0b2bb"
+    },
+    {
+      "bytes": 12701,
+      "path": "instruments/NZDUSD/liquidity.json",
+      "sha256": "3af730cff3bfe612236c975492712d9ba3e349e8b54519df6224b70973f8e6a0"
+    },
+    {
+      "bytes": 263470,
+      "path": "instruments/NZDUSD/poi.json",
+      "sha256": "0753bf1d8e4f04035a23cb4771aabb1cff38a7d14a2b22e752061c8f08948d09"
+    },
+    {
+      "bytes": 272308,
+      "path": "instruments/SPX500/analysis.json",
+      "sha256": "756ba7d33d0af0ff2eac92ece2949e29130a199296200f1239e50ac59145f3c0"
+    },
+    {
+      "bytes": 1553,
+      "path": "instruments/SPX500/analysis.md",
+      "sha256": "484e8c1dac35ee92b5cd470f299fdf90d5fbe38986f940942065a5e41251f64a"
+    },
+    {
+      "bytes": 195682,
+      "path": "instruments/SPX500/chart_objects.json",
+      "sha256": "fb7f1378962db62ef798324d1eb4ddf91820e039a2dac02d84949ad77109485b"
+    },
+    {
+      "bytes": 205534,
+      "path": "instruments/SPX500/events.json",
+      "sha256": "1741d427537fca8dbd8949dc9ed8f9cba5ef6a925d1b3bdef0303c5d1d65f738"
+    },
+    {
+      "bytes": 6815,
+      "path": "instruments/SPX500/liquidity.json",
+      "sha256": "40f84019442a560ec5a0068bbebbe7e05fb8e99398cf4a03a0344e1a2ed7e7e2"
+    },
+    {
+      "bytes": 283397,
+      "path": "instruments/SPX500/poi.json",
+      "sha256": "dff59732b316a799a6727caf389e1ce5978b1b17043ed668f689381b3ef488c3"
+    },
+    {
+      "bytes": 293764,
+      "path": "instruments/UKOUSD/analysis.json",
+      "sha256": "a74ab93819d9c850d0ef06ae4558ff32cd469301157b29ad5bb8356d340662e1"
+    },
+    {
+      "bytes": 1541,
+      "path": "instruments/UKOUSD/analysis.md",
+      "sha256": "9636e05049768a0aa741843006c832b4c472dfa4d63d867096b13ac8e98c5a8c"
+    },
+    {
+      "bytes": 210285,
+      "path": "instruments/UKOUSD/chart_objects.json",
+      "sha256": "f9d5dac21f0e689b3518785aa7595e136aefe224e67574a90d1d3408a7b97c8b"
+    },
+    {
+      "bytes": 225413,
+      "path": "instruments/UKOUSD/events.json",
+      "sha256": "d6268b3c405d60e51f13ebfbe1098c906334c94ab7e921a1371fe28597f407a9"
+    },
+    {
+      "bytes": 8333,
+      "path": "instruments/UKOUSD/liquidity.json",
+      "sha256": "fa844f0f004dd7c71dd45132c81f40266371fd2bee4de759ac9375d29ee47942"
+    },
+    {
+      "bytes": 297357,
+      "path": "instruments/UKOUSD/poi.json",
+      "sha256": "9315dca40ad98084e1ad912bd5d067ab9fe22a29264c522c6eaae1758570adaf"
+    },
+    {
+      "bytes": 322757,
+      "path": "instruments/US30/analysis.json",
+      "sha256": "98ab1cb1dffdf9231edd024adcda1ca464c87070d2becf536f373ab1196bca27"
+    },
+    {
+      "bytes": 1565,
+      "path": "instruments/US30/analysis.md",
+      "sha256": "3d9932f7f671c5edeb67055bf051ca034fc031989b82f0bf6f30454320526f6f"
+    },
+    {
+      "bytes": 201234,
+      "path": "instruments/US30/chart_objects.json",
+      "sha256": "8243d99ac7d49f9bf7151c347e5d9113f7093376ea150ae8031a9012b160e87e"
+    },
+    {
+      "bytes": 254488,
+      "path": "instruments/US30/events.json",
+      "sha256": "3d309a308f2f552d9b8611a914399d0677a265de6e808ef86336f8f17489b422"
+    },
+    {
+      "bytes": 9482,
+      "path": "instruments/US30/liquidity.json",
+      "sha256": "d7ff3f8a243fb9a96e9875bc2149f37efb91badcc509dce11fb2b247b1ad9be6"
+    },
+    {
+      "bytes": 290597,
+      "path": "instruments/US30/poi.json",
+      "sha256": "2510bfb9c3489fb68fb3b4ada67cdcaa43cae558c39e63a6957e0d46bff7aed4"
+    },
+    {
+      "bytes": 226270,
+      "path": "instruments/USDCAD/analysis.json",
+      "sha256": "c54c3b686096158aa7379df46f87972553a32ad1cc5f89b2c3d6ac214c463f42"
+    },
+    {
+      "bytes": 1553,
+      "path": "instruments/USDCAD/analysis.md",
+      "sha256": "c93025d35996e844707e3e0b8250ad72b89ecfa40b8552e4fda0caba1504ee19"
+    },
+    {
+      "bytes": 200685,
+      "path": "instruments/USDCAD/chart_objects.json",
+      "sha256": "6e21c2dd64be975e2c2c680bba051180debbbe70ba6493907db6c32dba765101"
+    },
+    {
+      "bytes": 143947,
+      "path": "instruments/USDCAD/events.json",
+      "sha256": "06f619c855d0bb57cc24359382daa0a1950774c1e24de332e7fb2f371cdede45"
+    },
+    {
+      "bytes": 6820,
+      "path": "instruments/USDCAD/liquidity.json",
+      "sha256": "e9a3666f362bf2653c7d76906551635f7680c082ce768cf1c3bd640a94c4b6c4"
+    },
+    {
+      "bytes": 286554,
+      "path": "instruments/USDCAD/poi.json",
+      "sha256": "6f7abb1e52dafd3f7c03545c32dc4debdf06f4ae844e8b1531302dccb2f83258"
+    },
+    {
+      "bytes": 180868,
+      "path": "instruments/USDCHF/analysis.json",
+      "sha256": "11411ecdf6c02c0a3dbc80b5044c74ed43086233fcb4c896046964c37d6da572"
+    },
+    {
+      "bytes": 1551,
+      "path": "instruments/USDCHF/analysis.md",
+      "sha256": "38a11bb5bfc891640fbde1723dc03dc7f04ad5eee020594d338c197313a58c69"
+    },
+    {
+      "bytes": 177948,
+      "path": "instruments/USDCHF/chart_objects.json",
+      "sha256": "da6d40bb3bc2771c286ea5f619ca1163edd217ca7cf7e81015f1c0201553eb60"
+    },
+    {
+      "bytes": 101537,
+      "path": "instruments/USDCHF/events.json",
+      "sha256": "0ca8112cc9273fffe3bf9e78be07bae2acdb9f39db379fc7b84083e4c5c606c5"
+    },
+    {
+      "bytes": 7016,
+      "path": "instruments/USDCHF/liquidity.json",
+      "sha256": "3318393ddddc54167040bf553c683717dbec9fb6c0fe59da4b2d9a80f4a021ae"
+    },
+    {
+      "bytes": 252564,
+      "path": "instruments/USDCHF/poi.json",
+      "sha256": "f15afe9ce684e9c7b4a2a47d04b1de7e15f9ef058581926c430997caa7beb9ac"
+    },
+    {
+      "bytes": 199971,
+      "path": "instruments/USDJPY/analysis.json",
+      "sha256": "2c3dace87720a3ef4e3de6b6a5b653c04a3f5e47146e5a8e30c3e71e16a6eb73"
+    },
+    {
+      "bytes": 1537,
+      "path": "instruments/USDJPY/analysis.md",
+      "sha256": "125dd545771e5c341a80016a0a659c7342bee4de6dfe6c441b34d94a4c5cfa2b"
+    },
+    {
+      "bytes": 184965,
+      "path": "instruments/USDJPY/chart_objects.json",
+      "sha256": "0c70d71e2a39461dbba427602cb6929a7c4601113745540625526c6178d1fc9a"
+    },
+    {
+      "bytes": 124483,
+      "path": "instruments/USDJPY/events.json",
+      "sha256": "3ba6d9a9ac5d2ce7c7c2c31cd94bd5ee0015069b368081d8163300dbb5fad859"
+    },
+    {
+      "bytes": 6424,
+      "path": "instruments/USDJPY/liquidity.json",
+      "sha256": "ce2e6bf12fc768e7cf6457c9159a95f7f110d214a60b1a215248402fd1bea94f"
+    },
+    {
+      "bytes": 261435,
+      "path": "instruments/USDJPY/poi.json",
+      "sha256": "8d8d4db53d9ee8a671845fde019e269bd68320b6f5f12c5dbc7417856024c928"
+    },
+    {
+      "bytes": 295639,
+      "path": "instruments/USOUSD/analysis.json",
+      "sha256": "4df66dee42d72b3bcb8489a0606899f1dbea4a2468a38b356495d840a9a406b9"
+    },
+    {
+      "bytes": 1554,
+      "path": "instruments/USOUSD/analysis.md",
+      "sha256": "325ecc80ef9aa33b4d92078dbb37f9ccb91c6e11c30bf864306aceca021d67ce"
+    },
+    {
+      "bytes": 207097,
+      "path": "instruments/USOUSD/chart_objects.json",
+      "sha256": "a2b90b5ca4c5fcd99a6b7ff23089754025cdddc1ec69cc98fe08f01566f149ad"
+    },
+    {
+      "bytes": 224437,
+      "path": "instruments/USOUSD/events.json",
+      "sha256": "939848219d998c8e017cde7fcca4cc8060203b635ca34e5fd83e920139e6c778"
+    },
+    {
+      "bytes": 8327,
+      "path": "instruments/USOUSD/liquidity.json",
+      "sha256": "ea3621afa923be7b50d6d0074f403b21f019f69eee6e2edcc40262d4e3805dd2"
+    },
+    {
+      "bytes": 294445,
+      "path": "instruments/USOUSD/poi.json",
+      "sha256": "29dd71a6af217430ace470b706ca7d90f9434f152b53fd1302f513f17b744c37"
+    },
+    {
+      "bytes": 254029,
+      "path": "instruments/XAUUSD/analysis.json",
+      "sha256": "5e1223a19433bb7e16a6b24eddf1370f83753a7be708cd06aa0af240902d31a9"
+    },
+    {
+      "bytes": 1569,
+      "path": "instruments/XAUUSD/analysis.md",
+      "sha256": "f4f6aabc114f659b92a0589952de7c1995c2cddfb9f6435cb77759be28ff7b83"
+    },
+    {
+      "bytes": 194323,
+      "path": "instruments/XAUUSD/chart_objects.json",
+      "sha256": "d61d897a6d30c8655f12b2a7ed9ef5477489f2a09b0f9eb0112ebf0e55472435"
+    },
+    {
+      "bytes": 190751,
+      "path": "instruments/XAUUSD/events.json",
+      "sha256": "d857db57c933a4319028ea55fba21b6d8e95ffdd14e2c5791220ac31d8e37524"
+    },
+    {
+      "bytes": 7023,
+      "path": "instruments/XAUUSD/liquidity.json",
+      "sha256": "0afb7fbdd06f190f02a5289bd17b736c98895c935843702f6b4b93f3d46aa105"
+    },
+    {
+      "bytes": 276582,
+      "path": "instruments/XAUUSD/poi.json",
+      "sha256": "973c2b48c0b0a1205507a2687d02463b479c9daea7898eb64e48549bf80420f3"
+    },
+    {
+      "bytes": 2676,
+      "path": "snapshot_global.md",
+      "sha256": "0a9df0c4c4a87d8315022110591996dd426d57f322273c3bd2ddfc0da525e50d"
+    },
+    {
+      "bytes": 1193,
+      "path": "validation.json",
+      "sha256": "57240c3c475e69d4117ed00bb95f70e953359a25d76df77cbe1c4705b05c6735"
+    },
+    {
+      "bytes": 19826,
+      "path": "watchlist.json",
+      "sha256": "ccab8b98c97c504d356fa2089b6a3a66d26cc0180a3353ff2a0ce88598d0e243"
+    }
+  ],
+  "freshness": {
+    "broker_clock_offset_seconds": 7200,
+    "cutoff": 1795767300,
+    "engine_cutoff": 1795774500,
+    "freshness_by_symbol_tf": {
+      "AUDCAD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "AUDCHF": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "AUDJPY": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "AUDUSD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "CADCHF": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "CADJPY": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "EURAUD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "EURCAD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "EURCHF": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "EURGBP": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "EURJPY": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "EURNZD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "EURUSD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "GBPAUD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "GBPCAD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "GBPCHF": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "GBPJPY": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "GBPNZD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "GBPUSD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "GER30": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "NDX100": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "NZDCAD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "NZDCHF": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "NZDJPY": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "NZDUSD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "SPX500": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "UKOUSD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "US30": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "USDCAD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "USDCHF": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "USDJPY": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "USOUSD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      },
+      "XAUUSD": {
+        "D1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795737600
+        },
+        "H1": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795773600
+        },
+        "H4": {
+          "freshness_status": "SCHEDULE_DEPENDENT",
+          "last_closed": 1795766400
+        },
+        "M15": {
+          "freshness_status": "FRESH",
+          "last_closed": 1795774500
+        }
+      }
+    },
+    "hook": "freshness_by_symbol_tf[symbol][tf] = {last_closed, freshness_status}",
+    "rule": "M15 freshness compares the engine latest_closed to the engine cutoff (real UTC cutoff + broker clock offset). D1/H4/H1 are SCHEDULE_DEPENDENT and are never called stale merely for closing before 08:15.",
+    "snapshot_id": "london0815_20261127_1795767300_0d126a1885",
+    "tolerance_seconds": 900
+  },
+  "generated_at_basis": "SOURCE_DATE_EPOCH (defaults to cutoff)",
+  "generated_at_utc": 1795767300,
+  "generated_at_utc_iso": "2026-11-27T08:15:00Z",
+  "hash_basis": "SHA-256 computed over UTF-8 bytes with line endings normalized to LF; byte counts are the actual file sizes; the manifest excludes itself.",
+  "london_date": "2026-11-27",
+  "profile": [
+    "M15",
+    "H4",
+    "H1",
+    "D1"
+  ],
+  "provider": "MetaTrader5",
+  "run_log_note": "run_log.json se genera tras el hash y no está incluido en files[].",
+  "schema_version": "ict3-london-snapshot/1.0",
+  "snapshot_cutoff_guayaquil": "2026-11-27T03:15:00-05:00",
+  "snapshot_cutoff_london": "2026-11-27T08:15:00+00:00",
+  "snapshot_cutoff_utc": 1795767300,
+  "snapshot_cutoff_utc_iso": "2026-11-27T08:15:00Z",
+  "snapshot_id": "london0815_20261127_1795767300_0d126a1885",
+  "source_repository": "https://github.com/vjack666/SMC3.0",
+  "symbols_exported": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDUSD",
+    "CADCHF",
+    "CADJPY",
+    "EURAUD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURNZD",
+    "EURUSD",
+    "GBPAUD",
+    "GBPCAD",
+    "GBPCHF",
+    "GBPJPY",
+    "GBPNZD",
+    "GBPUSD",
+    "GER30",
+    "NDX100",
+    "NZDCAD",
+    "NZDCHF",
+    "NZDJPY",
+    "NZDUSD",
+    "SPX500",
+    "UKOUSD",
+    "US30",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY",
+    "USOUSD",
+    "XAUUSD"
+  ],
+  "symbols_requested": [
+    "EURUSD",
+    "EURAUD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURNZD",
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDUSD",
+    "GBPUSD",
+    "GBPAUD",
+    "GBPCAD",
+    "GBPCHF",
+    "GBPJPY",
+    "GBPNZD",
+    "NZDCAD",
+    "NZDCHF",
+    "NZDJPY",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY",
+    "CADCHF",
+    "CADJPY",
+    "GER30",
+    "NDX100",
+    "SPX500",
+    "US30",
+    "XAUUSD",
+    "UKOUSD",
+    "USOUSD"
+  ],
+  "symbols_stale": [],
+  "symbols_unavailable": [],
+  "total_bytes": 28036166,
+  "validation_ok": true,
+  "validation_status": "PASS"
+}

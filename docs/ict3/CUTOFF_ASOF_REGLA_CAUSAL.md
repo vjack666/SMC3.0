@@ -1,5 +1,11 @@
 # `cutoff=asof` en US30 — regla causal y aislamiento de las 4 incidencias
 
+> Nota: este documento conserva un diagnóstico histórico de payloads con
+> confirmación M5/M1. El flujo activo —incluido el monitor M15— usa velas
+> cerradas D1/H4/H1/M15 y no carga ni valida datos inferiores.
+> Los detalles históricos de reloj que siguen no describen la ruta activa.
+> Véase [Grafo de trading](../../GRAFO_TRADING.md).
+
 **Revisión atendida:** `2b75b99c-aa5b-4ec9-92ab-09e6b87e9c53` (Fase 8).
 **Autoridad:** ICT 2.0 `f453bf2`. **Modo:** `OBSERVE_ONLY_NO_ORDER`, sin órdenes,
 credenciales ni escrituras en `data/`.

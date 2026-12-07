@@ -1,0 +1,16 @@
+{
+  "broker_clock_offset_seconds": 7200,
+  "engine_mode": "OBSERVE_ONLY_NO_ORDER",
+  "files_verified": 202,
+  "manifest": "reports/ict3_newyork/snapshots/2026-12-01/newyork_0815/manifest.json",
+  "manifest_sha256": "da8402991fac388e20855453f8022b801446e11f3fea5d1bd3be89089ca924db",
+  "path": "reports/ict3_newyork/snapshots/2026-12-01/newyork_0815",
+  "session_date": "2026-12-01",
+  "snapshot_cutoff_guayaquil": "2026-12-01T08:15:00-05:00",
+  "snapshot_cutoff_new_york": "2026-12-01T08:15:00-05:00",
+  "snapshot_cutoff_utc": "2026-12-01T13:15:00+00:00",
+  "snapshot_id": "newyork0815_20261201_1796130900_501b7ae8ea",
+  "status": "VALIDATED",
+  "validation_status": "PASS",
+  "verified_commit": "6d364ef7ddb07f134d624551b2714b1e3645bebc"
+}

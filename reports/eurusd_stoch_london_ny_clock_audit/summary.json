@@ -1,0 +1,743 @@
+{
+ "clock_status": {
+  "ALIGNED_H1": 283,
+  "TOO_FEW_COMMON_HOURS": 3,
+  "NO_REFERENCE_2026": 236
+ },
+ "matched_offsets": {
+  "2": 113,
+  "3": 170
+ },
+ "median_error_pips": 0.175,
+ "aligned_case_status": {
+  "OK": 283
+ },
+ "aligned_all": {
+  "SWEEP": {
+   "price_only": {
+    "n": 64,
+    "y": 12,
+    "p": 0.1875,
+    "wilson95": [
+     0.11064643172948965,
+     0.29974360564101177
+    ],
+    "outcomes": {
+     "CONFIRMS": 12,
+     "CONTRARY": 19,
+     "INSIDE": 33
+    }
+   },
+   "context_yes": {
+    "n": 11,
+    "y": 2,
+    "p": 0.18181818181818182,
+    "wilson95": [
+     0.051367689746086714,
+     0.4769805619608358
+    ],
+    "outcomes": {
+     "CONFIRMS": 2,
+     "CONTRARY": 6,
+     "INSIDE": 3
+    }
+   },
+   "context_no": {
+    "n": 53,
+    "y": 10,
+    "p": 0.18867924528301888,
+    "wilson95": [
+     0.1058532510768608,
+     0.3135845908670216
+    ],
+    "outcomes": {
+     "CONFIRMS": 10,
+     "CONTRARY": 13,
+     "INSIDE": 30
+    }
+   }
+  },
+  "FAILED_BREAK": {
+   "price_only": {
+    "n": 24,
+    "y": 7,
+    "p": 0.2916666666666667,
+    "wilson95": [
+     0.14914648196961158,
+     0.4916769366449609
+    ],
+    "outcomes": {
+     "CONTRARY": 5,
+     "CONFIRMS": 7,
+     "INSIDE": 12
+    }
+   },
+   "context_yes": {
+    "n": 6,
+    "y": 2,
+    "p": 0.3333333333333333,
+    "wilson95": [
+     0.09677141110578363,
+     0.7000066848616004
+    ],
+    "outcomes": {
+     "CONTRARY": 3,
+     "CONFIRMS": 2,
+     "INSIDE": 1
+    }
+   },
+   "context_no": {
+    "n": 18,
+    "y": 5,
+    "p": 0.2777777777777778,
+    "wilson95": [
+     0.12499753379554271,
+     0.5087265656029683
+    ],
+    "outcomes": {
+     "INSIDE": 11,
+     "CONFIRMS": 5,
+     "CONTRARY": 2
+    }
+   }
+  },
+  "BREAK": {
+   "price_only": {
+    "n": 24,
+    "y": 7,
+    "p": 0.2916666666666667,
+    "wilson95": [
+     0.14914648196961158,
+     0.4916769366449609
+    ],
+    "outcomes": {
+     "CONTRARY": 3,
+     "CONFIRMS": 7,
+     "INSIDE": 14
+    }
+   },
+   "context_yes": {
+    "n": 2,
+    "y": 1,
+    "p": 0.5,
+    "wilson95": [
+     0.09453120573423457,
+     0.9054687942657654
+    ],
+    "outcomes": {
+     "CONFIRMS": 1,
+     "INSIDE": 1
+    }
+   },
+   "context_no": {
+    "n": 22,
+    "y": 6,
+    "p": 0.2727272727272727,
+    "wilson95": [
+     0.13150760287989735,
+     0.48151734012401803
+    ],
+    "outcomes": {
+     "CONTRARY": 3,
+     "INSIDE": 13,
+     "CONFIRMS": 6
+    }
+   }
+  }
+ },
+ "aligned_before_2025_07": {
+  "SWEEP": {
+   "price_only": {
+    "n": 31,
+    "y": 4,
+    "p": 0.12903225806451613,
+    "wilson95": [
+     0.05134284374629271,
+     0.28852406256305896
+    ],
+    "outcomes": {
+     "CONFIRMS": 4,
+     "CONTRARY": 11,
+     "INSIDE": 16
+    }
+   },
+   "context_yes": {
+    "n": 8,
+    "y": 1,
+    "p": 0.125,
+    "wilson95": [
+     0.02241749145005756,
+     0.47088818221284356
+    ],
+    "outcomes": {
+     "CONFIRMS": 1,
+     "CONTRARY": 4,
+     "INSIDE": 3
+    }
+   },
+   "context_no": {
+    "n": 23,
+    "y": 3,
+    "p": 0.13043478260869565,
+    "wilson95": [
+     0.045376590936313604,
+     0.3212748227009534
+    ],
+    "outcomes": {
+     "CONFIRMS": 3,
+     "CONTRARY": 7,
+     "INSIDE": 13
+    }
+   }
+  },
+  "FAILED_BREAK": {
+   "price_only": {
+    "n": 8,
+    "y": 1,
+    "p": 0.125,
+    "wilson95": [
+     0.02241749145005756,
+     0.47088818221284356
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "CONFIRMS": 1,
+     "INSIDE": 5
+    }
+   },
+   "context_yes": {
+    "n": 3,
+    "y": 1,
+    "p": 0.3333333333333333,
+    "wilson95": [
+     0.061491944720398706,
+     0.7923403991979452
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "CONFIRMS": 1
+    }
+   },
+   "context_no": {
+    "n": 5,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     5.551115123125783e-17,
+     0.4344824647831612
+    ],
+    "outcomes": {
+     "INSIDE": 5
+    }
+   }
+  },
+  "BREAK": {
+   "price_only": {
+    "n": 13,
+    "y": 4,
+    "p": 0.3076923076923077,
+    "wilson95": [
+     0.12680703655710826,
+     0.5763065681945029
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "CONFIRMS": 4,
+     "INSIDE": 7
+    }
+   },
+   "context_yes": {
+    "n": 1,
+    "y": 1,
+    "p": 1.0,
+    "wilson95": [
+     0.20654931437724644,
+     0.9999999999999999
+    ],
+    "outcomes": {
+     "CONFIRMS": 1
+    }
+   },
+   "context_no": {
+    "n": 12,
+    "y": 3,
+    "p": 0.25,
+    "wilson95": [
+     0.08894166839405718,
+     0.5323053349335582
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "INSIDE": 7,
+     "CONFIRMS": 3
+    }
+   }
+  }
+ },
+ "aligned_after_2025_07": {
+  "SWEEP": {
+   "price_only": {
+    "n": 33,
+    "y": 8,
+    "p": 0.24242424242424243,
+    "wilson95": [
+     0.12831713377175238,
+     0.41024619829556874
+    ],
+    "outcomes": {
+     "INSIDE": 17,
+     "CONFIRMS": 8,
+     "CONTRARY": 8
+    }
+   },
+   "context_yes": {
+    "n": 3,
+    "y": 1,
+    "p": 0.3333333333333333,
+    "wilson95": [
+     0.061491944720398706,
+     0.7923403991979452
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "CONFIRMS": 1
+    }
+   },
+   "context_no": {
+    "n": 30,
+    "y": 7,
+    "p": 0.23333333333333334,
+    "wilson95": [
+     0.11792388144489716,
+     0.4092832615812164
+    ],
+    "outcomes": {
+     "INSIDE": 17,
+     "CONFIRMS": 7,
+     "CONTRARY": 6
+    }
+   }
+  },
+  "FAILED_BREAK": {
+   "price_only": {
+    "n": 16,
+    "y": 6,
+    "p": 0.375,
+    "wilson95": [
+     0.18481232558864005,
+     0.613589594544967
+    ],
+    "outcomes": {
+     "INSIDE": 7,
+     "CONFIRMS": 6,
+     "CONTRARY": 3
+    }
+   },
+   "context_yes": {
+    "n": 3,
+    "y": 1,
+    "p": 0.3333333333333333,
+    "wilson95": [
+     0.061491944720398706,
+     0.7923403991979452
+    ],
+    "outcomes": {
+     "INSIDE": 1,
+     "CONTRARY": 1,
+     "CONFIRMS": 1
+    }
+   },
+   "context_no": {
+    "n": 13,
+    "y": 5,
+    "p": 0.38461538461538464,
+    "wilson95": [
+     0.17709707797762958,
+     0.644771084873337
+    ],
+    "outcomes": {
+     "INSIDE": 6,
+     "CONFIRMS": 5,
+     "CONTRARY": 2
+    }
+   }
+  },
+  "BREAK": {
+   "price_only": {
+    "n": 11,
+    "y": 3,
+    "p": 0.2727272727272727,
+    "wilson95": [
+     0.09746059290025155,
+     0.5656453011761217
+    ],
+    "outcomes": {
+     "INSIDE": 7,
+     "CONFIRMS": 3,
+     "CONTRARY": 1
+    }
+   },
+   "context_yes": {
+    "n": 1,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.7934506856227534
+    ],
+    "outcomes": {
+     "INSIDE": 1
+    }
+   },
+   "context_no": {
+    "n": 10,
+    "y": 3,
+    "p": 0.3,
+    "wilson95": [
+     0.10779126740630399,
+     0.6032218525388472
+    ],
+    "outcomes": {
+     "INSIDE": 6,
+     "CONFIRMS": 3,
+     "CONTRARY": 1
+    }
+   }
+  }
+ },
+ "holdout_2026_full_label_invariance": {
+  "SWEEP": {
+   "price_only": {
+    "n": 15,
+    "y": 6,
+    "p": 0.4,
+    "wilson95": [
+     0.19824496141341968,
+     0.6425316987937482
+    ],
+    "outcomes": {
+     "INSIDE": 7,
+     "CONFIRMS": 6,
+     "CONTRARY": 2
+    }
+   },
+   "context_yes": {
+    "n": 1,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.7934506856227534
+    ],
+    "outcomes": {
+     "INSIDE": 1
+    }
+   },
+   "context_no": {
+    "n": 14,
+    "y": 6,
+    "p": 0.42857142857142855,
+    "wilson95": [
+     0.21380798904474546,
+     0.6740935542034867
+    ],
+    "outcomes": {
+     "INSIDE": 6,
+     "CONFIRMS": 6,
+     "CONTRARY": 2
+    }
+   }
+  },
+  "FAILED_BREAK": {
+   "price_only": {
+    "n": 3,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.561497031755032
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "INSIDE": 1
+    }
+   },
+   "context_yes": {
+    "n": 0
+   },
+   "context_no": {
+    "n": 3,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.561497031755032
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "INSIDE": 1
+    }
+   }
+  },
+  "BREAK": {
+   "price_only": {
+    "n": 4,
+    "y": 1,
+    "p": 0.25,
+    "wilson95": [
+     0.04558726080970238,
+     0.6993581574175893
+    ],
+    "outcomes": {
+     "INSIDE": 3,
+     "CONFIRMS": 1
+    }
+   },
+   "context_yes": {
+    "n": 1,
+    "y": 1,
+    "p": 1.0,
+    "wilson95": [
+     0.20654931437724644,
+     0.9999999999999999
+    ],
+    "outcomes": {
+     "CONFIRMS": 1
+    }
+   },
+   "context_no": {
+    "n": 3,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.561497031755032
+    ],
+    "outcomes": {
+     "INSIDE": 3
+    }
+   }
+  }
+ },
+ "holdout_2026_noon_label_invariance": {
+  "SWEEP": {
+   "price_only": {
+    "n": 24,
+    "y": 8,
+    "p": 0.3333333333333333,
+    "wilson95": [
+     0.17972190327298068,
+     0.5329368316186772
+    ],
+    "outcomes": {
+     "INSIDE": 13,
+     "CONFIRMS": 8,
+     "CONTRARY": 3
+    }
+   },
+   "context_yes": {
+    "n": 1,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.7934506856227534
+    ],
+    "outcomes": {
+     "INSIDE": 1
+    }
+   },
+   "context_no": {
+    "n": 23,
+    "y": 8,
+    "p": 0.34782608695652173,
+    "wilson95": [
+     0.18811275938798067,
+     0.5510966462273645
+    ],
+    "outcomes": {
+     "INSIDE": 12,
+     "CONFIRMS": 8,
+     "CONTRARY": 3
+    }
+   }
+  },
+  "FAILED_BREAK": {
+   "price_only": {
+    "n": 5,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     5.551115123125783e-17,
+     0.4344824647831612
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "INSIDE": 3
+    }
+   },
+   "context_yes": {
+    "n": 1,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.7934506856227534
+    ],
+    "outcomes": {
+     "INSIDE": 1
+    }
+   },
+   "context_no": {
+    "n": 4,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.48989083645458353
+    ],
+    "outcomes": {
+     "CONTRARY": 2,
+     "INSIDE": 2
+    }
+   }
+  },
+  "BREAK": {
+   "price_only": {
+    "n": 5,
+    "y": 1,
+    "p": 0.2,
+    "wilson95": [
+     0.036224108632431695,
+     0.6244653702374652
+    ],
+    "outcomes": {
+     "INSIDE": 4,
+     "CONFIRMS": 1
+    }
+   },
+   "context_yes": {
+    "n": 1,
+    "y": 1,
+    "p": 1.0,
+    "wilson95": [
+     0.20654931437724644,
+     0.9999999999999999
+    ],
+    "outcomes": {
+     "CONFIRMS": 1
+    }
+   },
+   "context_no": {
+    "n": 4,
+    "y": 0,
+    "p": 0.0,
+    "wilson95": [
+     0,
+     0.48989083645458353
+    ],
+    "outcomes": {
+     "INSIDE": 4
+    }
+   }
+  }
+ },
+ "examples_SWEEP": {
+  "CONTRARY": [
+   {
+    "date": "2025-02-19",
+    "offset": 7200,
+    "side": -1,
+    "PDH": 1.04863,
+    "PDL": 1.0435,
+    "pattern_time_ec": "2025-02-19T04:15:00-05:00",
+    "noon_result": "CONTRARY"
+   },
+   {
+    "date": "2025-03-19",
+    "offset": 10800,
+    "side": -1,
+    "PDH": 1.09548,
+    "PDL": 1.08925,
+    "pattern_time_ec": "2025-03-19T03:15:00-05:00",
+    "noon_result": "CONTRARY"
+   }
+  ],
+  "CONFIRMS": [
+   {
+    "date": "2024-12-06",
+    "offset": 7200,
+    "side": 1,
+    "PDH": 1.05897,
+    "PDL": 1.05058,
+    "pattern_time_ec": "2024-12-06T03:15:00-05:00",
+    "noon_result": "CONFIRMS"
+   },
+   {
+    "date": "2025-12-04",
+    "offset": 7200,
+    "side": 1,
+    "PDH": 1.16777,
+    "PDL": 1.16157,
+    "pattern_time_ec": "2025-12-04T03:45:00-05:00",
+    "noon_result": "CONFIRMS"
+   }
+  ]
+ },
+ "examples_FAILED_BREAK": {
+  "CONTRARY": [
+   {
+    "date": "2024-12-10",
+    "offset": 7200,
+    "side": -1,
+    "PDH": 1.05943,
+    "PDL": 1.0532,
+    "pattern_time_ec": "2024-12-10T04:15:00-05:00",
+    "noon_result": "CONTRARY"
+   },
+   {
+    "date": "2025-02-12",
+    "offset": 7200,
+    "side": 1,
+    "PDH": 1.03817,
+    "PDL": 1.02921,
+    "pattern_time_ec": "2025-02-12T06:30:00-05:00",
+    "noon_result": "CONTRARY"
+   }
+  ],
+  "CONFIRMS": [
+   {
+    "date": "2025-01-15",
+    "offset": 7200,
+    "side": 1,
+    "PDH": 1.03085,
+    "PDL": 1.02384,
+    "pattern_time_ec": "2025-01-15T03:15:00-05:00",
+    "noon_result": "CONFIRMS"
+   },
+   {
+    "date": "2025-11-28",
+    "offset": 7200,
+    "side": -1,
+    "PDH": 1.16136,
+    "PDL": 1.15766,
+    "pattern_time_ec": "2025-11-28T03:15:00-05:00",
+    "noon_result": "CONFIRMS"
+   }
+  ]
+ },
+ "examples_BREAK": {
+  "CONTRARY": [],
+  "CONFIRMS": [
+   {
+    "date": "2025-01-02",
+    "offset": 7200,
+    "side": -1,
+    "PDH": 1.04246,
+    "PDL": 1.03438,
+    "pattern_time_ec": "2025-01-02T05:45:00-05:00",
+    "noon_result": "CONFIRMS"
+   }
+  ]
+ }
+}

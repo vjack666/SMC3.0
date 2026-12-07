@@ -1,0 +1,5294 @@
+[
+ {
+  "date": "2024-11-27",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.05449,
+  "pdl": 1.04251,
+  "day_range_at_cut": [
+   1.04744,
+   1.05788
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1732719600,
+   1.05279,
+   1.05345,
+   1.0527,
+   1.05322
+  ],
+  "event_m15": [
+   1732721400,
+   1.05345,
+   1.05598,
+   1.05327,
+   1.05488
+  ],
+  "known": 1732722300,
+  "cut": 1732725000,
+  "end": 1732732200,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.05578,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-11-29",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.05698,
+  "pdl": 1.05275,
+  "day_range_at_cut": [
+   1.05477,
+   1.05972
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1732874400,
+   1.05795,
+   1.05821,
+   1.05667,
+   1.0567
+  ],
+  "event_m15": [
+   1732874400,
+   1.05795,
+   1.05821,
+   1.05667,
+   1.0567
+  ],
+  "known": 1732875300,
+  "cut": 1732878000,
+  "end": 1732885200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.05647,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-04",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.05351,
+  "pdl": 1.04806,
+  "day_range_at_cut": [
+   1.04722,
+   1.05292
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1733324400,
+   1.04912,
+   1.04935,
+   1.04872,
+   1.04927
+  ],
+  "event_m15": [
+   1733326200,
+   1.04889,
+   1.04963,
+   1.04799,
+   1.04839
+  ],
+  "known": 1733327100,
+  "cut": 1733329800,
+  "end": 1733337000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.05328,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-05",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.05441,
+  "pdl": 1.04722,
+  "day_range_at_cut": [
+   1.05058,
+   1.05465
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1733392800,
+   1.05353,
+   1.05456,
+   1.05333,
+   1.05406
+  ],
+  "event_m15": [
+   1733392800,
+   1.05353,
+   1.05456,
+   1.05333,
+   1.05406
+  ],
+  "known": 1733393700,
+  "cut": 1733396400,
+  "end": 1733403600,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.0526,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-05",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.05441,
+  "pdl": 1.04722,
+  "day_range_at_cut": [
+   1.05058,
+   1.05683
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1733410800,
+   1.05369,
+   1.05459,
+   1.05331,
+   1.05444
+  ],
+  "event_m15": [
+   1733410800,
+   1.05369,
+   1.05459,
+   1.05331,
+   1.05444
+  ],
+  "known": 1733411700,
+  "cut": 1733414400,
+  "end": 1733421600,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.0572300000000001,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-06",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.05897,
+  "pdl": 1.05058,
+  "day_range_at_cut": [
+   1.0566,
+   1.05942
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1733479200,
+   1.05837,
+   1.05942,
+   1.05818,
+   1.05884
+  ],
+  "event_m15": [
+   1733479200,
+   1.05837,
+   1.05942,
+   1.05818,
+   1.05884
+  ],
+  "known": 1733480100,
+  "cut": 1733482800,
+  "end": 1733490000,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.05824,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-06",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.05897,
+  "pdl": 1.05058,
+  "day_range_at_cut": [
+   1.0566,
+   1.06298
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1733497200,
+   1.05813,
+   1.05851,
+   1.05792,
+   1.05829
+  ],
+  "event_m15": [
+   1733498100,
+   1.0582799999999999,
+   1.05899,
+   1.05801,
+   1.05867
+  ],
+  "known": 1733499000,
+  "cut": 1733501700,
+  "end": 1733508900,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.05633,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-11",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.05682,
+  "pdl": 1.04985,
+  "day_range_at_cut": [
+   1.04881,
+   1.05393
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1733911200,
+   1.049,
+   1.05006,
+   1.04896,
+   1.04982
+  ],
+  "event_m15": [
+   1733912100,
+   1.04983,
+   1.0504,
+   1.04945,
+   1.05027
+  ],
+  "known": 1733913000,
+  "cut": 1733915700,
+  "end": 1733922900,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.04922,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-12",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.05393,
+  "pdl": 1.04802,
+  "day_range_at_cut": [
+   1.04694,
+   1.05309
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1734015600,
+   1.04892,
+   1.04921,
+   1.04809,
+   1.04848
+  ],
+  "event_m15": [
+   1734016500,
+   1.04847,
+   1.0498,
+   1.04694,
+   1.04819
+  ],
+  "known": 1734017400,
+  "cut": 1734020100,
+  "end": 1734027300,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.04881,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-13",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.05309,
+  "pdl": 1.04638,
+  "day_range_at_cut": [
+   1.04531,
+   1.04808
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1734084000,
+   1.04595,
+   1.04719,
+   1.04565,
+   1.04711
+  ],
+  "event_m15": [
+   1734084000,
+   1.04595,
+   1.04719,
+   1.04565,
+   1.04711
+  ],
+  "known": 1734084900,
+  "cut": 1734087600,
+  "end": 1734094800,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.04871,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-16",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.05242,
+  "pdl": 1.04531,
+  "day_range_at_cut": [
+   1.04848,
+   1.05248
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1734343200,
+   1.05049,
+   1.05107,
+   1.05002,
+   1.05029
+  ],
+  "event_m15": [
+   1734345000,
+   1.05083,
+   1.05248,
+   1.05073,
+   1.0512
+  ],
+  "known": 1734345900,
+  "cut": 1734348600,
+  "end": 1734355800,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.04907,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2024-12-30",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.04442,
+  "pdl": 1.0405,
+  "day_range_at_cut": [
+   1.03852,
+   1.04584
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1735570800,
+   1.04495,
+   1.04521,
+   1.04391,
+   1.04397
+  ],
+  "event_m15": [
+   1735570800,
+   1.04495,
+   1.04521,
+   1.04391,
+   1.04397
+  ],
+  "known": 1735571700,
+  "cut": 1735574400,
+  "end": 1735581600,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.03803,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-10",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.03215,
+  "pdl": 1.02835,
+  "day_range_at_cut": [
+   1.02123,
+   1.0312
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1736521200,
+   1.03055,
+   1.0309,
+   1.03026,
+   1.03062
+  ],
+  "event_m15": [
+   1736523000,
+   1.03058,
+   1.03058,
+   1.02123,
+   1.02503
+  ],
+  "known": 1736523900,
+  "cut": 1736526600,
+  "end": 1736533800,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.02323,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-14",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.025,
+  "pdl": 1.01775,
+  "day_range_at_cut": [
+   1.02384,
+   1.02777
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1736866800,
+   1.02478,
+   1.02532,
+   1.02444,
+   1.02528
+  ],
+  "event_m15": [
+   1736866800,
+   1.02478,
+   1.02532,
+   1.02444,
+   1.02528
+  ],
+  "known": 1736867700,
+  "cut": 1736870400,
+  "end": 1736877600,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.0295,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-15",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.03085,
+  "pdl": 1.02384,
+  "day_range_at_cut": [
+   1.02867,
+   1.03174
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1736935200,
+   1.03059,
+   1.03174,
+   1.03037,
+   1.03128
+  ],
+  "event_m15": [
+   1736935200,
+   1.03059,
+   1.03174,
+   1.03037,
+   1.03128
+  ],
+  "known": 1736936100,
+  "cut": 1736938800,
+  "end": 1736946000,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.03075,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-15",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.03085,
+  "pdl": 1.02384,
+  "day_range_at_cut": [
+   1.02867,
+   1.03544
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1736953200,
+   1.02998,
+   1.03012,
+   1.0296,
+   1.0297
+  ],
+  "event_m15": [
+   1736955000,
+   1.03032,
+   1.03544,
+   1.02998,
+   1.0329
+  ],
+  "known": 1736955900,
+  "cut": 1736958600,
+  "end": 1736965800,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.02889,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-20",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.03307,
+  "pdl": 1.02652,
+  "day_range_at_cut": [
+   1.02663,
+   1.04049
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1737385200,
+   1.03203,
+   1.03203,
+   1.03149,
+   1.03173
+  ],
+  "event_m15": [
+   1737387000,
+   1.03139,
+   1.03986,
+   1.03081,
+   1.03804
+  ],
+  "known": 1737387900,
+  "cut": 1737390600,
+  "end": 1737397800,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.04025,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-22",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.04355,
+  "pdl": 1.03418,
+  "day_range_at_cut": [
+   1.03921,
+   1.04574
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1737558000,
+   1.04381,
+   1.04458,
+   1.04365,
+   1.04437
+  ],
+  "event_m15": [
+   1737559800,
+   1.04354,
+   1.04393,
+   1.04222,
+   1.04286
+  ],
+  "known": 1737560700,
+  "cut": 1737563400,
+  "end": 1737570600,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.04136,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-23",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.04574,
+  "pdl": 1.03921,
+  "day_range_at_cut": [
+   1.03897,
+   1.04162
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1737626400,
+   1.04002,
+   1.0402,
+   1.0394,
+   1.04006
+  ],
+  "event_m15": [
+   1737628200,
+   1.03955,
+   1.0398,
+   1.03902,
+   1.03929
+  ],
+  "known": 1737629100,
+  "cut": 1737631800,
+  "end": 1737639000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.04125,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-27",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.05215,
+  "pdl": 1.04111,
+  "day_range_at_cut": [
+   1.04538,
+   1.05333
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1737990000,
+   1.05214,
+   1.05333,
+   1.05171,
+   1.05225
+  ],
+  "event_m15": [
+   1737990000,
+   1.05214,
+   1.05333,
+   1.05171,
+   1.05225
+  ],
+  "known": 1737990900,
+  "cut": 1737993600,
+  "end": 1738000800,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.04991,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-30",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.04437,
+  "pdl": 1.03823,
+  "day_range_at_cut": [
+   1.03903,
+   1.04679
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1738249200,
+   1.04033,
+   1.04059,
+   1.04013,
+   1.04056
+  ],
+  "event_m15": [
+   1738251900,
+   1.0415,
+   1.04599,
+   1.04147,
+   1.04569
+  ],
+  "known": 1738252800,
+  "cut": 1738255500,
+  "end": 1738262700,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.04219,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-31",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.04679,
+  "pdl": 1.03861,
+  "day_range_at_cut": [
+   1.0365199999999999,
+   1.04129
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1738317600,
+   1.0404,
+   1.04067,
+   1.03935,
+   1.03989
+  ],
+  "event_m15": [
+   1738319400,
+   1.03914,
+   1.0392,
+   1.03852,
+   1.0387
+  ],
+  "known": 1738320300,
+  "cut": 1738323000,
+  "end": 1738330200,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.03758,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-01-31",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.04679,
+  "pdl": 1.03861,
+  "day_range_at_cut": [
+   1.0365199999999999,
+   1.04129
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1738335600,
+   1.03824,
+   1.03952,
+   1.03816,
+   1.03937
+  ],
+  "event_m15": [
+   1738335600,
+   1.03824,
+   1.03952,
+   1.03816,
+   1.03937
+  ],
+  "known": 1738336500,
+  "cut": 1738339200,
+  "end": 1738346400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.03965,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-02-06",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.04429,
+  "pdl": 1.03696,
+  "day_range_at_cut": [
+   1.03562,
+   1.04063
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1738836000,
+   1.038,
+   1.03809,
+   1.03698,
+   1.03719
+  ],
+  "event_m15": [
+   1738836900,
+   1.0372,
+   1.0373,
+   1.03627,
+   1.03629
+  ],
+  "known": 1738837800,
+  "cut": 1738840500,
+  "end": 1738847700,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.0360800000000001,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-02-14",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.04671,
+  "pdl": 1.03731,
+  "day_range_at_cut": [
+   1.04472,
+   1.04865
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1739527200,
+   1.04648,
+   1.04711,
+   1.04636,
+   1.04708
+  ],
+  "event_m15": [
+   1739527200,
+   1.04648,
+   1.04711,
+   1.04636,
+   1.04708
+  ],
+  "known": 1739528100,
+  "cut": 1739530800,
+  "end": 1739538000,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.04671,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-02-27",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.05289,
+  "pdl": 1.04749,
+  "day_range_at_cut": [
+   1.0459,
+   1.04926
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1740650400,
+   1.04754,
+   1.04773,
+   1.04708,
+   1.04767
+  ],
+  "event_m15": [
+   1740650400,
+   1.04754,
+   1.04773,
+   1.04708,
+   1.04767
+  ],
+  "known": 1740651300,
+  "cut": 1740654000,
+  "end": 1740661200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.04817,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": null,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-02-27",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.05289,
+  "pdl": 1.04749,
+  "day_range_at_cut": [
+   1.04193,
+   1.04926
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1740668400,
+   1.04767,
+   1.04795,
+   1.04738,
+   1.04761
+  ],
+  "event_m15": [
+   1740668400,
+   1.04767,
+   1.04795,
+   1.04738,
+   1.04761
+  ],
+  "known": 1740669300,
+  "cut": 1740672000,
+  "end": 1740679200,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.04151,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-02-28",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.04926,
+  "pdl": 1.03968,
+  "day_range_at_cut": [
+   1.03804,
+   1.04044
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1740736800,
+   1.03961,
+   1.04018,
+   1.03952,
+   1.03991
+  ],
+  "event_m15": [
+   1740736800,
+   1.03961,
+   1.04018,
+   1.03952,
+   1.03991
+  ],
+  "known": 1740737700,
+  "cut": 1740740400,
+  "end": 1740747600,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.03993,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": null,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-04",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.05037,
+  "pdl": 1.03886,
+  "day_range_at_cut": [
+   1.0471,
+   1.05242
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1741082400,
+   1.0493,
+   1.04969,
+   1.04862,
+   1.04934
+  ],
+  "event_m15": [
+   1741083300,
+   1.04933,
+   1.05171,
+   1.04905,
+   1.05171
+  ],
+  "known": 1741084200,
+  "cut": 1741086900,
+  "end": 1741094100,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.05174,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-06",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.07968,
+  "pdl": 1.0602,
+  "day_range_at_cut": [
+   1.07803,
+   1.08456
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1741273200,
+   1.08001,
+   1.08016,
+   1.07921,
+   1.07941
+  ],
+  "event_m15": [
+   1741273200,
+   1.08001,
+   1.08016,
+   1.07921,
+   1.07941
+  ],
+  "known": 1741274100,
+  "cut": 1741276800,
+  "end": 1741284000,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.08172,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-07",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.0854,
+  "pdl": 1.07657,
+  "day_range_at_cut": [
+   1.07782,
+   1.08714
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1741341600,
+   1.08299,
+   1.0839,
+   1.08262,
+   1.0839
+  ],
+  "event_m15": [
+   1741343400,
+   1.0848,
+   1.0855299999999999,
+   1.08466,
+   1.08519
+  ],
+  "known": 1741344300,
+  "cut": 1741347000,
+  "end": 1741354200,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.08508,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-07",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.0854,
+  "pdl": 1.07657,
+  "day_range_at_cut": [
+   1.07782,
+   1.0889
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1741359600,
+   1.08545,
+   1.08583,
+   1.08495,
+   1.08545
+  ],
+  "event_m15": [
+   1741362300,
+   1.0869,
+   1.0872600000000001,
+   1.0845,
+   1.0845
+  ],
+  "known": 1741363200,
+  "cut": 1741365900,
+  "end": 1741373100,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.08525,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-13",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.09318,
+  "pdl": 1.08757,
+  "day_range_at_cut": [
+   1.08591,
+   1.08973
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1741863600,
+   1.08655,
+   1.08785,
+   1.08654,
+   1.08765
+  ],
+  "event_m15": [
+   1741863600,
+   1.08655,
+   1.08785,
+   1.08654,
+   1.08765
+  ],
+  "known": 1741864500,
+  "cut": 1741867200,
+  "end": 1741874400,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.08701,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-14",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.08973,
+  "pdl": 1.08225,
+  "day_range_at_cut": [
+   1.08306,
+   1.09127
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1741964400,
+   1.08967,
+   1.0909200000000001,
+   1.08966,
+   1.09051
+  ],
+  "event_m15": [
+   1741964400,
+   1.08967,
+   1.0909200000000001,
+   1.08966,
+   1.09051
+  ],
+  "known": 1741965300,
+  "cut": 1741968000,
+  "end": 1741975200,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.08779,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-19",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.09548,
+  "pdl": 1.08925,
+  "day_range_at_cut": [
+   1.08731,
+   1.09461
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1742382000,
+   1.08927,
+   1.0907,
+   1.08922,
+   1.0899
+  ],
+  "event_m15": [
+   1742382000,
+   1.08927,
+   1.0907,
+   1.08922,
+   1.0899
+  ],
+  "known": 1742382900,
+  "cut": 1742385600,
+  "end": 1742392800,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.08998,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-25",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.08583,
+  "pdl": 1.07816,
+  "day_range_at_cut": [
+   1.07768,
+   1.0809
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1742900400,
+   1.07875,
+   1.079,
+   1.07803,
+   1.07807
+  ],
+  "event_m15": [
+   1742900400,
+   1.07875,
+   1.079,
+   1.07803,
+   1.07807
+  ],
+  "known": 1742901300,
+  "cut": 1742904000,
+  "end": 1742911200,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.08202,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-03-31",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.08448,
+  "pdl": 1.07646,
+  "day_range_at_cut": [
+   1.08053,
+   1.08494
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1743415200,
+   1.08374,
+   1.08494,
+   1.08308,
+   1.08324
+  ],
+  "event_m15": [
+   1743415200,
+   1.08374,
+   1.08494,
+   1.08308,
+   1.08324
+  ],
+  "known": 1743416100,
+  "cut": 1743418800,
+  "end": 1743426000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.08163,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-04-01",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.08494,
+  "pdl": 1.07841,
+  "day_range_at_cut": [
+   1.07783,
+   1.08302
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1743519600,
+   1.07812,
+   1.0789,
+   1.07812,
+   1.07877
+  ],
+  "event_m15": [
+   1743519600,
+   1.07812,
+   1.0789,
+   1.07812,
+   1.07877
+  ],
+  "known": 1743520500,
+  "cut": 1743523200,
+  "end": 1743530400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.08076,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": false
+  }
+ },
+ {
+  "date": "2025-04-10",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.10952,
+  "pdl": 1.09133,
+  "day_range_at_cut": [
+   1.0943,
+   1.11317
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1744297200,
+   1.10703,
+   1.10925,
+   1.1068,
+   1.10913
+  ],
+  "event_m15": [
+   1744298100,
+   1.10913,
+   1.11069,
+   1.10886,
+   1.11012
+  ],
+  "known": 1744299000,
+  "cut": 1744301700,
+  "end": 1744308900,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.11566,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-04-16",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.13791,
+  "pdl": 1.12641,
+  "day_range_at_cut": [
+   1.12795,
+   1.13923
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1744797600,
+   1.13608,
+   1.13762,
+   1.13592,
+   1.13692
+  ],
+  "event_m15": [
+   1744798500,
+   1.13693,
+   1.13918,
+   1.13691,
+   1.139
+  ],
+  "known": 1744799400,
+  "cut": 1744802100,
+  "end": 1744809300,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.13663,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-04-30",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.14219,
+  "pdl": 1.13702,
+  "day_range_at_cut": [
+   1.13551,
+   1.13995
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1746025200,
+   1.13734,
+   1.1374900000000001,
+   1.13699,
+   1.13731
+  ],
+  "event_m15": [
+   1746025200,
+   1.13734,
+   1.1374900000000001,
+   1.13699,
+   1.13731
+  ],
+  "known": 1746026100,
+  "cut": 1746028800,
+  "end": 1746036000,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.1367099999999999,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": false
+  }
+ },
+ {
+  "date": "2025-05-01",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.13995,
+  "pdl": 1.13171,
+  "day_range_at_cut": [
+   1.12875,
+   1.13411
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1746111600,
+   1.13204,
+   1.13253,
+   1.13122,
+   1.1314
+  ],
+  "event_m15": [
+   1746111600,
+   1.13204,
+   1.13253,
+   1.13122,
+   1.1314
+  ],
+  "known": 1746112500,
+  "cut": 1746115200,
+  "end": 1746122400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.12816,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-02",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.13411,
+  "pdl": 1.12659,
+  "day_range_at_cut": [
+   1.12741,
+   1.1354899999999999
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1746198000,
+   1.13466,
+   1.13474,
+   1.13366,
+   1.13374
+  ],
+  "event_m15": [
+   1746198000,
+   1.13466,
+   1.13474,
+   1.13366,
+   1.13374
+  ],
+  "known": 1746198900,
+  "cut": 1746201600,
+  "end": 1746208800,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.13685,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": false
+  }
+ },
+ {
+  "date": "2025-05-08",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.13784,
+  "pdl": 1.12917,
+  "day_range_at_cut": [
+   1.12703,
+   1.13361
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1746698400,
+   1.12823,
+   1.12843,
+   1.12703,
+   1.1277
+  ],
+  "event_m15": [
+   1746701100,
+   1.12909,
+   1.12976,
+   1.12896,
+   1.12973
+  ],
+  "known": 1746702000,
+  "cut": 1746704700,
+  "end": 1746711900,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.12984,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-12",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.12928,
+  "pdl": 1.11966,
+  "day_range_at_cut": [
+   1.10976,
+   1.12428
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1747044000,
+   1.12182,
+   1.1219,
+   1.1157,
+   1.11593
+  ],
+  "event_m15": [
+   1747044000,
+   1.12182,
+   1.1219,
+   1.1157,
+   1.11593
+  ],
+  "known": 1747044900,
+  "cut": 1747047600,
+  "end": 1747054800,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.11187,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-14",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.11947,
+  "pdl": 1.10793,
+  "day_range_at_cut": [
+   1.11802,
+   1.12166
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1747216800,
+   1.1188,
+   1.11985,
+   1.11813,
+   1.11826
+  ],
+  "event_m15": [
+   1747216800,
+   1.1188,
+   1.11985,
+   1.11813,
+   1.11826
+  ],
+  "known": 1747217700,
+  "cut": 1747220400,
+  "end": 1747227600,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.12521,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-19",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.12197,
+  "pdl": 1.11311,
+  "day_range_at_cut": [
+   1.11682,
+   1.1249
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1747648800,
+   1.12092,
+   1.12183,
+   1.12057,
+   1.12159
+  ],
+  "event_m15": [
+   1747649700,
+   1.1216,
+   1.12292,
+   1.12149,
+   1.12279
+  ],
+  "known": 1747650600,
+  "cut": 1747653300,
+  "end": 1747660500,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.12774,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-23",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.1345,
+  "pdl": 1.12559,
+  "day_range_at_cut": [
+   1.12764,
+   1.13757
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1748012400,
+   1.13221,
+   1.1329,
+   1.12975,
+   1.13086
+  ],
+  "event_m15": [
+   1748014200,
+   1.13256,
+   1.13504,
+   1.13243,
+   1.13485
+  ],
+  "known": 1748015100,
+  "cut": 1748017800,
+  "end": 1748025000,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.13345,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-26",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.13757,
+  "pdl": 1.12764,
+  "day_range_at_cut": [
+   1.13601,
+   1.1419
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1748271600,
+   1.13771,
+   1.13824,
+   1.13769,
+   1.13787
+  ],
+  "event_m15": [
+   1748272500,
+   1.13788,
+   1.13792,
+   1.1369,
+   1.13696
+  ],
+  "known": 1748273400,
+  "cut": 1748276100,
+  "end": 1748283300,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.13784,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": false
+  }
+ },
+ {
+  "date": "2025-05-27",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.1419,
+  "pdl": 1.13601,
+  "day_range_at_cut": [
+   1.13371,
+   1.14072
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1748340000,
+   1.13651,
+   1.13712,
+   1.13642,
+   1.13666
+  ],
+  "event_m15": [
+   1748340900,
+   1.13659,
+   1.13679,
+   1.1345399999999999,
+   1.13472
+  ],
+  "known": 1748341800,
+  "cut": 1748344500,
+  "end": 1748351700,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.1347,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-27",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.1419,
+  "pdl": 1.13601,
+  "day_range_at_cut": [
+   1.13371,
+   1.14072
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1748358000,
+   1.13514,
+   1.13577,
+   1.13509,
+   1.13546
+  ],
+  "event_m15": [
+   1748358900,
+   1.13547,
+   1.13647,
+   1.13531,
+   1.13629
+  ],
+  "known": 1748359800,
+  "cut": 1748362500,
+  "end": 1748369700,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.13362,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": false
+  }
+ },
+ {
+  "date": "2025-05-28",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.14072,
+  "pdl": 1.13233,
+  "day_range_at_cut": [
+   1.12955,
+   1.1345399999999999
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1748426400,
+   1.1304400000000001,
+   1.13206,
+   1.13029,
+   1.13206
+  ],
+  "event_m15": [
+   1748428200,
+   1.13168,
+   1.13257,
+   1.13168,
+   1.13254
+  ],
+  "known": 1748429100,
+  "cut": 1748431800,
+  "end": 1748439000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.13382,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-05-29",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.1345399999999999,
+  "pdl": 1.12839,
+  "day_range_at_cut": [
+   1.12102,
+   1.13498
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1748530800,
+   1.12715,
+   1.12885,
+   1.12715,
+   1.12885
+  ],
+  "event_m15": [
+   1748530800,
+   1.12715,
+   1.12885,
+   1.12715,
+   1.12885
+  ],
+  "known": 1748531700,
+  "cut": 1748534400,
+  "end": 1748541600,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.13501,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-06-05",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.14345,
+  "pdl": 1.13572,
+  "day_range_at_cut": [
+   1.14045,
+   1.14634
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1749135600,
+   1.14263,
+   1.14302,
+   1.14207,
+   1.14225
+  ],
+  "event_m15": [
+   1749136500,
+   1.14226,
+   1.14348,
+   1.14131,
+   1.14286
+  ],
+  "known": 1749137400,
+  "cut": 1749140100,
+  "end": 1749147300,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.1451,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-06-06",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.1494900000000001,
+  "pdl": 1.14045,
+  "day_range_at_cut": [
+   1.13838,
+   1.14573
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1749222000,
+   1.1418,
+   1.14197,
+   1.14028,
+   1.1406
+  ],
+  "event_m15": [
+   1749222000,
+   1.1418,
+   1.14197,
+   1.14028,
+   1.1406
+  ],
+  "known": 1749222900,
+  "cut": 1749225600,
+  "end": 1749232800,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.13894,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-06-10",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.14392,
+  "pdl": 1.13865,
+  "day_range_at_cut": [
+   1.13729,
+   1.14356
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1749549600,
+   1.13946,
+   1.13979,
+   1.13729,
+   1.13782
+  ],
+  "event_m15": [
+   1749549600,
+   1.13946,
+   1.13979,
+   1.13729,
+   1.13782
+  ],
+  "known": 1749550500,
+  "cut": 1749553200,
+  "end": 1749560400,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.14166,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-06-10",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.14392,
+  "pdl": 1.13865,
+  "day_range_at_cut": [
+   1.13729,
+   1.14404
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1749567600,
+   1.14292,
+   1.14404,
+   1.14255,
+   1.14277
+  ],
+  "event_m15": [
+   1749567600,
+   1.14292,
+   1.14404,
+   1.14255,
+   1.14277
+  ],
+  "known": 1749568500,
+  "cut": 1749571200,
+  "end": 1749578400,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.14257,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-06-11",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.14476,
+  "pdl": 1.13729,
+  "day_range_at_cut": [
+   1.14055,
+   1.14894
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1749654000,
+   1.14328,
+   1.14385,
+   1.14283,
+   1.1436600000000001
+  ],
+  "event_m15": [
+   1749655800,
+   1.14321,
+   1.14894,
+   1.14222,
+   1.14709
+  ],
+  "known": 1749656700,
+  "cut": 1749659400,
+  "end": 1749666600,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.14874,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-06-19",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.15302,
+  "pdl": 1.14608,
+  "day_range_at_cut": [
+   1.14463,
+   1.1488800000000001
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1750327200,
+   1.14666,
+   1.14693,
+   1.14627,
+   1.14646
+  ],
+  "event_m15": [
+   1750329900,
+   1.14715,
+   1.14726,
+   1.14603,
+   1.14618
+  ],
+  "known": 1750330800,
+  "cut": 1750333500,
+  "end": 1750340700,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.14746,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-06-27",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.17449,
+  "pdl": 1.16515,
+  "day_range_at_cut": [
+   1.16808,
+   1.1754
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1751036400,
+   1.1714,
+   1.17155,
+   1.17029,
+   1.17146
+  ],
+  "event_m15": [
+   1751039100,
+   1.17285,
+   1.17495,
+   1.1728399999999999,
+   1.1747
+  ],
+  "known": 1751040000,
+  "cut": 1751042700,
+  "end": 1751049900,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.17292,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-02",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.18299,
+  "pdl": 1.17614,
+  "day_range_at_cut": [
+   1.1747,
+   1.1810100000000001
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1751468400,
+   1.17495,
+   1.17576,
+   1.17474,
+   1.17534
+  ],
+  "event_m15": [
+   1751469300,
+   1.17523,
+   1.17882,
+   1.1751800000000001,
+   1.17777
+  ],
+  "known": 1751470200,
+  "cut": 1751472900,
+  "end": 1751480100,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.1778,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-03",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.1810100000000001,
+  "pdl": 1.1747,
+  "day_range_at_cut": [
+   1.17168,
+   1.18103
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1751554800,
+   1.17849,
+   1.1788,
+   1.17816,
+   1.17831
+  ],
+  "event_m15": [
+   1751556600,
+   1.17839,
+   1.17846,
+   1.17168,
+   1.17351
+  ],
+  "known": 1751557500,
+  "cut": 1751560200,
+  "end": 1751567400,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.17643,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-07",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17876,
+  "pdl": 1.17516,
+  "day_range_at_cut": [
+   1.17453,
+   1.17903
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1751882400,
+   1.17561,
+   1.17588,
+   1.1748,
+   1.1756
+  ],
+  "event_m15": [
+   1751882400,
+   1.17561,
+   1.17588,
+   1.1748,
+   1.1756
+  ],
+  "known": 1751883300,
+  "cut": 1751886000,
+  "end": 1751893200,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.17342,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-10",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17292,
+  "pdl": 1.16897,
+  "day_range_at_cut": [
+   1.17102,
+   1.17496
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1752141600,
+   1.17327,
+   1.1738,
+   1.17322,
+   1.17337
+  ],
+  "event_m15": [
+   1752143400,
+   1.17329,
+   1.17354,
+   1.17265,
+   1.17281
+  ],
+  "known": 1752144300,
+  "cut": 1752147000,
+  "end": 1752154200,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.17338,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-14",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17139,
+  "pdl": 1.16647,
+  "day_range_at_cut": [
+   1.1654200000000001,
+   1.16976
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1752487200,
+   1.16637,
+   1.16739,
+   1.16628,
+   1.16724
+  ],
+  "event_m15": [
+   1752487200,
+   1.16637,
+   1.16739,
+   1.16628,
+   1.16724
+  ],
+  "known": 1752488100,
+  "cut": 1752490800,
+  "end": 1752498000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16914,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-16",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.16928,
+  "pdl": 1.15928,
+  "day_range_at_cut": [
+   1.1579,
+   1.16285
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1752678000,
+   1.1602999999999999,
+   1.16063,
+   1.15999,
+   1.16003
+  ],
+  "event_m15": [
+   1752679800,
+   1.1594,
+   1.16131,
+   1.15911,
+   1.16102
+  ],
+  "known": 1752680700,
+  "cut": 1752683400,
+  "end": 1752690600,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16854,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-17",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17218,
+  "pdl": 1.15621,
+  "day_range_at_cut": [
+   1.15563,
+   1.1642299999999999
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1752764400,
+   1.15745,
+   1.15854,
+   1.15739,
+   1.15827
+  ],
+  "event_m15": [
+   1752766200,
+   1.15736,
+   1.15853,
+   1.15563,
+   1.1581299999999999
+  ],
+  "known": 1752767100,
+  "cut": 1752769800,
+  "end": 1752777000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15943,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-21",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.16719,
+  "pdl": 1.15865,
+  "day_range_at_cut": [
+   1.16145,
+   1.1673499999999999
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1753110000,
+   1.16678,
+   1.1673499999999999,
+   1.1665,
+   1.16683
+  ],
+  "event_m15": [
+   1753110000,
+   1.16678,
+   1.1673499999999999,
+   1.1665,
+   1.16683
+  ],
+  "known": 1753110900,
+  "cut": 1753113600,
+  "end": 1753120800,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.1697,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": null,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-28",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.1761,
+  "pdl": 1.17031,
+  "day_range_at_cut": [
+   1.16705,
+   1.17705
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1753696800,
+   1.17212,
+   1.17239,
+   1.17141,
+   1.17166
+  ],
+  "event_m15": [
+   1753698600,
+   1.17089,
+   1.17093,
+   1.16907,
+   1.16913
+  ],
+  "known": 1753699500,
+  "cut": 1753702200,
+  "end": 1753709400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16591,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-07-30",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.15993,
+  "pdl": 1.1519,
+  "day_range_at_cut": [
+   1.14689,
+   1.15727
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1753887600,
+   1.1531500000000001,
+   1.15347,
+   1.15182,
+   1.15187
+  ],
+  "event_m15": [
+   1753887600,
+   1.1531500000000001,
+   1.15347,
+   1.15182,
+   1.15187
+  ],
+  "known": 1753888500,
+  "cut": 1753891200,
+  "end": 1753898400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.14805,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-01",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.14609,
+  "pdl": 1.14022,
+  "day_range_at_cut": [
+   1.13916,
+   1.15586
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1754060400,
+   1.14048,
+   1.14066,
+   1.14016,
+   1.14056
+  ],
+  "event_m15": [
+   1754060400,
+   1.14048,
+   1.14066,
+   1.14016,
+   1.14056
+  ],
+  "known": 1754061300,
+  "cut": 1754064000,
+  "end": 1754071200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15561,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-05",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.15963,
+  "pdl": 1.15496,
+  "day_range_at_cut": [
+   1.15331,
+   1.15879
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1754388000,
+   1.15507,
+   1.15566,
+   1.15481,
+   1.15553
+  ],
+  "event_m15": [
+   1754388000,
+   1.15507,
+   1.15566,
+   1.15481,
+   1.15553
+  ],
+  "known": 1754388900,
+  "cut": 1754391600,
+  "end": 1754398800,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.15423,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-11",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.16793,
+  "pdl": 1.16288,
+  "day_range_at_cut": [
+   1.16141,
+   1.16754
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1754924400,
+   1.16289,
+   1.16311,
+   1.16166,
+   1.16185
+  ],
+  "event_m15": [
+   1754924400,
+   1.16289,
+   1.16311,
+   1.16166,
+   1.16185
+  ],
+  "known": 1754925300,
+  "cut": 1754928000,
+  "end": 1754935200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15958,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-13",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.16973,
+  "pdl": 1.15987,
+  "day_range_at_cut": [
+   1.16682,
+   1.1712799999999999
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1755079200,
+   1.16922,
+   1.17108,
+   1.1691799999999999,
+   1.17099
+  ],
+  "event_m15": [
+   1755079200,
+   1.16922,
+   1.17108,
+   1.1691799999999999,
+   1.17099
+  ],
+  "known": 1755080100,
+  "cut": 1755082800,
+  "end": 1755090000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17294,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-14",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17303,
+  "pdl": 1.16682,
+  "day_range_at_cut": [
+   1.16494,
+   1.17153
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1755183600,
+   1.16881,
+   1.16925,
+   1.16864,
+   1.1688
+  ],
+  "event_m15": [
+   1755185400,
+   1.16808,
+   1.16811,
+   1.16494,
+   1.16782
+  ],
+  "known": 1755186300,
+  "cut": 1755189000,
+  "end": 1755196200,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.16505,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-20",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.16929,
+  "pdl": 1.16391,
+  "day_range_at_cut": [
+   1.16222,
+   1.1649
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1755684000,
+   1.16336,
+   1.16418,
+   1.16334,
+   1.16389
+  ],
+  "event_m15": [
+   1755684900,
+   1.16391,
+   1.1647,
+   1.16376,
+   1.16456
+  ],
+  "known": 1755685800,
+  "cut": 1755688500,
+  "end": 1755695700,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16527,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-26",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.1726,
+  "pdl": 1.16028,
+  "day_range_at_cut": [
+   1.16022,
+   1.16601
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1756202400,
+   1.1622,
+   1.16259,
+   1.16043,
+   1.16115
+  ],
+  "event_m15": [
+   1756203300,
+   1.16116,
+   1.16187,
+   1.16022,
+   1.16184
+  ],
+  "known": 1756204200,
+  "cut": 1756206900,
+  "end": 1756214100,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16438,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-27",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.16653,
+  "pdl": 1.16022,
+  "day_range_at_cut": [
+   1.15862,
+   1.16477
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1756288800,
+   1.1621,
+   1.1622,
+   1.16105,
+   1.16109
+  ],
+  "event_m15": [
+   1756290600,
+   1.16052,
+   1.1607,
+   1.15962,
+   1.16014
+  ],
+  "known": 1756291500,
+  "cut": 1756294200,
+  "end": 1756301400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15856,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-08-28",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.16477,
+  "pdl": 1.15741,
+  "day_range_at_cut": [
+   1.1630099999999999,
+   1.16546
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1756375200,
+   1.1643,
+   1.16496,
+   1.16403,
+   1.16429
+  ],
+  "event_m15": [
+   1756375200,
+   1.1643,
+   1.16496,
+   1.16403,
+   1.16429
+  ],
+  "known": 1756376100,
+  "cut": 1756378800,
+  "end": 1756386000,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.16488,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-01",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17089,
+  "pdl": 1.16506,
+  "day_range_at_cut": [
+   1.16853,
+   1.17363
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1756738800,
+   1.17145,
+   1.17179,
+   1.1712,
+   1.17122
+  ],
+  "event_m15": [
+   1756740600,
+   1.17131,
+   1.17139,
+   1.17073,
+   1.1708
+  ],
+  "known": 1756741500,
+  "cut": 1756744200,
+  "end": 1756751400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17049,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-02",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.17363,
+  "pdl": 1.16853,
+  "day_range_at_cut": [
+   1.16429,
+   1.17183
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1756807200,
+   1.17031,
+   1.17066,
+   1.16848,
+   1.16849
+  ],
+  "event_m15": [
+   1756807200,
+   1.17031,
+   1.17066,
+   1.16848,
+   1.16849
+  ],
+  "known": 1756808100,
+  "cut": 1756810800,
+  "end": 1756818000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16376,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-03",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17183,
+  "pdl": 1.16128,
+  "day_range_at_cut": [
+   1.1608100000000001,
+   1.1649
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1756893600,
+   1.16329,
+   1.16343,
+   1.16282,
+   1.163
+  ],
+  "event_m15": [
+   1756894500,
+   1.1630099999999999,
+   1.1630099999999999,
+   1.1608100000000001,
+   1.16181
+  ],
+  "known": 1756895400,
+  "cut": 1756898100,
+  "end": 1756905300,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16523,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-05",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.16695,
+  "pdl": 1.16299,
+  "day_range_at_cut": [
+   1.16375,
+   1.16789
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1757066400,
+   1.1669100000000001,
+   1.1675200000000001,
+   1.1666400000000001,
+   1.16716
+  ],
+  "event_m15": [
+   1757066400,
+   1.1669100000000001,
+   1.1675200000000001,
+   1.1666400000000001,
+   1.16716
+  ],
+  "known": 1757067300,
+  "cut": 1757070000,
+  "end": 1757077200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.1688,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-09",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.17656,
+  "pdl": 1.17036,
+  "day_range_at_cut": [
+   1.17477,
+   1.178
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1757412000,
+   1.1764999999999999,
+   1.17685,
+   1.17628,
+   1.17661
+  ],
+  "event_m15": [
+   1757412000,
+   1.1764999999999999,
+   1.17685,
+   1.17628,
+   1.17661
+  ],
+  "known": 1757412900,
+  "cut": 1757415600,
+  "end": 1757422800,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.17675,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-10",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.178,
+  "pdl": 1.17037,
+  "day_range_at_cut": [
+   1.16824,
+   1.17185
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1757498400,
+   1.16971,
+   1.16994,
+   1.16824,
+   1.16993
+  ],
+  "event_m15": [
+   1757499300,
+   1.16992,
+   1.17046,
+   1.16924,
+   1.17039
+  ],
+  "known": 1757500200,
+  "cut": 1757502900,
+  "end": 1757510100,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17079,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-10",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.178,
+  "pdl": 1.17037,
+  "day_range_at_cut": [
+   1.16824,
+   1.17268
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1757516400,
+   1.17048,
+   1.17111,
+   1.16942,
+   1.16963
+  ],
+  "event_m15": [
+   1757516400,
+   1.17048,
+   1.17111,
+   1.16942,
+   1.16963
+  ],
+  "known": 1757517300,
+  "cut": 1757520000,
+  "end": 1757527200,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.17278,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-11",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.17307,
+  "pdl": 1.16824,
+  "day_range_at_cut": [
+   1.16574,
+   1.17391
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1757602800,
+   1.16838,
+   1.16892,
+   1.16828,
+   1.16833
+  ],
+  "event_m15": [
+   1757603700,
+   1.16828,
+   1.16892,
+   1.16642,
+   1.1681
+  ],
+  "known": 1757604600,
+  "cut": 1757607300,
+  "end": 1757614500,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.17366,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-12",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17461,
+  "pdl": 1.16574,
+  "day_range_at_cut": [
+   1.17208,
+   1.17478
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1757671200,
+   1.1739600000000001,
+   1.17478,
+   1.17391,
+   1.17432
+  ],
+  "event_m15": [
+   1757671200,
+   1.1739600000000001,
+   1.17478,
+   1.17391,
+   1.17432
+  ],
+  "known": 1757672100,
+  "cut": 1757674800,
+  "end": 1757682000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17222,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-18",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.19189,
+  "pdl": 1.18079,
+  "day_range_at_cut": [
+   1.17805,
+   1.1839
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1758189600,
+   1.17944,
+   1.1816,
+   1.17937,
+   1.18146
+  ],
+  "event_m15": [
+   1758189600,
+   1.17944,
+   1.1816,
+   1.17937,
+   1.18146
+  ],
+  "known": 1758190500,
+  "cut": 1758193200,
+  "end": 1758200400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.18381,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-18",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.19189,
+  "pdl": 1.18079,
+  "day_range_at_cut": [
+   1.17805,
+   1.18483
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1758207600,
+   1.18253,
+   1.18261,
+   1.18163,
+   1.18179
+  ],
+  "event_m15": [
+   1758209400,
+   1.18189,
+   1.18191,
+   1.18005,
+   1.18059
+  ],
+  "known": 1758210300,
+  "cut": 1758213000,
+  "end": 1758220200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17871,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-09-25",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.18188,
+  "pdl": 1.17282,
+  "day_range_at_cut": [
+   1.16877,
+   1.1754
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1758812400,
+   1.17398,
+   1.1745700000000001,
+   1.17328,
+   1.17338
+  ],
+  "event_m15": [
+   1758814200,
+   1.1733500000000001,
+   1.17337,
+   1.16988,
+   1.17016
+  ],
+  "known": 1758815100,
+  "cut": 1758817800,
+  "end": 1758825000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16763,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-01",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17615,
+  "pdl": 1.17122,
+  "day_range_at_cut": [
+   1.17297,
+   1.17787
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1759312800,
+   1.17676,
+   1.17787,
+   1.17676,
+   1.17767
+  ],
+  "event_m15": [
+   1759313700,
+   1.17766,
+   1.17777,
+   1.17536,
+   1.17542
+  ],
+  "known": 1759314600,
+  "cut": 1759317300,
+  "end": 1759324500,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17301,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-01",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17615,
+  "pdl": 1.17122,
+  "day_range_at_cut": [
+   1.1716,
+   1.17787
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1759330800,
+   1.1734499999999999,
+   1.17354,
+   1.17218,
+   1.17224
+  ],
+  "event_m15": [
+   1759331700,
+   1.1722,
+   1.17688,
+   1.17211,
+   1.1752
+  ],
+  "known": 1759332600,
+  "cut": 1759335300,
+  "end": 1759342500,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.17365,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-14",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.1629800000000001,
+  "pdl": 1.15575,
+  "day_range_at_cut": [
+   1.15424,
+   1.1593499999999999
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1760436000,
+   1.15699,
+   1.15747,
+   1.15651,
+   1.15677
+  ],
+  "event_m15": [
+   1760437800,
+   1.15603,
+   1.1562999999999999,
+   1.15424,
+   1.15441
+  ],
+  "known": 1760438700,
+  "cut": 1760441400,
+  "end": 1760448600,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.15544,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-14",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.1629800000000001,
+  "pdl": 1.15575,
+  "day_range_at_cut": [
+   1.15424,
+   1.1593499999999999
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1760454000,
+   1.15522,
+   1.1559300000000001,
+   1.15509,
+   1.15591
+  ],
+  "event_m15": [
+   1760454000,
+   1.15522,
+   1.1559300000000001,
+   1.15509,
+   1.15591
+  ],
+  "known": 1760454900,
+  "cut": 1760457600,
+  "end": 1760464800,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15942,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": false
+  }
+ },
+ {
+  "date": "2025-10-16",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.16478,
+  "pdl": 1.15997,
+  "day_range_at_cut": [
+   1.16394,
+   1.16755
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1760608800,
+   1.16541,
+   1.16557,
+   1.16499,
+   1.16511
+  ],
+  "event_m15": [
+   1760609700,
+   1.1650800000000001,
+   1.16527,
+   1.16452,
+   1.16471
+  ],
+  "known": 1760610600,
+  "cut": 1760613300,
+  "end": 1760620500,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.16561,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-24",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.16201,
+  "pdl": 1.15855,
+  "day_range_at_cut": [
+   1.16009,
+   1.1628
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1761300000,
+   1.16137,
+   1.16168,
+   1.16088,
+   1.1611
+  ],
+  "event_m15": [
+   1761301800,
+   1.16073,
+   1.1628,
+   1.16073,
+   1.16216
+  ],
+  "known": 1761302700,
+  "cut": 1761305400,
+  "end": 1761312600,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.16146,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-24",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.16201,
+  "pdl": 1.15855,
+  "day_range_at_cut": [
+   1.16009,
+   1.16477
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1761318000,
+   1.1615,
+   1.16186,
+   1.16109,
+   1.16123
+  ],
+  "event_m15": [
+   1761319800,
+   1.16112,
+   1.16477,
+   1.16104,
+   1.16422
+  ],
+  "known": 1761320700,
+  "cut": 1761323400,
+  "end": 1761330600,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.1634,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-27",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.16477,
+  "pdl": 1.16009,
+  "day_range_at_cut": [
+   1.16177,
+   1.16516
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1761577200,
+   1.16462,
+   1.16516,
+   1.16455,
+   1.16475
+  ],
+  "event_m15": [
+   1761577200,
+   1.16462,
+   1.16516,
+   1.16455,
+   1.16475
+  ],
+  "known": 1761578100,
+  "cut": 1761580800,
+  "end": 1761588000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16408,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-28",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.16521,
+  "pdl": 1.16177,
+  "day_range_at_cut": [
+   1.1635,
+   1.16681
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1761663600,
+   1.16593,
+   1.166,
+   1.16513,
+   1.16515
+  ],
+  "event_m15": [
+   1761663600,
+   1.16593,
+   1.166,
+   1.16513,
+   1.16515
+  ],
+  "known": 1761664500,
+  "cut": 1761667200,
+  "end": 1761674400,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.16605,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-29",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.16688,
+  "pdl": 1.16256,
+  "day_range_at_cut": [
+   1.16233,
+   1.16609
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1761735600,
+   1.16327,
+   1.16332,
+   1.16255,
+   1.16261
+  ],
+  "event_m15": [
+   1761735600,
+   1.16327,
+   1.16332,
+   1.16255,
+   1.16261
+  ],
+  "known": 1761736500,
+  "cut": 1761739200,
+  "end": 1761746400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16473,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-10-30",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.16659,
+  "pdl": 1.1577600000000001,
+  "day_range_at_cut": [
+   1.1547,
+   1.16375
+  ],
+  "offset": 10800,
+  "session_open_m15": [
+   1761836400,
+   1.15982,
+   1.15993,
+   1.15941,
+   1.15954
+  ],
+  "event_m15": [
+   1761837300,
+   1.15954,
+   1.15958,
+   1.15763,
+   1.15795
+  ],
+  "known": 1761838200,
+  "cut": 1761840900,
+  "end": 1761848100,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.15749,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-03",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.15777,
+  "pdl": 1.15216,
+  "day_range_at_cut": [
+   1.15097,
+   1.15412
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1762164000,
+   1.15397,
+   1.15402,
+   1.15274,
+   1.15289
+  ],
+  "event_m15": [
+   1762165800,
+   1.15255,
+   1.15267,
+   1.15144,
+   1.1516899999999999
+  ],
+  "known": 1762166700,
+  "cut": 1762169400,
+  "end": 1762176600,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.1517,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-05",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.15335,
+  "pdl": 1.14731,
+  "day_range_at_cut": [
+   1.14686,
+   1.1498
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1762354800,
+   1.14909,
+   1.14935,
+   1.14867,
+   1.14869
+  ],
+  "event_m15": [
+   1762357500,
+   1.14815,
+   1.14821,
+   1.14729,
+   1.14737
+  ],
+  "known": 1762358400,
+  "cut": 1762361100,
+  "end": 1762368300,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.1478,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-11",
+  "session": "Nueva York",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.15831,
+  "pdl": 1.15411,
+  "day_range_at_cut": [
+   1.1547,
+   1.1605699999999999
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1762873200,
+   1.15705,
+   1.15798,
+   1.15704,
+   1.15775
+  ],
+  "event_m15": [
+   1762874100,
+   1.1577600000000001,
+   1.16006,
+   1.15766,
+   1.15952
+  ],
+  "known": 1762875000,
+  "cut": 1762877700,
+  "end": 1762884900,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.15968,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-17",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.16538,
+  "pdl": 1.16061,
+  "day_range_at_cut": [
+   1.1595,
+   1.16245
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1763373600,
+   1.16137,
+   1.16148,
+   1.16104,
+   1.16112
+  ],
+  "event_m15": [
+   1763374500,
+   1.16113,
+   1.16115,
+   1.16029,
+   1.16037
+  ],
+  "known": 1763375400,
+  "cut": 1763378100,
+  "end": 1763385300,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15972,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-19",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.16077,
+  "pdl": 1.1571500000000001,
+  "day_range_at_cut": [
+   1.1569099999999999,
+   1.15973
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1763546400,
+   1.1581299999999999,
+   1.15891,
+   1.15788,
+   1.15816
+  ],
+  "event_m15": [
+   1763549100,
+   1.15753,
+   1.15779,
+   1.15712,
+   1.15736
+  ],
+  "known": 1763550000,
+  "cut": 1763552700,
+  "end": 1763559900,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15838,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-19",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.16077,
+  "pdl": 1.1571500000000001,
+  "day_range_at_cut": [
+   1.15568,
+   1.15973
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1763564400,
+   1.15782,
+   1.1587,
+   1.15773,
+   1.15852
+  ],
+  "event_m15": [
+   1763567100,
+   1.15749,
+   1.15764,
+   1.15709,
+   1.15728
+  ],
+  "known": 1763568000,
+  "cut": 1763570700,
+  "end": 1763577900,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.15393,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-20",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.15973,
+  "pdl": 1.15177,
+  "day_range_at_cut": [
+   1.15099,
+   1.15421
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1763632800,
+   1.15199,
+   1.15215,
+   1.15122,
+   1.15126
+  ],
+  "event_m15": [
+   1763632800,
+   1.15199,
+   1.15215,
+   1.15122,
+   1.15126
+  ],
+  "known": 1763633700,
+  "cut": 1763636400,
+  "end": 1763643600,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.15274,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-20",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.15973,
+  "pdl": 1.15177,
+  "day_range_at_cut": [
+   1.14996,
+   1.15441
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1763650800,
+   1.1511,
+   1.15154,
+   1.1511,
+   1.15125
+  ],
+  "event_m15": [
+   1763652600,
+   1.15129,
+   1.15398,
+   1.14996,
+   1.15287
+  ],
+  "known": 1763653500,
+  "cut": 1763656200,
+  "end": 1763663400,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.15349,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-21",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.155,
+  "pdl": 1.14996,
+  "day_range_at_cut": [
+   1.1519,
+   1.15526
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1763719200,
+   1.1541299999999999,
+   1.15461,
+   1.1534200000000001,
+   1.15455
+  ],
+  "event_m15": [
+   1763720100,
+   1.15456,
+   1.15526,
+   1.15454,
+   1.15489
+  ],
+  "known": 1763721000,
+  "cut": 1763723700,
+  "end": 1763730900,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.1519,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-25",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.15505,
+  "pdl": 1.15019,
+  "day_range_at_cut": [
+   1.15117,
+   1.15622
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1764082800,
+   1.15448,
+   1.15549,
+   1.15428,
+   1.15495
+  ],
+  "event_m15": [
+   1764082800,
+   1.15448,
+   1.15549,
+   1.15428,
+   1.15495
+  ],
+  "known": 1764083700,
+  "cut": 1764086400,
+  "end": 1764093600,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.15624,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-11-28",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.16136,
+  "pdl": 1.15766,
+  "day_range_at_cut": [
+   1.15664,
+   1.1602000000000001
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1764324000,
+   1.15794,
+   1.15807,
+   1.15732,
+   1.15765
+  ],
+  "event_m15": [
+   1764324000,
+   1.15794,
+   1.15807,
+   1.15732,
+   1.15765
+  ],
+  "known": 1764324900,
+  "cut": 1764327600,
+  "end": 1764334800,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.15592,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-01",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.16075,
+  "pdl": 1.15551,
+  "day_range_at_cut": [
+   1.15893,
+   1.1622
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1764583200,
+   1.16071,
+   1.16161,
+   1.16041,
+   1.16151
+  ],
+  "event_m15": [
+   1764583200,
+   1.16071,
+   1.16161,
+   1.16041,
+   1.16151
+  ],
+  "known": 1764584100,
+  "cut": 1764586800,
+  "end": 1764594000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16276,
+  "qualifiers": {
+   "two_close": true,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-04",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.16777,
+  "pdl": 1.16157,
+  "day_range_at_cut": [
+   1.16529,
+   1.1682
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1764842400,
+   1.16654,
+   1.16684,
+   1.16634,
+   1.16658
+  ],
+  "event_m15": [
+   1764844200,
+   1.1676199999999999,
+   1.16802,
+   1.16716,
+   1.16775
+  ],
+  "known": 1764845100,
+  "cut": 1764847800,
+  "end": 1764855000,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.16759,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-10",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.16573,
+  "pdl": 1.1615,
+  "day_range_at_cut": [
+   1.16215,
+   1.16577
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1765360800,
+   1.16482,
+   1.16493,
+   1.16436,
+   1.16454
+  ],
+  "event_m15": [
+   1765362600,
+   1.16502,
+   1.16574,
+   1.16476,
+   1.16558
+  ],
+  "known": 1765363500,
+  "cut": 1765366200,
+  "end": 1765373400,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.16353,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-11",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": 1,
+  "pdh": 1.16998,
+  "pdl": 1.16215,
+  "day_range_at_cut": [
+   1.16819,
+   1.17075
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1765447200,
+   1.16937,
+   1.17027,
+   1.16937,
+   1.17003
+  ],
+  "event_m15": [
+   1765447200,
+   1.16937,
+   1.17027,
+   1.16937,
+   1.17003
+  ],
+  "known": 1765448100,
+  "cut": 1765450800,
+  "end": 1765458000,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17071,
+  "qualifiers": {
+   "two_close": true,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-15",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17498,
+  "pdl": 1.17196,
+  "day_range_at_cut": [
+   1.17264,
+   1.17599
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1765810800,
+   1.17529,
+   1.17567,
+   1.1752,
+   1.1756
+  ],
+  "event_m15": [
+   1765813500,
+   1.17563,
+   1.17583,
+   1.17472,
+   1.17475
+  ],
+  "known": 1765814400,
+  "cut": 1765817100,
+  "end": 1765824300,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.1754,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-16",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.1769,
+  "pdl": 1.17264,
+  "day_range_at_cut": [
+   1.17444,
+   1.17947
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1765897200,
+   1.17781,
+   1.17784,
+   1.17733,
+   1.17738
+  ],
+  "event_m15": [
+   1765899000,
+   1.17689,
+   1.17947,
+   1.17617,
+   1.17636
+  ],
+  "known": 1765899900,
+  "cut": 1765902600,
+  "end": 1765909800,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.17729,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-18",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17581,
+  "pdl": 1.17031,
+  "day_range_at_cut": [
+   1.17122,
+   1.17628
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1766070000,
+   1.17138,
+   1.1724,
+   1.17132,
+   1.17226
+  ],
+  "event_m15": [
+   1766072700,
+   1.17393,
+   1.17628,
+   1.17388,
+   1.17471
+  ],
+  "known": 1766073600,
+  "cut": 1766076300,
+  "end": 1766083500,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17325,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-19",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17628,
+  "pdl": 1.17122,
+  "day_range_at_cut": [
+   1.17033,
+   1.17289
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1766138400,
+   1.1708,
+   1.17134,
+   1.17063,
+   1.17132
+  ],
+  "event_m15": [
+   1766138400,
+   1.1708,
+   1.17134,
+   1.17063,
+   1.17132
+  ],
+  "known": 1766139300,
+  "cut": 1766142000,
+  "end": 1766149200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17165,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": true,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-19",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17628,
+  "pdl": 1.17122,
+  "day_range_at_cut": [
+   1.17028,
+   1.17341
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1766156400,
+   1.17102,
+   1.1712799999999999,
+   1.1707,
+   1.17085
+  ],
+  "event_m15": [
+   1766157300,
+   1.1709,
+   1.17133,
+   1.17028,
+   1.1712799999999999
+  ],
+  "known": 1766158200,
+  "cut": 1766160900,
+  "end": 1766168100,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17151,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": true,
+   "d1_direction": false,
+   "stoch": true,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-22",
+  "session": "Londres",
+  "family": "SWEEP",
+  "side": 1,
+  "pdh": 1.17378,
+  "pdl": 1.17028,
+  "day_range_at_cut": [
+   1.17061,
+   1.17383
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1766397600,
+   1.1729,
+   1.17317,
+   1.17231,
+   1.17241
+  ],
+  "event_m15": [
+   1766400300,
+   1.17338,
+   1.17383,
+   1.17337,
+   1.17359
+  ],
+  "known": 1766401200,
+  "cut": 1766403900,
+  "end": 1766411100,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17333,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": true,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-26",
+  "session": "Londres",
+  "family": "BREAK",
+  "side": -1,
+  "pdh": 1.18081,
+  "pdl": 1.17727,
+  "day_range_at_cut": [
+   1.17665,
+   1.17935
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1766743200,
+   1.17732,
+   1.17737,
+   1.17665,
+   1.17678
+  ],
+  "event_m15": [
+   1766743200,
+   1.17732,
+   1.17737,
+   1.17665,
+   1.17678
+  ],
+  "known": 1766744100,
+  "cut": 1766746800,
+  "end": 1766754000,
+  "noon_result": "INSIDE",
+  "outcome_close": 1.17732,
+  "qualifiers": {
+   "two_close": false,
+   "retest": false,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": true,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-29",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17968,
+  "pdl": 1.17616,
+  "day_range_at_cut": [
+   1.17538,
+   1.1789
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1767020400,
+   1.17618,
+   1.17669,
+   1.17604,
+   1.17668
+  ],
+  "event_m15": [
+   1767020400,
+   1.17618,
+   1.17669,
+   1.17604,
+   1.17668
+  ],
+  "known": 1767021300,
+  "cut": 1767024000,
+  "end": 1767031200,
+  "noon_result": "CONFIRMS",
+  "outcome_close": 1.17679,
+  "qualifiers": {
+   "two_close": null,
+   "retest": true,
+   "m5_structure": true,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ },
+ {
+  "date": "2025-12-31",
+  "session": "Nueva York",
+  "family": "SWEEP",
+  "side": -1,
+  "pdh": 1.17799,
+  "pdl": 1.17433,
+  "day_range_at_cut": [
+   1.172,
+   1.17593
+  ],
+  "offset": 7200,
+  "session_open_m15": [
+   1767193200,
+   1.1755200000000001,
+   1.17593,
+   1.17495,
+   1.17506
+  ],
+  "event_m15": [
+   1767195000,
+   1.17522,
+   1.17531,
+   1.17431,
+   1.17454
+  ],
+  "known": 1767195900,
+  "cut": 1767198600,
+  "end": 1767205800,
+  "noon_result": "CONTRARY",
+  "outcome_close": 1.17415,
+  "qualifiers": {
+   "two_close": null,
+   "retest": false,
+   "m5_structure": false,
+   "m15_fvg": false,
+   "h4_fvg": false,
+   "d1_direction": false,
+   "stoch": false,
+   "tick_vol": true
+  }
+ }
+]

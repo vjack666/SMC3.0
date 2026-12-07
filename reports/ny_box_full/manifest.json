@@ -1,0 +1,59 @@
+{
+  "commands": [
+    "tools/ny_box_full_history.py",
+    "python -m pytest test_ny_box_full.py -q"
+  ],
+  "files": [
+    {
+      "bytes": 22381413,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\2024.hcc",
+      "sha256": "05171abeb9f8b303a923c2a13d4e0b9cf10bc488bd5f8a04d65e8c0e21da7977"
+    },
+    {
+      "bytes": 22384455,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\2025.hcc",
+      "sha256": "df1f4e27c5f6dbeff2e5d228916323a3e50e83a5769a653e10c336bc0a76c300"
+    },
+    {
+      "bytes": 23827995,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\2026.hcc",
+      "sha256": "LOCKED_BY_TERMINAL"
+    },
+    {
+      "bytes": 59042,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\cache\\Daily.hc",
+      "sha256": "1078128e92aeb0671af7d52a18c657a215626fcc25ac7cd3f5d72e55d738076e"
+    },
+    {
+      "bytes": 1092080,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\cache\\H1.hc",
+      "sha256": "b3910cbdad998834af201308659e7acaa6c257f2061b27c8675b4016d293206b"
+    },
+    {
+      "bytes": 284060,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\cache\\H4.hc",
+      "sha256": "75012f4191fc6ace7d30d1b7589a31571f3a051c7657a7c382eae3c8288feb61"
+    },
+    {
+      "bytes": 60029378,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\cache\\M1.hc",
+      "sha256": "671931c4fb899d4cbaa071ffe364a7ae5452c5962b4c6f20e8f9ab65fab2b98d"
+    },
+    {
+      "bytes": 4323962,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\cache\\M15.hc",
+      "sha256": "a208e2692cc78f484bfe5a6f9b7fe83ed1706dfb1ae91e5e425e6ce9b26f74d9"
+    },
+    {
+      "bytes": 2174858,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\cache\\M30.hc",
+      "sha256": "cc3a90b7eb10d5aaab232f15d3a81eca434cd1b2cda5751b759b1b4e3af0702d"
+    },
+    {
+      "bytes": 12970898,
+      "path": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD\\cache\\M5.hc",
+      "sha256": "b069e3531b5c0e50c65c645ced3735d507317d4227f296232331a7fe2b9ca293"
+    }
+  ],
+  "source": "C:\\Users\\v_jac\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\bases\\FundedNext-Server 3\\history\\EURCAD"
+}

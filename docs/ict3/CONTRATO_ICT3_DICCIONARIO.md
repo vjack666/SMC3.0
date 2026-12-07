@@ -2,15 +2,20 @@
 
 Generado desde `ict3_contract.describe()`. Contrato 1.0 · esquema `0.2-research` · modo `OBSERVE_ONLY_NO_ORDER`.
 
+**Autoridad activa:** velas cerradas D1/H4/H1/M15; M15 gobierna ruptura, POI
+y retest. El flujo no solicita M5/M1. Las columnas y estados inferiores se
+conservan únicamente para leer evidencia histórica.
+
 Todos los instantes son epoch Unix en segundos. Los precios están en el
 nivel de precisión del símbolo. Ningún campo autoriza una operación.
 
 ## Reglas de lectura
 
-1. El subobjeto de confirmación M5/M1 es todo-o-nada: está ausente en
-   eventos que nunca entraron en `RETESTING_POI`, y completo en los que sí.
-2. `pending_evidence` explica qué falta; `wait_reason` es su unión legible.
-3. `load_reason` explica la carga de marcos inferiores, no el estado de la idea.
+1. `authority_timeframes` declara el perfil activo: `D1`, `H4`, `H1`, `M15`.
+2. `pending_evidence` explica qué falta en el ciclo M15; `wait_reason` es su unión legible.
+3. El bloque `load` mantiene los nombres antiguos para compatibilidad. En la
+   salida activa, las cargas M5/M1 son `false`, sus coberturas son cero y
+   `load_reason` es `NOT_USED_M15_AUTHORITY`.
 4. `entry_authorized` es siempre `false` y `mode` siempre `OBSERVE_ONLY_NO_ORDER`.
 
 ## Bloque `ict3` (nivel superior)
@@ -20,7 +25,8 @@ nivel de precisión del símbolo. Ningún campo autoriza una operación.
 | `schema_version` | str | no | - | interno | Version del bloque ict3; hoy 0.2-research. |
 | `mode` | str | no | - | interno | Siempre OBSERVE_ONLY_NO_ORDER. |
 | `events` | list | no | - | daily_break_studies + link_breaks | Expedientes causales, uno por ruptura aceptada. |
-| `load` | dict | no | - | attach_confirmations | Estado de la carga M5/M1 bajo demanda. |
+| `load` | dict | no | - | perfil ICT | Metadatos de carga heredados; no se solicitan M5/M1 activamente. |
+| `authority_timeframes` | list | no | - | perfil ICT activo | Marcos cerrados requeridos: D1, H4, H1 y M15. Campo aditivo, opcional en payloads anteriores. |
 
 ## Evento (`ict3.events[]`)
 
@@ -48,39 +54,28 @@ nivel de precisión del símbolo. Ningún campo autoriza una operación.
 | `wait_reason` | str | no | - | motor | Union de pending_evidence o OBSERVATION_ONLY. |
 | `entry_authorized` | bool | no | - | politica | Siempre false. |
 | `mode` | str | no | - | politica | Siempre OBSERVE_ONLY_NO_ORDER. |
-| `confirmation_state` | str | no | - | M5/M1 | WAIT_M5_M1_CONFIRMATION o M5_STRUCTURE_CONFIRMED. |
-| `defense_at` | int | sí | epoch s | M5 cerrada | Cierre M5 de la primera defensa. |
-| `m5_structure_kind` | str | sí | BOS/CHOCH/MSS | M5 cerrada | Estructura M5 confirmada por cierre. |
-| `m5_structure_at` | int | sí | epoch s | M5 cerrada | Cierre de la vela de ruptura M5. |
-| `m1_structure_kind` | str | sí | BOS/CHOCH/MSS | M1 cerrada | Corroboracion M1, nunca sustituto de M5. |
-| `m1_structure_at` | int | sí | epoch s | M1 cerrada | Cierre de la vela de ruptura M1. |
-| `stop_basis` | str | no | - | swing causal | Autoridad del stop estructural informativo. |
-| `stop_price` | int|float | sí | precio | swing causal | Precio informativo del stop; no es una entrada. |
-| `stop_observed_at` | int | sí | epoch s | swing causal | Instante en que el pivote era conocible. |
-| `target_policy_status` | str | no | - | liquidez conocida | Estado de la politica TP1>=3R / TP2>=5R. |
-| `target_price` | int|float | sí | precio | liquidez conocida | Liquidez conocida mas cercana. |
-| `target_liquidity` | list | no | - | M5/M1 cerradas | Niveles {kind, price, observed_at}. |
+| Campos históricos de confirmación, stop y objetivo | tipos heredados | — | — | `ict3_confirm` | Si aparecen en datos guardados, son evidencia anterior; el payload activo no los produce ni los requiere. |
 
-## Carga bajo demanda (`ict3.load`)
+## Carga heredada (`ict3.load`)
 
 | Campo | Tipo | Nulo | Unidad | Procedencia | Significado |
 |---|---|---|---|---|---|
-| `m5_loaded` | bool | no | - | M5 cerradas | Existe al menos una vela M5 cerrada <= cutoff. |
-| `m1_loaded` | bool | no | - | M1 cerradas | Existe al menos una vela M1 cerrada <= cutoff. |
-| `last_closed_m5` | int | sí | epoch s | M5 cerradas | Ultimo cierre M5 observable. |
-| `last_closed_m1` | int | sí | epoch s | M1 cerradas | Ultimo cierre M1 observable. |
-| `coverage` | dict | no | - | M5/M1 cerradas | Conteo y primeros cierres observados. |
-| `load_reason` | str | no | - | carga bajo demanda | Motivo de carga o espera. |
+| `m5_loaded` | bool | no | - | compatibilidad | `false` en el flujo activo; no se solicita M5. |
+| `m1_loaded` | bool | no | - | compatibilidad | `false` en el flujo activo; no se solicita M1. |
+| `last_closed_m5` | int | sí | epoch s | evidencia histórica | `null` en el flujo activo. |
+| `last_closed_m1` | int | sí | epoch s | evidencia histórica | `null` en el flujo activo. |
+| `coverage` | dict | no | - | compatibilidad | Contadores M5/M1 heredados, todos en cero en el flujo activo. |
+| `load_reason` | str | no | - | perfil ICT | `NOT_USED_M15_AUTHORITY` en el flujo activo. |
 
-## Cobertura (`ict3.load.coverage`)
+## Cobertura heredada (`ict3.load.coverage`)
 
 | Campo | Tipo | Nulo | Unidad | Procedencia | Significado |
 |---|---|---|---|---|---|
-| `m5_bars_closed` | int | no | velas | M5 cerradas | Velas M5 usadas. |
-| `m1_bars_closed` | int | no | velas | M1 cerradas | Velas M1 usadas. |
-| `m5_first_closed` | int | sí | epoch s | M5 cerradas | Cierre M5 mas antiguo usado. |
-| `m1_first_closed` | int | sí | epoch s | M1 cerradas | Cierre M1 mas antiguo usado. |
-| `events_requested` | int | no | eventos | maquina de estados | Eventos en RETESTING_POI que pidieron carga. |
+| `m5_bars_closed` | int | no | velas | compatibilidad | Conteo histórico; cero en el flujo activo. |
+| `m1_bars_closed` | int | no | velas | compatibilidad | Conteo histórico; cero en el flujo activo. |
+| `m5_first_closed` | int | sí | epoch s | evidencia histórica | Cierre M5 mas antiguo; null en el flujo activo. |
+| `m1_first_closed` | int | sí | epoch s | evidencia histórica | Cierre M1 mas antiguo; null en el flujo activo. |
+| `events_requested` | int | no | eventos | compatibilidad | Solicitudes históricas; cero en el flujo activo. |
 
 ## Transición (`transition_history[]`)
 
@@ -91,13 +86,13 @@ nivel de precisión del símbolo. Ningún campo autoriza una operación.
 | `at` | int | no | epoch s | vela cerrada | Instante de la transicion. |
 | `reason` | str | no | - | motor | Motivo legible de la transicion. |
 
-## Liquidez conocida (`target_liquidity[]`)
+## Liquidez conocida histórica (`target_liquidity[]`)
 
 | Campo | Tipo | Nulo | Unidad | Procedencia | Significado |
 |---|---|---|---|---|---|
-| `kind` | str | no | BROKEN_LEVEL/M5_SWING/M1_SWING | estructura | Tipo de liquidez. |
-| `price` | int|float | no | precio | estructura | Precio de la liquidez. |
-| `observed_at` | int | no | epoch s | estructura | Instante en que era conocible. |
+| `kind` | str | no | BROKEN_LEVEL/M5_SWING/M1_SWING | evidencia histórica | Tipo de liquidez. |
+| `price` | int|float | no | precio | evidencia histórica | Precio de liquidez conservada. |
+| `observed_at` | int | no | epoch s | evidencia histórica | Instante en que era conocible. |
 
 ## Campos heredados conservados en `ict3_breaks`
 
@@ -113,10 +108,12 @@ Nunca aparecen en el bloque: `balance`, `cash_value`, `deal`, `entry`, `equity`,
 
 | Clase | Significado | `wait_reason` representativo | `load_reason` |
 |---|---|---|---|
-| `SIN_RETEST` | Ruptura aceptada todavia sin retest observable. | `RETEST_NOT_OBSERVED` | `NOT_REQUESTED_NO_M15_RETEST` |
-| `DATOS_AUSENTES` | No hay velas M5/M1 cerradas utilizables al corte. | `M5_M1_CONFIRMATION_NOT_LOADED` | `LOWER_SOURCE_UNAVAILABLE / LOWER_SOURCE_MALFORMED / NO_CLOSED_M5_BARS_AT_CUTOFF / M1_BARS_UNAVAILABLE_M5_USED` |
-| `EVIDENCIA_INSUFICIENTE` | Datos cargados, pero falta defensa, estructura, stop o liquidez. | `M5_M1_CONFIRMATION_NOT_COMPLETE` | `M5_M1_LOADED` |
+| `M15_RETEST_OBSERVED` | Retest observado con velas M15 cerradas; no requiere carga inferior. | `OBSERVATION_ONLY` | `NOT_USED_M15_AUTHORITY` |
+| `OBSERVATION_ONLY` | Lectura activa M15 sin confirmación de entrada. | `OBSERVATION_ONLY` | `NOT_USED_M15_AUTHORITY` |
+| `SIN_RETEST` | Ruptura aceptada todavía sin retest observable. | `RETEST_NOT_OBSERVED` | `NOT_USED_M15_AUTHORITY` (activo) / `NOT_REQUESTED_NO_M15_RETEST` (histórico) |
+| `DATOS_AUSENTES` | Caso histórico: no hay velas M5/M1 cerradas utilizables. | `M5_M1_CONFIRMATION_NOT_LOADED` | Motivos históricos `LOWER_SOURCE_*` |
+| `EVIDENCIA_INSUFICIENTE` | Caso histórico: falta evidencia M5/M1, stop o liquidez. | `M5_M1_CONFIRMATION_NOT_COMPLETE` | `M5_M1_LOADED` |
 
-El clasificador `ict3_contract.classify_wait(block)` devuelve una de esas
-clases, o `SIN_ESPERA` cuando no falta evidencia. Está probado en
+El clasificador `ict3_contract.classify_wait(block)` distingue los estados
+activos y conserva las clases históricas. Está probado en
 `test_ict3_contract_dictionary.py`.

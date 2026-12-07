@@ -30,6 +30,7 @@ TS = lambda epoch: pd.Timestamp(epoch, unit="s", tz="UTC")  # noqa: E731
 # Secuencia: cierre fuera en j=2, aceptación en j=3, FVG bull confirmado en j=4
 # con vela impulsora (middle_bar) en j=3. Zona canónica [1.206, 1.210].
 BREAK = {
+    1: (1.100, 1.204, 1.099, 1.100),  # no accidental oversized earlier FVG
     2: (1.100, 1.206, 1.100, 1.205),
     3: (1.206, 1.212, 1.204, 1.208),
     4: (1.208, 1.215, 1.210, 1.212),
@@ -107,7 +108,8 @@ class CausalAssociationTests(unittest.TestCase):
     def test_valid_fvg_same_direction_is_associated(self):
         link = associate_pois(self.event, self.zones, self.frame, self.cutoff)
         primary = next(row for row in link["poi_candidates"] if row["zone_id"] == link["primary_poi"])
-        self.assertEqual(primary["zone_id"], "FVG_M15_4_BULL")
+        self.assertEqual(primary["source_zone_id"], "FVG_M15_4_BULL")
+        self.assertRegex(primary["zone_id"], r"^poi_[0-9a-f]{20}$")
         self.assertEqual((primary["kind"], primary["direction"]), ("FVG", 1))
         self.assertIn("in_break_sequence=[2,3]", primary["association_reason"])
         self.assertIsNone(primary["rejected_reason"])
@@ -121,7 +123,8 @@ class CausalAssociationTests(unittest.TestCase):
         ob = engine_object("OB_M15_3_BULL", "OB", 1, 1.200, 1.210, 3, 3)
         link = associate_pois(self.event, [ob], self.frame, self.cutoff)
         only = link["poi_candidates"][0]
-        self.assertEqual(link["primary_poi"], "OB_M15_3_BULL")
+        self.assertEqual(link["primary_poi"], only["zone_id"])
+        self.assertEqual(only["source_zone_id"], "OB_M15_3_BULL")
         self.assertEqual(only["kind"], "OB")
         self.assertIn("in_break_sequence=[2,3]", only["association_reason"])
         self.assertIsNone(only["rejected_reason"])
@@ -144,9 +147,7 @@ class CausalAssociationTests(unittest.TestCase):
     def test_zone_confirmed_after_cutoff_is_invisible(self):
         future = engine_object("FVG_M15_20_BULL", "FVG", 1, 1.200, 1.210, 20, 20)
         link = associate_pois(self.event, [future], self.frame, self.cutoff)
-        row = link["poi_candidates"][0]
-        self.assertEqual(row["rejected_reason"], "confirmed_after_cutoff")
-        self.assertIsNone(row["first_touch_at"])
+        self.assertEqual(link["poi_candidates"], [])
         self.assertIsNone(link["primary_poi"])
 
     def test_touch_before_confirmation_is_not_counted_as_retest(self):
@@ -158,7 +159,7 @@ class CausalAssociationTests(unittest.TestCase):
         target = next(z for z in zones if z.id == "FVG_M15_4_BULL")
         target.first_touch_time = TS(CLOSE(3))
         link = associate_pois(self.event, zones, frame, CLOSE(5))
-        primary = next(row for row in link["poi_candidates"] if row["zone_id"] == target.id)
+        primary = next(row for row in link["poi_candidates"] if row["source_zone_id"] == target.id)
         self.assertIsNone(primary["first_touch_at"])
 
     def test_prefix_replay_preserves_the_link_when_evidence_does_not_change(self):
@@ -289,6 +290,11 @@ class StateMachineTests(unittest.TestCase):
                 else:
                     cutoff_bar = 6
                 frame, zones = self.frame_and_zones(48, overrides)
+                if state == ACCEPTANCE_LOST:
+                    # The reset fixture does not confirm a FVG by the loss
+                    # candle. Attach an already-known POI to exercise loss
+                    # rather than changing the legacy unlinked wait.
+                    zones = [engine_object("attached-ob", "OB", 1, 1.200, 1.210, 3, 3)]
                 cutoff = CLOSE(cutoff_bar)
                 prefix = build_ict3_link(self.event, zones, frame.iloc[:cutoff_bar + 1], cutoff)
                 full = build_ict3_link(self.event, zones, frame, cutoff)
@@ -306,7 +312,9 @@ class StateMachineTests(unittest.TestCase):
         for row in link["poi_candidates"]:
             self.assertEqual(set(row), {
                 "zone_id", "kind", "direction", "low", "high", "confirmed_at",
-                "first_touch_at", "association_reason", "rejected_reason"})
+                "first_touch_at", "association_reason", "rejected_reason",
+                "source_zone_id", "role", "impulse_at", "eligible_at",
+                "invalidated_at", "invalidation_reason", "lifecycle_state"})
         for item in link["transition_history"]:
             self.assertEqual(set(item), {"from", "to", "at", "reason"})
         self.assertFalse(any(key in link for key in

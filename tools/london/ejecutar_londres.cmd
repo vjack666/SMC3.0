@@ -10,7 +10,7 @@ if not exist "%PY%" (
 )
 cd /d "%REPO%" || exit /b 1
 echo === %DATE% %TIME% >> "%LOG%" 2>&1
-"%PY%" tools\london\run_daily.py --repo "%REPO%" %* >> "%LOG%" 2>&1
+"%PY%" tools\london\run_daily.py --repo "%REPO%" --scheduled %* >> "%LOG%" 2>&1
 set "RC=%ERRORLEVEL%"
 echo exit=%RC% >> "%LOG%" 2>&1
 exit /b %RC%

@@ -1,0 +1,1916 @@
+{
+  "backup_type": "pre_restart_preservation_bundle",
+  "observed_at_utc": "2026-12-01T17:09:09.9561535Z",
+  "observation_file": "monitor-pre-restart-20261201T170706Z.json",
+  "live_watchlist_and_monitor_state": {
+    "backup_type": "pre_restart_observation",
+    "observed_at_utc": "2026-12-01T17:07:06.8381816Z",
+    "endpoint": "http://127.0.0.1:8766/api/watchlist",
+    "live_watchlist": {
+      "schema_version": "ict3.watchlist/1.0",
+      "cutoff_utc": 1796151600,
+      "cutoff_utc_iso": "2026-12-01T19:00:00Z",
+      "source": "local_m15_close",
+      "broker_clock_offset_seconds": 7200,
+      "mode": "OBSERVE_ONLY_NO_ORDER",
+      "entry_authorized": false,
+      "symbols": {
+        "AUDCAD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1795582800-FVG--1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "AUDCHF": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "H1",
+              "zone_id": "H1-1795168800-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "AUDJPY": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1795778100-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "AUDUSD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1795731300-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "CADCHF": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "CADJPY": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": {
+              "tf": "H1",
+              "zone_id": "H1-1793984400-FVG--1",
+              "low": 112.414,
+              "high": 112.553,
+              "state": "PARTIALLY_MITIGATED"
+            },
+            "unfilled_segment": {
+              "low": 112.507,
+              "high": 112.553
+            },
+            "historical_revisit": {
+              "tf": "H1",
+              "zone_id": "H1-1793937600-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "EURAUD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796144400,
+            "last_closed_encoded": 1796151600,
+            "last_closed_utc_iso": "2026-12-01T17:00:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": {
+              "tf": "H1",
+              "zone_id": "H1-1795060800-FVG-1",
+              "low": 1.63574,
+              "high": 1.63922,
+              "state": "PARTIALLY_MITIGATED"
+            },
+            "unfilled_segment": {
+              "low": 1.63574,
+              "high": 1.63575
+            },
+            "historical_revisit": {
+              "tf": "H4",
+              "zone_id": "H4-1787328000-FVG--1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "EURCAD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "EURCHF": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": {
+              "tf": "H1",
+              "zone_id": "H1-1796144400-FVG-1",
+              "low": 0.91896,
+              "high": 0.91941,
+              "state": "PARTIALLY_MITIGATED"
+            },
+            "unfilled_segment": {
+              "low": 0.91896,
+              "high": 0.91923
+            },
+            "historical_revisit": {
+              "tf": "H1",
+              "zone_id": "H1-1793376000-FVG--1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "EURGBP": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1796083200-FVG--1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "EURJPY": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1795627800-FVG--1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "EURNZD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1795500000-FVG--1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "EURUSD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "GBPAUD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1796142600-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "GBPCAD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "GBPCHF": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1796145300-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "GBPJPY": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1795743000-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "GBPNZD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "H1",
+              "zone_id": "H1-1793905200-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "GBPUSD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": {
+              "tf": "M15",
+              "zone_id": "M15-1796149800-FVG--1",
+              "low": 1.3018100000000001,
+              "high": 1.30225,
+              "state": "PARTIALLY_MITIGATED"
+            },
+            "unfilled_segment": {
+              "low": 1.3021,
+              "high": 1.30225
+            },
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1796148000-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "GER30": {
+          "freshness": "UNAVAILABLE",
+          "coverage": {
+            "present": false,
+            "last_closed": null,
+            "last_closed_encoded": null,
+            "last_closed_utc_iso": null
+          },
+          "fvg_lifecycle": {
+            "status": "NOT_EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "lifecycle_not_present_in_source_snapshot"
+          },
+          "feed_supported": true,
+          "auto_watch": false
+        },
+        "NDX100": {
+          "freshness": "UNAVAILABLE",
+          "coverage": {
+            "present": false,
+            "last_closed": null,
+            "last_closed_encoded": null,
+            "last_closed_utc_iso": null
+          },
+          "fvg_lifecycle": {
+            "status": "NOT_EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "lifecycle_not_present_in_source_snapshot"
+          },
+          "feed_supported": true,
+          "auto_watch": false
+        },
+        "NZDCAD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "NZDCHF": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "H1",
+              "zone_id": "H1-1793797200-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "NZDJPY": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1796013000-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "NZDUSD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1796056200-FVG--1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "SPX500": {
+          "freshness": "UNAVAILABLE",
+          "coverage": {
+            "present": false,
+            "last_closed": null,
+            "last_closed_encoded": null,
+            "last_closed_utc_iso": null
+          },
+          "fvg_lifecycle": {
+            "status": "NOT_EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "lifecycle_not_present_in_source_snapshot"
+          },
+          "feed_supported": true,
+          "auto_watch": false
+        },
+        "UKOUSD": {
+          "freshness": "UNAVAILABLE",
+          "coverage": {
+            "present": false,
+            "last_closed": null,
+            "last_closed_encoded": null,
+            "last_closed_utc_iso": null
+          },
+          "fvg_lifecycle": {
+            "status": "NOT_EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "lifecycle_not_present_in_source_snapshot"
+          },
+          "feed_supported": true,
+          "auto_watch": false
+        },
+        "US30": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": {
+              "tf": "H1",
+              "zone_id": "H1-1794942000-FVG--1",
+              "low": 50939.66,
+              "high": 51126.01,
+              "state": "PARTIALLY_MITIGATED"
+            },
+            "unfilled_segment": {
+              "low": 51080.92,
+              "high": 51126.01
+            },
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1796011200-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "USDCAD": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": {
+              "tf": "M15",
+              "zone_id": "M15-1796148000-FVG--1",
+              "low": 1.425,
+              "high": 1.42658,
+              "state": "PARTIALLY_MITIGATED"
+            },
+            "unfilled_segment": {
+              "low": 1.42615,
+              "high": 1.42658
+            },
+            "historical_revisit": {
+              "tf": "M15",
+              "zone_id": "M15-1795793400-FVG-1",
+              "state": "CLOSED_THROUGH",
+              "kind": "HISTORICAL_REVISIT_BY_WICK_OR_CLOSE",
+              "signal": false
+            },
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "USDCHF": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "USDJPY": {
+          "freshness": "current",
+          "coverage": {
+            "present": true,
+            "last_closed": 1796143500,
+            "last_closed_encoded": 1796150700,
+            "last_closed_utc_iso": "2026-12-01T16:45:00Z"
+          },
+          "fvg_lifecycle": {
+            "status": "EXPOSED",
+            "original_zone": {
+              "tf": "H4",
+              "zone_id": "H4-1785456000-FVG--1",
+              "low": 159.843,
+              "high": 162.288,
+              "state": "PARTIALLY_MITIGATED"
+            },
+            "unfilled_segment": {
+              "low": 160.875,
+              "high": 162.288
+            },
+            "historical_revisit": null,
+            "note": "touch_alone_is_never_a_signal"
+          },
+          "feed_supported": true,
+          "auto_watch": true
+        },
+        "USOUSD": {
+          "freshness": "UNAVAILABLE",
+          "coverage": {
+            "present": false,
+            "last_closed": null,
+            "last_closed_encoded": null,
+            "last_closed_utc_iso": null
+          },
+          "fvg_lifecycle": {
+            "status": "NOT_EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "lifecycle_not_present_in_source_snapshot"
+          },
+          "feed_supported": true,
+          "auto_watch": false
+        },
+        "XAUUSD": {
+          "freshness": "UNAVAILABLE",
+          "coverage": {
+            "present": false,
+            "last_closed": null,
+            "last_closed_encoded": null,
+            "last_closed_utc_iso": null
+          },
+          "fvg_lifecycle": {
+            "status": "NOT_EXPOSED",
+            "original_zone": null,
+            "unfilled_segment": null,
+            "historical_revisit": null,
+            "note": "lifecycle_not_present_in_source_snapshot"
+          },
+          "feed_supported": true,
+          "auto_watch": false
+        }
+      },
+      "scenarios": [
+        {
+          "id": "sc_76c76c754ef8",
+          "symbol": "GBPCAD",
+          "current_state": "RETESTING_POI",
+          "prior_state": "RETESTING_POI",
+          "reason": "DEFENSE_NOT_CONFIRMED_M5; TARGET_POLICY_TP1_BELOW_3R; M5_M1_CONFIRMATION_NOT_COMPLETE",
+          "mode": "OBSERVE_ONLY_NO_ORDER",
+          "entry_authorized": false,
+          "evidence_refs": [
+            "evt_2b3be5f033772502"
+          ],
+          "level_to_watch": 1.85698,
+          "next_condition": "DEFENSE_NOT_CONFIRMED_M5; TARGET_POLICY_TP1_BELOW_3R; M5_M1_CONFIRMATION_NOT_COMPLETE",
+          "invalidation": "BREAK_INVALIDATED",
+          "expiry_utc": 1796234400,
+          "expiry_utc_iso": "2026-12-02T18:00:00Z",
+          "state_time": 1796148000
+        },
+        {
+          "id": "sc_86c0789d721d",
+          "symbol": "EURCAD",
+          "current_state": "RETESTING_POI",
+          "prior_state": "RETESTING_POI",
+          "reason": "TARGET_POLICY_TP1_BELOW_3R",
+          "mode": "OBSERVE_ONLY_NO_ORDER",
+          "entry_authorized": false,
+          "evidence_refs": [
+            "evt_cc1f3f4d200d59c6"
+          ],
+          "level_to_watch": 1.55096,
+          "next_condition": "TARGET_POLICY_TP1_BELOW_3R",
+          "invalidation": "BREAK_INVALIDATED",
+          "expiry_utc": 1796231700,
+          "expiry_utc_iso": "2026-12-02T17:15:00Z",
+          "state_time": 1796145300
+        },
+        {
+          "id": "sc_8772c1c20747",
+          "symbol": "EURUSD",
+          "current_state": "ACCEPTED_BREAK_WAIT_RETEST",
+          "prior_state": null,
+          "reason": "CAUSAL_POI_NOT_CONFIRMED",
+          "mode": "OBSERVE_ONLY_NO_ORDER",
+          "entry_authorized": false,
+          "evidence_refs": [
+            "evt_7dab49b6a5696be2"
+          ],
+          "level_to_watch": 1.08638,
+          "next_condition": "CAUSAL_POI_NOT_CONFIRMED",
+          "invalidation": "BREAK_INVALIDATED",
+          "expiry_utc": 1796237100,
+          "expiry_utc_iso": "2026-12-02T18:45:00Z",
+          "state_time": 1796150700
+        }
+      ],
+      "ranking": {
+        "order": [
+          "new_or_changed_state",
+          "state_priority",
+          "state_time_desc",
+          "symbol"
+        ],
+        "explanation": "Deterministic ordering of observation freshness and state, not a probability.",
+        "max_scenarios": 3
+      },
+      "baseline": {
+        "status": "AVAILABLE",
+        "snapshot_id": null,
+        "cutoff_utc": 1796150700
+      },
+      "changes": [
+        {
+          "id": "sc_8772c1c20747",
+          "change": "NEW",
+          "symbol": "EURUSD"
+        },
+        {
+          "id": "sc_1bda5ac89722",
+          "change": "NO_LONGER_ACTIVE",
+          "symbol": "USDCHF",
+          "from": "ACCEPTED_BREAK_WAIT_RETEST"
+        }
+      ],
+      "gaps": [
+        {
+          "symbol": "GER30",
+          "reason": "NOT_IN_AUTO_WATCH",
+          "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+        },
+        {
+          "symbol": "NDX100",
+          "reason": "NOT_IN_AUTO_WATCH",
+          "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+        },
+        {
+          "symbol": "SPX500",
+          "reason": "NOT_IN_AUTO_WATCH",
+          "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+        },
+        {
+          "symbol": "UKOUSD",
+          "reason": "NOT_IN_AUTO_WATCH",
+          "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+        },
+        {
+          "symbol": "USOUSD",
+          "reason": "NOT_IN_AUTO_WATCH",
+          "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+        },
+        {
+          "symbol": "XAUUSD",
+          "reason": "NOT_IN_AUTO_WATCH",
+          "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+        }
+      ],
+      "empty_reason": null,
+      "radar_cutoff_utc": 1796151600,
+      "feed_state": "current",
+      "radar_stale": false
+    },
+    "persisted_file_path": "data/ict3-monitor-state.json",
+    "persisted_file": {
+      "schema_version": "ict3.monitor-state/1.0",
+      "radar": {
+        "schema_version": "ict3.watchlist/1.0",
+        "cutoff_utc": 10,
+        "cutoff_utc_iso": "1970-01-01T00:00:10Z",
+        "source": "local_m15_close",
+        "broker_clock_offset_seconds": 7200,
+        "mode": "OBSERVE_ONLY_NO_ORDER",
+        "entry_authorized": false,
+        "symbols": {
+          "AUDCAD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "AUDCHF": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "AUDJPY": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "AUDUSD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "CADCHF": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "CADJPY": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "EURAUD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "EURCAD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "EURCHF": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "EURGBP": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "EURJPY": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "EURNZD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "EURUSD": {
+            "freshness": "current",
+            "coverage": {
+              "present": true,
+              "last_closed": -7190,
+              "last_closed_encoded": 10,
+              "last_closed_utc_iso": "1969-12-31T22:00:10Z"
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": true
+          },
+          "GBPAUD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "GBPCAD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "GBPCHF": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "GBPJPY": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "GBPNZD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "GBPUSD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "GER30": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "NDX100": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "NZDCAD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "NZDCHF": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "NZDJPY": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "NZDUSD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "SPX500": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "UKOUSD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "US30": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "USDCAD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "USDCHF": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "USDJPY": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "USOUSD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          },
+          "XAUUSD": {
+            "freshness": "UNAVAILABLE",
+            "coverage": {
+              "present": false,
+              "last_closed": null,
+              "last_closed_encoded": null,
+              "last_closed_utc_iso": null
+            },
+            "fvg_lifecycle": {
+              "status": "NOT_EXPOSED",
+              "original_zone": null,
+              "unfilled_segment": null,
+              "historical_revisit": null,
+              "note": "lifecycle_not_present_in_source_snapshot"
+            },
+            "feed_supported": true,
+            "auto_watch": false
+          }
+        },
+        "scenarios": [],
+        "ranking": {
+          "order": [
+            "new_or_changed_state",
+            "state_priority",
+            "state_time_desc",
+            "symbol"
+          ],
+          "explanation": "Deterministic ordering of observation freshness and state, not a probability.",
+          "max_scenarios": 3
+        },
+        "baseline": {
+          "status": "BASELINE_UNAVAILABLE",
+          "snapshot_id": null,
+          "cutoff_utc": null
+        },
+        "changes": [],
+        "gaps": [
+          {
+            "symbol": "AUDCAD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "AUDCHF",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "AUDJPY",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "AUDUSD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "CADCHF",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "CADJPY",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "EURAUD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "EURCAD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "EURCHF",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "EURGBP",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "EURJPY",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "EURNZD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "GBPAUD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "GBPCAD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "GBPCHF",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "GBPJPY",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "GBPNZD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "GBPUSD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "GER30",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "NDX100",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "NZDCAD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "NZDCHF",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "NZDJPY",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "NZDUSD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "SPX500",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "UKOUSD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "US30",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "USDCAD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "USDCHF",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "USDJPY",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "USOUSD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          },
+          {
+            "symbol": "XAUUSD",
+            "reason": "NOT_IN_AUTO_WATCH",
+            "impact": "NO_AUTOMATIC_M15_RECOMPUTE"
+          }
+        ],
+        "empty_reason": "no_qualifying_scenarios"
+      },
+      "radar_cutoff": 10,
+      "processing_checkpoints": {}
+    }
+  },
+  "preserved_notification_files": {
+    "opening_monitor_path": "data/avisos-apertura.json",
+    "opening_monitor": {
+      "range/GBPJPY/1795185000": 1795185000,
+      "range/US30/1795185000": 1795185000,
+      "range/EURUSD/1795185900": 1795185900,
+      "range/GBPJPY/1795185900": 1795185900,
+      "range/EURUSD/1795186800": 1795186800,
+      "range/EURUSD/1795187700": 1795187700,
+      "range/GBPJPY/1795187700": 1795187700,
+      "range/EURUSD/1795188600": 1795188600,
+      "range/EURUSD/1795189500": 1795189500,
+      "range/GBPJPY/1795190400": 1795190400,
+      "range/EURUSD/1795191300": 1795191300,
+      "range/EURUSD/1795192200": 1795192200,
+      "range/EURUSD/1795193100": 1795193100,
+      "range/US30/1795193100": 1795193100,
+      "range/EURUSD/1795194000": 1795194000,
+      "range/US30/1795194900": 1795194900,
+      "range/EURUSD/1795197600": 1795197600,
+      "range/EURUSD/1795422600": 1795422600,
+      "range/US30/1795422600": 1795422600,
+      "range/EURUSD/1795423500": 1795423500,
+      "range/GBPJPY/1795423500": 1795423500,
+      "range/EURUSD/1795424400": 1795424400,
+      "range/GBPJPY/1795428900": 1795428900,
+      "range/GBPJPY/1795429800": 1795429800,
+      "range/EURUSD/1795440600": 1795440600,
+      "range/GBPJPY/1795441500": 1795441500,
+      "range/US30/1795441500": 1795441500,
+      "range/EURUSD/1795442400": 1795442400,
+      "range/EURUSD/1795444200": 1795444200,
+      "range/EURUSD/1795445100": 1795445100,
+      "range/GBPJPY/1795446000": 1795446000,
+      "range/EURUSD/1795509000": 1795509000,
+      "range/US30/1795509000": 1795509000,
+      "range/EURUSD/1795509900": 1795509900,
+      "range/GBPJPY/1795510800": 1795510800,
+      "2026-11-24/Nueva York": 1795526100,
+      "range/EURUSD/1795527000": 1795527000,
+      "range/GBPJPY/1795527000": 1795527000,
+      "range/US30/1795527000": 1795527000,
+      "range/EURUSD/1795527900": 1795527900,
+      "range/US30/1795527900": 1795527900,
+      "range/EURUSD/1795529700": 1795529700,
+      "range/EURUSD/1795530600": 1795530600,
+      "range/GBPJPY/1795530600": 1795530600,
+      "range/US30/1795531500": 1795531500,
+      "range/EURUSD/1795534200": 1795534200,
+      "range/US30/1795539600": 1795539600,
+      "range/EURUSD/1795540500": 1795540500,
+      "range/US30/1795540500": 1795540500,
+      "range/EURUSD/1795541400": 1795541400,
+      "range/US30/1795595400": 1795595400,
+      "range/GBPJPY/1795595400": 1795595400,
+      "range/EURUSD/1795596300": 1795596300,
+      "range/US30/1795599000": 1795599000,
+      "range/EURUSD/1795599900": 1795599900,
+      "range/GBPJPY/1795599900": 1795599900,
+      "range/EURUSD/1795601700": 1795601700,
+      "range/EURUSD/1795605300": 1795605300,
+      "range/GBPJPY/1795606200": 1795606200,
+      "range/EURUSD/1795607100": 1795607100,
+      "range/EURUSD/1795608000": 1795608000,
+      "range/GBPJPY/1795608000": 1795608000,
+      "range/EURUSD/1795608900": 1795608900,
+      "range/GBPJPY/1795609800": 1795609800,
+      "range/GBPJPY/1795612500": 1795612500,
+      "range/EURUSD/1795613400": 1795613400,
+      "range/GBPJPY/1795613400": 1795613400,
+      "range/US30/1795613400": 1795613400,
+      "range/GBPJPY/1795614300": 1795614300,
+      "range/US30/1795614300": 1795614300,
+      "range/EURUSD/1795614300": 1795614300,
+      "range/US30/1795615200": 1795615200,
+      "range/GBPJPY/1795616100": 1795616100,
+      "range/US30/1795616100": 1795616100,
+      "range/EURUSD/1795616100": 1795616100,
+      "range/US30/1795617000": 1795617000,
+      "range/GBPJPY/1795617900": 1795617900,
+      "range/EURUSD/1795619700": 1795619700,
+      "range/EURUSD/1795620600": 1795620600,
+      "range/US30/1795620600": 1795620600,
+      "range/EURUSD/1795621500": 1795621500,
+      "range/EURUSD/1795622400": 1795622400,
+      "range/US30/1795625100": 1795625100,
+      "range/GBPJPY/1795627800": 1795627800,
+      "2026-11-26/Londres": 1795680900,
+      "range/EURUSD/1795681800": 1795681800,
+      "range/GBPJPY/1795682700": 1795682700,
+      "range/US30/1795682700": 1795682700,
+      "range/EURUSD/1795685400": 1795685400,
+      "range/EURUSD/1795687200": 1795687200,
+      "range/EURUSD/1795689900": 1795689900,
+      "range/US30/1795690800": 1795690800,
+      "range/EURUSD/1795691700": 1795691700,
+      "range/EURUSD/1795692600": 1795692600,
+      "range/US30/1795692600": 1795692600,
+      "range/GBPJPY/1795693500": 1795693500,
+      "range/GBPJPY/1795699800": 1795699800,
+      "range/US30/1795699800": 1795699800,
+      "range/EURUSD/1795699800": 1795699800,
+      "range/EURUSD/1795700700": 1795700700,
+      "range/GBPJPY/1795700700": 1795700700,
+      "range/US30/1795700700": 1795700700,
+      "range/EURUSD/1795701600": 1795701600,
+      "range/US30/1795704300": 1795704300,
+      "range/EURUSD/1795706100": 1795706100,
+      "range/GBPJPY/1795706100": 1795706100,
+      "range/EURUSD/1795707900": 1795707900,
+      "range/GBPJPY/1795708800": 1795708800,
+      "range/EURUSD/1795709700": 1795709700,
+      "range/EURUSD/1795711500": 1795711500,
+      "range/US30/1795716000": 1795716000,
+      "range/GBPJPY/1795722300": 1795722300,
+      "range/GBPJPY/1795723200": 1795723200,
+      "range/GBPJPY/1795730400": 1795730400,
+      "range/EURUSD/1795768200": 1795768200,
+      "range/GBPJPY/1795768200": 1795768200,
+      "range/US30/1795768200": 1795768200,
+      "range/EURUSD/1795769100": 1795769100,
+      "range/GBPJPY/1795769100": 1795769100,
+      "range/US30/1795769100": 1795769100,
+      "range/GBPJPY/1795770000": 1795770000,
+      "range/EURUSD/1795781700": 1795781700,
+      "range/US30/1795781700": 1795781700,
+      "range/EURUSD/1795782600": 1795782600,
+      "range/EURUSD/1795783500": 1795783500,
+      "range/EURUSD/1795784400": 1795784400,
+      "2026-11-27/Nueva York": 1795785300,
+      "range/EURUSD/1795785300": 1795785300,
+      "range/EURUSD/1795786200": 1795786200,
+      "range/GBPJPY/1795786200": 1795786200,
+      "range/US30/1795786200": 1795786200,
+      "range/GBPJPY/1795787100": 1795787100,
+      "range/US30/1795787100": 1795787100,
+      "range/GBPJPY/1795788000": 1795788000,
+      "range/GBPJPY/1795788900": 1795788900,
+      "range/US30/1795790700": 1795790700,
+      "range/GBPJPY/1795790700": 1795790700,
+      "range/EURUSD/1795791600": 1795791600,
+      "range/GBPJPY/1795791600": 1795791600,
+      "range/GBPJPY/1795792500": 1795792500,
+      "range/GBPJPY/1795793400": 1795793400,
+      "range/GBPJPY/1795795200": 1795795200,
+      "range/GBPJPY/1795796100": 1795796100,
+      "range/US30/1795798800": 1795798800,
+      "range/US30/1795800600": 1795800600,
+      "range/GBPJPY/1795801500": 1795801500,
+      "range/US30/1795801500": 1795801500,
+      "range/EURUSD/1796027400": 1796027400,
+      "range/GBPJPY/1796027400": 1796027400,
+      "range/US30/1796027400": 1796027400,
+      "range/EURUSD/1796028300": 1796028300,
+      "range/GBPJPY/1796028300": 1796028300,
+      "range/US30/1796028300": 1796028300,
+      "range/EURUSD/1796029200": 1796029200,
+      "range/EURUSD/1796030100": 1796030100,
+      "range/EURUSD/1796031900": 1796031900,
+      "range/EURUSD/1796032800": 1796032800,
+      "range/GBPJPY/1796033700": 1796033700,
+      "range/GBPJPY/1796037300": 1796037300,
+      "range/US30/1796037300": 1796037300,
+      "range/GBPJPY/1796038200": 1796038200,
+      "range/GBPJPY/1796039100": 1796039100,
+      "range/GBPJPY/1796040000": 1796040000,
+      "2026-11-30/Nueva York": 1796044500,
+      "range/EURUSD/1796045400": 1796045400,
+      "range/GBPJPY/1796045400": 1796045400,
+      "range/US30/1796045400": 1796045400,
+      "range/EURUSD/1796048100": 1796048100,
+      "range/EURUSD/1796049000": 1796049000,
+      "range/US30/1796050800": 1796050800,
+      "range/US30/1796056200": 1796056200,
+      "range/US30/1796063400": 1796063400,
+      "range/US30/1796067900": 1796067900,
+      "range/US30/1796071500": 1796071500,
+      "range/US30/1796072400": 1796072400,
+      "2026-12-01/Londres": 1796112900,
+      "range/GBPJPY/1796113800": 1796113800,
+      "range/US30/1796115600": 1796115600,
+      "range/US30/1796116500": 1796116500,
+      "range/EURUSD/1796117400": 1796117400,
+      "range/EURUSD/1796118300": 1796118300,
+      "range/GBPJPY/1796118300": 1796118300,
+      "range/US30/1796118300": 1796118300,
+      "range/US30/1796126400": 1796126400,
+      "range/US30/1796128200": 1796128200,
+      "range/US30/1796129100": 1796129100,
+      "2026-12-01/Nueva York": 1796130900,
+      "range/GBPJPY/1796130900": 1796130900,
+      "range/US30/1796130900": 1796130900,
+      "range/GBPJPY/1796131800": 1796131800,
+      "range/US30/1796131800": 1796131800,
+      "range/US30/1796132700": 1796132700,
+      "range/US30/1796134500": 1796134500,
+      "range/US30/1796137200": 1796137200,
+      "range/US30/1796138100": 1796138100,
+      "range/US30/1796140800": 1796140800,
+      "range/GBPJPY/1796141700": 1796141700,
+      "range/US30/1796141700": 1796141700,
+      "range/GBPJPY/1796144400": 1796144400,
+      "range/US30/1796144400": 1796144400
+    },
+    "motor_notices_path": "data/avisos-motor.json",
+    "motor_notices": null
+  }
+}

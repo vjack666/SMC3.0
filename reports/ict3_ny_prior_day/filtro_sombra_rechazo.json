@@ -1,0 +1,432 @@
+{
+  "EURCAD/principal/all": {
+    "candidates": 113,
+    "base": {
+      "NO_EXECUTABLE_TOUCH": 77,
+      "STOP": 24,
+      "OPEN": 7,
+      "TP": 5
+    },
+    "removed": {
+      "STOP": 4,
+      "NO_EXECUTABLE_TOUCH": 9
+    },
+    "remaining": {
+      "NO_EXECUTABLE_TOUCH": 68,
+      "OPEN": 7,
+      "STOP": 20,
+      "TP": 5
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2024-11-29",
+      "2025-02-19",
+      "2025-03-18",
+      "2025-10-31"
+    ],
+    "base_horizon_R": -12.644,
+    "shadow_horizon_R": -8.644
+  },
+  "EURCAD/principal/before_2025-07-01": {
+    "candidates": 59,
+    "base": {
+      "NO_EXECUTABLE_TOUCH": 37,
+      "STOP": 15,
+      "OPEN": 3,
+      "TP": 4
+    },
+    "removed": {
+      "STOP": 3,
+      "NO_EXECUTABLE_TOUCH": 4
+    },
+    "remaining": {
+      "NO_EXECUTABLE_TOUCH": 33,
+      "OPEN": 3,
+      "STOP": 12,
+      "TP": 4
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2024-11-29",
+      "2025-02-19",
+      "2025-03-18"
+    ],
+    "base_horizon_R": -7.5623,
+    "shadow_horizon_R": -4.5623
+  },
+  "EURCAD/principal/from_2025-07-01": {
+    "candidates": 54,
+    "base": {
+      "OPEN": 4,
+      "NO_EXECUTABLE_TOUCH": 40,
+      "STOP": 9,
+      "TP": 1
+    },
+    "removed": {
+      "NO_EXECUTABLE_TOUCH": 5,
+      "STOP": 1
+    },
+    "remaining": {
+      "OPEN": 4,
+      "NO_EXECUTABLE_TOUCH": 35,
+      "STOP": 8,
+      "TP": 1
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2025-10-31"
+    ],
+    "base_horizon_R": -5.0816,
+    "shadow_horizon_R": -4.0816
+  },
+  "EURCAD/seasonal/all": {
+    "candidates": 183,
+    "base": {
+      "NO_EXECUTABLE_TOUCH": 125,
+      "STOP": 41,
+      "OPEN": 10,
+      "TP": 7
+    },
+    "removed": {
+      "STOP": 5,
+      "NO_EXECUTABLE_TOUCH": 11
+    },
+    "remaining": {
+      "NO_EXECUTABLE_TOUCH": 114,
+      "OPEN": 10,
+      "STOP": 36,
+      "TP": 7
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2024-11-29",
+      "2025-02-19",
+      "2025-03-18",
+      "2025-10-31",
+      "2026-09-15"
+    ],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURCAD/seasonal/before_2025-07-01": {
+    "candidates": 59,
+    "base": {
+      "NO_EXECUTABLE_TOUCH": 37,
+      "STOP": 15,
+      "OPEN": 3,
+      "TP": 4
+    },
+    "removed": {
+      "STOP": 3,
+      "NO_EXECUTABLE_TOUCH": 4
+    },
+    "remaining": {
+      "NO_EXECUTABLE_TOUCH": 33,
+      "OPEN": 3,
+      "STOP": 12,
+      "TP": 4
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2024-11-29",
+      "2025-02-19",
+      "2025-03-18"
+    ],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURCAD/seasonal/from_2025-07-01": {
+    "candidates": 124,
+    "base": {
+      "OPEN": 7,
+      "NO_EXECUTABLE_TOUCH": 88,
+      "STOP": 26,
+      "TP": 3
+    },
+    "removed": {
+      "NO_EXECUTABLE_TOUCH": 7,
+      "STOP": 2
+    },
+    "remaining": {
+      "OPEN": 7,
+      "NO_EXECUTABLE_TOUCH": 81,
+      "STOP": 24,
+      "TP": 3
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2025-10-31",
+      "2026-09-15"
+    ],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURCAD/fixed2/all": {
+    "candidates": 186,
+    "base": {
+      "NO_EXECUTABLE_TOUCH": 124,
+      "STOP": 46,
+      "OPEN": 8,
+      "TP": 7,
+      "SPREAD_DISCARD": 1
+    },
+    "removed": {
+      "STOP": 4,
+      "NO_EXECUTABLE_TOUCH": 12
+    },
+    "remaining": {
+      "NO_EXECUTABLE_TOUCH": 112,
+      "OPEN": 8,
+      "STOP": 42,
+      "TP": 7,
+      "SPREAD_DISCARD": 1
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2024-11-29",
+      "2025-02-19",
+      "2025-03-18",
+      "2025-10-31"
+    ],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURCAD/fixed2/before_2025-07-01": {
+    "candidates": 59,
+    "base": {
+      "NO_EXECUTABLE_TOUCH": 37,
+      "STOP": 15,
+      "OPEN": 3,
+      "TP": 4
+    },
+    "removed": {
+      "STOP": 3,
+      "NO_EXECUTABLE_TOUCH": 4
+    },
+    "remaining": {
+      "NO_EXECUTABLE_TOUCH": 33,
+      "OPEN": 3,
+      "STOP": 12,
+      "TP": 4
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2024-11-29",
+      "2025-02-19",
+      "2025-03-18"
+    ],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURCAD/fixed2/from_2025-07-01": {
+    "candidates": 127,
+    "base": {
+      "OPEN": 5,
+      "NO_EXECUTABLE_TOUCH": 87,
+      "STOP": 31,
+      "TP": 3,
+      "SPREAD_DISCARD": 1
+    },
+    "removed": {
+      "NO_EXECUTABLE_TOUCH": 8,
+      "STOP": 1
+    },
+    "remaining": {
+      "OPEN": 5,
+      "NO_EXECUTABLE_TOUCH": 79,
+      "STOP": 30,
+      "TP": 3,
+      "SPREAD_DISCARD": 1
+    },
+    "removed_tps": [],
+    "removed_stops": [
+      "2025-10-31"
+    ],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/principal/all": {
+    "candidates": 89,
+    "base": {
+      "NO_TICKS": 88,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "removed": {
+      "NO_TICKS": 4
+    },
+    "remaining": {
+      "NO_TICKS": 84,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "removed_tps": [],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/principal/before_2025-07-01": {
+    "candidates": 40,
+    "base": {
+      "NO_TICKS": 40
+    },
+    "removed": {},
+    "remaining": {
+      "NO_TICKS": 40
+    },
+    "removed_tps": [],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/principal/from_2025-07-01": {
+    "candidates": 49,
+    "base": {
+      "NO_TICKS": 48,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "removed": {
+      "NO_TICKS": 4
+    },
+    "remaining": {
+      "NO_TICKS": 44,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "removed_tps": [],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/seasonal/all": {
+    "candidates": 176,
+    "base": {
+      "NO_TICKS": 106,
+      "NO_EXECUTABLE_TOUCH": 43,
+      "TP": 7,
+      "STOP": 14,
+      "OPEN": 6
+    },
+    "removed": {
+      "NO_TICKS": 4,
+      "OPEN": 1,
+      "TP": 1
+    },
+    "remaining": {
+      "NO_TICKS": 102,
+      "NO_EXECUTABLE_TOUCH": 43,
+      "TP": 6,
+      "STOP": 14,
+      "OPEN": 5
+    },
+    "removed_tps": [
+      "2026-09-28"
+    ],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/seasonal/before_2025-07-01": {
+    "candidates": 40,
+    "base": {
+      "NO_TICKS": 40
+    },
+    "removed": {},
+    "remaining": {
+      "NO_TICKS": 40
+    },
+    "removed_tps": [],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/seasonal/from_2025-07-01": {
+    "candidates": 136,
+    "base": {
+      "NO_TICKS": 66,
+      "NO_EXECUTABLE_TOUCH": 43,
+      "TP": 7,
+      "STOP": 14,
+      "OPEN": 6
+    },
+    "removed": {
+      "NO_TICKS": 4,
+      "OPEN": 1,
+      "TP": 1
+    },
+    "remaining": {
+      "NO_TICKS": 62,
+      "NO_EXECUTABLE_TOUCH": 43,
+      "TP": 6,
+      "STOP": 14,
+      "OPEN": 5
+    },
+    "removed_tps": [
+      "2026-09-28"
+    ],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/fixed2/all": {
+    "candidates": 174,
+    "base": {
+      "NO_TICKS": 106,
+      "NO_EXECUTABLE_TOUCH": 46,
+      "STOP": 16,
+      "TP": 4,
+      "OPEN": 2
+    },
+    "removed": {
+      "NO_TICKS": 4,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "remaining": {
+      "NO_TICKS": 102,
+      "NO_EXECUTABLE_TOUCH": 45,
+      "STOP": 16,
+      "TP": 4,
+      "OPEN": 2
+    },
+    "removed_tps": [],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/fixed2/before_2025-07-01": {
+    "candidates": 40,
+    "base": {
+      "NO_TICKS": 40
+    },
+    "removed": {},
+    "remaining": {
+      "NO_TICKS": 40
+    },
+    "removed_tps": [],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  },
+  "EURUSD/fixed2/from_2025-07-01": {
+    "candidates": 134,
+    "base": {
+      "NO_TICKS": 66,
+      "NO_EXECUTABLE_TOUCH": 46,
+      "STOP": 16,
+      "TP": 4,
+      "OPEN": 2
+    },
+    "removed": {
+      "NO_TICKS": 4,
+      "NO_EXECUTABLE_TOUCH": 1
+    },
+    "remaining": {
+      "NO_TICKS": 62,
+      "NO_EXECUTABLE_TOUCH": 45,
+      "STOP": 16,
+      "TP": 4,
+      "OPEN": 2
+    },
+    "removed_tps": [],
+    "removed_stops": [],
+    "base_horizon_R": null,
+    "shadow_horizon_R": null
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "broker_clock_offset_seconds": 7200,
+  "captured_at_utc": "2026-12-02T08:20:03Z",
+  "cutoff": 1796199300,
+  "cutoff_guayaquil": "2026-12-02T03:15:00-05:00",
+  "cutoff_london": "2026-12-02T08:15:00+00:00 GMT",
+  "date": "2026-12-02",
+  "latest_pointer_commit": "014396c3e20d544898a6fdeef44beb2a383bc2b2",
+  "latest_pointer_remote_verified_at_utc": "2026-12-02T08:27:29Z",
+  "started_at": "2026-12-02T08:20:03Z",
+  "steps": [
+    {
+      "at": "2026-12-02T08:21:07Z",
+      "detail": {
+        "offset": 7200,
+        "statuses": [
+          "FRESH",
+          "PARTIAL_FEED"
+        ],
+        "symbols": 33
+      },
+      "status": "ok",
+      "step": "freshness"
+    },
+    {
+      "at": "2026-12-02T08:26:42Z",
+      "detail": {
+        "baseline": "BASELINE_UNAVAILABLE",
+        "scenarios": 3
+      },
+      "status": "ok",
+      "step": "watchlist"
+    },
+    {
+      "at": "2026-12-02T08:26:42Z",
+      "detail": {
+        "files": 203,
+        "snapshot_id": "london0815_20261202_1796199300_53c0d4e5b7",
+        "validation": "PASS"
+      },
+      "status": "ok",
+      "step": "export"
+    },
+    {
+      "at": "2026-12-02T08:26:52Z",
+      "detail": [
+        "........................................................................ [ 97%]",
+        "..                                                                       [100%]"
+      ],
+      "status": "ok",
+      "step": "invariants"
+    },
+    {
+      "at": "2026-12-02T08:27:09Z",
+      "detail": {
+        "sha": "b2b13245e5549cd87bdb630074323d5cd7a405e2"
+      },
+      "status": "ok",
+      "step": "push"
+    },
+    {
+      "at": "2026-12-02T08:27:23Z",
+      "detail": {
+        "errors": [],
+        "files_checked": 203,
+        "sha": "b2b13245e5549cd87bdb630074323d5cd7a405e2"
+      },
+      "status": "ok",
+      "step": "remote_verify"
+    },
+    {
+      "at": "2026-12-02T08:27:29Z",
+      "detail": {
+        "commit": "014396c3e20d544898a6fdeef44beb2a383bc2b2",
+        "path": "reports/ict3_london/latest.json",
+        "remote_verified_at_utc": "2026-12-02T08:27:29Z",
+        "snapshot_id": "london0815_20261202_1796199300_53c0d4e5b7"
+      },
+      "status": "ok",
+      "step": "latest"
+    }
+  ],
+  "validated_at_utc": "2026-12-02T08:26:42Z"
+}

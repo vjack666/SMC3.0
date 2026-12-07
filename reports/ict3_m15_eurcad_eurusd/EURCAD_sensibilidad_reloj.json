@@ -1,0 +1,51 @@
+{
+  "-1": {
+    "coverage": {
+      "NO_EVENT": 463,
+      "ELIGIBLE": 103
+    },
+    "retest": {
+      "True": [
+        12,
+        24
+      ],
+      "False": [
+        40,
+        79
+      ]
+    }
+  },
+  "0": {
+    "coverage": {
+      "NO_EVENT": 434,
+      "ELIGIBLE": 131,
+      "AMBIGUOUS": 1
+    },
+    "retest": {
+      "True": [
+        21,
+        36
+      ],
+      "False": [
+        38,
+        95
+      ]
+    }
+  },
+  "1": {
+    "coverage": {
+      "NO_EVENT": 450,
+      "ELIGIBLE": 116
+    },
+    "retest": {
+      "True": [
+        18,
+        33
+      ],
+      "False": [
+        38,
+        83
+      ]
+    }
+  }
+}

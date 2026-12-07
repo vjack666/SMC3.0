@@ -26,7 +26,7 @@ Abre MetaTrader 5 en la cuenta FundedNext configurada y ejecuta **abrir-smc.cmd*
 
 ## Gráfico y notas
 
-1. Carga un símbolo usando el nombre que aparece en MT5. La vista abre en D1 para comenzar por el contexto. El perfil diario usa D1 para sesgo, H4 para zona, H1 para contexto y M15 para observar la confirmación. M5 y M1 están disponibles para inspección de detalle.
+1. Carga un símbolo usando el nombre que aparece en MT5. La vista abre en D1 para comenzar por el contexto. El perfil ICT usa velas cerradas D1/H4/H1/M15; M15 es la autoridad para observar ruptura, POI y retest. M5 y M1 siguen disponibles si se seleccionan para inspección manual, pero el flujo ICT no los carga como confirmación ni depende de ellos después del retest.
 2. Usa **Usar ficha ICT** para registrar la lectura top-down. Para marcar un **POI candidato**, abre la temporalidad de la zona y haz clic en su inicio y en el otro límite de precio. La caja guarda una observación manual. Para un nivel o una idea basta un clic. Para una línea de tendencia usa dos.
 3. Activa **Ver operaciones** para ver entradas y salidas del símbolo que estás revisando. El diario registra cada posición y el gráfico muestra cada ejecución.
 4. Los marcajes quedan guardados en **data/marcajes.json**, por símbolo y temporalidad.
@@ -45,7 +45,7 @@ Copia tus datos privados desde la PC anterior o crea **data/cuenta.json** a part
 - **Fuente principal.** `vjack666/ict2.0`, revisión de `main` en `f453bf2`. El índice define la jerarquía. La tesis firmada gobierna el modelo y la enmienda v1.1 retira OTE. EQ 50% y premium/discount se conservan como contexto. [Índice de autoridad](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/docs/INDICE_AUTORIDAD.md) · [Tesis firmada](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/docs/ict/SPEC_TESIS_FORMAL.md) · [Enmienda v1.1](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/docs/ict/SPEC_TESIS_FORMAL_V1.1_AMENDMENT_OTE_REMOVAL.md)
 - **Lectura diaria.** Sesgo HTF con velas cerradas → liquidez y barrido → desplazamiento y BOS/CHOCH → FVG/OB en contexto → retorno. La zona candidata, la confirmación y la ejecución son hitos distintos. El gráfico puede mostrar la vela en formación. El tablero registra observaciones y las ejecuciones que realmente devuelve MT5. [POI](https://github.com/vjack666/ict2.0/blob/main/docs/ict/21_POI.md) · [Capa diaria LTF/EXEC](https://github.com/vjack666/ict2.0/blob/main/docs/tesis/SDD_LTF_ENTRY_LAYER.md)
 - **Alcance de la evidencia.** El piloto independiente `c810374` verifica replay causal H4/M15 en los controles publicados. `5146055` certifica un control de anclas de seis temporalidades en otra rama. La rentabilidad y el uso en vivo requieren evidencia propia. Los commits `75de15f` y `080e52c` corresponden al parche de compatibilidad con pandas 3 y su bitácora. [Piloto H4/M15](https://github.com/vjack666/ict2.0/commit/c8103747956db13403fe8b42ce858288ba35c442) · [Control de anclas](https://github.com/vjack666/ict2.0/commit/5146055a5c9c94b7933e2b3252372ebd183cdc96) · [Bitácora pandas 3](https://github.com/vjack666/ict2.0/commit/080e52c6703c68386659c7736d66dc94fc69f0c8)
-- **Engram compartido.** El protocolo de agosto registra las decisiones y el trabajo traspasado entre entornos. Los resultados técnicos se contrastan con el commit publicado y la bitácora. Las entradas guardadas el 12 de noviembre distinguen la práctica de TradingView del historial de MT5 y reservan volumen y P&L monetario para cifras confirmadas.
+- **Engram compartido.** El contrato vigente de memoria, consulta de grafo y cierre por agente está en [docs/CONTRATO_MEMORIA_IA.md](docs/CONTRATO_MEMORIA_IA.md). Los resultados técnicos se contrastan con la evidencia y la bitácora; no se sincronizan bases completas.
 - **Antecedente.** SMC-SYSTEMS documenta el observador anterior y sirve para comparar su evolución. [SMC-SYSTEMS](https://github.com/vjack666/SMC-SYSTEMS)
 - **Borradores ICT 3.0.** Las ampliaciones nacen como estudios no activos. El plan, la tesis, el mapa y el primer caso separan una ruptura fuerte aceptada de una entrada ejecutable: [plan de trabajo](docs/ict3/00_PLAN_TRABAJO_ICT3.md) · [tesis ICT 3.0](docs/ict3/THESIS_ICT3.md) · [mapa PDH/PDL](docs/research/ICT3_MAPA_LIQUIDEZ_DIARIA.md) · [ruptura fuerte de liquidez diaria](docs/ict3/01_RUPTURA_FUERTE_LIQUIDEZ_DIARIA.md) · [simulación causal de 26 pares](docs/research/ICT3_SIMULACION_26_PARES.md).
 
@@ -172,6 +172,17 @@ tres lecturas correctas durante 30 segundos o más. Un mercado sin
 cotizaciones recientes se muestra como tal. Todos los avisos son de
 observación y usan el sistema de notificaciones local de Windows.
 
+**Avisos de setups (solo observación).** Cada alerta indica el modelo,
+dirección, referencia (no un fill), SL, objetivos verificados, R y ventana
+informativa de 15 minutos en hora Ecuador. El monitor M15 muestra el último
+cierre evaluado y el último aviso. Libro 22 usa el setup calificado por su motor;
+ICT 3.0 espera retest, defensa, estructura M5 y stop válido, y publica solo los
+niveles de liquidez conocidos al corte. No se inventa otro objetivo si solo hay
+uno. Los avisos usan datos recientes, no reponen historial al arrancar y se
+deduplican de forma persistente. El motor no envía órdenes. El servicio local
+sigue evaluando con el navegador cerrado; deben estar encendidos Windows y
+MT5. La audibilidad depende del audio y los avisos de Windows.
+
 **Historial de dos años.** Se ejecuta por solicitud. En el mismo proceso,
 el escáner reutiliza el cálculo por cuenta, símbolo, fecha de corte y
 sesión D1 hasta detectar una nueva D1, con historial suficiente para
@@ -208,3 +219,9 @@ consulta acotada con estos comandos.
 
     .venv\Scripts\graphify.exe update .
     .venv\Scripts\graphify.exe query "scan_poi_history zone_lifecycle" --budget 500
+
+## Grafo de trading
+
+[Grafo de trading](GRAFO_TRADING.md) documenta los casos, cambios y pruebas que
+acompañan al índice local Graphify en `graphify-out/`. La fuente de verdad
+para precios y cierres es el motor de ICT 3.0 con velas MT5, no el grafo.

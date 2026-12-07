@@ -1,0 +1,31 @@
+{
+  "symbol": "EURCAD",
+  "date_broker": "2026-10-01",
+  "mode": "historial cotizado, no orden/fill real",
+  "integer_scale": 100000,
+  "entry": 161010,
+  "stop": 161114,
+  "target": 160802,
+  "risk_pips": 10.4,
+  "reward_pips": 20.8,
+  "fvg": [
+    161010,
+    161028
+  ],
+  "formation_candle": 43,
+  "total_ticks_returned": 26973,
+  "opened": {
+    "broker_time": "10:53:14",
+    "time_msc": 1790851994784,
+    "bid": 161010,
+    "ask": 161023
+  },
+  "exited": {
+    "broker_time": "12:01:46",
+    "time_msc": 1790856106176,
+    "bid": 160788,
+    "ask": 160802,
+    "reason": "TP"
+  },
+  "cost_note": "Historical bid/ask spread reflected. No additional commissions, slippage or fill guarantees."
+}

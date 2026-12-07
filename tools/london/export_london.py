@@ -37,6 +37,14 @@ from datetime import date as date_cls, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+for entry in (str(ROOT), str(HERE)):
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+from opening_m15 import proof_valid  # noqa: E402
+from watchlist import build_watchlist as build_radar  # noqa: E402
+
 # --------------------------------------------------------------------------
 # Deterministic constants (no local filesystem paths)
 # --------------------------------------------------------------------------
@@ -115,10 +123,12 @@ def real_utc(epoch, broker_offset):
     return int(epoch) - int(broker_offset)
 
 
-def expected_cutoff(london_date, tzname="Europe/London"):
+def expected_cutoff(london_date, tzname="Europe/London", *, cutoff_minute=15):
     """UTC epoch for 08:15 on ``london_date`` in ``tzname`` (BST/GMT aware)."""
     y, m, d = (int(part) for part in london_date.split("-"))
-    local = datetime(y, m, d, CUTOFF_LOCAL_TIME[0], CUTOFF_LOCAL_TIME[1])
+    if cutoff_minute not in (15, 30):
+        raise ValueError("cutoff_minute must be 15 or 30")
+    local = datetime(y, m, d, CUTOFF_LOCAL_TIME[0], cutoff_minute)
     zone = _zone(tzname)
     if zone is not None:
         return int(local.replace(tzinfo=zone).timestamp())
@@ -200,6 +210,14 @@ def load_engine(root):
     )
 
 
+def configured_capture_settings(engine):
+    """Pin the journal feed for the canonical session publication pipeline."""
+    settings = dict(engine.config())
+    if settings.get("state_scope") is not None:
+        raise RuntimeError("La fuente MT5 aislada no está habilitada para snapshots canónicos.")
+    return settings
+
+
 # --------------------------------------------------------------------------
 # Per-instrument document builders (all fields derived from engine output)
 # --------------------------------------------------------------------------
@@ -226,6 +244,7 @@ def build_poi(symbol, results, primary):
         if pid and pid not in rows:
             rows[pid] = dict(poi, instrument=symbol, source="engine.pois")
     events = (primary.get("ict3", {}) or {}).get("events", []) or []
+    lifecycle_by_zone = accepted_lifecycle_by_zone(events)
     for event in events:
         for candidate in event.get("poi_candidates", []) or []:
             pid = candidate.get("zone_id")
@@ -239,21 +258,54 @@ def build_poi(symbol, results, primary):
                 "confirmed_at_utc": iso_utc(candidate.get("confirmed_at")),
                 "first_touch_at": candidate.get("first_touch_at"),
                 "first_touch_at_utc": iso_utc(candidate.get("first_touch_at")),
+                "source_zone_id": candidate.get("source_zone_id"),
                 "source": "engine.ict3.poi_candidates",
             })
             row.setdefault("linked_event_ids", []).append(event.get("event_id"))
             if event.get("primary_poi") == pid:
                 row["primary_for_event"] = event.get("event_id")
+    # A zone can recur as rejected/not-linked before its accepted occurrence.
+    # Store the accepted candidate's exact lifecycle, even if an earlier event
+    # created the POI row first.
+    for pid, candidate in lifecycle_by_zone.items():
+        row = rows.get(pid)
+        if row is None:
+            continue
+        row["lifecycle_state"] = candidate.get("lifecycle_state")
+        row["invalidated_at"] = candidate.get("invalidated_at")
+        row["invalidated_at_utc"] = iso_utc(candidate.get("invalidated_at"))
+        row["invalidation_reason"] = candidate.get("invalidation_reason")
     return {
         "instrument": symbol, "asof": primary.get("asof"), "asof_utc": iso_utc(primary.get("asof")),
         "engine_source": primary.get("source"),
         "engine_schema_version": (primary.get("ict3", {}) or {}).get("schema_version"),
         "count": len(rows),
         "note": ("POI are zones actually returned by the engine (marks/pois/event candidates). "
-                 "The engine does not expose an independent per-zone lifecycle field; "
-                 "no lifecycle flag is invented here. State transitions live in events.json."),
+                 "Where available per-zone lifecycle comes directly from ICT3; "
+                 "parent transitions live in events.json."),
         "pois": [rows[k] for k in sorted(rows)],
     }
+
+
+def accepted_lifecycle_by_zone(events):
+    """Map each zone to its latest accepted primary/secondary candidate."""
+    selected = {}
+    selected_order = {}
+    for index, event in enumerate(events or []):
+        event_time = event.get("state_time", event.get("observed_at", 0))
+        try:
+            event_time = float(event_time)
+        except (TypeError, ValueError):
+            event_time = 0
+        for candidate in event.get("poi_candidates") or []:
+            zone_id = candidate.get("zone_id")
+            if not zone_id or candidate.get("role") not in {"primary", "secondary"}:
+                continue
+            order = (event_time, index)
+            if zone_id not in selected_order or order >= selected_order[zone_id]:
+                selected[zone_id] = candidate
+                selected_order[zone_id] = order
+    return selected
 
 
 def build_liquidity(primary):
@@ -398,12 +450,76 @@ def build_analysis(primary, results, cutoff, broker_offset=0):
     return analysis
 
 
-def md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset=0):
+def snapshot_analysis(analysis, events):
+    """Store identical event arrays once; readers follow explicit JSON pointers."""
+    compact = dict(analysis)
+    ict3 = dict(compact.get("ict3") or {})
+    refs = {}
+    if "events" in ict3 and ict3["events"] == events.get("events"):
+        del ict3["events"]
+        compact["ict3"] = ict3
+        refs["ict3.events"] = "events.json#/events"
+    if "ict3_breaks" in compact and compact["ict3_breaks"] == events.get("break_studies"):
+        del compact["ict3_breaks"]
+        refs["ict3_breaks"] = "events.json#/break_studies"
+    if refs:
+        compact["snapshot_event_refs"] = refs
+        compact["export_note"] = ("Engine output, with identical event arrays stored in "
+                                  "events.json; see snapshot_event_refs. Policy and authorization unchanged.")
+    return compact
+
+
+def compact_analysis_bundle(files):
+    """Apply lossless event-array deduplication to sibling analysis/events files."""
+    compacted = dict(files)
+    for path, raw in list(files.items()):
+        if not path.endswith("/analysis.json"):
+            continue
+        events_path = path[:-len("analysis.json")] + "events.json"
+        events_raw = files.get(events_path)
+        if events_raw is None:
+            continue
+        analysis = json.loads(raw.decode("utf-8"))
+        events = json.loads(events_raw.decode("utf-8"))
+        compacted[path] = json_bytes(snapshot_analysis(analysis, events))
+    return compacted
+
+
+def lifecycle_provenance_check(files, records):
+    """Require POI lifecycle fields to match the latest accepted engine candidate."""
+    fields = ("lifecycle_state", "invalidated_at", "invalidation_reason")
+    expected = {}
+    for record in records:
+        expected[record["symbol"]] = accepted_lifecycle_by_zone(record.get("events", []))
+    invalid, verified = [], 0
+    for path, raw in files.items():
+        if not path.endswith("/poi.json"):
+            continue
+        doc = json.loads(raw)
+        candidates = expected.get(doc.get("instrument"), {})
+        for row in doc.get("pois", []):
+            keys = {k for k in row if "lifecycle" in str(k).lower()}
+            candidate = candidates.get(row.get("id"))
+            if candidate is not None:
+                valid = (keys == {"lifecycle_state"}
+                         and all(k in row and row[k] == candidate.get(k) for k in fields)
+                         and row.get("invalidated_at_utc") == iso_utc(candidate.get("invalidated_at")))
+                if valid:
+                    verified += 1
+                else:
+                    invalid.append((doc.get("instrument"), row.get("id")))
+            elif keys or any(row.get(k) is not None for k in fields[1:]):
+                invalid.append((doc.get("instrument"), row.get("id")))
+    return {"name": "no_lifecycle_invented", "passed": not invalid,
+            "detail": f"candidate_rows_verified={verified}, invalid={len(invalid)}, examples={invalid[:5]}"}
+
+
+def md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset=0, cutoff_minute=15):
     ict3 = primary.get("ict3", {}) or {}
     regime = primary.get("regime", {}) or {}
     lines = []
     add = lines.append
-    add(f"# {symbol} - ICT 3.0 London 08:15 snapshot\n")
+    add(f"# {symbol} - ICT 3.0 London 08:{cutoff_minute:02d} snapshot\n")
     add(f"> Built from the real output of `ict.ict_chart` (revision `{primary.get('source')}`). "
         f"Engine mode: **{ict3.get('mode')}**. `entry_authorized` is preserved verbatim.\n")
     add("## 1. Identification\n")
@@ -431,7 +547,7 @@ def md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset=
         f"ICT events: **{events['count']}**.")
     add(f"- Event states: {', '.join(sorted({e.get('current_state') for e in events['events']})) or 'none'}")
     add(f"- Chart objects: `{json.dumps(chart['counts'], sort_keys=True)}`.")
-    add("- No per-zone lifecycle flag is invented; the engine does not expose one. "
+    add("- Zone lifecycle, when present, is verified against engine candidates. "
         "No full OHLC bars are stored.\n")
     add(f"- Source files: `analysis.json`, `poi.json`, `liquidity.json`, `events.json`, "
         f"`chart_objects.json`.")
@@ -479,14 +595,14 @@ def reading_index(symbols):
 
 
 def build_validation(*, london_date, cutoff, expected, symbols, exported, stale, unavailable,
-                     files, records, coverage, freshness):
+                     files, records, coverage, freshness, cutoff_minute=15):
     checks = []
 
     def check(name, passed, detail=""):
         checks.append({"name": name, "passed": bool(passed), "detail": detail})
 
     check("cutoff_matches_london_date", cutoff == expected,
-          f"cutoff={cutoff}, expected(08:15 {london_date} Europe/London)={expected}")
+          f"cutoff={cutoff}, expected(08:{cutoff_minute:02d} {london_date} Europe/London)={expected}")
     check("all_requested_symbols_accounted", len(exported) + len(stale) + len(unavailable) == len(symbols),
           f"requested={len(symbols)} exported={len(exported)} stale={len(stale)} "
           f"unavailable={len(unavailable)}")
@@ -501,10 +617,7 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
     check("mode_observe_only", all(m == EXPECTED_MODE for m in modes) and bool(modes),
           f"modes={modes}")
 
-    poi_docs = [json.loads(files[k].decode("utf-8")) for k in files if k.endswith("/poi.json")]
-    lifecycle = [key for doc in poi_docs for row in doc.get("pois", [])
-                 for key in row if "lifecycle" in str(key).lower()]
-    check("no_lifecycle_invented", not lifecycle, f"unexpected lifecycle keys: {sorted(set(lifecycle))}")
+    checks.append(lifecycle_provenance_check(files, records))
 
     checks.append(compact_size_check(files))
 
@@ -513,6 +626,14 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
     check("freshness_hook_present", isinstance(freshness, dict) and "freshness_by_symbol_tf" in freshness,
           "freshness hooks present")
 
+    if cutoff_minute == 30:
+        path = "opening_m15.json"
+        doc = json.loads(files[path].decode("utf-8"))
+        rows = doc["per_symbol"]
+        check("opening_pair_all_symbols_accounted", set(rows) == set(symbols))
+        check("opening_pairs_finalized", bool(exported) and not stale and all(
+            proof_valid(rows.get(s), cutoff) for s in exported),
+            f"verified_opening_symbols={len(exported)}")
     ok = all(c["passed"] for c in checks)
     return {
         "schema_version": BUNDLE_SCHEMA_VERSION,
@@ -529,14 +650,15 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
 # --------------------------------------------------------------------------
 def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                  generated_at=None, source_repository=SOURCE_REPOSITORY, provider=PROVIDER,
-                 broker_offset=0, extra_files=None):
+                 broker_offset=0, extra_files=None, previous_watchlist=None,
+                 cutoff_minute=15, opening_proofs=None, capture_settings=None):
     cutoff = int(cutoff)                      # real UTC cutoff (London 08:15)
     broker_offset = int(broker_offset or 0)
     engine_cutoff = cutoff + broker_offset    # cutoff in MT5 encoded-clock space
     generated_at = int(generated_at) if generated_at is not None else cutoff
     if london_date is None:
         london_date = zoned_iso(cutoff, "Europe/London")[:10]
-    expected = expected_cutoff(london_date)
+    expected = expected_cutoff(london_date, cutoff_minute=cutoff_minute)
     wanted = list(symbols) if symbols else list(engine.MT5_SYMBOLS)
     # de-duplicate deterministically, preserve first-seen order
     seen, ordered = set(), []
@@ -547,17 +669,28 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     wanted = ordered
 
     try:
-        settings = engine.config()
+        settings = engine.config() if capture_settings is None else capture_settings
     except Exception as exc:
         raise RuntimeError("Cannot load engine settings (no credentials are written): " + sanitize_reason(exc))
 
     files = dict(extra_files or {})   # e.g. freshness_report.json, hashed with the bundle
     records = []
+    analyses = {}
     coverage_tf = {}
     freshness_tf = {}
     exported, stale, unavailable = [], [], []
 
+    opening_rows = {}
     for symbol in wanted:
+        if cutoff_minute == 30:
+            proof = (opening_proofs or {}).get(symbol)
+            if not proof_valid(proof, cutoff):
+                reason = proof.get("reason") if isinstance(proof, dict) else None
+                reason = reason or "OPENING_PAIR_NOT_VERIFIED"
+                unavailable.append({"symbol": symbol, "reason": reason})
+                opening_rows[symbol] = {"status": "MISSING", "reason": reason, "bars": []}
+                continue
+            opening_rows[symbol] = dict(proof)
         results = {}
         try:
             for frame in PROFILE:
@@ -570,6 +703,15 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             unavailable.append({"symbol": symbol, "reason": sanitize_reason(exc)})
             continue
 
+        if cutoff_minute == 30:
+            times = [r.get("latest_closed") for r in results.values()]
+            if (primary.get("latest_closed") != engine_cutoff
+                    or any(r.get("asof") != engine_cutoff for r in results.values())
+                    or any(t is not None and int(t) > engine_cutoff for t in times)):
+                unavailable.append({"symbol": symbol, "reason": "ENGINE_CUTOFF_NOT_CONFIRMED"})
+                opening_rows[symbol]["engine_status"] = "NOT_CONFIRMED"
+                continue
+            opening_rows[symbol]["engine_status"] = "CUTOFF_CONFIRMED"
         status = symbol_freshness(primary, engine_cutoff)
         folder = "instruments/" + safe_symbol(symbol)
 
@@ -578,10 +720,11 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         events = build_events(primary)
         chart = build_chart_objects(results, primary)
         analysis = build_analysis(primary, results, cutoff, broker_offset)
+        analyses[symbol] = analysis
 
         files[folder + "/analysis.json"] = json_bytes(analysis)
         files[folder + "/analysis.md"] = (
-            md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset)
+            md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset, cutoff_minute)
         ).encode("utf-8")
         files[folder + "/poi.json"] = json_bytes(poi)
         files[folder + "/liquidity.json"] = json_bytes(liquidity)
@@ -648,15 +791,25 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     config_identity = json.dumps(
         {"cutoff": cutoff, "date": london_date, "symbols": wanted,
          "broker_offset": broker_offset}, sort_keys=True).encode("utf-8")
-    snapshot_id = "london0815_{}_{}_{}".format(
-        london_date.replace("-", ""), cutoff, hashlib.sha256(config_identity).hexdigest()[:10])
+    snapshot_id = "london08{:02d}_{}_{}_{}".format(
+        cutoff_minute, london_date.replace("-", ""), cutoff, hashlib.sha256(config_identity).hexdigest()[:10])
+    if cutoff_minute == 30:
+        files["opening_m15.json"] = json_bytes({
+            "schema_version": "london-opening-m15/1.0", "london_date": london_date,
+            "snapshot_id": snapshot_id, "cutoff_utc_epoch": cutoff,
+            "per_symbol": opening_rows,
+        })
     coverage["snapshot_id"] = snapshot_id
     freshness["snapshot_id"] = snapshot_id
+
+    # Compact duplicate engine arrays before the size invariant runs. The
+    # reader contract points to the identical arrays retained in events.json.
+    files = compact_analysis_bundle(files)
 
     validation = build_validation(
         london_date=london_date, cutoff=cutoff, expected=expected, symbols=wanted,
         exported=exported, stale=stale, unavailable=unavailable, files=files,
-        records=records, coverage=coverage, freshness=freshness)
+        records=records, coverage=coverage, freshness=freshness, cutoff_minute=cutoff_minute)
 
     schema_versions = sorted({str((json.loads(files[k + "/events.json"].decode("utf-8"))).get("schema_version"))
                               for k in ["instruments/" + safe_symbol(s) for s in exported_syms]
@@ -687,6 +840,29 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "note": ("The engine exposes last-closed timestamps, not full OHLC arrays; no raw bar "
                  "dumps are produced. Higher timeframes close on their own calendar."),
     }
+    # Read-only radar built from the same closed-candle engine output as analysis.json.
+    try:
+        from motor_smc.instrumentos import WATCH_SYMBOLS as _AUTO_WATCH
+    except Exception:
+        _AUTO_WATCH = ()
+    auto_watch = set(_AUTO_WATCH)
+    radar_rows = {}
+    for s in wanted:
+        a = analyses.get(s, {})
+        radar_rows[s] = {
+            "analysis": a,
+            "freshness_status": (freshness_tf.get(s, {}).get("M15", {})
+                                 .get("freshness_status") or "UNAVAILABLE"),
+            "last_closed": (a.get("last_closed_by_tf") or {}).get("M15"),
+            "coverage_present": bool(coverage_tf.get(s, {}).get("M15", {}).get("present")),
+            "feed_supported": s in analyses,
+            "auto_watch": s in auto_watch,
+            "fvg_context": a.get("fvg_context"),
+        }
+    files["watchlist.json"] = json_bytes(build_radar(
+        cutoff_utc=cutoff, symbols=radar_rows, previous=previous_watchlist,
+        source=f"london08{cutoff_minute:02d}:" + str(london_date), broker_offset_seconds=broker_offset))
+
     files["data_quality.json"] = json_bytes(data_quality)
     files["validation.json"] = json_bytes(validation)
 
@@ -743,9 +919,11 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "files": [{"path": p, "bytes": len(lf_normalize(hashed[p])), "sha256": sha256_lf(hashed[p])}
                   for p in sorted(hashed)],
     }
+    if capture_settings is not None:
+        manifest["feed_provenance"] = "CONFIGURED_MT5_JOURNAL"
 
     files["snapshot_global.md"] = (
-        "# ICT 3.0 London 08:15 snapshot\n\n"
+        f"# ICT 3.0 London 08:{cutoff_minute:02d} snapshot\n\n"
         f"- snapshot_id: `{snapshot_id}`\n"
         f"- London date: `{london_date}`\n"
         f"- cutoff (UTC): `{cutoff}` ({iso_utc(cutoff)})\n"
@@ -766,6 +944,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "are engine values copied verbatim. No lifecycle flags are invented.\n"
         + reading_index([r["symbol"] for r in records if r["status"] == "FRESH"])
     ).encode("utf-8")
+    if not compact_size_check(files)["passed"] and validation["ok"]:
+        raise ValueError("Final London payload exceeds the compact bundle limit")
     # snapshot_global.md is itself part of the hashed set; recompute manifest hashes.
     hashed["snapshot_global.md"] = files["snapshot_global.md"]
     manifest["file_count"] = len(hashed)
@@ -791,11 +971,14 @@ def write_bundle(bundle):
 
 def export_snapshot(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                     generated_at=None, source_repository=SOURCE_REPOSITORY, provider=PROVIDER,
-                    broker_offset=0, extra_files=None):
+                    broker_offset=0, extra_files=None, previous_watchlist=None,
+                    cutoff_minute=15, opening_proofs=None, capture_settings=None):
     bundle = build_bundle(engine, cutoff=cutoff, london_date=london_date, out_dir=out_dir,
                           symbols=symbols, generated_at=generated_at,
                           source_repository=source_repository, provider=provider,
-                          broker_offset=broker_offset, extra_files=extra_files)
+                          broker_offset=broker_offset, extra_files=extra_files,
+                          previous_watchlist=previous_watchlist, cutoff_minute=cutoff_minute,
+                          opening_proofs=opening_proofs, capture_settings=capture_settings)
     return write_bundle(bundle), bundle
 
 

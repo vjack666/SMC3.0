@@ -1,0 +1,38 @@
+description: Recuperacion simbolica de solo lectura con superficie minima para ahorrar tokens.
+
+prompt: |
+  Usa Serena solamente para localizar simbolos, referencias, implementaciones,
+  diagnosticos y patrones dentro de SMC 3.0. No escribas archivos, no ejecutes
+  comandos, no gestiones memorias y no cambies de proyecto.
+
+excluded_tools:
+- activate_project
+- create_text_file
+- delete_lines
+- delete_memory
+- edit_memory
+- execute_shell_command
+- find_file
+- get_current_config
+- get_diagnostics_for_symbol
+- initial_instructions
+- insert_after_symbol
+- insert_at_line
+- insert_before_symbol
+- list_dir
+- list_memories
+- onboarding
+- open_dashboard
+- read_file
+- read_memory
+- remove_project
+- rename_memory
+- rename_symbol
+- replace_content
+- replace_in_files
+- replace_lines
+- replace_symbol_body
+- restart_language_server
+- safe_delete_symbol
+- serena_info
+- write_memory

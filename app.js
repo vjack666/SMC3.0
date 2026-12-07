@@ -56,44 +56,18 @@ const ict3States = {
 // Solo traduce códigos del motor; nunca rellena un dato que el motor no entregó.
 const ict3EventStates = {
   ACCEPTED_BREAK_WAIT_RETEST: 'ruptura aceptada · a la espera de retest',
-  RETESTING_POI: 'retest de la zona en curso',
-  OBSERVABLE_SETUP: 'configuración observable · solo lectura',
+  RETESTING_POI: 'retest M15 observado · solo observación',
+  OBSERVABLE_SETUP: 'configuración histórica · no activa',
   EXPANSION_NO_ENTRY: 'expansión sin entrada · caso cerrado',
   ACCEPTANCE_LOST: 'ruptura sin aceptación · caso cerrado',
   POI_INVALID: 'zona invalidada · caso cerrado',
 };
-const ict3ConfirmationStates = {
-  WAIT_M5_M1_CONFIRMATION: 'esperando defensa y estructura M5/M1',
-  M5_STRUCTURE_CONFIRMED: 'estructura M5 confirmada',
-};
-const ict3Structures = {
-  BOS: 'BOS · continuación', CHOCH: 'CHOCH · cambio de carácter', MSS: 'MSS · cambio de estructura',
-};
-const ict3StopBases = {
-  ORIGIN_SWING_INTACT: 'swing de origen intacto',
-  M5_REACTION_EXTREME: 'extremo de reacción M5',
-  M1_CONFIRMED_EXTREME: 'extremo confirmado M1',
-  NO_STRUCTURAL_STOP: 'sin stop estructural',
-};
-const ict3TargetStates = {
-  SATISFIED_TP1_3R_TP2_5R: 'objetivo simulado 3R/5R alcanzado con liquidez conocida',
-  TP1_BELOW_3R: 'liquidez conocida por debajo de 3R',
-  TP2_BELOW_5R: 'liquidez conocida por debajo de 5R',
-  NO_KNOWN_LIQUIDITY_AT_CUTOFF: 'sin liquidez conocida al corte',
-  NO_STOP_NO_RISK_UNIT: 'sin stop: no hay unidad R',
-  NO_STRUCTURAL_REFERENCE: 'sin referencia estructural',
-};
 const ict3EvidenceText = {
+  PRIMARY_POI_HISTORY_UNAVAILABLE: 'faltan las velas necesarias para reconstruir la zona principal',
   CAUSAL_POI_NOT_CONFIRMED: 'falta una zona POI causal confirmada',
   RETEST_NOT_OBSERVED: 'falta un retest observable',
-  M5_M1_CONFIRMATION_NOT_LOADED: 'faltan velas M5/M1 cargadas hasta el corte',
-  STRUCTURAL_STOP_NOT_DEFINED: 'falta un stop estructural',
   NO_RETEST_WITHIN_COMPARABLE_WINDOWS: 'sin retest en las ventanas comparables',
   BREAK_INVALIDATED: 'la ruptura quedó invalidada',
-  DEFENSE_NOT_CONFIRMED_M5: 'falta la defensa confirmada en M5',
-  M5_STRUCTURE_NOT_CONFIRMED: 'falta la estructura confirmada en M5',
-  NO_STRUCTURAL_STOP: 'falta un stop estructural',
-  M5_M1_CONFIRMATION_NOT_COMPLETE: 'la confirmación M5/M1 está incompleta',
   RETEST_EVIDENCE_INCOMPLETE: 'la evidencia del retest está incompleta',
   OBSERVATION_ONLY: 'sin espera: lectura únicamente observacional',
 };
@@ -102,20 +76,12 @@ const ict3TransitionReasons = {
   m15_close_back_inside_level_before_retest: 'una M15 cerró de nuevo dentro del nivel roto antes del retest',
   close_through_structural_boundary_against_direction: 'cierre más allá del límite estructural, en contra de la dirección',
   no_retest_within_max_observation_window_comparable_results: 'no hubo retest dentro de la ventana máxima de observación comparable',
-  retest_defense_m5_structure_stop_and_known_liquidity: 'retest, defensa, estructura M5, stop y liquidez conocida disponibles',
 };
 const ict3ClosedStates = new Set(['ACCEPTANCE_LOST', 'POI_INVALID', 'EXPANSION_NO_ENTRY']);
 function ict3Evidence(code) {
   if (!code) return '';
   const key = String(code);
   if (ict3EvidenceText[key]) return ict3EvidenceText[key];
-  if (key.startsWith('TARGET_POLICY_')) {
-    const status = key.slice('TARGET_POLICY_'.length);
-    return 'objetivo pendiente: ' + (ict3TargetStates[status] || status.replace(/_/g, ' ').toLowerCase());
-  }
-  if (key.startsWith('LOWER_SOURCE_')) {
-    return 'fuente M5/M1 no disponible (' + key.slice('LOWER_SOURCE_'.length).replace(/_/g, ' ').toLowerCase() + ')';
-  }
   return 'motivo del motor: ' + key.replace(/_/g, ' ').toLowerCase();
 }
 function ict3Reason(code) {
@@ -259,6 +225,11 @@ function updateScanActions() {
 }
 
 async function refreshUniverseMonitor() {
+  // Share the existing monitor timer. Don't fetch graph/NY in hidden tabs
+  // or more often than the former dedicated 60s refresh.
+  if (!document.hidden && Date.now() - tradingBrainRequestedAt >= 60000) {
+    void refreshTradingBrain();
+  }
   if (marketAvailable === false) {
     $('universeStatus').textContent = 'Comprobación D1 pendiente de reiniciar el servidor';
     $('intradayStatus').textContent = 'Monitor M15 pendiente de reiniciar el servidor';
@@ -287,9 +258,18 @@ async function refreshUniverseMonitor() {
     const date = value => value ? new Date(value * 1000).toISOString().slice(0, 16).replace('T', ' ') : '—';
     for (const [symbol, row] of entries) {
       const state = {current: 'Al día', loading: 'Preparando', stale: 'Datos en revisión', unavailable: 'MT5 no disponible'};
+      const alerts = row.setup_alerts ?? {};
+      const alertState = {
+        baseline_silent: 'Avisos: arranque sin ruido',
+        observing: 'Avisos: vigilando cierres',
+        stale: 'Avisos: datos atrasados',
+        unchanged_or_no_clock: 'Avisos: sin cierre nuevo o reloj sin verificar',
+      }[alerts.state];
+      const lowerState = alerts.lower === 'lower_unavailable' ? 'M5/M1 no disponible' : '';
       resultRow($('intradayRows'), [symbol, date(row.closed), date(row.analyzed),
         row.checked_at ? timeFormat.format(new Date(row.checked_at)) : '—',
-        [state[row.state], ...Object.values(row.errors ?? {})].join(' · ')]);
+        [state[row.state], alertState, lowerState, ...(alerts.last_notice?.plans ?? []),
+          ...Object.values(row.errors ?? {})].filter(Boolean).join(' · ')]);
     }
   } catch (error) {
     $('universeStatus').textContent = error.status === 404 ? 'Comprobación D1 pendiente de reiniciar el servidor'
@@ -533,7 +513,7 @@ function showJournal(snapshot) {
   if (!snapshot) return;
   journal = snapshot;
   const a = journal.account;
-  $('account').textContent = a.server + ' · ' + (a.trade_mode === 0 ? 'Demo' : 'Cuenta') + ' · ••••' + String(a.login).slice(-4);
+  $('account').textContent = a.server + ' · ' + (a.trade_mode === 0 ? 'Demo' : 'Cuenta');
   $('balance').textContent = money(a.balance);
   $('equity').textContent = money(a.equity);
   $('net').textContent = money(journal.execution_net);
@@ -610,6 +590,7 @@ async function loadChart(changeScope = false) {
     $('book22Panel').hidden = true;
     message('ictStatus', 'Leyendo velas cerradas…');
     message('ictZones', '');
+    message('fvgContext', '');
     message('dailyLevels', '');
     message('fridayLevels', '');
     message('dailyEvents', '');
@@ -635,6 +616,14 @@ async function loadChart(changeScope = false) {
     }
     const scopeChanged = !chartScope || scopeKey(chartScope) !== scopeKey(scope);
     chartScope = scope;
+    if (narrativeFocus?.symbol === scope.symbol && narrativeFocus.jump) {
+      const centered = jumpNarrativeInChart(narrativeFocus.at);
+      narrativeFocus.jump = false;
+      message('narrativeWindow', centered
+        ? 'Marca verde: origen del caso. Puedes desplazarte sin perder el seguimiento.'
+        : 'El origen no está en las velas cargadas; se conserva el identificador del caso.');
+    }
+    updateNarrative(ictData);
     drawReferenceControls();
     if (changeScope || scopeChanged) drawNotes();
     $('markScope').textContent = scope.symbol + ' · ' + scope.tf;
@@ -675,6 +664,11 @@ async function readMarket(scope, request) {
     const result = await api('/api/market?' + new URLSearchParams(scope));
     if (request !== chartRequest) return null;
     marketAvailable = true;
+    const weekly = document.getElementById('weeklyState');
+    if (weekly) {
+      weekly.hidden = result.weekly_state !== 'WEEKEND_MANUAL_OVERRIDE';
+      weekly.textContent = weekly.hidden ? '' : 'WEEKEND_MANUAL_OVERRIDE · Apertura manual de fin de semana';
+    }
     const state = {loading: 'Preparando', current: 'Motor al día', stale: 'Datos en revisión',
       unavailable: 'MT5 no disponible'}[result.state];
     const last = result.last_success && 'Última lectura ' + timeFormat.format(new Date(result.last_success));
@@ -715,6 +709,7 @@ async function loadIct(scope, cutoff, request) {
     $('book22Panel').hidden = true;
     message('ictStatus', error.message, true);
     message('ictZones', '');
+    message('fvgContext', '');
     message('dailyLevels', '');
     message('dailyEvents', '');
     render();
@@ -725,24 +720,47 @@ function showIct(result, scope) {
   ictData = result.enabled ? result : null;
   if (!ictData) {
     message('ictStatus', result.reason);
+    message('fvgContext', '');
     $('book22Panel').hidden = true;
     return;
   }
   const bias = {BULLISH: 'alcista', BEARISH: 'bajista', RANGING: 'sin dirección'}[result.bias] || result.bias;
   const reason = ictReasons[result.context_reason];
   const status = ictStates[result.status] || result.status;
-  message('ictStatus', status + ' · Sesgo ' + bias + (reason ? ' · ' + reason : '')
+  message('ictStatus', 'Contexto general (no es decisión ICT 3.0): ' + status + ' · Sesgo ' + bias + (reason ? ' · ' + reason : '')
     + ' · ' + dateFormat.format(new Date(result.asof * 1000)) + ' MT5');
   const count = kind => result.marks.filter(mark => mark.kind === kind).length;
   const candidates = result.pois.map(poi => poi.tf + ' ' + poi.base + ' '
     + price(poi.low) + '–' + price(poi.high));
   message('ictZones', 'Ventana ' + scope.tf + ' · ' + count('FVG') + ' FVG · ' + count('OB') + ' OB'
     + ' · ' + (candidates.length ? 'POI al corte · ' + candidates.join(' · ') : 'Sin POI candidato al corte'));
+  showFvgContext(result.fvg_context);
   showDailyLiquidity(result.daily_liquidity);
   showFridayReference(result.friday_reference);
   renderIct3Detail(result, scope);
+  updateNarrative(result);
   updateBook22();
   render();
+}
+
+const fvgLifecycleLabels = {
+  UNTOUCHED: 'sin toque', TOUCHED: 'toque del borde',
+  PARTIALLY_MITIGATED: 'relleno parcial', FULLY_FILLED: 'relleno completo',
+  CLOSED_THROUGH: 'cierre fuera por el borde contrario',
+};
+function showFvgContext(context) {
+  if (!context?.reference) return message('fvgContext', '');
+  const rows = Object.entries(context.by_tf).flatMap(([tf, data]) => {
+    const zone = data.inside_original[0] ?? data.candle_only_overlaps[0];
+    if (!zone) return [];
+    const additional = data.inside_original_count + data.candle_only_overlap_count - 1;
+    return [tf + ' ' + price(zone.low) + '-' + price(zone.high)
+      + (zone.inside_remaining ? ' (dentro del tramo pendiente)' : zone.inside_original ? ' (dentro de la caja original)' : ' (solo toque de la vela)')
+      + ', ' + fvgLifecycleLabels[zone.lifecycle.state]
+      + (additional > 0 ? ' (+' + additional + ' zonas)' : '')];
+  });
+  message('fvgContext', rows.length ? 'FVG al cierre M15 ' + price(context.reference.price)
+    + ' | ' + rows.join(' | ') + '. No confirma entrada.' : '');
 }
 
 function analysisCard(title, body, tone = '') {
@@ -812,7 +830,138 @@ function ict3Band(kind, title, text) {
   return band;
 }
 
+
+let narrativeFocus = null;
+
+function narrativeStages(e) {
+  return [
+    ['Ruptura', e.observed_at ?? e.accept_time],
+    ['Aceptación', e.accept_time],
+    ['Retest M15', e.retest_at],
+    ['Cambio de estado', e.transition_history?.at(-1)?.at ?? e.state_time],
+  ].filter(([, t]) => Number.isSafeInteger(t) && t > 0)
+    .sort((a, b) => a[1] - b[1])
+    .filter(([name, at], i, all) => name !== 'Cambio de estado' ||
+      !all.slice(0, i).some(([, earlier]) => earlier === at));
+}
+
+function parseNarrativeUrl(url) {
+  const symbol = url.searchParams.get('symbol')?.toUpperCase();
+  const tf = url.searchParams.get('tf') || 'M15';
+  const at = Number(url.searchParams.get('at'));
+  const id = url.searchParams.get('event') || '';
+  if (!/^[A-Z0-9]{3,16}$/.test(symbol || '') || !Object.hasOwn(frameSeconds, tf) ||
+      !Number.isSafeInteger(at) || at < 946684800 || at >= 4102444800 ||
+      (id && !/^[A-Za-z0-9_-]{1,96}$/.test(id))) return null;
+  return {symbol, tf, at, id, event: null, jump: true};
+}
+
+function persistNarrative() {
+  const url = new URL(window.location.href);
+  if (narrativeFocus) {
+    url.searchParams.set('symbol', narrativeFocus.symbol);
+    url.searchParams.set('tf', $('tf').value);
+    url.searchParams.set('at', String(narrativeFocus.at));
+    if (narrativeFocus.id) url.searchParams.set('event', narrativeFocus.id);
+    else url.searchParams.delete('event');
+  } else for (const key of ['symbol','tf','at','event']) url.searchParams.delete(key);
+  window.history.replaceState(null, '', url);
+}
+
+function jumpNarrativeInChart(at) {
+  const rows = chartData?.rows ?? [];
+  const tf = chartScope?.tf;
+  const index = rows.findIndex((row, i) => row[0] < at &&
+    at <= Math.min(row[0] + frameSeconds[tf], rows[i + 1]?.[0] ?? Infinity));
+  if (index < 0) return false;
+  const count = geometry?.count ?? (windowSize.value === 'auto' ? 45 : Number(windowSize.value));
+  offset = Math.max(0, rows.length - 1 - index - Math.max(3, Math.floor(count * .24)));
+  manualPriceRange = null;
+  return true;
+}
+
+function updateNarrative(result) {
+  const focus = narrativeFocus, box = $('narrativeFocus');
+  if (!focus || focus.symbol !== chartScope?.symbol) { box.hidden = true; return; }
+  box.hidden = false;
+  const sameChart = result?.enabled && result.symbol === focus.symbol && result.frame === chartScope.tf;
+  const found = sameChart && result.ict3?.events?.find(e => e.event_id === focus.id);
+  const e = found || (!reviewAt ? focus.event : null);
+  if (found && !reviewAt) focus.event = found;
+  const title = focus.id ? focus.symbol + ' · ' + focus.id : focus.symbol + ' · contexto de la apertura';
+  message('narrativeTitle', title + ' · ' + chartTime(focus.at));
+  const context = Object.entries(sameChart ? result.regime ?? {} : {}).map(([tf, status]) =>
+    tf + ' ' + ({BULLISH:'alcista',BEARISH:'bajista',RANGING:'en rango'}[status] ?? status)).join(' · ');
+  message('narrativeContext', context ? 'Contexto al corte del motor: ' + context : '');
+  let state = e ? (ict3EventStates[e.current_state] || e.current_state || 'sin estado') : '';
+  if (state && !found) state += ' · última evidencia vista; no reconfirmada en este marco';
+  const pending = (e?.pending_evidence ?? []).map(ict3Evidence);
+  const poc = typeof e?.primary_poi === 'object' ? e?.primary_poi :
+    e?.poi_candidates?.find(z => z.zone_id === e.primary_poi);
+  const zone = poc && poc.low != null && poc.high != null ? 'POI ' + (poc.kind || '') + ' ' + ict3Price(poc.low) + '–' + ict3Price(poc.high) : '';
+  const limit = e ? 'Solo observación: no es una orden.' : 'No se ha vinculado un expediente disponible para este corte; el gráfico conserva sus referencias.';
+  message('narrativeState', [state, zone,
+    pending.length && !ict3ClosedStates.has(e.current_state) ? 'Falta: ' + pending.join('; ') : '', limit].filter(Boolean).join(' · '));
+  const stages = $('narrativeStages');
+  stages.replaceChildren(...narrativeStages(e ?? {}).map(([label, at]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label + ' · ' + chartTime(at);
+    b.addEventListener('click', () => {
+      if (!jumpNarrativeInChart(at)) {
+        message('narrativeWindow', 'Esa vela no está en la ventana disponible de este marco.');
+        return;
+      }
+      message('narrativeWindow', 'Vela centrada en el gráfico original.');
+      render();
+    });
+    return b;
+  }));
+}
+
+function openNarrative(event, symbol) {
+  const at = event.observed_at ?? event.accept_time;
+  const el = $('symbol');
+  if (!Number.isSafeInteger(at) || !event.event_id || !Array.from(el.options).some(o => o.value === symbol)) return;
+  narrativeFocus = {symbol, tf: 'M15', at, id: event.event_id, event, jump: true};
+  el.value = symbol;
+  $('tf').value = 'M15';
+  reviewAt = null;
+  $('liveView').hidden = true;
+  for (const id of ['ictPoi','ictFvg','ictOb','showDailyLiquidity','showOpenings']) $(id).checked = true;
+  persistNarrative();
+  activateAppTab('market');
+  loadChart(true);
+  chartPanel.scrollIntoView({block: 'start'});
+}
+
+function drawNarrative(g) {
+  const f = narrativeFocus;
+  if (!f || f.symbol !== chartScope.symbol) return;
+  const result = ictData?.ict3?.events?.find(e => e.event_id === f.id);
+  const stages = narrativeStages(result ?? (!reviewAt ? f.event : null) ?? {});
+  if (!stages.some(([, t]) => t === f.at)) stages.unshift(['Apertura / referencia', f.at]);
+  const grouped = new Map();
+  for (const [name, at] of stages) {
+    if (at <= g.start || at > g.visibleUntil || (reviewAt && at > reviewAt)) continue;
+    const x = g.where(at - 1), list = grouped.get(x) ?? [];
+    list.push([name, at]); grouped.set(x, list);
+  }
+  ctx.save();
+  for (const [x, list] of grouped) {
+    ctx.setLineDash([6, 4]); line(x, g.top, x, g.bottom, '#bbe68e'); ctx.setLineDash([]);
+    ctx.fillStyle = '#bbe68e';
+    ctx.fillRect(x - 4, g.top + 3, 8, 8);
+    boxHint(g, x - 8, g.top, 16, 16, {
+      title: 'Seguimiento ICT 3.0', tf: chartScope.tf,
+      details: list.map(([name, at]) => name + ' · ' + chartTime(at)),
+    }, 1);
+  }
+  ctx.restore();
+}
+
 function ict3EventCard(event, scope) {
+  const side = event.direction === 1 ? 'BUY' : event.direction === -1 ? 'SELL' : null;
+  const sideLabel = side === 'BUY' ? 'Compra' : side === 'SELL' ? 'Venta' : 'Sin dirección';
   const state = String(event.current_state || '');
   const closed = ict3ClosedStates.has(state);
   const pending = (event.pending_evidence || []).filter(Boolean);
@@ -831,19 +980,7 @@ function ict3EventCard(event, scope) {
   const primary = event.primary_poi && typeof event.primary_poi === 'object'
     ? event.primary_poi
     : poiCandidates.find(candidate => candidate.zone_id === primaryId) ?? null;
-  const targetStatus = event.target_policy_status == null ? '' : String(event.target_policy_status);
-  const targetText = targetStatus
-    ? (ict3TargetStates[targetStatus] || targetStatus.replace(/_/g, ' ').toLowerCase())
-    : 'sin estado de objetivo informado por el motor';
-  const targetOk = targetStatus === 'SATISFIED_TP1_3R_TP2_5R';
-  // En un caso cerrado la evidencia que no llegó a existir no está "pendiente":
-  // se marca como cerrada para no sugerir una entrada futura. Un setup completo
-  // tampoco puede quedar a la espera de un dato que el motor ya dio por cerrado.
-  const complete = state === 'OBSERVABLE_SETUP';
-  const missingStatus = closed ? 'closed' : complete ? 'observed' : 'wait';
-  const missingState = text => closed ? 'Sin evidencia · caso cerrado' : complete ? 'Sin dato registrado' : text;
-  const missingReason = text => closed ? 'Caso cerrado antes de disponer de esta evidencia: ' + text
-    : complete ? 'Configuración observable: el motor no entregó este dato.' : text;
+  const isRetesting = state === 'RETESTING_POI';
 
   const card = document.createElement('article');
   card.className = 'analysis-card ict3-event ict3-event--' + status;
@@ -855,11 +992,12 @@ function ict3EventCard(event, scope) {
   const head = document.createElement('header');
   head.className = 'ict3-event-head';
   const title = document.createElement('h3');
-  title.textContent = symbol + ' · Ruptura de ' + levelName
+  title.textContent = symbol + ' · ' + sideLabel + ' · Ruptura de ' + levelName
     + (event.level != null ? ' ' + ict3Price(event.level) : '');
   const chip = document.createElement('span');
   chip.className = 'ict3-chip ict3-chip--' + status;
-  chip.textContent = closed ? 'Caso cerrado' : waiting ? 'Esperar' : 'Lectura completa';
+  chip.textContent = closed ? 'Caso cerrado'
+    : waiting ? 'Esperar' : isRetesting ? 'Retest observado' : 'Lectura M15';
   head.append(title, chip);
   const sub = document.createElement('p');
   sub.className = 'ict3-event-sub';
@@ -867,86 +1005,73 @@ function ict3EventCard(event, scope) {
     + ' · ' + (ict3EventStates[state] || state.replace(/_/g, ' ').toLowerCase())
     + ' · solo observación: entrada no autorizada.';
   head.append(sub);
+  if (event.event_id && Number.isSafeInteger(event.observed_at ?? event.accept_time)) {
+    const track = document.createElement('button');
+    track.type = 'button';
+    track.textContent = 'Seguir en la gráfica original';
+    track.addEventListener('click', () => openNarrative(event, symbol));
+    head.append(track);
+  }
   card.append(head);
-
   const steps = document.createElement('dl');
   steps.className = 'ict3-steps';
 
   const acceptedAt = event.accept_time ?? event.observed_at;
-  steps.append(ict3Step('Ruptura', acceptedAt ? 'observed' : missingStatus,
-    acceptedAt ? 'Ruptura aceptada al cierre M15' : missingState('Esperar cierre de aceptación'),
+  steps.append(ict3Step('Ruptura', acceptedAt ? 'observed' : status,
+    acceptedAt ? 'Ruptura aceptada al cierre M15' : 'Esperar cierre de aceptación',
     ict3Stamp(acceptedAt),
     acceptedAt
       ? 'El cierre quedó fuera de ' + levelName + (event.level != null ? ' ' + ict3Price(event.level) : '') + '.'
-      : missingReason('Sin hora de aceptación registrada; no se inventa el cierre.'),
+      : 'Sin hora de aceptación registrada; no se inventa el cierre.',
     {stage: 'break', key: 'ruptura', note: 'Evidencia: vela M15 cerrada.'}));
 
+  const lifecycleText = zone => {
+    if (!zone) return '';
+    const state = {
+      CONFIRMED_UNTOUCHED: 'confirmada, sin contacto',
+      TOUCHED: 'contacto observado',
+      INVALIDATED: 'invalidada por cierre',
+    }[zone.lifecycle_state];
+    return [state,
+      zone.first_touch_at != null ? 'primer contacto ' + ict3Stamp(zone.first_touch_at) : '',
+      zone.invalidated_at != null ? 'invalidación ' + ict3Stamp(zone.invalidated_at) : '',
+      zone.invalidation_reason ? ict3Reason(zone.invalidation_reason) : '',
+    ].filter(Boolean).join('; ');
+  };
+  const displayZone = zone => (zone.kind || 'POI') + ' ' + ict3Price(zone.low)
+    + '-' + ict3Price(zone.high) + (lifecycleText(zone) ? ' (' + lifecycleText(zone) + ')' : '');
+  const alternatives = poiCandidates.filter(candidate =>
+    candidate.association_reason && candidate.zone_id !== primaryId
+    && candidate.role !== 'after_terminal');
+  const alternativeText = alternatives.length
+    ? ' · Secundarias, sin sustituir la principal: ' + alternatives.map(displayZone).join(', ')
+    : '';
+  const historyMissing = event.primary_continuity_status === 'PRIMARY_HISTORY_UNAVAILABLE';
   const poiDesc = primary
-    ? 'Zona ' + (primary.kind || 'POI').toUpperCase() + ' ' + ict3Price(primary.low) + '–' + ict3Price(primary.high)
-      + ' · candidata, no entrada.'
-    : poiCandidates.length
-      ? poiCandidates.length + ' registro(s) de zonas examinadas; ninguna asociada causalmente como principal; no son entradas.'
-      : 'Sin zona candidata asociada causalmente.';
-  steps.append(ict3Step('Zona POI · candidata', primary ? 'observed' : missingStatus,
-    primary ? 'Zona candidata principal' : missingState('Esperar POI causal'),
+    ? 'Zona ' + displayZone(primary) + ' · candidata, no entrada.'
+    : historyMissing
+      ? 'No se puede reconstruir la principal con las velas disponibles; no se elige otra.'
+      : poiCandidates.length
+        ? poiCandidates.length + ' registro(s) de zonas examinadas; ninguna asociada causalmente como principal; no son entradas.'
+        : 'Sin zona candidata asociada causalmente.';
+  steps.append(ict3Step('Zona POI · candidata', primary ? 'observed' : status,
+    primary ? 'Zona candidata principal' : 'Esperar POI causal',
     ict3Stamp(primary?.confirmed_at),
-    poiDesc + (primary ? '' : ' · ' + missingReason(ict3Evidence('CAUSAL_POI_NOT_CONFIRMED')) + '.'),
+    poiDesc + alternativeText + (primary || historyMissing ? '' : ' · ' + ict3Evidence('CAUSAL_POI_NOT_CONFIRMED') + '.'),
     {stage: 'poi', key: 'zona', note: 'Una zona candidata no se presenta nunca como entrada confirmada.'}));
 
   const retestReason = retestStep
     ? ict3Reason(retestStep.reason)
-    : ict3Evidence(pending.includes('RETEST_NOT_OBSERVED') ? 'RETEST_NOT_OBSERVED' : 'RETEST_EVIDENCE_INCOMPLETE');
-  steps.append(ict3Step('Retest', event.retest_at ? 'observed' : missingStatus,
-    event.retest_at ? 'Retest observado' : missingState('Esperar retest'),
+    : ict3Evidence(pending.includes('RETEST_NOT_OBSERVED') ? 'RETEST_NOT_OBSERVED' : 'OBSERVATION_ONLY');
+  steps.append(ict3Step('Retest', event.retest_at ? 'observed' : status,
+    event.retest_at ? 'Retest observado al cierre M15' : 'Esperar retest M15',
     ict3Stamp(event.retest_at),
-    missingReason(retestReason) + '.',
+    retestReason + '.',
     {stage: 'retest', key: 'retest'}));
 
-  const m5Kind = event.m5_structure_kind;
-  const m5Ok = Boolean(event.defense_at && m5Kind);
-  const m5Reasons = [];
-  if (!event.defense_at) m5Reasons.push(ict3Evidence('DEFENSE_NOT_CONFIRMED_M5'));
-  if (!m5Kind) m5Reasons.push(ict3Evidence('M5_STRUCTURE_NOT_CONFIRMED'));
-  steps.append(ict3Step('Defensa y estructura M5', m5Ok ? 'observed' : missingStatus,
-    m5Ok ? 'Defensa M5 y estructura confirmadas' : missingState('Esperar defensa y estructura M5'),
-    ict3Stamp(event.defense_at ?? event.m5_structure_at),
-    (m5Ok
-      ? (m5Kind ? ict3Structures[m5Kind] || m5Kind : '') + ' · cierre M5 ' + ict3Stamp(event.m5_structure_at)
-      : m5Reasons.map(missingReason).join('; ')) || (ict3ConfirmationStates[event.confirmation_state] || event.confirmation_state || 'sin confirmación'),
-    {stage: 'm5', key: 'm5', note: closed ? '' : (ict3ConfirmationStates[event.confirmation_state] || '')}));
-
-  const m1Kind = event.m1_structure_kind;
-  steps.append(ict3Step('Corroboración M1', 'observed',
-    m1Kind ? 'Corroboración M1 observada' : 'Sin corroboración M1 · opcional',
-    ict3Stamp(event.m1_structure_at),
-    m1Kind
-      ? (ict3Structures[m1Kind] || m1Kind) + ' · cierre M1 ' + ict3Stamp(event.m1_structure_at) + '.'
-      : 'M1 es opcional: no sustituye la confirmación M5; no se inventa estructura.',
-    {stage: 'm1', key: 'm1'}));
-
-  const stopBasis = String(event.stop_basis || 'NO_STRUCTURAL_STOP');
-  const hasStop = stopBasis !== 'NO_STRUCTURAL_STOP' && event.stop_price != null;
-  steps.append(ict3Step('Stop informativo', hasStop ? 'observed' : missingStatus,
-    hasStop ? 'Stop estructural informativo' : missingState('Esperar stop estructural'),
-    ict3Stamp(event.stop_observed_at),
-    missingReason((hasStop
-      ? (ict3StopBases[stopBasis] || stopBasis) + ' · ' + ict3Price(event.stop_price)
-      : ict3Evidence(stopBasis === 'NO_STRUCTURAL_STOP' || !stopBasis ? 'NO_STRUCTURAL_STOP' : 'STRUCTURAL_STOP_NOT_DEFINED')) + '.'),
-    {stage: 'stop', key: 'stop', note: 'Referencia informativa: no es una entrada ni un stop operativo.'}));
-
-  const targetLiquidity = Array.isArray(event.target_liquidity) ? event.target_liquidity : [];
-  const targetLiquidityAt = (targetLiquidity.find(item => event.target_price != null
-    && Number(item.price) === Number(event.target_price)) ?? targetLiquidity[0])?.observed_at;
-  steps.append(ict3Step('Objetivos (3R / 5R)', targetOk ? 'observed' : missingStatus,
-    targetOk ? 'Objetivo simulado alcanzado' : missingState('Esperar objetivo'),
-    ict3Stamp(targetLiquidityAt),
-    missingReason(targetText + (event.target_price != null ? ' · liquidez ' + ict3Price(event.target_price) : '')
-      + ' · ' + targetLiquidity.length + ' nivel(es) conocido(s) al corte.'),
-    {stage: 'targets', key: 'objetivos', note: 'Simulación: R usa una referencia estructural, no una entrada. No es una promesa.'}));
-
   const lastReason = lastTransition ? ict3Reason(lastTransition.reason) : '';
-  steps.append(ict3Step('Invalidación y cierre', closed ? 'closed' : pending.length ? 'wait' : 'observed',
-    closed ? 'Lectura invalidada o cerrada' : pending.length ? 'Esperar evidencia' : 'Sin invalidación observada',
+  steps.append(ict3Step('Estado e invalidación M15', closed ? 'closed' : pending.length ? 'wait' : 'observed',
+    closed ? 'Lectura invalidada o cerrada' : pending.length ? 'Esperar evidencia M15' : 'Sin invalidación observada',
     ict3Stamp(lastTransition?.at ?? event.state_time),
     [lastReason, ...pending.map(ict3Evidence)].filter(Boolean).join(' · ') || 'Sin motivo registrado.',
     {stage: 'invalidation', key: 'invalidacion'}));
@@ -958,23 +1083,17 @@ function ict3EventCard(event, scope) {
   const observed = [
     acceptedAt ? 'ruptura ' + ict3Stamp(acceptedAt) : null,
     event.retest_at ? 'retest ' + ict3Stamp(event.retest_at) : null,
-    event.defense_at ? 'defensa M5 ' + ict3Stamp(event.defense_at) : null,
-    m5Kind ? 'estructura M5 ' + ict3Stamp(event.m5_structure_at) : null,
-    m1Kind ? 'M1 ' + ict3Stamp(event.m1_structure_at) : null,
-    hasStop ? 'stop ' + ict3Stamp(event.stop_observed_at) : null,
   ].filter(Boolean);
   provenance.append(
     ict3Band('observed', 'Observado', observed.length
       ? observed.join(' · ') + '. Todo procede de velas cerradas al corte.'
       : 'Todavía no hay evidencia cerrada observable en este expediente.'),
     ict3Band('hypothesis', 'Hipótesis', waiting
-      ? 'Si aparece la evidencia pendiente, el expediente podría avanzar de estado; hoy no hay entrada confirmada.'
+      ? 'La evidencia pendiente pertenece al flujo M15; hoy no hay entrada autorizada.'
         + (primary ? ' La zona ' + (primary.kind || 'POI').toUpperCase() + ' sigue siendo candidata, no una entrada.' : '')
       : closed
         ? 'Caso cerrado: la lectura no se reabre con datos posteriores. No se plantea escenario nuevo.'
         : 'Lectura descriptiva coherente con la evidencia cerrada, sin autorización de entrada.'),
-    ict3Band('simulation', 'Simulación', 'Objetivo informativo TP1 ≥ 3R y TP2 ≥ 5R calculado con liquidez conocida. '
-      + 'Estado: ' + targetText + '. R se mide desde una referencia estructural, no desde una entrada. No es una orden.'),
   );
   card.append(provenance);
 
@@ -984,7 +1103,7 @@ function ict3EventCard(event, scope) {
     wait.setAttribute('role', 'status');
     const strong = document.createElement('strong');
     strong.textContent = 'Esperar';
-    wait.append(strong, document.createTextNode(' · faltan: ' + pending.map(ict3Evidence).join('; ') + '. No se presenta una entrada.'));
+    wait.append(strong, document.createTextNode(' · falta: ' + pending.map(ict3Evidence).join('; ') + '. No se autoriza una entrada.'));
     card.append(wait);
   } else if (closed) {
     const closedNote = document.createElement('p');
@@ -1027,14 +1146,14 @@ function renderIct3Detail(result, scope) {
   const aligned = regimes.D1 === regimes.H4 && regimes.H4 === regimes.H1;
   let verdict = 'Esperar: todavía no hay una entrada confirmada.';
   let liquidity = 'El precio no ha dejado un rompimiento diario reciente que el motor considere decisivo.';
-  let next = 'Esperar una reacción clara en el máximo o mínimo del día anterior y después una confirmación en M5/M1.';
+  let next = 'Esperar cierres M15 que aclaren la reacción al máximo o mínimo del día anterior.';
   let invalidation = 'No anticipar dirección mientras el precio permanezca entre las referencias del día anterior.';
   let tone = 'wait';
   if (latest?.state === 'ACCEPTED_BREAK_WAIT_RETEST') {
     const side = latest.level_name === 'PDH' ? 'máximo' : 'mínimo';
     verdict = 'Rompimiento aceptado; no perseguir el precio.';
     liquidity = 'El mercado cerró fuera del ' + side + ' del día anterior. La continuación sigue siendo posible, pero falta un retorno ordenado.';
-    next = 'Esperar el regreso al FVG u OB que originó el impulso y exigir confirmación en M5/M1 antes de considerar una idea.';
+    next = 'Observar el regreso al FVG u OB causal en M15; esta lectura no autoriza una entrada.';
     invalidation = 'La lectura pierde validez si el precio vuelve a cerrar dentro del rango anterior y no logra defender el nivel roto.';
     tone = 'ready';
   } else if (latest?.state === 'FAILED_BREAK') {
@@ -1331,6 +1450,8 @@ function updateChartTooltip() {
   let info;
   if (x >= g.left && x <= g.width && y >= g.top && y <= g.bottom) {
     info = g.hints.findLast(hint => hint.contains(x, y))?.info ?? candleHint(g, x, y);
+  } else if (g.stochasticPane && y >= g.stochasticPane.top && y <= g.stochasticPane.bottom) {
+    info = g.hints.findLast(hint => hint.info.tf === 'M15' && hint.info.title.startsWith('Estoc') && hint.contains(x, y))?.info;
   }
   chartTooltip.hidden = !info;
   if (!info) return;
@@ -1432,13 +1553,21 @@ function drawIct(g) {
     ctx.setLineDash(mark.touch ? [3, 3] : []);
     ctx.strokeRect(x, top, right - x, height);
     ctx.setLineDash([]);
+    const life = mark.lifecycle;
     boxHint(g, x, top, right - x, height, {
       title: zoneNames[mark.kind] ?? mark.kind, tf: mark.tf,
       details: [priceRange(mark.low, mark.high) + (mark.direction > 0 ? ' · alcista'
         : mark.direction < 0 ? ' · bajista' : ''),
         mark.base ? 'Zona de origen · ' + mark.base : null,
         'Confirmación · ' + chartTime(mark.confirmed),
-        mark.touch ? 'Primer toque · ' + chartTime(mark.touch) : null],
+        (life?.first_touch_at ?? mark.touch)
+          ? 'Primer toque · ' + chartTime(life?.first_touch_at ?? mark.touch) : null,
+        life ? 'Estado por velas cerradas · ' + fvgLifecycleLabels[life.state] : null,
+        life?.formed_across_data_gap ? 'Formado entre velas no consecutivas; solo contexto' : null,
+        life?.remaining ? 'Tramo pendiente · ' + priceRange(life.remaining.low, life.remaining.high) : null,
+        life?.full_fill_at ? 'Relleno completo · ' + chartTime(life.full_fill_at) : null,
+        life?.closed_through_at ? 'Cierre por el borde contrario · ' + chartTime(life.closed_through_at) : null,
+        life?.reaction ? 'Reacción de cierre observada · ' + chartTime(life.reaction.directional_exit_at) : null],
     });
     if (height >= 13 && right - x >= 45) {
       const title = mark.kind + (mark.kind === 'POI' ? ' ' + mark.tf : '') + (mark.direction > 0 ? ' ↑' : ' ↓');
@@ -1658,6 +1787,81 @@ function drawOpeningMarks(g) {
     }, 1);
   }
 }
+// Stochastic (14, 3, 3), with simple moving averages and no look-ahead.
+// Rows follow the chart's MT5 [time, open, high, low, close, ...] format.
+function stochasticM15(rows, closedCount) {
+  const avg3 = (values, i) => i >= 2 && [values[i - 2], values[i - 1], values[i]].every(Number.isFinite)
+    ? (values[i - 2] + values[i - 1] + values[i]) / 3 : null;
+  const raw = [], k = [];
+  return rows.map(([time, , , , close], i) => {
+    let value = null;
+    if (i >= 13 && i < closedCount && Number.isFinite(close)) {
+      let low = Infinity, high = -Infinity;
+      for (let j = i - 13; j <= i; j++) {
+        low = Math.min(low, rows[j][3]);
+        high = Math.max(high, rows[j][2]);
+      }
+      if (high > low && close >= low && close <= high)
+        value = 100 * (close - low) / (high - low);
+    }
+    raw.push(value);
+    k.push(avg3(raw, i));
+    return {time, k: k[i], d: avg3(k, i)};
+  });
+}
+
+function drawStochastic(g, pane, points, candleX) {
+  const kColor = '#61c8ff', dColor = '#ffc272';
+  const {top, bottom} = pane;
+  const y = value => bottom - value / 100 * (bottom - top);
+  ctx.save();
+  ctx.font = '12px system-ui';
+  ctx.fillStyle = '#151f30';
+  ctx.fillRect(g.left, top, g.width - g.left, bottom - top);
+  ctx.fillStyle = '#1d2940';
+  ctx.fillRect(g.left, y(80), g.width - g.left, y(20) - y(80));
+  for (const level of [0, 20, 80, 100]) {
+    ctx.setLineDash(level === 20 || level === 80 ? [4, 4] : []);
+    line(g.left, y(level), g.width, y(level), '#53698a');
+    label(String(level), g.width + 10, y(level) + 4);
+  }
+  ctx.setLineDash([]);
+  let legendX = g.left;
+  for (const [legend, color] of [['Estoc\u00e1stico 14, 3, 3', '#e2eaf6'], ['%K', kColor], ['%D', dColor]]) {
+    label(legend, legendX, top - 8, color);
+    legendX += ctx.measureText(legend).width + 12;
+  }
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(g.left, top - 1, g.width - g.left, bottom - top + 2);
+  ctx.clip();
+  for (const [key, color] of [['k', kColor], ['d', dColor]]) {
+    ctx.beginPath();
+    ctx.lineWidth = 1.65;
+    ctx.strokeStyle = color;
+    let continuous = false;
+    points.forEach((point, index) => {
+      if (!Number.isFinite(point[key])) {
+        continuous = false;
+        return;
+      }
+      if (continuous) ctx.lineTo(candleX(index), y(point[key]));
+      else ctx.moveTo(candleX(index), y(point[key]));
+      continuous = true;
+    });
+    ctx.stroke();
+  }
+  ctx.restore();
+  points.forEach((point, index) => {
+    if (!Number.isFinite(point.k)) return;
+    boxHint(g, candleX(index) - g.step / 2, top, g.step, bottom - top, {
+      title: 'Estoc\u00e1stico 14, 3, 3', tf: 'M15', details: [chartTime(point.time),
+        '%K ' + point.k.toFixed(2) + (point.d === null ? '' : '  |  %D ' + point.d.toFixed(2))]
+    }, 0);
+  });
+  ctx.restore();
+}
+
 function render() {
   const {clientWidth: width, clientHeight: height} = canvas;
   const ratio = window.devicePixelRatio || 1;
@@ -1666,11 +1870,17 @@ function render() {
   ctx.scale(ratio, ratio);
   ctx.font = (width < 500 ? 12 : 13) + 'px system-ui';
   geometry = null;
+  const isM15 = chartScope?.tf === 'M15';
+  $('stochasticControl').hidden = !isM15;
   if (!chartData?.rows?.length || width < 120 || height < 120) {
     updateChartTooltip();
     return;
   }
-  const left = 12, right = width - (width < 500 ? 76 : 92), top = 20, bottom = height - 39;
+  const left = 12, right = width - (width < 500 ? 76 : 92), top = 20;
+  const showStochastic = isM15 && $('showStochastic').checked && height >= 270;
+  const stochasticPane = showStochastic ? {top: height - Math.min(145, height * .24) - 39, bottom: height - 39} : null;
+  const bottom = stochasticPane ? stochasticPane.top - 26 : height - 39;
+  const axisBottom = stochasticPane?.bottom ?? bottom;
   const count = windowSize.value === 'auto'
     ? Math.max(20, Math.floor((right - left) / defaultBarSpacing) - rightMarginBars)
     : Number(windowSize.value);
@@ -1711,7 +1921,7 @@ function render() {
     return candleX(later < 0 ? rows.length - 1 : later - 1);
   };
   const g = {left, width: right, dataRight, top, bottom, rows, count, firstIndex, start, end,
-    visibleUntil, step, where, y, min, max, hints: [], levelLabels: []};
+    visibleUntil, step, where, y, min, max, stochasticPane, hints: [], levelLabels: []};
   geometry = g;
   const yIntervals = Math.max(4, Math.min(11, Math.floor((bottom - top) / 64)));
   for (let i = 0; i <= yIntervals; i++) {
@@ -1736,8 +1946,8 @@ function render() {
     const at = candleX(index);
     const x = Math.max(left, Math.min(right - textWidth, at - textWidth / 2));
     if (x < lastLabelEnd + 8) continue;
-    line(at, bottom, at, bottom + 5, '#49617d');
-    label(text, x, bottom + 23);
+    line(at, axisBottom, at, axisBottom + 5, '#49617d');
+    label(text, x, axisBottom + 23);
     lastLabelEnd = x + textWidth;
   }
   ctx.font = '11px system-ui';
@@ -1760,8 +1970,16 @@ function render() {
   drawOpeningMarks(g);
   drawTrades(g);
   drawBook22(g, visibleSetup);
+  drawNarrative(g);
   if (pending) label('◆', where(pending.t) - 4, y(pending.p) + 4, '#eab959');
   ctx.restore();
+  if (stochasticPane) {
+    // In live data the final bar has no successor; don't use its unfinished close.
+    const closedCount = reviewAt ? series.length : series.length - 1;
+    const historyStart = Math.max(0, firstIndex - 17);
+    const points = stochasticM15(series.slice(historyStart, endIndex), closedCount - historyStart);
+    drawStochastic(g, stochasticPane, points.slice(firstIndex - historyStart), candleX);
+  }
   updateChartTooltip();
 }
 
@@ -2050,7 +2268,14 @@ try {
 }
 refreshReferences();
 $('chartForm').addEventListener('submit', event => { event.preventDefault(); loadChart(true); });
-$('symbol').addEventListener('change', () => loadChart(true));
+$('symbol').addEventListener('change', () => {
+  if (narrativeFocus && narrativeFocus.symbol !== $('symbol').value) {
+    narrativeFocus = null;
+    persistNarrative();
+    updateNarrative(null);
+  }
+  loadChart(true);
+});
 $('marketTab').addEventListener('click', () => activateAppTab('market'));
 $('analysisTab').addEventListener('click', () => { activateAppTab('analysis'); loadDetailedAnalysis(); });
 $('analysisSymbol').addEventListener('change', loadDetailedAnalysis);
@@ -2070,12 +2295,25 @@ $('scanOpenChart').addEventListener('click', openSelectedScanChart);
 $('scanForm').addEventListener('submit', scanHistory);
 $('dxyWidget').addEventListener('toggle', loadDxyWidget);
 loadScanUniverse();
-$('tf').addEventListener('change', () => loadChart(true));
+$('tf').addEventListener('change', () => {
+  if (narrativeFocus?.symbol === $('symbol').value) {
+    narrativeFocus.jump = true;
+    persistNarrative();
+  }
+  loadChart(true);
+});
+$('narrativeClear').addEventListener('click', () => {
+  narrativeFocus = null;
+  persistNarrative();
+  updateNarrative(null);
+  render();
+});
 windowSize.addEventListener('change', () => {
   customWindowSize.hidden = windowSize.selectedOptions[0] !== customWindowSize;
   render();
 });
 $('showDeals').addEventListener('change', render);
+$('showStochastic').addEventListener('change', render);
 $('showBook22').addEventListener('change', render);
 $('book22OverviewTab').addEventListener('click', () => openBook22Tab(false));
 $('book22DetailTab').addEventListener('click', () => openBook22Tab(true));
@@ -2134,11 +2372,19 @@ $('sync').addEventListener('click', refreshJournal);
 new ResizeObserver(render).observe(canvas);
 
 async function start() {
+  const focus = parseNarrativeUrl(new URL(window.location.href));
+  if (focus && Array.from($('symbol').options).some(o => o.value === focus.symbol)) {
+    narrativeFocus = focus;
+    $('symbol').value = focus.symbol;
+    $('tf').value = focus.tf;
+    for (const id of ['ictPoi','ictFvg','ictOb','showDailyLiquidity','showOpenings']) $(id).checked = true;
+  }
   await Promise.all([
     api('/api/notes').then(data => { notes = data; drawNotes(); render(); })
       .catch(error => message('markStatus', error.message, true)),
     api('/api/journal').then(data => showJournal(data.journal))
       .catch(error => message('syncStatus', error.message, true)),
+    refreshTradingBrain(),
     loadChart(true),
   ]);
   refreshJournal();
@@ -2147,5 +2393,58 @@ async function start() {
   setInterval(refreshOpenings, 10000);
   refreshUniverseMonitor();
   setInterval(refreshUniverseMonitor, 30000);
+}
+
+let tradingBrainRequestedAt = -Infinity;
+let tradingBrainRefreshing = false;
+
+async function refreshTradingBrain() {
+  if (tradingBrainRefreshing) return;
+  tradingBrainRefreshing = true;
+  tradingBrainRequestedAt = Date.now();
+  try {
+    await updateTradingBrain();
+  } finally {
+    tradingBrainRefreshing = false;
+  }
+}
+
+async function updateTradingBrain() {
+  const [graphResult, nyResult] = await Promise.allSettled([
+    api('/api/graph'), api('/api/ny-snapshot'),
+  ]);
+  if (graphResult.status === 'fulfilled') {
+    const graph = graphResult.value;
+    $('graphStatus').textContent = `Grafo ICT3: ${graph.rule} · ${graph.status === 'ACTIVE' ? 'regla activa' : graph.status}`;
+    $('graphSummary').textContent = `${graph.function}. Motor: ${graph.runtime}. Solo observación; no envía órdenes.`;
+    $('graphStages').replaceChildren(...graph.stages.map(stage => {
+      const item = document.createElement('li');
+      item.textContent = stage.label;
+      return item;
+    }));
+    $('graphMemory').replaceChildren(...(graph.memory_sections || []).map(section => {
+      const item = document.createElement('li');
+      const title = document.createElement('strong');
+      title.textContent = section.title + ': ';
+      item.append(title, document.createTextNode(section.summary));
+      return item;
+    }));
+    const map = graph.graphify || {};
+    $('graphMapStatus').textContent = map.status === 'AVAILABLE'
+      ? `Mapa de código Graphify: ${map.nodes} nodos, ${map.links} relaciones · ${map.freshness === 'CURRENT' ? 'actualizado' : 'requiere regeneración'}. La regla de trading se ejecuta desde ${graph.runtime}.`
+      : 'Mapa Graphify no disponible; la regla ejecutable ICT3 sigue activa.';
+  } else {
+    message('graphStatus', 'Grafo ICT3: no disponible', true);
+    message('graphSummary', graphResult.reason?.message || 'No se pudo leer la regla activa.', true);
+  }
+  if (nyResult.status === 'fulfilled') {
+    const service = nyResult.value;
+    const next = service.next_run ? ` · próxima ejecución ${service.next_run}` : '';
+    const snapshot = service.snapshot_id ? ` · snapshot ${service.snapshot_id}` : '';
+    const error = service.error ? ` · motivo: ${service.error}` : '';
+    message('nySnapshotStatus', `${service.enabled ? service.state : 'DESACTIVADO'} · ${service.timezone || 'America/New_York'} ${service.scheduled_time || '08:16'}${next}${snapshot}${error}`, service.state === 'FAILED' || service.state === 'MISSED_WINDOW');
+  } else {
+    message('nySnapshotStatus', nyResult.reason?.message || 'No se pudo leer el estado del servicio.', true);
+  }
 }
 start();

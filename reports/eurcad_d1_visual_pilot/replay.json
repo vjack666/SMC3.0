@@ -1,0 +1,482 @@
+[
+  {
+    "date": "2026-11-11",
+    "bar": {
+      "time": 1794355200,
+      "open": 1.58362,
+      "high": 1.58588,
+      "low": 1.57839,
+      "close": 1.58011
+    },
+    "prior": {
+      "time": 1794268800,
+      "open": 1.5835,
+      "high": 1.58789,
+      "low": 1.5825,
+      "close": 1.58378
+    },
+    "prior_date": "2026-11-10",
+    "pdh": 1.58789,
+    "pdl": 1.5825,
+    "high_event": "No llegó",
+    "low_event": "Ruptura por cierre",
+    "both": false,
+    "fvg": {
+      "id": "z_0d96dcec2fd2",
+      "low": 1.58205,
+      "high": 1.58792,
+      "direction": -1,
+      "known_at": 1792540800,
+      "origin_open": 1792454400
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "Toque con cuerpo; cerró fuera",
+    "ob_event": "Cerró dentro",
+    "after": {
+      "date": "2026-11-12",
+      "close": 1.57572,
+      "range": "Cerró debajo del rango previo",
+      "fvg": "Cerró del lado favorable",
+      "ob": "Cerró dentro de la zona"
+    }
+  },
+  {
+    "date": "2026-11-12",
+    "bar": {
+      "time": 1794441600,
+      "open": 1.57912,
+      "high": 1.58133,
+      "low": 1.57461,
+      "close": 1.57572
+    },
+    "prior": {
+      "time": 1794355200,
+      "open": 1.58362,
+      "high": 1.58588,
+      "low": 1.57839,
+      "close": 1.58011
+    },
+    "prior_date": "2026-11-11",
+    "pdh": 1.58588,
+    "pdl": 1.57839,
+    "high_event": "No llegó",
+    "low_event": "Ruptura por cierre",
+    "both": false,
+    "fvg": {
+      "id": "z_de1b446af638",
+      "low": 1.57484,
+      "high": 1.5825,
+      "direction": 1,
+      "known_at": 1794355200,
+      "origin_open": 1794268800
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "Cerró dentro",
+    "ob_event": "Cerró dentro",
+    "after": {
+      "date": "2026-11-13",
+      "close": 1.57221,
+      "range": "Cerró debajo del rango previo",
+      "fvg": "Cerró del lado opuesto",
+      "ob": "Cerró del lado favorable"
+    }
+  },
+  {
+    "date": "2026-11-13",
+    "bar": {
+      "time": 1794528000,
+      "open": 1.57553,
+      "high": 1.57809,
+      "low": 1.57097,
+      "close": 1.57221
+    },
+    "prior": {
+      "time": 1794441600,
+      "open": 1.57912,
+      "high": 1.58133,
+      "low": 1.57461,
+      "close": 1.57572
+    },
+    "prior_date": "2026-11-12",
+    "pdh": 1.58133,
+    "pdl": 1.57461,
+    "high_event": "No llegó",
+    "low_event": "Ruptura por cierre",
+    "both": false,
+    "fvg": {
+      "id": "z_de1b446af638",
+      "low": 1.57484,
+      "high": 1.5825,
+      "direction": 1,
+      "known_at": 1794355200,
+      "origin_open": 1794268800
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "Cerró más allá del borde opuesto",
+    "ob_event": "Toque con cuerpo; cerró fuera",
+    "after": {
+      "date": "2026-11-16",
+      "close": 1.57204,
+      "range": "Cerró debajo del rango previo",
+      "fvg": "Siguió del lado opuesto",
+      "ob": "Cerró del lado favorable"
+    }
+  },
+  {
+    "date": "2026-11-16",
+    "bar": {
+      "time": 1794787200,
+      "open": 1.57285,
+      "high": 1.57539,
+      "low": 1.57164,
+      "close": 1.57204
+    },
+    "prior": {
+      "time": 1794528000,
+      "open": 1.57553,
+      "high": 1.57809,
+      "low": 1.57097,
+      "close": 1.57221
+    },
+    "prior_date": "2026-11-13",
+    "pdh": 1.57809,
+    "pdl": 1.57097,
+    "high_event": "No llegó",
+    "low_event": "No llegó",
+    "both": false,
+    "fvg": {
+      "id": "z_5a06a701a80b",
+      "low": 1.57809,
+      "high": 1.57839,
+      "direction": -1,
+      "known_at": 1794614400,
+      "origin_open": 1794528000
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "No llegó",
+    "ob_event": "Toque con cuerpo; cerró fuera",
+    "after": {
+      "date": "2026-11-17",
+      "close": 1.5718,
+      "range": "Cerró dentro del rango previo",
+      "fvg": "",
+      "ob": "Cerró del lado favorable"
+    }
+  },
+  {
+    "date": "2026-11-17",
+    "bar": {
+      "time": 1794873600,
+      "open": 1.5714,
+      "high": 1.57491,
+      "low": 1.56883,
+      "close": 1.5718
+    },
+    "prior": {
+      "time": 1794787200,
+      "open": 1.57285,
+      "high": 1.57539,
+      "low": 1.57164,
+      "close": 1.57204
+    },
+    "prior_date": "2026-11-16",
+    "pdh": 1.57539,
+    "pdl": 1.57164,
+    "high_event": "No llegó",
+    "low_event": "Barrido",
+    "both": false,
+    "fvg": {
+      "id": "z_5a06a701a80b",
+      "low": 1.57809,
+      "high": 1.57839,
+      "direction": -1,
+      "known_at": 1794614400,
+      "origin_open": 1794528000
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "No llegó",
+    "ob_event": "Toque por mecha",
+    "after": {
+      "date": "2026-11-18",
+      "close": 1.57181,
+      "range": "Cerró dentro del rango previo",
+      "fvg": "",
+      "ob": "Cerró del lado favorable"
+    }
+  },
+  {
+    "date": "2026-11-18",
+    "bar": {
+      "time": 1794960000,
+      "open": 1.57065,
+      "high": 1.57342,
+      "low": 1.56726,
+      "close": 1.57181
+    },
+    "prior": {
+      "time": 1794873600,
+      "open": 1.5714,
+      "high": 1.57491,
+      "low": 1.56883,
+      "close": 1.5718
+    },
+    "prior_date": "2026-11-17",
+    "pdh": 1.57491,
+    "pdl": 1.56883,
+    "high_event": "No llegó",
+    "low_event": "Barrido",
+    "both": false,
+    "fvg": {
+      "id": "z_5a06a701a80b",
+      "low": 1.57809,
+      "high": 1.57839,
+      "direction": -1,
+      "known_at": 1794614400,
+      "origin_open": 1794528000
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "No llegó",
+    "ob_event": "Toque por mecha",
+    "after": {
+      "date": "2026-11-19",
+      "close": 1.57222,
+      "range": "Cerró dentro del rango previo",
+      "fvg": "",
+      "ob": "Cerró del lado favorable"
+    }
+  },
+  {
+    "date": "2026-11-19",
+    "bar": {
+      "time": 1795046400,
+      "open": 1.5717,
+      "high": 1.5745,
+      "low": 1.57023,
+      "close": 1.57222
+    },
+    "prior": {
+      "time": 1794960000,
+      "open": 1.57065,
+      "high": 1.57342,
+      "low": 1.56726,
+      "close": 1.57181
+    },
+    "prior_date": "2026-11-18",
+    "pdh": 1.57342,
+    "pdl": 1.56726,
+    "high_event": "Barrido",
+    "low_event": "No llegó",
+    "both": false,
+    "fvg": {
+      "id": "z_5a06a701a80b",
+      "low": 1.57809,
+      "high": 1.57839,
+      "direction": -1,
+      "known_at": 1794614400,
+      "origin_open": 1794528000
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "No llegó",
+    "ob_event": "Toque por mecha",
+    "after": {
+      "date": "2026-11-20",
+      "close": 1.57268,
+      "range": "Cerró dentro del rango previo",
+      "fvg": "",
+      "ob": "Cerró dentro de la zona"
+    }
+  },
+  {
+    "date": "2026-11-20",
+    "bar": {
+      "time": 1795132800,
+      "open": 1.57257,
+      "high": 1.57442,
+      "low": 1.56946,
+      "close": 1.57268
+    },
+    "prior": {
+      "time": 1795046400,
+      "open": 1.5717,
+      "high": 1.5745,
+      "low": 1.57023,
+      "close": 1.57222
+    },
+    "prior_date": "2026-11-19",
+    "pdh": 1.5745,
+    "pdl": 1.57023,
+    "high_event": "No llegó",
+    "low_event": "Barrido",
+    "both": false,
+    "fvg": {
+      "id": "z_5a06a701a80b",
+      "low": 1.57809,
+      "high": 1.57839,
+      "direction": -1,
+      "known_at": 1794614400,
+      "origin_open": 1794528000
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "No llegó",
+    "ob_event": "Cerró dentro",
+    "after": {
+      "date": "2026-11-23",
+      "close": 1.56545,
+      "range": "Cerró debajo del rango previo",
+      "fvg": "",
+      "ob": "Cerró del lado favorable"
+    }
+  },
+  {
+    "date": "2026-11-23",
+    "bar": {
+      "time": 1795392000,
+      "open": 1.57241,
+      "high": 1.57542,
+      "low": 1.56389,
+      "close": 1.56545
+    },
+    "prior": {
+      "time": 1795132800,
+      "open": 1.57257,
+      "high": 1.57442,
+      "low": 1.56946,
+      "close": 1.57268
+    },
+    "prior_date": "2026-11-20",
+    "pdh": 1.57442,
+    "pdl": 1.56946,
+    "high_event": "Barrido",
+    "low_event": "Ruptura por cierre",
+    "both": true,
+    "fvg": {
+      "id": "z_5a06a701a80b",
+      "low": 1.57809,
+      "high": 1.57839,
+      "direction": -1,
+      "known_at": 1794614400,
+      "origin_open": 1794528000
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "No llegó",
+    "ob_event": "Toque por mecha",
+    "after": {
+      "date": "2026-11-24",
+      "close": 1.5644,
+      "range": "Cerró debajo del rango previo",
+      "fvg": "",
+      "ob": "Cerró del lado favorable"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "bar": {
+      "time": 1795478400,
+      "open": 1.56512,
+      "high": 1.57117,
+      "low": 1.56423,
+      "close": 1.5644
+    },
+    "prior": {
+      "time": 1795392000,
+      "open": 1.57241,
+      "high": 1.57542,
+      "low": 1.56389,
+      "close": 1.56545
+    },
+    "prior_date": "2026-11-23",
+    "pdh": 1.57542,
+    "pdl": 1.56389,
+    "high_event": "No llegó",
+    "low_event": "No llegó",
+    "both": false,
+    "fvg": {
+      "id": "z_5a06a701a80b",
+      "low": 1.57809,
+      "high": 1.57839,
+      "direction": -1,
+      "known_at": 1794614400,
+      "origin_open": 1794528000
+    },
+    "ob": {
+      "id": "z_2a886fb21ede",
+      "low": 1.57257,
+      "high": 1.58517,
+      "direction": -1,
+      "known_at": 1794268800,
+      "origin_open": 1794182400
+    },
+    "fvg_event": "No llegó",
+    "ob_event": "No llegó",
+    "after": {
+      "date": null,
+      "close": null,
+      "range": "Pendiente",
+      "fvg": "",
+      "ob": ""
+    }
+  }
+]

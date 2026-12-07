@@ -1,0 +1,49 @@
+{
+  "23": {
+    "london_start_ec": "2026-11-23T03:00:00-05:00",
+    "ny_cutoff_ec": "2026-11-23T08:00:00-05:00",
+    "London_n": 20,
+    "expected": 20,
+    "London_opening_box": [
+      1.57345,
+      1.57445
+    ],
+    "London_to_ny_range": [
+      1.56934,
+      1.57466
+    ],
+    "NY_opening_box": [
+      1.57062,
+      1.57169
+    ],
+    "NY_first_closed_ec": "2026-11-23T08:15:00-05:00",
+    "NY_first_close": 1.5709499999999998,
+    "NY_first_read": "INSIDE_LONDON",
+    "NY_first_hour_close": 1.56918,
+    "matches_app_london_reference": true
+  },
+  "24": {
+    "london_start_ec": "2026-11-24T03:00:00-05:00",
+    "ny_cutoff_ec": "2026-11-24T08:00:00-05:00",
+    "London_n": 20,
+    "expected": 20,
+    "London_opening_box": [
+      1.56561,
+      1.56645
+    ],
+    "London_to_ny_range": [
+      1.56561,
+      1.57081
+    ],
+    "NY_opening_box": [
+      1.57035,
+      1.57114
+    ],
+    "NY_first_closed_ec": "2026-11-24T08:15:00-05:00",
+    "NY_first_close": 1.57105,
+    "NY_first_read": "CLOSE_ABOVE_LONDON",
+    "NY_first_hour_close": 1.5707499999999999,
+    "matches_app_london_reference": true
+  },
+  "limit": "Two verified clocks, retrospective examples, no probability estimate."
+}

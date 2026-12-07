@@ -1,0 +1,334 @@
+{
+  "source": {
+    "D1": 753,
+    "M15": 72029,
+    "M15_first": "2024-01-01",
+    "M15_last": "2026-11-25",
+    "D1_first": "2024-01-01",
+    "D1_last": "2026-11-24",
+    "input_hash": "c2e81581214f95e97a1baece53aed5d8d731d43e0d694512eca25237dd9d39a8"
+  },
+  "counts": {
+    "NO_PRIOR_D1": 1,
+    "ELIGIBLE": 281,
+    "NO_PIERCE": 377,
+    "M15_MISSING": 49,
+    "OPEN_BELOW": 39,
+    "LATE_FIRST_PIERCE": 6
+  },
+  "ties": 1,
+  "by_split": {
+    "check": {
+      "NO_PIERCE": 127,
+      "ELIGIBLE": 100,
+      "OPEN_BELOW": 14,
+      "LATE_FIRST_PIERCE": 2,
+      "M15_MISSING": 6
+    },
+    "confirm": {
+      "ELIGIBLE": 40,
+      "OPEN_BELOW": 9,
+      "NO_PIERCE": 44,
+      "M15_MISSING": 1,
+      "LATE_FIRST_PIERCE": 1
+    },
+    "development": {
+      "NO_PRIOR_D1": 1,
+      "ELIGIBLE": 133,
+      "NO_PIERCE": 196,
+      "M15_MISSING": 42,
+      "OPEN_BELOW": 14,
+      "LATE_FIRST_PIERCE": 3
+    },
+    "seen_november": {
+      "ELIGIBLE": 6,
+      "NO_PIERCE": 3,
+      "OPEN_BELOW": 1
+    },
+    "visual": {
+      "NO_PIERCE": 7,
+      "ELIGIBLE": 2,
+      "OPEN_BELOW": 1
+    }
+  },
+  "blocks": {
+    "development": {
+      "n": 132,
+      "below": 67,
+      "above": 65,
+      "from_date": "2024-01-02",
+      "to_date": "2025-06-17",
+      "scores": [
+        {
+          "brier": 0.22817953590748774,
+          "accuracy": 0.6439393939393939,
+          "tp": 37,
+          "tn": 48,
+          "fp": 17,
+          "fn": 30
+        },
+        {
+          "brier": 0.21060170240368814,
+          "accuracy": 0.6893939393939394,
+          "tp": 44,
+          "tn": 47,
+          "fp": 18,
+          "fn": 23
+        },
+        {
+          "brier": 0.18811011897835725,
+          "accuracy": 0.7424242424242424,
+          "tp": 48,
+          "tn": 50,
+          "fp": 15,
+          "fn": 19
+        }
+      ],
+      "sequence_vs_base": {
+        "delta_brier": -0.01757783350379961,
+        "ci95_week_cluster": [
+          -0.03731576024615939,
+          0.0009072792184968382
+        ]
+      },
+      "zones_vs_sequence": {
+        "delta_brier": -0.022491583425330846,
+        "ci95_week_cluster": [
+          -0.041643179495636874,
+          -0.0034111937545813972
+        ]
+      },
+      "last_by_close": {
+        "(-1, -1)": 37,
+        "(-1, 1)": 17,
+        "(1, -1)": 30,
+        "(1, 1)": 48
+      },
+      "baseline_always_above_accuracy": 0.49242424242424243,
+      "direct_sign_accuracy": 0.6439393939393939,
+      "ties_in_hour": 0
+    },
+    "check": {
+      "n": 100,
+      "below": 49,
+      "above": 51,
+      "from_date": "2025-07-03",
+      "to_date": "2026-06-26",
+      "scores": [
+        {
+          "brier": 0.2289745274308574,
+          "accuracy": 0.64,
+          "tp": 23,
+          "tn": 41,
+          "fp": 10,
+          "fn": 26
+        },
+        {
+          "brier": 0.2251703257141088,
+          "accuracy": 0.65,
+          "tp": 28,
+          "tn": 37,
+          "fp": 14,
+          "fn": 21
+        },
+        {
+          "brier": 0.28144311525125626,
+          "accuracy": 0.52,
+          "tp": 22,
+          "tn": 30,
+          "fp": 21,
+          "fn": 27
+        }
+      ],
+      "sequence_vs_base": {
+        "delta_brier": -0.003804201716748676,
+        "ci95_week_cluster": [
+          -0.02084162789013131,
+          0.01375787668978733
+        ]
+      },
+      "zones_vs_sequence": {
+        "delta_brier": 0.05627278953714756,
+        "ci95_week_cluster": [
+          0.02260391549700787,
+          0.08745441303839711
+        ]
+      },
+      "last_by_close": {
+        "(-1, -1)": 23,
+        "(-1, 1)": 10,
+        "(1, -1)": 26,
+        "(1, 1)": 41
+      },
+      "baseline_always_above_accuracy": 0.51,
+      "direct_sign_accuracy": 0.64,
+      "ties_in_hour": 0
+    },
+    "confirm": {
+      "n": 40,
+      "below": 23,
+      "above": 17,
+      "from_date": "2026-07-01",
+      "to_date": "2026-11-05",
+      "scores": [
+        {
+          "brier": 0.22793472854270122,
+          "accuracy": 0.625,
+          "tp": 11,
+          "tn": 14,
+          "fp": 3,
+          "fn": 12
+        },
+        {
+          "brier": 0.23708070246100696,
+          "accuracy": 0.675,
+          "tp": 14,
+          "tn": 13,
+          "fp": 4,
+          "fn": 9
+        },
+        {
+          "brier": 0.2874567116099925,
+          "accuracy": 0.575,
+          "tp": 12,
+          "tn": 11,
+          "fp": 6,
+          "fn": 11
+        }
+      ],
+      "sequence_vs_base": {
+        "delta_brier": 0.009145973918305735,
+        "ci95_week_cluster": [
+          -0.02384600144571937,
+          0.0452184547165853
+        ]
+      },
+      "zones_vs_sequence": {
+        "delta_brier": 0.050376009148985476,
+        "ci95_week_cluster": [
+          -0.00890819138966095,
+          0.10535713602529048
+        ]
+      },
+      "last_by_close": {
+        "(-1, -1)": 11,
+        "(-1, 1)": 3,
+        "(1, -1)": 12,
+        "(1, 1)": 14
+      },
+      "baseline_always_above_accuracy": 0.425,
+      "direct_sign_accuracy": 0.625,
+      "ties_in_hour": 0
+    },
+    "visual": {
+      "n": 2,
+      "below": 1,
+      "above": 1,
+      "from_date": "2026-06-05",
+      "to_date": "2026-06-10",
+      "scores": [
+        {
+          "brier": 0.12968201694251413,
+          "accuracy": 1.0,
+          "tp": 1,
+          "tn": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "brier": 0.15489935666639715,
+          "accuracy": 1.0,
+          "tp": 1,
+          "tn": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "brier": 0.13546062400073236,
+          "accuracy": 1.0,
+          "tp": 1,
+          "tn": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      ],
+      "sequence_vs_base": {
+        "delta_brier": 0.025217339723883028,
+        "ci95_week_cluster": [
+          0.008072253067719748,
+          0.04236242638004631
+        ]
+      },
+      "zones_vs_sequence": {
+        "delta_brier": -0.0194387326656648,
+        "ci95_week_cluster": [
+          -0.07403923371089707,
+          0.03516176837956747
+        ]
+      },
+      "last_by_close": {
+        "(-1, -1)": 1,
+        "(1, 1)": 1
+      },
+      "baseline_always_above_accuracy": 0.5,
+      "direct_sign_accuracy": 1.0,
+      "ties_in_hour": 0
+    },
+    "seen_november": {
+      "n": 6,
+      "below": 4,
+      "above": 2,
+      "from_date": "2026-11-11",
+      "to_date": "2026-11-23",
+      "scores": [
+        {
+          "brier": 0.26001348014291564,
+          "accuracy": 0.5,
+          "tp": 2,
+          "tn": 1,
+          "fp": 1,
+          "fn": 2
+        },
+        {
+          "brier": 0.2918485799235971,
+          "accuracy": 0.5,
+          "tp": 2,
+          "tn": 1,
+          "fp": 1,
+          "fn": 2
+        },
+        {
+          "brier": 0.3272812286355022,
+          "accuracy": 0.3333333333333333,
+          "tp": 2,
+          "tn": 0,
+          "fp": 2,
+          "fn": 2
+        }
+      ],
+      "sequence_vs_base": {
+        "delta_brier": 0.0318350997806814,
+        "ci95_week_cluster": [
+          -0.02592596978291238,
+          0.11310037488560938
+        ]
+      },
+      "zones_vs_sequence": {
+        "delta_brier": 0.03543264871190515,
+        "ci95_week_cluster": [
+          -0.1343676957872863,
+          0.16153899012271655
+        ]
+      },
+      "last_by_close": {
+        "(-1, -1)": 2,
+        "(-1, 1)": 1,
+        "(1, -1)": 2,
+        "(1, 1)": 1
+      },
+      "baseline_always_above_accuracy": 0.3333333333333333,
+      "direct_sign_accuracy": 0.5,
+      "ties_in_hour": 0
+    }
+  }
+}

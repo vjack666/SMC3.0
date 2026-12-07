@@ -1,0 +1,22 @@
+{
+  "active_overlap": "D1 zone confirmed and active at contact",
+  "age_h4": "bars since confirm",
+  "ambiguous_contact": "bar spans both boundaries",
+  "confirm": "close time of third formation bar",
+  "contact": "first closed bar overlapping zone at/after confirm",
+  "d1_level_proximity": "separate PDH/PDL/swing distance",
+  "direction": "LONG/SHORT",
+  "event_time": "first outcome bar",
+  "formation": "three contiguous closed bar opens",
+  "high": "zone upper bound",
+  "id": "stable hash of tf+formation+type",
+  "knowable": "same as confirm",
+  "low": "zone lower bound",
+  "max_excursion_away": "outward close fraction",
+  "max_penetration": "deepest fraction of width",
+  "outcome": "frozen category",
+  "overlap_ids/types/bounds": "matching active D1 zones",
+  "prior_fill": "INTACT/PARTIAL/FILLED before contact",
+  "width_pips": "(high-low)*10000",
+  "window_complete": "3 contiguous bars"
+}

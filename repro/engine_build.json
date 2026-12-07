@@ -1,0 +1,72 @@
+﻿{
+    "schema_version":  "1.0",
+    "inspected_at":  "2026-12-04T15:46:48-05:00",
+    "project":  "SMC3.0",
+    "repository_root":  "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0",
+    "root_repository":  {
+                            "branch":  "ict3-ny-read-test-20261127",
+                            "head":  "ae9062be927048c579ff7ce6fdd84f6cd793e17c",
+                            "worktree":  "dirty; no branch switch or checkout performed",
+                            "local_changes_relevant_to_runtime":  [
+                                                                      "M README.md",
+                                                                      "M abrir-smc.cmd",
+                                                                      "M app.js",
+                                                                      "M diario.py",
+                                                                      "M ict.py",
+                                                                      "M smc.py",
+                                                                      "M motor_smc/avisos.py",
+                                                                      "M motor_smc/instrumentos.py",
+                                                                      "M motor_smc/mt5_feed.py",
+                                                                      "M motor_smc/servicio.py",
+                                                                      "?? motor_smc/grafo_trading.py",
+                                                                      "?? motor_smc/ny_snapshot.py",
+                                                                      "?? motor_smc/setup_alerts.py",
+                                                                      "?? server_lifecycle.py",
+                                                                      "?? tools/run_ict3_supervisor.py",
+                                                                      "M test_motor_smc.py",
+                                                                      "M test_ict3_schema.py"
+                                                                  ]
+                        },
+    "python":  {
+                   "required_by_readme":  "3.12",
+                   "verified_version":  "3.12.14",
+                   "architecture":  "64-bit AMD64",
+                   "environment":  ".venv (venv)"
+               },
+    "declared_dependencies":  [
+                                  "MetaTrader5==5.0.6231",
+                                  "pandas==3.1.1"
+                              ],
+    "pinned_engine":  {
+                          "path":  "motor_smc/fuentes/ict2",
+                          "source":  "https://github.com/vjack666/ict2.0.git",
+                          "expected_revision_from_ict_py":  "f453bf2a9d35997cec774048a7ead25237399ac9",
+                          "observed_revision":  "f453bf2a9d35997cec774048a7ead25237399ac9",
+                          "checkout":  "detached HEAD",
+                          "worktree":  "clean",
+                          "availability":  "present locally, gitignored, not included in root repository packaging"
+                      },
+    "entrypoints":  {
+                        "desktop_launcher":  "abrir-smc.cmd -\u003e .venv\\Scripts\\python.exe server_lifecycle.py start -\u003e opens http://127.0.0.1:8766",
+                        "supervisor":  "server_lifecycle.py (start/stop/restart/status/health/reload/supervisor); tools/run_ict3_supervisor.py is present for supervisor launch",
+                        "http_server":  "smc.py serve; HTTPServer bound to 127.0.0.1:8766",
+                        "cli_alternative":  "smc.py sync (reads MT5 journal; not part of offline verification)",
+                        "frontend":  "index.html loads app.js and style.css; app.js calls local API routes implemented in smc.py"
+                    },
+    "offline_validation":  {
+                               "command":  ".venv\\Scripts\\python.exe -m unittest -q test_ict3_causality test_ict3_schema",
+                               "result":  "PASS: 18 tests, 0.435s",
+                               "note":  "No server launch or MT5 connection in this selected route; one Pandas4Warning appeared from vendored engine code."
+                           },
+    "reproducibility_limits":  [
+                                   "The .venv is gitignored and local; no wheelhouse or complete transitive dependency lock was identified.",
+                                   "The pinned ICT engine checkout is a local gitignored nested clone; this package inventory relies on it being present.",
+                                   "No running server state or account configuration was queried."
+                               ],
+    "project_manifests":  {
+                              "requirements_txt":  true,
+                              "package_json":  false,
+                              "pyproject_toml":  false,
+                              "setup_py":  false
+                          }
+}

@@ -1,7 +1,8 @@
-"""Contrato formal de Fase 5: diccionario, tipos, compatibilidad y HTTP.
+"""Fase 5 contract checks, including historical M5/M1 compatibility and HTTP.
 
 Sin MT5, sin credenciales y sin escrituras en ``data/``. Los servidores que se
 levantan aqui son efimeros (puerto 0) y las lecturas se sustituyen por fixtures.
+Los casos M5/M1 son históricos; el perfil activo se comprueba por separado.
 """
 import copy
 import http.client
@@ -52,6 +53,24 @@ class ContractDictionaryTests(unittest.TestCase):
         self.assertTrue(json.loads(json.dumps(catalog)))
         self.assertTrue(CONFIRMATION_FIELDS.issubset(EVENT))
         self.assertTrue(FORBIDDEN_KEYS)
+
+    def test_active_m15_retest_is_observation_only(self):
+        studies, frame, cutoff = Ict3ContractTests.accepted_break()
+        block = ict.ict3_payload(studies, [], frame, cutoff)
+        assert_valid(block, cutoff=cutoff)
+        self.assertEqual(block["authority_timeframes"], ["D1", "H4", "H1", "M15"])
+        self.assertEqual(classify_wait(block), "SIN_RETEST")
+
+        event = block["events"][0]
+        event.update(current_state="RETESTING_POI", retest_at=cutoff,
+                     pending_evidence=[], wait_reason="OBSERVATION_ONLY")
+        self.assertEqual(classify_wait(block), "M15_RETEST_OBSERVED")
+
+        event["stop_price"] = 1.0
+        event["expiry_utc"] = cutoff + 900
+        issues = validate(block, cutoff=cutoff)
+        self.assertTrue(any("stop_price: campo no permitido" in item for item in issues))
+        self.assertTrue(any("expiry_utc: campo no permitido" in item for item in issues))
 
     def test_observable_payload_satisfies_the_contract(self):
         block = run([complete_event()], bullish_bars(), m1_bullish_bars(),

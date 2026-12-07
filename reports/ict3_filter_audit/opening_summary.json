@@ -1,0 +1,771 @@
+{
+  "all/ALL": {
+    "baseline": {
+      "n": 112,
+      "y": 26,
+      "p": 0.23214285714285715,
+      "wilson95": [
+        0.1636303120033983,
+        0.3184204096396064
+      ],
+      "outcomes": {
+        "CONFIRMS": 26,
+        "CONTRARY": 27,
+        "INSIDE": 59
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 9,
+      "y": 3,
+      "p": 0.3333333333333333,
+      "wilson95": [
+        0.12058381838691423,
+        0.6457978644195965
+      ],
+      "outcomes": {
+        "INSIDE": 3,
+        "CONTRARY": 3,
+        "CONFIRMS": 3
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 103,
+      "y": 23,
+      "p": 0.22330097087378642,
+      "wilson95": [
+        0.15365763149685663,
+        0.3128416036393845
+      ],
+      "outcomes": {
+        "CONFIRMS": 23,
+        "CONTRARY": 24,
+        "INSIDE": 56
+      }
+    },
+    "retest_held": {
+      "n": 1,
+      "y": 1,
+      "p": 1.0,
+      "wilson95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "outcomes": {
+        "CONFIRMS": 1
+      }
+    },
+    "no_touch_held": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "CONTRARY": 1
+      }
+    },
+    "lost": {
+      "n": 6,
+      "y": 1,
+      "p": 0.16666666666666666,
+      "wilson95": [
+        0.030053369748307746,
+        0.5635028221864603
+      ],
+      "outcomes": {
+        "INSIDE": 3,
+        "CONTRARY": 2,
+        "CONFIRMS": 1
+      }
+    }
+  },
+  "all/SWEEP": {
+    "baseline": {
+      "n": 64,
+      "y": 12,
+      "p": 0.1875,
+      "wilson95": [
+        0.11064643172948965,
+        0.29974360564101177
+      ],
+      "outcomes": {
+        "CONFIRMS": 12,
+        "CONTRARY": 19,
+        "INSIDE": 33
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 5,
+      "y": 1,
+      "p": 0.2,
+      "wilson95": [
+        0.036224108632431695,
+        0.6244653702374652
+      ],
+      "outcomes": {
+        "INSIDE": 2,
+        "CONTRARY": 2,
+        "CONFIRMS": 1
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 59,
+      "y": 11,
+      "p": 0.1864406779661017,
+      "wilson95": [
+        0.10742721942005495,
+        0.30378950446962394
+      ],
+      "outcomes": {
+        "CONFIRMS": 11,
+        "CONTRARY": 17,
+        "INSIDE": 31
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 1,
+      "y": 1,
+      "p": 1.0,
+      "wilson95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "outcomes": {
+        "CONFIRMS": 1
+      }
+    },
+    "lost": {
+      "n": 4,
+      "y": 0,
+      "p": 0.0,
+      "wilson95": [
+        0,
+        0.48989083645458353
+      ],
+      "outcomes": {
+        "INSIDE": 2,
+        "CONTRARY": 2
+      }
+    }
+  },
+  "all/FAILED_BREAK": {
+    "baseline": {
+      "n": 24,
+      "y": 7,
+      "p": 0.2916666666666667,
+      "wilson95": [
+        0.14914648196961158,
+        0.4916769366449609
+      ],
+      "outcomes": {
+        "CONTRARY": 5,
+        "CONFIRMS": 7,
+        "INSIDE": 12
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "CONTRARY": 1
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 22,
+      "y": 6,
+      "p": 0.2727272727272727,
+      "wilson95": [
+        0.13150760287989735,
+        0.48151734012401803
+      ],
+      "outcomes": {
+        "CONTRARY": 4,
+        "CONFIRMS": 6,
+        "INSIDE": 12
+      }
+    },
+    "retest_held": {
+      "n": 1,
+      "y": 1,
+      "p": 1.0,
+      "wilson95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "outcomes": {
+        "CONFIRMS": 1
+      }
+    },
+    "no_touch_held": {
+      "n": 1,
+      "y": 0,
+      "p": 0.0,
+      "wilson95": [
+        0,
+        0.7934506856227534
+      ],
+      "outcomes": {
+        "CONTRARY": 1
+      }
+    },
+    "lost": {
+      "n": 0
+    }
+  },
+  "all/BREAK": {
+    "baseline": {
+      "n": 24,
+      "y": 7,
+      "p": 0.2916666666666667,
+      "wilson95": [
+        0.14914648196961158,
+        0.4916769366449609
+      ],
+      "outcomes": {
+        "CONTRARY": 3,
+        "CONFIRMS": 7,
+        "INSIDE": 14
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "INSIDE": 1
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 22,
+      "y": 6,
+      "p": 0.2727272727272727,
+      "wilson95": [
+        0.13150760287989735,
+        0.48151734012401803
+      ],
+      "outcomes": {
+        "CONTRARY": 3,
+        "CONFIRMS": 6,
+        "INSIDE": 13
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 0
+    },
+    "lost": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "INSIDE": 1
+      }
+    }
+  },
+  "earlier/ALL": {
+    "baseline": {
+      "n": 52,
+      "y": 9,
+      "p": 0.17307692307692307,
+      "wilson95": [
+        0.09382474391310361,
+        0.29730864124480405
+      ],
+      "outcomes": {
+        "CONFIRMS": 9,
+        "CONTRARY": 15,
+        "INSIDE": 28
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 4,
+      "y": 0,
+      "p": 0.0,
+      "wilson95": [
+        0,
+        0.48989083645458353
+      ],
+      "outcomes": {
+        "INSIDE": 2,
+        "CONTRARY": 2
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 48,
+      "y": 9,
+      "p": 0.1875,
+      "wilson95": [
+        0.10191390954847819,
+        0.3193986714928429
+      ],
+      "outcomes": {
+        "CONFIRMS": 9,
+        "CONTRARY": 13,
+        "INSIDE": 26
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 0
+    },
+    "lost": {
+      "n": 4,
+      "y": 0,
+      "p": 0.0,
+      "wilson95": [
+        0,
+        0.48989083645458353
+      ],
+      "outcomes": {
+        "INSIDE": 2,
+        "CONTRARY": 2
+      }
+    }
+  },
+  "earlier/SWEEP": {
+    "baseline": {
+      "n": 31,
+      "y": 4,
+      "p": 0.12903225806451613,
+      "wilson95": [
+        0.05134284374629271,
+        0.28852406256305896
+      ],
+      "outcomes": {
+        "CONFIRMS": 4,
+        "CONTRARY": 11,
+        "INSIDE": 16
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 4,
+      "y": 0,
+      "p": 0.0,
+      "wilson95": [
+        0,
+        0.48989083645458353
+      ],
+      "outcomes": {
+        "INSIDE": 2,
+        "CONTRARY": 2
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 27,
+      "y": 4,
+      "p": 0.14814814814814814,
+      "wilson95": [
+        0.059159277762444756,
+        0.32478685427812415
+      ],
+      "outcomes": {
+        "CONFIRMS": 4,
+        "CONTRARY": 9,
+        "INSIDE": 14
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 0
+    },
+    "lost": {
+      "n": 4,
+      "y": 0,
+      "p": 0.0,
+      "wilson95": [
+        0,
+        0.48989083645458353
+      ],
+      "outcomes": {
+        "INSIDE": 2,
+        "CONTRARY": 2
+      }
+    }
+  },
+  "earlier/FAILED_BREAK": {
+    "baseline": {
+      "n": 8,
+      "y": 1,
+      "p": 0.125,
+      "wilson95": [
+        0.02241749145005756,
+        0.47088818221284356
+      ],
+      "outcomes": {
+        "CONTRARY": 2,
+        "CONFIRMS": 1,
+        "INSIDE": 5
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 0
+    },
+    "ny_first_m15_other": {
+      "n": 8,
+      "y": 1,
+      "p": 0.125,
+      "wilson95": [
+        0.02241749145005756,
+        0.47088818221284356
+      ],
+      "outcomes": {
+        "CONTRARY": 2,
+        "CONFIRMS": 1,
+        "INSIDE": 5
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 0
+    },
+    "lost": {
+      "n": 0
+    }
+  },
+  "earlier/BREAK": {
+    "baseline": {
+      "n": 13,
+      "y": 4,
+      "p": 0.3076923076923077,
+      "wilson95": [
+        0.12680703655710826,
+        0.5763065681945029
+      ],
+      "outcomes": {
+        "CONTRARY": 2,
+        "CONFIRMS": 4,
+        "INSIDE": 7
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 0
+    },
+    "ny_first_m15_other": {
+      "n": 13,
+      "y": 4,
+      "p": 0.3076923076923077,
+      "wilson95": [
+        0.12680703655710826,
+        0.5763065681945029
+      ],
+      "outcomes": {
+        "CONTRARY": 2,
+        "CONFIRMS": 4,
+        "INSIDE": 7
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 0
+    },
+    "lost": {
+      "n": 0
+    }
+  },
+  "later/ALL": {
+    "baseline": {
+      "n": 60,
+      "y": 17,
+      "p": 0.2833333333333333,
+      "wilson95": [
+        0.18506828428432937,
+        0.40767285164390826
+      ],
+      "outcomes": {
+        "INSIDE": 31,
+        "CONFIRMS": 17,
+        "CONTRARY": 12
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 5,
+      "y": 3,
+      "p": 0.6,
+      "wilson95": [
+        0.23072428127601946,
+        0.8823792257673482
+      ],
+      "outcomes": {
+        "CONFIRMS": 3,
+        "INSIDE": 1,
+        "CONTRARY": 1
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 55,
+      "y": 14,
+      "p": 0.2545454545454545,
+      "wilson95": [
+        0.15812114773073122,
+        0.3830187128176548
+      ],
+      "outcomes": {
+        "INSIDE": 30,
+        "CONFIRMS": 14,
+        "CONTRARY": 11
+      }
+    },
+    "retest_held": {
+      "n": 1,
+      "y": 1,
+      "p": 1.0,
+      "wilson95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "outcomes": {
+        "CONFIRMS": 1
+      }
+    },
+    "no_touch_held": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "CONTRARY": 1
+      }
+    },
+    "lost": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "INSIDE": 1
+      }
+    }
+  },
+  "later/SWEEP": {
+    "baseline": {
+      "n": 33,
+      "y": 8,
+      "p": 0.24242424242424243,
+      "wilson95": [
+        0.12831713377175238,
+        0.41024619829556874
+      ],
+      "outcomes": {
+        "INSIDE": 17,
+        "CONFIRMS": 8,
+        "CONTRARY": 8
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 1,
+      "y": 1,
+      "p": 1.0,
+      "wilson95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "outcomes": {
+        "CONFIRMS": 1
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 32,
+      "y": 7,
+      "p": 0.21875,
+      "wilson95": [
+        0.11023836252604396,
+        0.38754993649243025
+      ],
+      "outcomes": {
+        "INSIDE": 17,
+        "CONFIRMS": 7,
+        "CONTRARY": 8
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 1,
+      "y": 1,
+      "p": 1.0,
+      "wilson95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "outcomes": {
+        "CONFIRMS": 1
+      }
+    },
+    "lost": {
+      "n": 0
+    }
+  },
+  "later/FAILED_BREAK": {
+    "baseline": {
+      "n": 16,
+      "y": 6,
+      "p": 0.375,
+      "wilson95": [
+        0.18481232558864005,
+        0.613589594544967
+      ],
+      "outcomes": {
+        "INSIDE": 7,
+        "CONFIRMS": 6,
+        "CONTRARY": 3
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "CONTRARY": 1
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 14,
+      "y": 5,
+      "p": 0.35714285714285715,
+      "wilson95": [
+        0.16344731753554492,
+        0.6123557689609198
+      ],
+      "outcomes": {
+        "INSIDE": 7,
+        "CONFIRMS": 5,
+        "CONTRARY": 2
+      }
+    },
+    "retest_held": {
+      "n": 1,
+      "y": 1,
+      "p": 1.0,
+      "wilson95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "outcomes": {
+        "CONFIRMS": 1
+      }
+    },
+    "no_touch_held": {
+      "n": 1,
+      "y": 0,
+      "p": 0.0,
+      "wilson95": [
+        0,
+        0.7934506856227534
+      ],
+      "outcomes": {
+        "CONTRARY": 1
+      }
+    },
+    "lost": {
+      "n": 0
+    }
+  },
+  "later/BREAK": {
+    "baseline": {
+      "n": 11,
+      "y": 3,
+      "p": 0.2727272727272727,
+      "wilson95": [
+        0.09746059290025155,
+        0.5656453011761217
+      ],
+      "outcomes": {
+        "INSIDE": 7,
+        "CONFIRMS": 3,
+        "CONTRARY": 1
+      }
+    },
+    "ny_first_m15_expected": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "INSIDE": 1
+      }
+    },
+    "ny_first_m15_other": {
+      "n": 9,
+      "y": 2,
+      "p": 0.2222222222222222,
+      "wilson95": [
+        0.06322510711784873,
+        0.5474110308930027
+      ],
+      "outcomes": {
+        "INSIDE": 6,
+        "CONFIRMS": 2,
+        "CONTRARY": 1
+      }
+    },
+    "retest_held": {
+      "n": 0
+    },
+    "no_touch_held": {
+      "n": 0
+    },
+    "lost": {
+      "n": 2,
+      "y": 1,
+      "p": 0.5,
+      "wilson95": [
+        0.09453120573423457,
+        0.9054687942657654
+      ],
+      "outcomes": {
+        "CONFIRMS": 1,
+        "INSIDE": 1
+      }
+    }
+  }
+}
