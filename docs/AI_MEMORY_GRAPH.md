@@ -14,6 +14,7 @@ flowchart LR
   Log["docs/ict3/BITACORA_IA.md"]
   Evidence["Código · tests · datasets · registros"]
   Validation["VALIDATION-20261207"]
+  PullRequest["PR #2\n108ce21"]
   ICT2["motor_smc/fuentes/ict2 @ f453bf2"]
   Canonical["docs/specs/ict3_master/"]
   M15["Perfil D1/H4/H1/M15"]
@@ -27,6 +28,8 @@ flowchart LR
   Validation -->|registra evidencia| Log
   Validation -->|contrasta| Evidence
   Validation -->|ejecuta suites con| ICT2
+  PullRequest -->|integrable sin conflictos hacia| Validation
+  PullRequest -->|sin checks remotos registrados| Evidence
   Source -->|update cuando esté permitido| Graphify
   Canonical -->|describe| M15
   Canonical -->|cita| Evidence
@@ -47,6 +50,7 @@ flowchart LR
 | `WEEKLY-DOC-REPORT` | Bitácora y reportes semanales. | Puede resumir implementación, verificación y operación por separado. Su calendario o ID debe comprobarse antes de llamarlo activo. |
 | `ICT2-PINNED` | `motor_smc/fuentes/ict2`, HEAD `f453bf2a9d35997cec774048a7ead25237399ac9`. | Runtime externo presente y fijado en el árbol validado. |
 | `VALIDATION-20261207` | `docs/ict3/BITACORA_IA.md`, validación integral del diff no comprometido. | `pytest -q`: 222/222; `unittest discover -v`: 186/186; compileall, `node --check app.js` y `git diff --check`: PASS. Sin fallos ni skips; una advertencia no fatal de Pandas4 en ICT2. |
+| `PR-ICT3-CONSOLIDATION-2` | Pull request `vjack666/SMC3.0#2`. | Abierto contra `main`, `mergeable_state=clean`; no se ha fusionado. El primer HEAD `108ce21` no tenía workflow en `main`/HEAD y recibió cero checks. El corte siguiente añade `.github/workflows/ict3-validation.yml` para PR/push a `main` con ICT2 fijado y suites completas. |
 
 ## Relaciones de arquitectura
 
@@ -63,8 +67,9 @@ flowchart LR
 ## Frescura
 
 Graphify `update .` se ejecutó el 2026-12-07 con código de salida 0 usando el
-binario del checkout vecino `SMC3.0\.venv\Scripts\graphify.exe`, pero no detectó
-cambios relevantes y dejó `graphify-out` intacto. `.graphifyignore` excluye
-`docs/`, por lo que la modificación de este grafo fuente no regeneró el índice.
-No se amplió la allowlist. Los conteos de otras ramas o chats no se tratan
-como estado actual.
+binario del checkout vecino `SMC3.0\.venv\Scripts\graphify.exe`. La allowlist
+admite únicamente `AGENTS.md`, el grafo fuente, el contrato de memoria y la
+bitácora entre los documentos del proyecto; no incluye `data/`, `datasets/`,
+`logs/`, runtime ni auditorías históricas. El índice resultante debe
+regenerarse y verificarse después de cada cambio de esos cuatro documentos.
+Los conteos de otras ramas o chats no se tratan como estado actual.

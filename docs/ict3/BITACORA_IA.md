@@ -3,6 +3,33 @@
 Registrar cada cierre documental o técnico con estado, evidencia, límites y
 siguiente paso. Fechas y horas en America/Guayaquil.
 
+## 2026-12-07 17:39 — Verificación remota del PR #2
+
+- **Objetivo:** comprobar que el pull request creado para la consolidación
+  existe y revisar la advertencia visible en la interfaz.
+- **Estado:** `VALIDATED_REMOTE_PR`.
+- **Evidencia remota:** PR
+  `https://github.com/vjack666/SMC3.0/pull/2`, abierto contra `main`, con el
+  commit `108ce216a4868df0655885fd39823264f33b9bba`, 21 archivos modificados,
+  `mergeable_state=clean`, sin conflictos y sin merge realizado.
+- **Diagnóstico de interfaz:** la página integrada de GitHub no tenía sesión
+  iniciada y mostraba `Sign in`; la creación sí fue autenticada y confirmada
+  por la API de GitHub. La pestaña `Checks` muestra 0 checks y no existen
+  `check_runs` ni `statuses` registrados para el HEAD. Actions conserva un
+  workflow histórico con estado `active`, pero `.github/workflows/` no existe
+  en `main` ni existía en el primer HEAD del PR; ese workflow solo escuchaba
+  `push` en `fix/ict3-m15-causal-lifecycle-20261204`. Por eso no se disparó CI
+  en el primer corte; la ausencia no equivale a suites fallidas.
+- **Corrección:** añadido `.github/workflows/ict3-validation.yml`, con eventos
+  `pull_request` y `push` hacia `main`, restauración exacta de ICT2, instalación
+  declarada, sintaxis JS, compilación Python y las suites completas pytest y
+  unittest.
+- **Comprobaciones externas:** el estado combinado está `pending` por ausencia
+  de resultados remotos; no hay revisiones, comentarios ni comentarios de
+  revisión adicionales.
+- **Siguiente paso:** esperar el check remoto del nuevo HEAD y no confundir
+  `mergeable_state=clean` con una protección o aprobación remota.
+
 ## 2026-12-07 17:30 — Validación integral con ICT2 fijado
 
 - **Objetivo:** ejecutar las cinco validaciones completas del diff no
