@@ -2,6 +2,16 @@
 
 Registrar una entrada al completar o bloquear cada tarea que lea o cambie el proyecto. Fechas y horas en America/Guayaquil.
 
+## 2026-12-07 — Priorización de tareas Engram + grafo
+
+- **Objetivo:** ubicar la lista de tareas pendientes y determinar la siguiente acción con Engram Cloud, el grafo y la bitácora.
+- **Estado:** `COMPLETE_WITH_PENDING_ACTIONS`.
+- **Evidencia:** Engram respondió mediante OAuth para la organización `v_jack666`; el ejecutable `.venv/Scripts/graphify.exe` pudo consultar el grafo, pero `graphify-out/graph.json` tenía fecha 2026-12-05 y era anterior a los cambios del grafo fuente del 2026-12-07.
+- **Backlog verificado:** (1) `DONE` — índice Graphify regenerado con 1.494 nodos, 3.805 aristas y 77 comunidades; (2) `DONE` — Codex completó OAuth y verificó la organización `v_jack666`, 5 resultados de búsqueda y la escritura `msg_eDjWgNO4i60kW3hAb_98q`; (3) `PARTIAL` — Hermes conectó por OAuth y descubrió 8 herramientas, pero no pudo ejecutar la prueba funcional porque el modelo configurado no tiene créditos; (4) inspeccionar y, solo con evidencia, reorganizar `herramientas/` en ICT 3.0; (5) añadir otros pares únicamente con selección explícita y sustentada.
+- **Conclusión:** VS Code y Codex verifican el mismo Engram Cloud. Hermes conserva un MCP operativo pero requiere créditos de modelo o un modelo disponible para completar la prueba funcional. El siguiente trabajo funcional es inspeccionar la estructura de ICT 3.0 antes de cualquier reorganización.
+- **Limitaciones:** no se modificó código operativo ni se validaron datos MT5. La identidad y la escritura funcional de Hermes no pudieron comprobarse en este turno.
+- **Siguiente paso:** habilitar créditos/modelo para Hermes y ejecutar allí `whoami`, búsqueda y guardado; después retomar la inspección de `herramientas/`.
+
 ## 2026-12-07 — Memoria Engram única y contrato entre agentes
 
 - **Objetivo:** resolver la divergencia entre Engram local y nube, y fijar una rutina común para Codex, VS Code, Hermes y otros agentes.
@@ -13,3 +23,13 @@ Registrar una entrada al completar o bloquear cada tarea que lea o cambie el pro
 - **Grafo:** actualizado el grafo fuente `docs/AI_MEMORY_GRAPH.md`. La consulta Graphify fue bloqueada por App Control desde esta sesión; `graphify-out/graph.json` no se regeneró y queda pendiente.
 - **Comprobaciones realizadas:** lectura de ACL, esquema/conteos SQLite, `sync_state`, configuraciones MCP y registros Code Integrity. No se modificó la política de Windows ni la base local.
 - **Siguiente paso:** completar OAuth en cada cliente y confirmar con `whoami` que todos usan la misma cuenta Engram; luego verificar una búsqueda y un guardado, y volver a Graphify cuando Windows permita su ejecución. Esta entrada y el handoff de Engram registran la autorización aún pendiente.
+
+## 2026-12-07 — Pares seleccionados en Seguimiento de trading
+
+- **Objetivo:** crear una página índice con una subpágina por par seleccionado y una plantilla de informe reutilizable para ICT 3.0.
+- **Estado:** `COMPLETE_GRAPHIFY_PENDING`.
+- **Contexto:** consultados Engram Cloud (identidad v_jack666), el grafo del proyecto y la página `Seguimiento diario de trading y contexto macroeconómico`. El informe del 07-12-2026 identifica EUR/USD como prioridad Forex 1, en observación y sin disparo verificado. La solicitud reciente de estrategia ICT 3.0 identifica EUR/USD y la secuencia D1 → H4 → H1 → M15.
+- **Cambios:** creados el Space Page `page_d32be7259d888191948b65f41271eb3b` y su subpágina `page_bc3b514a89508191833fb012651e37be`. La subpágina conserva el informe `07-12-2026` enlazado a su fuente. La plantilla cubre contexto macroeconómico, estructura, liquidez, escenarios, invalidaciones y seguimiento, con M15 como mínimo. No se promovieron los demás cruces de vigilancia a selección.
+- **Comprobación:** lectura posterior de la página índice y del informe; la lista de subpáginas devuelve solo EUR/USD. El escenario permanece condicional; la referencia de 1,08010 se identifica como dato BCE del 4 de diciembre, no como cotización actual. No se añadieron resultados de operaciones.
+- **Limitaciones:** no hay OHLC actual del bróker ni cierre, entrada, R:R o ejecución verificados para el escenario. La regeneración de `graphify-out/` queda pendiente por el bloqueo de App Control ya registrado para esta sesión. No se ejecutaron pruebas, pues la tarea fue documental.
+- **Siguiente paso:** regenerar Graphify cuando Windows permita el binario firmado. Añadir otro par solo cuando exista una selección explícita respaldada.
