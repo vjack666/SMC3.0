@@ -46,8 +46,8 @@ El grafo fuente está actualizado hasta la fecha de la última entrada de la bit
 1. `DONE` — Regenerado `graphify-out/graph.json` tras comprobar que Graphify volvía a funcionar; el índice quedó en 1.494 nodos, 3.805 aristas y 77 comunidades.
 2. `DONE` — Codex completó OAuth y verificó `whoami`, búsqueda y guardado en la organización Engram `v_jack666` (mensaje `msg_eDjWgNO4i60kW3hAb_98q`). VS Code ya estaba verificado en la misma organización.
 3. `DEFERRED` — Hermes queda deshabilitado por decisión operativa actual. No reanudar su validación hasta que el usuario lo solicite.
-4. **SIGUIENTE TAREA DE TRADING** — sustituir `REAL_COVERAGE_PENDING` en el protocolo OOS por un inventario de datos reales reproducible: 26 pares, cuatro índices cuando corresponda y M1 separado, conservando fuentes, cierres, velas, huecos y exclusiones.
-5. Ejecutar replay/observación causal sobre esa cobertura, separar calibración y evaluación, verificar `prefix_to_t == full_series_at_t` y reportar estados sin fills, P&L, lotaje ni curva de capital.
+4. **SIGUIENTE TAREA DE TRADING** — sustituir `REAL_COVERAGE_PENDING` en el protocolo OOS por un inventario de datos reales reproducible: 26 pares y cuatro índices cuando corresponda, conservando fuentes, cierres, velas, huecos y exclusiones. D1/H4/H1/M15/M5 son la cobertura estructural; M1 se mide aparte por ser opcional.
+5. Ejecutar replay/observación causal sobre esa cobertura, separar calibración y evaluación, verificar `prefix_to_t == full_series_at_t` y reportar estados sin fills, P&L, lotaje ni curva de capital. Si M1 existe, evaluar su valor incremental como corroboración y fallback estructural; su ausencia no invalida una cobertura M5 válida.
 6. Inspeccionar el repositorio real antes de reorganizar ICT 3.0, en especial cualquier carpeta `herramientas/`; no mover rutas ni crear sustitutos sin revisar dependencias y ejecutar pruebas.
 7. Añadir otros pares a `Pares seleccionados` solo con una selección explícita respaldada por evidencia vigente.
 
