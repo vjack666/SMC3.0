@@ -1,7 +1,14 @@
 import argparse
+import csv
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
+import hmac
 import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
@@ -20,6 +27,115 @@ OPENINGS = OpeningMonitor()
 ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8")}
+SENSITIVE_REQUESTS = {
+    ("GET", "/api/journal"),
+    ("GET", "/api/notes"),
+    ("POST", "/api/sync"),
+    ("POST", "/api/notes"),
+}
+TOKEN_APP_DIR = "SMC3.0"
+TOKEN_FILENAME = "http-token"
+TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{43}\Z")
+
+
+def system_tool(name):
+    system_root = os.environ.get("SystemRoot")
+    if not system_root:
+        raise RuntimeError("SystemRoot no está disponible para asegurar el token local.")
+    path = Path(system_root) / "System32" / name
+    if not path.exists():
+        raise RuntimeError(f"No se encontró la herramienta de Windows requerida: {name}")
+    return str(path)
+
+
+def local_token_path():
+    appdata = os.environ.get("LOCALAPPDATA")
+    if not appdata:
+        raise RuntimeError("LOCALAPPDATA no está disponible para proteger el token local.")
+    return Path(appdata) / TOKEN_APP_DIR / TOKEN_FILENAME
+
+
+def _current_user_sid():
+    completed = subprocess.run(
+        [system_tool("whoami.exe"), "/user", "/fo", "csv", "/nh"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise PermissionError("Windows no permitió identificar al usuario local.")
+    try:
+        row = next(csv.reader([completed.stdout.strip()]))
+        sid = row[1]
+    except (StopIteration, IndexError, csv.Error):
+        raise PermissionError("Windows devolvió una identidad local inválida.") from None
+    if not sid.upper().startswith("S-1-"):
+        raise PermissionError("Windows devolvió un SID local inválido.")
+    return sid
+
+
+def _token_file_is_owner_only(path, expected_sid):
+    completed = subprocess.run(
+        [system_tool("icacls.exe"), str(path), "/findsid", f"*{expected_sid}", "/c"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if completed.returncode != 0 or str(path).lower() not in completed.stdout.lower():
+        raise PermissionError("No se pudieron inspeccionar los permisos del token local.")
+    completed = subprocess.run(
+        [system_tool("icacls.exe"), str(path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise PermissionError("No se pudieron inspeccionar los permisos del token local.")
+    permissions = [line.strip() for line in completed.stdout.splitlines()
+                   if ":(" in line]
+    if len(permissions) != 1 or not permissions[0].endswith(":(F)"):
+        raise PermissionError("El token local debe ser accesible únicamente por su propietario.")
+    return True
+
+
+def _protect_token_file(path):
+    sid = _current_user_sid()
+    completed = subprocess.run(
+        [system_tool("icacls.exe"), str(path), "/inheritance:r", "/grant:r",
+         f"*{sid}:(F)"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise PermissionError("Windows no permitió proteger el token local.")
+    if not _token_file_is_owner_only(path, sid):
+        raise PermissionError("Los permisos del token local no son seguros.")
+
+
+def _new_token(path):
+    token = secrets.token_urlsafe(32)
+    path.write_text(token, encoding="ascii")
+    return token
+
+
+def load_local_token(path=None):
+    path = Path(path) if path is not None else local_token_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.is_symlink():
+        raise PermissionError("El archivo del token local no puede ser un enlace.")
+    if not path.exists():
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        os.close(descriptor)
+    _protect_token_file(path)
+    try:
+        token = path.read_text(encoding="ascii").strip()
+    except (OSError, UnicodeError):
+        raise RuntimeError("No se pudo leer el token local protegido.") from None
+    if not TOKEN_PATTERN.fullmatch(token):
+        token = _new_token(path)
+        _protect_token_file(path)
+    return token
 
 
 def update_notes(request):
@@ -65,13 +181,29 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(encoded)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        if status == 401:
+            self.send_header("WWW-Authenticate", "Bearer")
         self.end_headers()
         self.wfile.write(encoded)
+
+    def authorized(self):
+        expected = getattr(self.server, "auth_token", None)
+        values = self.headers.get_all("Authorization", [])
+        if not expected or len(values) != 1:
+            return False
+        value = values[0]
+        if not value.startswith("Bearer "):
+            return False
+        supplied = value[7:]
+        return TOKEN_PATTERN.fullmatch(supplied) is not None and hmac.compare_digest(
+            supplied, expected)
 
     def route(self):
         if self.headers.get("Host") != LOCAL:
             return self.reply(403, {"error": "Usa la dirección local del proyecto."})
         url = urlsplit(self.path)
+        if (self.command, url.path) in SENSITIVE_REQUESTS and not self.authorized():
+            return self.reply(401, {"error": "Falta autorización para esta operación local."})
         if self.command == "GET":
             if url.path in ASSETS:
                 file, mime = ASSETS[url.path]
@@ -141,10 +273,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class LocalServer(HTTPServer):
-    def __init__(self, address, handler, *, market, notify=True):
+    def __init__(self, address, handler, *, market, notify=True, auth_token=None):
         super().__init__(address, handler)
         self.market = market
         self.notify = notify
+        self.auth_token = auth_token
 
     def service_actions(self):
         if self.notify:
@@ -160,7 +293,10 @@ if __name__ == "__main__":
         print(json.dumps({key: value for key, value in journal.items()
                           if key not in {"deals", "closed"}}, ensure_ascii=False, indent=2))
     else:
+        auth_token = load_local_token()
         market = MarketPanel(notices=MarketNotices())
-        with LocalServer(("127.0.0.1", PORT), Handler, market=market) as server, market:
+        with LocalServer(("127.0.0.1", PORT), Handler, market=market,
+                         auth_token=auth_token) as server, market:
             print(f"SMC 3.0 en http://{LOCAL}", flush=True)
+            print(f"Token local protegido: {local_token_path()}", flush=True)
             server.serve_forever()

@@ -9,3 +9,16 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying source or project documentation, run `.venv/Scripts/graphify.exe update .` for a local refresh. Keep graph output local and retain the source allowlist in `.graphifyignore`.
+
+## Contrato obligatorio de memoria para agentes
+
+Antes de trabajar, lee `docs/CONTRATO_MEMORIA_IA.md` y
+`docs/AI_MEMORY_GRAPH.md`, y busca contexto previo del proyecto en Engram Cloud
+cuando esté disponible. Al cerrar, registra evidencia, cambios, bloqueos y el
+siguiente paso en `docs/ict3/BITACORA_IA.md`, actualiza las relaciones de
+`docs/AI_MEMORY_GRAPH.md` y guarda un handoff breve en Engram.
+
+Engram y Graphify son índices de contexto: el código, los tests, los datasets y
+los registros observables siguen siendo la evidencia del estado actual. Si
+alguna escritura obligatoria no está disponible, registra `PARTIAL` o
+`BLOCKED`; no declares la tarea completa.

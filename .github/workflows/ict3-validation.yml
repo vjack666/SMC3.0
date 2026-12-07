@@ -1,0 +1,54 @@
+name: ICT3 validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out SMC3.0
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Restore pinned ICT2 source
+        shell: pwsh
+        run: |
+          git clone --filter=blob:none --sparse https://github.com/vjack666/ict2.0.git motor_smc/fuentes/ict2
+          git -C motor_smc/fuentes/ict2 sparse-checkout set --no-cone /engine/ /detectors/ /tools/
+          git -C motor_smc/fuentes/ict2 switch --detach f453bf2a9d35997cec774048a7ead25237399ac9
+
+      - name: Install declared dependencies
+        shell: pwsh
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Verify JavaScript syntax
+        shell: pwsh
+        run: node --check app.js
+
+      - name: Compile Python sources
+        shell: pwsh
+        run: python -m compileall -q -f .
+
+      - name: Run pytest
+        shell: pwsh
+        run: python -m pytest -q
+
+      - name: Run unittest discovery
+        shell: pwsh
+        run: python -m unittest discover -v

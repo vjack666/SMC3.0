@@ -202,10 +202,20 @@ def daily_break_studies(daily_rows, m15, cutoff, *, symbol=SYMBOL, digits=EURUSD
             continue
         for direction, level_name, level in ((1, "PDH", round(source[2], digits)),
                                              (-1, "PDL", round(source[3], digits))):
-            previous_side = 0
+            # A truncated cache cannot prove a crossing at its first bar. Use
+            # that bar only as the preceding observation, then retain its
+            # absolute index position while scanning genuine later crossings.
+            partial_session = int(session[0].opened) > int(day[0])
+            if partial_session:
+                first_close = float(session[0].close)
+                previous_side = 1 if first_close > level else -1 if first_close < level else 0
+                session_to_scan = session[1:]
+            else:
+                previous_side = 0
+                session_to_scan = session
             candidate = None
             accepted = None
-            for index, bar in enumerate(session):
+            for index, bar in enumerate(session_to_scan, start=1 if partial_session else 0):
                 side = 1 if bar.close > level else -1 if bar.close < level else 0
                 outside = side == direction
                 prior = session[max(0, index - 14):index]
@@ -344,12 +354,14 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             pending.append("NO_RETEST_WITHIN_COMPARABLE_WINDOWS")
         if state in ("ACCEPTANCE_LOST", "POI_INVALID"):
             pending.append("BREAK_INVALIDATED")
+        if state == "EVENT_HISTORY_UNAVAILABLE":
+            pending.append("EVENT_HISTORY_UNAVAILABLE")
         events.append({
             "event_id": event.get("event_id"),
             "symbol": symbol,
             "session_open": event.get("session_open"),
             "observed_at": event.get("observed_at"),
-            "state_time": event.get("state_time"),
+            "state_time": link.get("state_time", event.get("state_time")),
             "accept_time": event.get("accept_time"),
             "level_name": event.get("level_name"),
             "level": event.get("level"),
@@ -366,6 +378,8 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             "retest_at": link.get("retest_at"),
             "poi_candidates": link.get("poi_candidates", []),
             "primary_poi": primary,
+            "primary_poi_key": link.get("primary_poi_key"),
+            "primary_poi_snapshot": link.get("primary_poi_snapshot"),
             "transition_history": link.get("transition_history", []),
             "window_results": link.get("window_results", {}),
             "observation_windows": link.get("observation_windows", []),
@@ -476,7 +490,9 @@ def ict_chart(settings, symbol, frame, cutoff=None):
     workspace_key(symbol, frame)
     if symbol not in MT5_SYMBOLS:
         return {"enabled": False, "reason": "ICT automático se aplica al universo confirmado de MT5."}
-    source = read_bars(settings, symbol, tuple(dict.fromkeys((*PROFILE, frame))))
+    if frame not in PROFILE:
+        return {"enabled": False, "reason": "Estrategia ICT3 limitada a D1/H4/H1/M15."}
+    source = read_bars(settings, symbol, PROFILE)
     return analyze_bars(symbol, frame, source, cutoff)
 
 
