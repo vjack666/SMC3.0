@@ -26,7 +26,7 @@ Abre MetaTrader 5 en la cuenta FundedNext configurada y ejecuta **abrir-smc.cmd*
 
 ## Gráfico y notas
 
-1. Carga un símbolo usando el nombre que aparece en MT5. La vista abre en D1 para comenzar por el contexto. El perfil ICT usa velas cerradas D1/H4/H1/M15; M15 es la autoridad para observar ruptura, POI y retest. M5 y M1 siguen disponibles si se seleccionan para inspección manual, pero el flujo ICT no los carga como confirmación ni depende de ellos después del retest.
+1. Carga un símbolo usando el nombre que aparece en MT5. La vista abre en D1 para comenzar por el contexto. El perfil ICT usa velas cerradas D1/H4/H1/M15; M15 es la autoridad para observar ruptura, POI y retest. M15 siguen disponibles si se seleccionan para inspección manual, pero el flujo ICT no los carga como confirmación ni depende de ellos después del retest.
 2. Usa **Usar ficha ICT** para registrar la lectura top-down. Para marcar un **POI candidato**, abre la temporalidad de la zona y haz clic en su inicio y en el otro límite de precio. La caja guarda una observación manual. Para un nivel o una idea basta un clic. Para una línea de tendencia usa dos.
 3. Activa **Ver operaciones** para ver entradas y salidas del símbolo que estás revisando. El diario registra cada posición y el gráfico muestra cada ejecución.
 4. Los marcajes quedan guardados en **data/marcajes.json**, por símbolo y temporalidad.
@@ -176,7 +176,7 @@ observación y usan el sistema de notificaciones local de Windows.
 dirección, referencia (no un fill), SL, objetivos verificados, R y ventana
 informativa de 15 minutos en hora Ecuador. El monitor M15 muestra el último
 cierre evaluado y el último aviso. Libro 22 usa el setup calificado por su motor;
-ICT 3.0 espera retest, defensa, estructura M5 y stop válido, y publica solo los
+ICT 3.0 termina la observación con retest M15 y publica solo los
 niveles de liquidez conocidos al corte. No se inventa otro objetivo si solo hay
 uno. Los avisos usan datos recientes, no reponen historial al arrancar y se
 deduplican de forma persistente. El motor no envía órdenes. El servicio local

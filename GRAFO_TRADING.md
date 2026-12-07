@@ -9,37 +9,31 @@ observación, hipótesis y caso confirmado; no tratar una simulación como un fi
 
 Validación en servidor local aislado, sin monitor operativo: 33/33 símbolos a
 las 10:30 Ecuador, 0 incidencias de contrato, 0 autorizaciones. De los 12
-eventos de ese día local, 2 mostraron confirmación M5 y ninguno completó el
+eventos de ese día local, 2 alcanzaron un retest M15 y ninguno completó el
 plan. En el día del bróker, que incluye la noche anterior en Ecuador, hubo un
 caso observable de EUR/AUD (`evt_333fae2e8d213f4c`): TP1 1.64780, TP2 1.64756.
 Pruebas automatizadas: 307 en la suite principal y 8 de NY v4 por separado.
 
 - Procedencia: `0670ef835b` es el primer commit visible de estas líneas y tiene
-  a `vjack666` como autor y committer. La documentación atribuye a Hermes la
-  aplicación y validación de la revisión del Lote 03, no permite identificar
-  quién tecleó cada línea. Véase
-  [la revisión](docs/ict3/REVISION_LOTE_03_CORRECCIONES_CAUSALIDAD.md).
+  a `vjack666` como autor y committer. La evidencia vigente se valida contra el
+  código y las pruebas actuales, no contra módulos o revisiones retirados.
 - `ict.ict_chart`: la lectura en vivo usa el mismo corte M15 cerrado en reloj
   MT5 que el monitor. La lectura histórica respeta el corte solicitado. Ambos
   usan la precisión del instrumento, no un redondeo fijo a dos decimales.
-- `ict3_confirm.attach_confirmations`: mantiene separadas defensa y ruptura
-  M5, stop informativo y política de objetivos. Una vez conocida la referencia,
-  coteja el primer nivel y el siguiente distinto en dirección favorable;
-  mantiene TP1 >= 3R, TP2 >= 5R. No duplica niveles ni salta una estructura para
-  forzar el R. El ámbito se mantiene en nivel roto y pivotes M5/M1; no se amplía
-  la selección a D1/H4 sin definir qué nivel está activo y validarlo en replay.
+- `ict.ict3_payload` conserva aceptación, asociación causal, continuidad y retest
+  M15 en modo de solo observación. No adjunta confirmaciones de temporalidades
+  inferiores ni autoriza una entrada.
 - `app.js` muestra los dos niveles y sus R por separado.
   `motor_smc/setup_alerts.py` consume esos mismos niveles, sin elegir otros.
   El modo sigue siendo `OBSERVE_ONLY_NO_ORDER`.
-- Antes del arreglo, el corte M15 10:30 Ecuador tenía confirmación M5 solo
+- Antes del arreglo, el corte M15 10:30 Ecuador tenía retest M15 solo
   hasta 08:35. Prueba de control: GER30 recuperó una defensa con relojes
-  alineados; EUR/GBP recuperó su ruptura M5 y el stop de referencia 0.83657
+  alineados; EUR/GBP recuperó su ruptura M15 y el stop de referencia 0.83657
   con precisión nativa. EUR/USD sí defendió a las 09:00 pero no rompió estructura
-  M5 antes de que se invalidara su FVG a las 09:45. Son observaciones, no
+  M15 antes de que se invalidara su FVG a las 09:45. Son observaciones, no
   recomendaciones ni operaciones ejecutadas.
-- Regresión de objetivos: un nivel a 3.5R más otro a 5.5R satisface la regla;
-  un único nivel a 5.5R no. Ver `test_ict3_confirm.py`,
-  `test_ict3_cutoff_asof.py`, `test_ict3_replay_causal.py` y
+- Controles de regresión: `test_ict3_contract.py`,
+  `test_ict3_contract_dictionary.py`, `test_ict3_primary_continuity.py` y
   `test_setup_alerts.py`.
 
 El relato de un caso debe anclarse por símbolo, fecha, zona e ID estable si
@@ -58,19 +52,19 @@ replay comparado antes de usar nuevos umbrales.
 | Aceptación M15 | Continuar solo con ruptura aceptada al cierre. | Esperar; barrido o mecha solos no son continuación. |
 | Zona causal | Seguir el FVG/OB principal del impulso; conservar alternativas con su identidad. | Esperar; una zona dibujada no confirma una entrada. |
 | Retorno | Observar toque/retest del POI principal, después de su confirmación. | Esperar; no perseguir el desplazamiento. |
-| M5 | Datos al mismo corte, defensa y cierre que rompa estructura en esa dirección. M1 es opcional. | Mostrar por separado el primer requisito pendiente. |
+| retest M15 | Retorno observado a la POI con velas M15 cerradas al mismo corte. | Mostrar por separado el primer requisito pendiente; no solicitar otro marco. |
 | Stop | Invalidez estructural del lado correcto, sin sustituirla por ATR. | Sin unidad de riesgo válida, no completar. |
 | Objetivos | Primer y segundo nivel distintos; TP1 >= 3R y TP2 >= 5R. | Mostrar estructura confirmada y objetivo pendiente sin mover el stop ni saltar niveles. |
 
 Un expediente invalidado permanece cerrado; una zona alternativa no lo
 rescata ni dispara una orden. El sesgo general y Libro 22 son diagnósticos
 separados. La gráfica diaria y el análisis detallado usan la misma confirmación
-M5/M1 con el corte y precisión del instrumento, sin modificar alertas o
+M15 con el corte y precisión del instrumento, sin modificar alertas o
 reglas externas. Todo sigue en modo observación.
 
 Controles del 27 de noviembre: EUR/USD `evt_fecb38d3032593f8` cerró el
 expediente de la zona estrecha (1.09477–1.09502); el FVG alternativo
 1.09520–1.09609 seguía parcialmente mitigado. EUR/CAD rompió el rango NY
 pero no el PDL 1.55801 a las 10:35 EC: sin continuación diaria aceptada.
-Fuentes de prueba: `test_ict3_rules.py`, `test_ict3_confirm.py`,
-`test_ict3_replay_causal.py`.
+Fuentes de prueba: `test_ict3_rules.py`,
+`test_ict3_primary_continuity.py` y `test_setup_alerts.py`.

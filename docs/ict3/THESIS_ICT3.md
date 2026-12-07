@@ -11,7 +11,7 @@ HTF bias → liquidez → sweep o ruptura → displacement → BOS/CHOCH
 
 La novedad es que una ruptura aceptada se conserva como evidencia aunque aún
 no exista un retest. El flujo activo solicita velas cerradas D1/H4/H1/M15;
-M5/M1 no son confirmaciones requeridas ni dependencias después del retest.
+M15 no son confirmaciones requeridas ni dependencias después del retest.
 `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false` se mantienen en todos los
 eventos.
 
@@ -77,6 +77,6 @@ Una mecha fuera con cierre dentro permanece como sweep.
 
 La implementación activa añade el detector causal, el vector de fuerza, la
 asociación POI y los estados M15 al payload del motor. La evidencia histórica
-de confirmación M5/M1 se conserva en sus módulos y pruebas de compatibilidad,
+terminal M15 se conserva únicamente como observación,
 pero no forma parte del flujo activo.
 

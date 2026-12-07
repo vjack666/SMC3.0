@@ -2,7 +2,7 @@
 
 **Estado de la revisión de GPT:** Tarea 1 no aceptada todavía.  
 **Alcance del lote:** corregir el contrato temporal, asociar POI M15, completar los estados M15 y publicar un bloque API versionado.  
-**Prohibido:** interfaz, confirmación M5/M1, órdenes, lotaje, fills, P&L, credenciales o cambios en `data/`.
+**Prohibido:** interfaz, confirmación intradía adicional, órdenes, lotaje, fills, P&L, credenciales o cambios en `data/`.
 
 ## Hallazgos obligatorios de la revisión
 
@@ -110,7 +110,7 @@ ACCEPTED_BREAK_WAIT_RETEST
 - `EXPANSION_NO_ENTRY`: no hubo retest dentro de una ventana de observación configurable. Implementar primero ventanas de 4, 8, 16 y 32 M15 como resultados comparables; no escoger una regla normativa sin validación.
 - Un evento conserva la ruptura original y un `transition_history` ordenado con `from`, `to`, `at` y `reason`.
 - Una transición solo puede usar velas cerradas en el corte.
-- No implementar `OBSERVABLE_SETUP` en este lote; eso requiere M5/M1 y será otro lote.
+- No implementar `OBSERVABLE_SETUP` en este lote; eso requiere M15 y será otro lote.
 
 ### Pruebas mínimas
 
@@ -170,4 +170,4 @@ Hermes debe entregar:
 - riesgos pendientes;
 - confirmación de que no añadió ni ejecutó órdenes y no tocó credenciales ni datos privados.
 
-No implementar M5/M1, interfaz ni simulación de rentabilidad en este lote.
+No implementar M15, interfaz ni simulación de rentabilidad en este lote.

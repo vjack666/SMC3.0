@@ -354,12 +354,10 @@ class MarketPanel:
                     raise RuntimeError("ICT analysis did not return evidence for the requested closed M15.")
                 analyzed = raw
                 completed = self.clock()
-                ict_setups, lower_status = [], "not_used_m15_authority"
                 if self.notices and not display_only:
                     quote_age = tick_age + (completed - now).total_seconds()
                     self.notices.observe_analysis(scope.account, analyzed, completed, offset, quote_age,
-                                                  ict_setups=ict_setups, digits=digits,
-                                                  lower_status=lower_status)
+                                                  digits=digits)
                 if not display_only:
                     processed = target
                     self.processing_checkpoints[symbol] = target

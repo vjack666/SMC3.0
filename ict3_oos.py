@@ -33,8 +33,8 @@ import random
 MODE = "OBSERVE_ONLY_NO_ORDER"
 
 # Coincide con ict.SECONDS; se replica para no importar ict.py (que importa MT5).
-SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600,
-           "M15": 900, "M5": 300, "M1": 60}
+SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
+SUPPORTED_FRAMES = tuple(SECONDS)
 
 # Claves que nunca pueden aparecer en un bloque observacional (Fase 5/7).
 FORBIDDEN_KEYS = frozenset({
@@ -264,8 +264,11 @@ def build_inventory(dataset, *, source=SYNTHETIC_SOURCE, aliases=None):
 
 
 def pending_inventory(symbols=("EURUSD", "GBPJPY", "US30"),
-                      frames=("D1", "M15", "M5", "M1")):
+                      frames=("D1", "H4", "H1", "M15")):
     """Inventario de cobertura real PENDIENTE: sin fuente, sin velas inventadas."""
+    unsupported = set(frames) - set(SUPPORTED_FRAMES)
+    if unsupported:
+        raise ValueError("marcos no soportados: " + ", ".join(sorted(unsupported)))
     return [{
         "symbol": symbol, "alias": alias_for(symbol), "frame": frame,
         "source": REAL_PENDING, "declared_synthetic": False,
@@ -280,6 +283,14 @@ def common_coverage(inventory, *, frames=("M15",)):
 
     Toda exclusion queda registrada con su motivo para que no se silencie.
     """
+    inventory = tuple(inventory)
+    unsupported = set(frames) - set(SUPPORTED_FRAMES)
+    unsupported.update(
+        row.get("frame") for row in inventory
+        if isinstance(row, dict) and row.get("frame") not in SUPPORTED_FRAMES
+    )
+    if unsupported:
+        raise ValueError("marcos no soportados: %s" % sorted(unsupported))
     by_symbol = defaultdict(dict)
     for row in inventory:
         by_symbol[row["symbol"]][row["frame"]] = row

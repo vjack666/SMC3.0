@@ -11,7 +11,13 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str((Path(__file__).resolve().parent / "motor_smc" / "fuentes" / "ict2")))
+SOURCE = Path(__file__).resolve().parent / "motor_smc" / "fuentes" / "ict2"
+sys.path.insert(0, str(SOURCE))
+cached_tools = sys.modules.get("tools")
+if cached_tools is not None and hasattr(cached_tools, "__path__"):
+    tool_path = str(SOURCE / "tools")
+    if tool_path not in cached_tools.__path__:
+        cached_tools.__path__ = [tool_path, *cached_tools.__path__]
 from engine.ltf_canonical_feed import build_ltf_canonical_feed  # noqa: E402
 from engine.market_object import MarketObject, ObjectState, ObjectType, Role  # noqa: E402
 

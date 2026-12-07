@@ -2,7 +2,7 @@
 
 > **Alcance vigente:** este plan conserva propuestas históricas para
 > trazabilidad. El flujo activo usa velas cerradas D1/H4/H1/M15 y M15 es la
-> autoridad para ruptura, POI y retest. M5/M1 no se solicitan ni condicionan
+> autoridad para ruptura, POI y retest. M15 no se solicitan ni condicionan
 > el flujo, incluso después del retest. Las propuestas históricas de entrada,
 > stop, objetivo y expiración tampoco son reglas activas.
 

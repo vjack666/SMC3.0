@@ -69,7 +69,7 @@ git diff --stat
 
 ## Datos de mercado e historiales
 
-- No cargar CSV, JSON o series M5/M15 completas en el chat.
+- No cargar CSV, JSON o series M155 completas en el chat.
 - Procesar localmente y devolver conteos, rangos temporales, muestras pequeñas y anomalías.
 - Para simulaciones, separar datos observados, hipótesis, resultados causales y cualquier simulación de rentabilidad.
 - Una zona candidata, aceptación o sweep no equivale a una entrada confirmada.

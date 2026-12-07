@@ -7,10 +7,10 @@ Verificar código causal y contrato de esquema sin ejecutar la aplicación, arra
 ## Ruta offline comprobada
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest -q test_ict3_causality test_ict3_schema
+.\.venv\Scripts\python.exe -m unittest discover
 ```
 
-Resultado observado: **PASS, 18 tests** (0.435 s). Se mostró un `Pandas4Warning` en el código del motor ICT vendorizado; no causó fallo. La ruta usa el entorno y checkout de motor que ya existen localmente; no demuestra que se pueda recrear el entorno desde cero sin red.
+Resultado observado: **PASS, 192 tests; 3 skipped**. La ruta usa el entorno y checkout de motor que ya existen localmente; no demuestra que se pueda recrear el entorno desde cero sin red.
 
 ## Inventario / limitaciones de reproducción
 

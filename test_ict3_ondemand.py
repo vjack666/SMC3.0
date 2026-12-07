@@ -11,18 +11,12 @@ class OnDemandLowerLoadTests(unittest.TestCase):
             "enabled": True,
             "source": ict.REVISION,
             "ict3": {
-                "schema_version": "0.2-research",
+                "schema_version": "0.3-m15",
                 "mode": "OBSERVE_ONLY_NO_ORDER",
                 "authority_timeframes": ["D1", "H4", "H1", "M15"],
                 "load": {
-                    "m5_loaded": False,
-                    "m1_loaded": False,
-                    "last_closed_m5": None,
-                    "last_closed_m1": None,
-                    "coverage": {"m5_bars_closed": 0, "m1_bars_closed": 0,
-                                 "m5_first_closed": None, "m1_first_closed": None,
-                                 "events_requested": 0},
-                    "load_reason": "NOT_USED_M15_AUTHORITY",
+                    "frames": ["D1", "H4", "H1", "M15"],
+                    "load_reason": "SUPPORTED_PROFILE_LOADED",
                 },
                 "events": [{"current_state": state, "event_id": "evt_test",
                             "entry_authorized": False, "mode": "OBSERVE_ONLY_NO_ORDER",
@@ -45,7 +39,7 @@ class OnDemandLowerLoadTests(unittest.TestCase):
              patch.object(ict, "analyze_bars", return_value=self.result_with_state("ACCEPTED_BREAK_WAIT_RETEST")):
             result = ict.ict_chart({}, "EURUSD", "M15", 1_700_000_000)
         self.assertEqual(calls, [ict.PROFILE])
-        self.assertEqual(result["ict3"]["load"]["load_reason"], "NOT_USED_M15_AUTHORITY")
+        self.assertEqual(result["ict3"]["load"]["load_reason"], "SUPPORTED_PROFILE_LOADED")
 
     def test_retest_remains_observation_only_without_lower_timeframe_load(self):
         calls = []
@@ -67,7 +61,7 @@ class OnDemandLowerLoadTests(unittest.TestCase):
             "target_price_2", "target_liquidity", "expiry", "expiry_at", "expiry_utc",
         }
         self.assertFalse(disallowed.intersection(event))
-        self.assertEqual(result["ict3"]["load"]["load_reason"], "NOT_USED_M15_AUTHORITY")
+        self.assertEqual(result["ict3"]["load"]["load_reason"], "SUPPORTED_PROFILE_LOADED")
 
     def test_lower_timeframe_failure_is_not_requested_or_reported(self):
         calls = []
@@ -80,7 +74,14 @@ class OnDemandLowerLoadTests(unittest.TestCase):
              patch.object(ict, "analyze_bars", return_value=self.result_with_state("RETESTING_POI")):
             result = ict.ict_chart({}, "EURUSD", "M15", 1_700_000_000)
         self.assertEqual(calls, [ict.PROFILE])
-        self.assertEqual(result["ict3"]["load"]["load_reason"], "NOT_USED_M15_AUTHORITY")
+        self.assertEqual(result["ict3"]["load"]["load_reason"], "SUPPORTED_PROFILE_LOADED")
+
+    def test_ict_chart_rejects_minute_frames_before_reading_mt5(self):
+        for frame in ("M1", "M5"):
+            with self.subTest(frame=frame), patch.object(ict, "read_bars") as reader:
+                with self.assertRaisesRegex(ValueError, "Marco temporal no soportado"):
+                    ict.ict_chart({}, "EURUSD", frame)
+                reader.assert_not_called()
 
 
 if __name__ == "__main__":

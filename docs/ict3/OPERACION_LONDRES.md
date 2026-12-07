@@ -6,7 +6,7 @@
 
 - Repositorio `vjack666/SMC3.0`, rama `main`, motor `ict.REVISION = f453bf2a…` coherente con la
   fuente ICT 2.0 anclada. El repositorio local se actualizó a `origin/main` antes de trabajar.
-- MT5 conectado, terminal operativa, 33 símbolos del catálogo con velas D1/H4/H1/M15/M5/M1.
+- MT5 conectado, terminal operativa, 33 símbolos del catálogo con velas D1/H4/H1/M15.
 - **Reloj del broker: +7200 s respecto a UTC** (tick 19:54Z frente a 17:54Z del sistema).
 - `ict_chart` solo es causal si se le pasa un `cutoff` explícito en el reloj MT5. El valor de
   `result['asof']` también está en ese reloj y debe convertirse a UTC restando el offset.

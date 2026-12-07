@@ -24,7 +24,7 @@
                                                                       "?? server_lifecycle.py",
                                                                       "?? tools/run_ict3_supervisor.py",
                                                                       "M test_motor_smc.py",
-                                                                      "M test_ict3_schema.py"
+                                                                      "D test_ict3_schema.py"
                                                                   ]
                         },
     "python":  {
@@ -54,9 +54,9 @@
                         "frontend":  "index.html loads app.js and style.css; app.js calls local API routes implemented in smc.py"
                     },
     "offline_validation":  {
-                               "command":  ".venv\\Scripts\\python.exe -m unittest -q test_ict3_causality test_ict3_schema",
-                               "result":  "PASS: 18 tests, 0.435s",
-                               "note":  "No server launch or MT5 connection in this selected route; one Pandas4Warning appeared from vendored engine code."
+                               "command":  ".venv\\Scripts\\python.exe -m unittest discover",
+                               "result":  "PASS: 192 tests, 3 skipped",
+                               "note":  "No server launch or MT5 connection is performed by the offline verification route."
                            },
     "reproducibility_limits":  [
                                    "The .venv is gitignored and local; no wheelhouse or complete transitive dependency lock was identified.",

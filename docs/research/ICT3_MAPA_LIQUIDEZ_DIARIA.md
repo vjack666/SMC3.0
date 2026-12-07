@@ -15,7 +15,7 @@ PDH/PDL conocido
     │    ├─ vuelve dentro → FAILED_BREAK
     │    └─ segundo cierre fuera → ACCEPTED_BREAK_WAIT_RETEST
     │         ├─ vuelve a FVG/OB → RETESTING_POI
-    │         ├─ confirma M5/M1 + stop → OBSERVABLE_SETUP
+    │         ├─ confirma M15 + stop → OBSERVABLE_SETUP
     │         └─ sigue sin volver → EXPANSION_NO_ENTRY
 ```
 

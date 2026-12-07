@@ -16,14 +16,14 @@
 | Campo | Significado |
 |---|---|
 | `symbol`, `alias` | Símbolo original y alias legible (`EURUSD → EUR/USD`); sin alias known se usa el símbolo. |
-| `frame` | Marco temporal (`D1`, `M15`, `M5`, `M1`). |
+| `frame` | Marco temporal (`D1`, `M15`, `M15`, `M15`). |
 | `source` | `SYNTHETIC_DECLARED` o `REAL_COVERAGE_PENDING`. |
 | `first_close`, `last_close` | Primer y último cierre en `YYYY-MM-DD HH:MM UTC` (y su epoch). |
 | `candles` | Cantidad de velas del marco. |
 | `gaps` | Huecos: intervalos entre cierres consecutivos mayores que el paso nominal del marco. |
 | `real_coverage` | `REAL_COVERAGE_PENDING` hasta que se entregue una fuente. |
 
-`pending_inventory(symbols, frames)` produce el inventario de cobertura real pendiente sin velas inventadas. `common_coverage(inventory, frames)` computa la intersección de activos y **registra cada exclusión** con motivo `MISSING_FRAMES`. M1 se mide por separado al incluirlo en `frames`.
+`pending_inventory(symbols, frames)` produce el inventario de cobertura real pendiente sin velas inventadas. `common_coverage(inventory, frames)` computa la intersección de activos y **registra cada exclusión** con motivo `MISSING_FRAMES`. M15 se mide por separado al incluirlo en `frames`.
 
 Ejemplo reproducible con velas sintéticas (`gap_every=5` declara huecos):
 

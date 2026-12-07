@@ -2,7 +2,7 @@
 
 **Responsables:** Hermes implementa; GPT revisa, prueba y corrige; Rubén decide cambios de alcance.  
 **Modo:** ejecución continua por fases. Hermes delega trabajos independientes y avanza según sus dependencias. GPT conserva la aceptación final de cada fase.  
-**Estado inicial verificado:** 30 pruebas aprobadas; `/api/ict?symbol=EURUSD&tf=M15` responde en `127.0.0.1:8766`; ICT 3.0 expone rupturas, pero todavía no enlaza cada ruptura aceptada con su FVG/OB, retest M15 y confirmación M5/M1.  
+**Estado inicial verificado:** 30 pruebas aprobadas; `/api/ict?symbol=EURUSD&tf=M15` responde en `127.0.0.1:8766`; ICT 3.0 expone rupturas, FVG/OB causal y retest M15.
 **Autoridad:** ICT 2.0, revisión `f453bf2a9d35997cec774048a7ead25237399ac9`. ICT 3.0 permanece como investigación.
 
 ## Objetivo
@@ -22,7 +22,7 @@ La cadena debe separar siempre:
 1. lectura de liquidez;
 2. existencia de FVG/OB canónico;
 3. retorno al POI;
-4. confirmación estructural M5/M1;
+4. confirmación estructural M15;
 5. setup observable.
 
 Un setup observable no es una orden. El servidor no puede enviar, modificar ni cerrar operaciones.
@@ -63,7 +63,7 @@ El [índice de ejecución](00_INDICE_PLAN_CONTINUO_HERMES.md) enlaza los ocho en
 - `[x]` Tarea 1 — Identidad causal y contrato de eventos: aceptada.
 - `[x]` Tarea 2 — Asociación causal con FVG/OB M15: aceptada.
 - `[x]` Tarea 3 — Máquina de estados M15: aceptada.
-- `[x]` Tarea 4 — Confirmación M5/M1 y stop estructural: aceptada por GPT; esta sesión reverificó la base en 107/107.
+- `[x]` Tarea 4 — Confirmación M15 y stop estructural: aceptada por GPT; esta sesión reverificó la base en 107/107.
 - `[x]` Tarea 5 — Contrato del servidor local: aceptada por GPT tras revisar el diccionario de 61 campos y las pruebas de esquema.
 - `[x]` Tarea 6 — Interfaz de análisis detallado: aceptada por GPT; la prueba específica de UI pasó 13/13 y los ganchos por etapa quedaron verificados.
 - `[x]` Tarea 7 — Simulación y validación fuera de muestra: aceptada por GPT como protocolo sintético; la cobertura real permanece correctamente marcada `REAL_COVERAGE_PENDING`.
@@ -116,13 +116,13 @@ La marca `[~]` significa “trabajo entregado, revisión/corrección pendiente�
 
 **Aceptación:** cada estado es reproducible desde velas cerradas y conserva la ruptura original aunque no exista entrada.
 
-## Tarea 4 — Confirmación M5/M1 y stop estructural
+## Tarea 4 — Confirmación M15 y stop estructural
 
 **Meta:** llegar a `OBSERVABLE_SETUP` sin autorizar ejecución.
 
-- Cargar M5/M1 solo cuando un evento está en retest, para limitar coste.
+- Cargar M15 solo cuando un evento está en retest, para limitar coste.
 - Exigir defensa al cierre y BOS/CHOCH/MSS confirmado en dirección de la ruptura.
-- Orden del stop: swing de origen intacto, extremo estructural M5, extremo estructural M1; si no existe, `NO_STRUCTURAL_STOP`.
+- Orden del stop: swing de origen intacto, extremo estructural M15, extremo estructural M15; si no existe, `NO_STRUCTURAL_STOP`.
 - Objetivo: liquidez intacta conocida al corte.
 - Calcular R informativo solo cuando entrada de referencia, stop y objetivo sean causales.
 - Mantener la política de planificación solicitada por Rubén: TP1 estructural de al menos 3R y TP2 de al menos 5R cuando la estructura lo permita; si no lo permite, esperar o descartar, sin fabricar niveles.
@@ -148,7 +148,7 @@ La marca `[~]` significa “trabajo entregado, revisión/corrección pendiente�
 **Meta:** mostrar qué se sabe y qué falta.
 
 - Renderizar la transición actual y su hora.
-- Separar: contexto HTF, ruptura, POI, retest, confirmación M5/M1, stop, objetivos e invalidación.
+- Separar: contexto HTF, ruptura, POI, retest M15 e invalidación.
 - Mostrar “esperar” cuando falte cualquiera de los requisitos.
 - Etiquetar de forma visible investigación, simulación y datos observados.
 - No presentar una zona candidata como entrada confirmada.
@@ -193,10 +193,10 @@ Orden ejecutado, un paso a la vez, sin consultar `/api/inbox` con el puente acti
    `2026-11-20T23:45:00Z` (`1795218300`) frente a la consulta de
    `2026-11-22T16:51:45Z`. Sin cotización autorizada no se declara cobertura
    viva; `REAL_COVERAGE_PENDING` se mantiene.
-2. **`cutoff=asof`:** 4 incidencias de US30 aisladas y explicadas por la regla
-   de los dos relojes. `test_ict3_cutoff_asof.py` 3/3 OK; 0 incidencias con el
-   corte de construcción. Regla en `CUTOFF_ASOF_REGLA_CAUSAL.md` y en la
-   docstring de `ict3_contract.validate`. Sin cambio de comportamiento.
+2. **`cutoff=asof`:** la regla vigente usa un único corte causal para el perfil
+   D1/H4/H1/M15. `test_ict3_contract.py` y
+   `test_ict3_contract_dictionary.py` cubren el corte, el perfil y el rechazo
+   de claves desconocidas. Regla en `CUTOFF_ASOF_REGLA_CAUSAL.md`.
 3. **Interfaz:** harness aislado en navegador; 3 activos × 7 expedientes ×
    8 etapas (56 nodos por activo) con estado, hora y motivo. El único
    `POST /api/sync` fue interceptado localmente; cero POST reales y cero

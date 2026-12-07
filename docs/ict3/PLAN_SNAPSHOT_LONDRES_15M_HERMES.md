@@ -11,11 +11,11 @@
 
 ## 0. Problema comprobado y fuentes de verdad
 
-- Exportación forense existente: [`reports/ict3_ai_analysis/`](../../reports/ict3_ai_analysis/README.md), con [manifiesto](../../reports/ict3_ai_analysis/manifest.json), [snapshot global](../../reports/ict3_ai_analysis/snapshot_global.md) y [calidad de datos](../../reports/ict3_ai_analysis/data_quality.md).
+- Los artefactos históricos `reports/ict3_ai_analysis/` que incorporaban temporalidades inferiores se retiraron al fijar el perfil M15. No deben usarse como fuente de cobertura vigente; la nueva exportación debe producir `0.3-m15` directamente.
 - El manifiesto existente registra generación **2026-11-22 20:59:42 UTC**, 33 instrumentos (26 pares Forex y otros 7 índices/materias primas), y motor en modo `OBSERVE_ONLY_NO_ORDER`. El `asof` de la mayoría de instrumentos es **2026-11-20 23:45 UTC**; es referencia histórica, **no** lectura de Londres del 23/11.
-- Actualmente `ict.read_bars` solicita `BAR_COUNT + 1 = 551` velas y `closed_frame` descarta la vela 0. Perfil ordinario: `D1, H4, H1, M15`; M5/M1 solo bajo condiciones de confirmación. Los datos de mayor antigüedad del dataset Dukascopy publicado no están integrados al motor en vivo.
-- En `data_quality.md` se advierten discrepancias SHA-256 del dataset Dukascopy y ausencia de SQL en esta copia; no utilizarlas silenciosamente como prueba de cobertura válida.
-- El [mapa de capacidades](../../reports/ict3_ai_analysis/motor_capabilities.md) identifica `ict_chart` como productor real, el bloqueo de frescura MT5 de Fase 8 y la ausencia de un estado lifecycle completo por zona en los JSON públicos. No atribuir al motor lo que todavía no expone.
+- Actualmente `ict.read_bars` solicita `BAR_COUNT + 1 = 551` velas y `closed_frame` descarta la vela 0. Perfil ordinario: `D1, H4, H1, M15`; M15 solo bajo condiciones de confirmación. Los datos de mayor antigüedad del dataset Dukascopy publicado no están integrados al motor en vivo.
+- Toda discrepancia del dataset Dukascopy o ausencia de SQL debe impedir una afirmación de cobertura válida.
+- `ict_chart` es el productor real limitado a D1/H4/H1/M15; no atribuir al motor campos o estados inferiores retirados.
 - `ict2.0` es fuente de autoridad conceptual fijada por revisión; **no** debe sustituir como repositorio de resultados a `SMC3.0`.
 
 ## 1. Objetivo operativo, horario y dependencia
@@ -44,7 +44,7 @@
 
 - [ ] Definir corte único `2026-... 08:15 Europe/London` por día y transformarlo con biblioteca de zonas IANA (incluye cambios BST/GMT).
 - [ ] Capturar el estado de **todos los instrumentos realmente habilitados**; referencia inicial 33, sin prometer BTC si el catálogo/feed no lo contiene.
-- [ ] Mantener D1/H4/H1/M15, documentar M5/M1 solo si el motor efectivamente los carga; W1/MN1 solo como contexto si hay datos y procedimiento verificado.
+- [ ] Mantener D1/H4/H1/M15, documentar M15 solo si el motor efectivamente los carga; W1/MN1 solo como contexto si hay datos y procedimiento verificado.
 - [ ] Para la M15 de apertura exigir, cuando el mercado cotice y el proveedor la entregue, vela `open=08:00` / `close=08:15 Europe/London`. El cálculo puede comenzar después de 08:15, pero no incorporar a la inferencia ninguna vela cerrada *después* de ese corte.
 - [ ] Aplicar validación OHLC, monotonicidad, duplicados, spreads si disponibles, lag, gaps, DST, cierres de sesión, fines de semana y festivos por instrumento.
 - [ ] Registrar `last_bar_open_utc`, `last_bar_close_utc`, `bars_count`, `oldest_bar_utc`, `feed_source` y `freshness_status` por instrumento/TF. Para D1/H4/H1 aplicar el calendario real de cierres; no marcarlos obsoletos solo porque su última vela cerró antes de 08:15.
@@ -84,7 +84,7 @@ reports/ict3_london/
         ... resto del catálogo evaluado
 ```
 
-- [ ] Reutilizar/refactorizar el exportador [`evidence/export_script.py`](../../reports/ict3_ai_analysis/evidence/export_script.py) sin alterar el motor y eliminando dependencia rígida de rutas locales.
+- [ ] Implementar un exportador M15-only sin dependencia rígida de rutas locales ni credenciales.
 - [ ] Para cada ejecución escribir `snapshot_id`, `snapshot_cutoff_utc`, `snapshot_cutoff_london`, `snapshot_cutoff_guayaquil`, `generated_at_utc`, `engine_revision`, `schema_version`, `source_repository`, `provider`, `coverage_by_symbol_tf`, `freshness_by_symbol_tf`, listas de símbolos `exported/stale/unavailable`, SHA-256, bytes y estado de pruebas.
 - [ ] Mantener inmutables los snapshots fechados. Reintento del mismo corte: si el contenido coincide, no duplicar commits; si difiere, nueva revisión identificada con causa, sin sobrescribir en silencio.
 - [ ] Optimizar tamaño: **no publicar 80 MB de evidencia raw en cada sesión** salvo justificación. Publicar datos compactos y referencias/checksums al histórico o artefactos autorizados. Validar cuotas/límites de GitHub y política de distribución del proveedor.

@@ -48,6 +48,18 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(row["gaps"], 0)
             self.assertFalse(row["declared_synthetic"])
 
+    def test_inventory_rejects_unsupported_timeframes(self):
+        for frame in ("M1", "M5"):
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.build_inventory({"EURUSD": {frame: []}})
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.common_coverage([], frames=(frame,))
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.common_coverage(
+                    [{"symbol": "EURUSD", "frame": frame, "candles": 1}])
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.pending_inventory(symbols=("EURUSD",), frames=(frame,))
+
     def test_common_coverage_records_exclusions(self):
         dataset = {
             "EURUSD": {"M15": [(START, 1, 1.1, 0.9, 1.05)], "D1": []},

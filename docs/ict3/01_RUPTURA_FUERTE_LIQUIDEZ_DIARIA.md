@@ -135,7 +135,7 @@ regrese a la zona. Tocar el nivel roto sin tocar el POI no basta por sí solo.
 Requiere, además del retest:
 
 1. defensa del nivel roto o del POI al cierre;
-2. confirmación estructural M5 o M1 en la dirección de ruptura;
+2. confirmación estructural M15 o M15 en la dirección de ruptura;
 3. stop estructural disponible;
 4. objetivo de liquidez conocido en ese instante;
 5. relación riesgo/objetivo conforme a la política vigente.
@@ -156,8 +156,8 @@ ruptura en falsa. Debe impedir la entrada, no borrar la lectura.
 Orden de autoridad para un stop posterior al retest:
 
 1. swing de origen del impulso que siga intacto;
-2. extremo estructural de la reacción/retest en M5;
-3. extremo estructural confirmado en M1;
+2. extremo estructural de la reacción/retest en M15;
+3. extremo estructural confirmado en M15;
 4. si ninguno existe: `NO_STRUCTURAL_STOP` y no hay setup.
 
 No se permite usar PDH/PDL como stop por conveniencia ni crear un stop solo con

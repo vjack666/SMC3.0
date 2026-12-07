@@ -5,9 +5,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import json, csv, html
 import numpy as np
-from ict3_m15_both_observations import opening_schedule, gap, span
 from eurusd_stoch_london_ny import stamp, stoch
 from diario import mt5, config, connection
+from sesiones import opening_schedule
 
 START, END = date(2024,11,27), date(2026,11,27)
 S=900
@@ -23,6 +23,18 @@ SPEC={
 'exit':'Fixed stop 1 or 5 quote points beyond anchor; fixed target 2R from designated limit price; 2h after confirmation max (including entry window); Bid both exits for long, Ask both exits for short. Stop quote equality counts. First target/stop in monotone tick sequence; conflicting same-ms boundary if order affects outcome -> unknown. Limit fill modeled at designated price, no improvement; no commission, slippage or broker fill constraints. No money balance/PnL.',
 'quality':'All M15 bars contiguous through horizon; actual paired ticks cross-checked bar-by-bar against terminal Bid OHLC; missing, mismatched, crossed ticks and ambiguous time order separate. This cannot certify absence of undocumented gaps in Ask. No imputation. No live orders.'
 }
+
+def span(bars, start, stop, step):
+    rows=[bars.get(t) for t in range(start,stop,step)]
+    return None if any(row is None for row in rows) else rows
+
+def gap(a,b,c,direction,step):
+    if b[0]-a[0]!=step or c[0]-b[0]!=step:
+        return None
+    if direction==1 and c[3]>a[2]:
+        return a[2],c[3]
+    if direction==-1 and c[2]<a[3]:
+        return c[2],a[3]
 
 def dt(t):return datetime.fromtimestamp(t,timezone.utc)
 def point(x):return round(x*P)

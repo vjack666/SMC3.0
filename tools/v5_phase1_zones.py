@@ -2,7 +2,7 @@
 """v5 Phase 1: EUR/CAD D1/H4 zone study. Research only, reusable template.
 
 Uses verified ICT2 detectors (pinned engine revision) and the pure causal
-core in v5_zone_core.py. No M15/M5, volume, trade rules or deployment.
+core in v5_zone_core.py. No M15 intrabar confirmation, volume, trade rules or deployment.
 """
 from __future__ import annotations
 
@@ -210,7 +210,7 @@ def main(argv=None):
             "H4": group_stats([r for r in h4_rows if r["date"] >= str(SPLIT)],
                               lambda r: r["d1_overlap"]),
         },
-        "limits": "Zone study only: no M15/M5, volume, trade/TP, deployment, orders or schedule changes.",
+        "limits": "Zone study only: no M15 intrabar confirmation, volume, trade/TP, deployment, orders or schedule changes.",
     }
     (out / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",

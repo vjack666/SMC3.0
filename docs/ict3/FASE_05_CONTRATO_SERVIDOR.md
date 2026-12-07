@@ -13,7 +13,7 @@ Exponer el expediente ICT 3.0 con versionado y compatibilidad.
 
 ## Trabajo
 - Mantener `/api/ict` y añadir `ict3` versionado.
-- Documentar estados, POI, marcos activos y pendientes. El bloque de carga M5/M1 se conserva como compatibilidad histórica y no activa solicitudes.
+- Documentar estados, POI, marcos activos y pendientes. El bloque de carga M15 se conserva como compatibilidad histórica y no activa solicitudes.
 - Conservar validaciones de símbolo, marco, corte, `127.0.0.1`, Host, Origin, `no-store` y `nosniff`.
 - No crear rutas de órdenes, cuenta o posiciones.
 - Probar respuestas válidas, cortes inválidos, host prohibido y rutas de trading inexistentes.

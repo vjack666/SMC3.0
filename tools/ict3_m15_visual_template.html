@@ -62,7 +62,7 @@ function replayFvgOverlay(bars, x, y, top, bottom, timeLabel, fmt, showInvalidat
 <script id="payload" type="application/json">__PAYLOAD__</script><script>
 'use strict';
 const data=JSON.parse(document.getElementById('payload').textContent), $=id=>document.getElementById(id);
-const labels={two_close:'Segundo cierre M15 fuera',retest:'Retesteo del nivel diario',m5_structure:'Ruptura de pivote M5 (aprox.)',m15_fvg:'FVG M15 activo (aprox.)',h4_fvg:'FVG H4 cercano (aprox.)',d1_direction:'Cuerpo D1 en la dirección',stoch:'Estocástico a favor',tick_vol:'Actividad de ticks sobre media'};
+const labels={two_close:'Segundo cierre M15 fuera',retest:'Retesteo del nivel diario',m15_fvg:'FVG M15 activo (aprox.)',h4_fvg:'FVG H4 cercano (aprox.)',d1_direction:'Cuerpo D1 en la dirección',stoch:'Estocástico a favor',tick_vol:'Actividad de ticks sobre media'};
 const result={CONFIRMS:'Confirmó',INSIDE:'Dentro del rango',CONTRARY:'Salió por el lado contrario'};
 const fmt=new Intl.DateTimeFormat('es-EC',{timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const time=(t,o)=>fmt.format(new Date((t-o)*1000));

@@ -172,7 +172,7 @@ def main():
         overlap_reassignments=dict(Counter(f"{r['legacy_active']} => {r['causal_active']}" for r in first)),
         london_ny={'status':'BLOCKED_FOR_HISTORICAL_VERIFIED_COMPARISON','documented_dates':['2026-11-23','2026-11-24'],
           'reason':'Two verified broker offsets do not support a comparison. Replay uses only candles closed before the decision; research protocol remains separate.'},
-        limits='No clean holdout; nominal intervals omit dependence among zones; missingness is not random. Legacy groups preserve archive; causal sensitivity excludes D1 closes before confirmation and uses close timestamps. No M5, volume, signals, orders, alerts or live changes.')
+        limits='No clean holdout; nominal intervals omit dependence among zones; missingness is not random. Legacy groups preserve archive; causal sensitivity excludes D1 closes before confirmation and uses close timestamps. No intrabar confirmation below M15, volume, signals, orders, alerts or live changes.')
     OUT.mkdir(exist_ok=True)
     with (OUT/'replay.csv').open('w',newline='',encoding='utf-8') as f:
         writer=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rows for k in r)))

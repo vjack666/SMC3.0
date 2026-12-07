@@ -16,8 +16,7 @@ requeridos pasan.
 
 El grafo ejecutable es `ICT3-CONT-v1`, implementado por
 `ict3_rules.decision_trace` e invocado desde la confirmación de eventos. Evalúa
-dirección/PDH-PDL, ruptura M15 aceptada, POI causal, retest, datos y defensa M5,
-estructura M5, stop estructural y objetivos distintos de 3R/5R. Devuelve el
+dirección/PDH-PDL, ruptura M15 aceptada, POI causal y retest M15. Devuelve el
 primer requisito pendiente. Es observacional: nunca autoriza ni envía órdenes.
 `GRAFO_TRADING.md` conserva la memoria explicativa y los casos de control;
 Graphify documenta relaciones del código, pero no sustituye la regla ejecutada.

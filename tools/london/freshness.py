@@ -25,10 +25,8 @@ TIMEFRAME_SECONDS = {
     "H4": 14400,
     "H1": 3600,
     "M15": 900,
-    "M5": 300,
-    "M1": 60,
 }
-TIMEFRAME_ORDER = ("D1", "H4", "H1", "M15", "M5", "M1")
+TIMEFRAME_ORDER = ("D1", "H4", "H1", "M15")
 
 STATUSES = (
     "FRESH",

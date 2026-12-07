@@ -41,8 +41,8 @@ Any legitimately optional test must have its exclusion documented.
 - **Owner:** B e integración
 - **Dependencies:** 01–13
 - **Status:** IN_PROGRESS; no overall certification claimed.
-- **Existing implementation and verified capabilities:** VAL-01 regression covers chronological recovery without fabricated bars, stale quotes, a checkpoint older than available M15 history and common settings across timeframes. In a separate native demo read, EURUSD and the three resolved indices each returned 550 ordered, unique closed bars per timeframe across D1, H4, H1, M15, M5 and M1.
-- **Missing functionality:** replay the reported EURUSD checkpoint on a copy of its original account state with same-feed M15/M5/M1 coverage. Certify the running recovery path after that evidence exists.
+- **Existing implementation and verified capabilities:** VAL-01 regression covers chronological recovery without fabricated bars, stale quotes, a checkpoint older than available M15 history and common settings across timeframes. In a separate native demo read, EURUSD and the three resolved indices each returned 550 ordered, unique closed bars per timeframe across D1, H4, H1, M15, M15 and M15.
+- **Missing functionality:** replay the reported EURUSD checkpoint on a copy of its original account state with same-feed D1/H4/H1/M15 coverage. Certify the running recovery path after that evidence exists.
 - **Automated tests:** record executed suites, outcomes and mandatory skips in [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md).
 - **Production verification:** record the dated live run and artifact separately from tests and isolated replay.
 

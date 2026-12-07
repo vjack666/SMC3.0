@@ -17,7 +17,7 @@ from motor_smc.instrumentos import resolve_mt5_symbol
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FRAMES = {name: getattr(mt5, "TIMEFRAME_" + name)
-          for name in ("M1", "M5", "M15", "H1", "H4", "D1")}
+          for name in ("M15", "H1", "H4", "D1")}
 EXECUTIONS = {mt5.DEAL_TYPE_BUY, mt5.DEAL_TYPE_SELL}
 OUT = {mt5.DEAL_ENTRY_OUT, mt5.DEAL_ENTRY_OUT_BY}
 MONEY = ("profit", "commission", "swap", "fee")

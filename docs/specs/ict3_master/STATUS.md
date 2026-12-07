@@ -7,7 +7,7 @@ Scope: observation only. The new demo was verified in the already-running termin
 | [01](SUB_SPEC_01.md) | A | Confirmed account and installation continuity | Targeted passed | Native demo and existing service observed | Revised restart pending |
 | [02](SUB_SPEC_02.md) | B | Scoped broker resolution in existing engine | Targeted passed | Native OHLC sample | Full live engine chain pending |
 | [03](SUB_SPEC_03.md) | B | Scoped catalog resolution with unavailable products explicit | Targeted passed | 31/33 native fresh M15 heads | Full coverage pending |
-| [04](SUB_SPEC_04.md) | B | Pinned feed through M15/M5/M1 replay | Targeted passed | Isolated checkpoint regression | Restart and genuine state transition pending |
+| [04](SUB_SPEC_04.md) | B | Pinned feed through M15 replay | Targeted passed | Isolated checkpoint regression | Restart and genuine state transition pending |
 | [05](SUB_SPEC_05.md) | C | Pinned capture identity and canonical provenance | Targeted passed | Native sampled history; full evidence pending | New demo artifact pending |
 | [06](SUB_SPEC_06.md) | C | Existing chart/evidence tasks reconciled | No chart certification in this pass | Full timeframe charts pending | Pending |
 | [07](SUB_SPEC_07.md) | B | Scoped evidence/graph relationships reconciled | Targeted passed | Graph rules and demo evidence gates separated | Cross-feed links pending |

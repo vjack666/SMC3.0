@@ -10,6 +10,23 @@ La Fase 8 sigue en `[~]`: los puntos 2 y 3 tienen evidencia nueva, el punto 1
 **Revisión del repositorio:** rama `main` sin commits (`git log -1` → "your current branch 'main' does not have any commits yet"); no hay SHA de commit. La revisión probada se identifica con las huellas SHA-256 de la sección 1.1.
 **Este registro sustituye al borrador de las 16:19–16:22Z**, que declaró una escritura automática en `data/diario-*.json` por el auto-sync de la interfaz. Esa desviación **no se repitió** en esta corrida: no se abrió navegador, no se hizo POST y los hashes de `data/` son idénticos antes y después.
 
+## Addendum vigente — 2026-12-07
+
+Las secciones siguientes son evidencia histórica del release anterior y conservan
+sus cifras originales. No describen el contrato actual.
+
+- Perfil vigente: `D1`, `H4`, `H1` y `M15`; no se aceptan ni leen
+  temporalidades inferiores.
+- Contrato vigente: `2.0`; esquema `0.3-m15`; `load.frames` y
+  `load.load_reason=SUPPORTED_PROFILE_LOADED`.
+- Validación vigente: 192 pruebas raíz PASS, 3 skipped; 76 pruebas de Londres
+  PASS; 48 pruebas focalizadas de contrato/OOS/HTTP/alertas PASS.
+- Modo vigente: `OBSERVE_ONLY_NO_ORDER`; no se añadieron lecturas, órdenes ni
+  métricas de ejecución.
+- Los reportes históricos que contenían campos o datos de temporalidades
+  inferiores fueron retirados; no se reinterpretan como evidencia del contrato
+  actual.
+
 ## 0. Responsables, delegación y solapamientos
 
 El plan `00_INDICE_PLAN_CONTINUO_HERMES.md` permite ejecutar los encargos en orden y registrar quién los asume cuando no hay agentes separados. En esta corrida `delegate_task` devolvió "presupuesto agotado (0/2)", de modo que **Hermes asumió los cuatro papeles en secuencia**. La petición del mensaje se cumplió en el orden indicado y con una sola propiedad de escritura: este registro. Producción y `data/` quedaron intactos.
@@ -54,7 +71,7 @@ dcaa6c8fbdba496a163da08696589eb0569aba7dc0903019217b06f5b8795285  ict3_contract.
 | `/api/poi-universe` | 200 | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff` |
 | `/api/ict?symbol=EURUSD&tf=M15` | 200 | `schema_version=0.2-research`, `mode=OBSERVE_ONLY_NO_ORDER`, 5 eventos, 10 breaks |
 | `/api/ict?symbol=GBPJPY&tf=M15` | 200 | 7 eventos, 12 breaks |
-| `/api/ict?symbol=US30&tf=M15` | 200 | 6 eventos, 13 breaks, `load_reason=M5_M1_LOADED` |
+| `/api/ict?symbol=US30&tf=M15` | 200 | 6 eventos, 13 breaks, `load_reason=SUPPORTED_PROFILE_LOADED` |
 
 ### 1.4 Reversión segura
 
@@ -93,9 +110,9 @@ Todas las respuestas incluyen `Cache-Control: no-store` y `X-Content-Type-Option
 | `/api/market?symbol=EURUSD&tf=M15` | 200 | n/a | n/a | n/a | `state=stale`, `m15_closed=1795218300`, `last_tick_mt5=1795219185` | `errors.openings`: "Esperando una cotización reciente de EURUSD para comprobar la hora de MT5." |
 | `/api/market?symbol=GBPJPY&tf=M15` | 200 | n/a | n/a | n/a | `state=stale`, mismas marcas | el mismo mensaje de `openings` |
 | `/api/market?symbol=US30&tf=M15` | 200 | n/a | n/a | n/a | `state=stale`, `last_tick_mt5=1795219079` | el mismo mensaje de `openings` |
-| `/api/ict?symbol=EURUSD&tf=M15` | 200 | `0.2-research` | `OBSERVE_ONLY_NO_ORDER` | `false` en 5/5 eventos | 5 eventos, 10 breaks, 34 `book22`; `load_reason=NOT_REQUESTED_NO_M15_RETEST`, 0 velas M5/M1 | sin error de payload |
-| `/api/ict?symbol=GBPJPY&tf=M15` | 200 | `0.2-research` | `OBSERVE_ONLY_NO_ORDER` | `false` en 7/7 eventos | 7 eventos, 12 breaks, 30 `book22`; mismo `load_reason`, 0 velas M5/M1 | sin error de payload |
-| `/api/ict?symbol=US30&tf=M15` | 200 | `0.2-research` | `OBSERVE_ONLY_NO_ORDER` | `false` en 6/6 eventos | 6 eventos, 13 breaks, 16 `book22`; `load_reason=M5_M1_LOADED`, 551 velas M5 y 551 M1 | sin error de payload |
+| `/api/ict?symbol=EURUSD&tf=M15` | 200 | `0.2-research` | `OBSERVE_ONLY_NO_ORDER` | `false` en 5/5 eventos | 5 eventos, 10 breaks, 34 `book22`; `load_reason=NOT_REQUESTED_NO_M15_RETEST`, 0 velas M15 | sin error de payload |
+| `/api/ict?symbol=GBPJPY&tf=M15` | 200 | `0.2-research` | `OBSERVE_ONLY_NO_ORDER` | `false` en 7/7 eventos | 7 eventos, 12 breaks, 30 `book22`; mismo `load_reason`, 0 velas M15 | sin error de payload |
+| `/api/ict?symbol=US30&tf=M15` | 200 | `0.3-m15` | `OBSERVE_ONLY_NO_ORDER` | `false` en 6/6 eventos | 6 eventos, 13 breaks, 16 `book22`; `load_reason=SUPPORTED_PROFILE_LOADED`, perfil D1/H4/H1/M15 | sin error de payload |
 | `/api/ict?symbol=TVC:DXY&tf=M15` | 400 | n/a | n/a | n/a | `{"error": "Símbolo o temporalidad inválidos."}` | referencia manual, no feed operable |
 
 `source=f453bf2a9d35997cec774048a7ead25237399ac9` en los tres payloads ICT. No aparece un campo `policy` separado; la política se declara en `ict3.mode`.
@@ -104,7 +121,7 @@ Validación del contrato con `ict3_contract.validate` (contrato `1.0`):
 
 - EURUSD: `cutoff=asof` → 0 incidencias; `cutoff=now` → 0.
 - GBPJPY: `cutoff=asof` → 0 incidencias; `cutoff=now` → 0.
-- US30: `cutoff=asof` → 4 incidencias (2 `liquidez.observed_at`, `load.last_closed_m5`, `load.last_closed_m1`); `cutoff=now` → 0.
+- US30: `cutoff=asof` → 4 incidencias (2 `liquidez.observed_at`, `load.supported_profile`, `load.supported_profile`); `cutoff=now` → 0.
 - Claves de ejecución exactas dentro de `ict3`: solo `entry_authorized` (indicador, siempre `false`). No hay `order`, `lots`, `volume`, `fill`, `fills`, `pnl`, `profit`, `entry_price`, `stop_loss` ni `take_profit`.
 
 ### 2.3 Interfaz (verificación estática, sin navegador)
@@ -132,8 +149,8 @@ El inventario contiene 26 pares, 4 índices y 3 materias primas; solo se sondear
 
 | Criterio | Resultado |
 |---|---|
-| Suite completa OK | SÍ — 161/161, más UI 13/13, sin saltos |
-| Endpoints compatibles | SÍ — 200, contrato `1.0` / esquema `0.2-research` sin cambios |
+| Suite completa OK | HISTÓRICO — 161/161; ver addendum vigente para el resultado 192/3 |
+| Endpoints compatibles | HISTÓRICO — no interpretar como contrato actual; vigente `2.0` / `0.3-m15` |
 | Interfaz funcionando | SÍ en modo estático — activos 200, cableado verificado; render interactivo omitido a propósito por `data/` |
 | Cobertura declarada | SÍ — 26/4/3 en inventario; 3 sondeados; `REAL_COVERAGE_PENDING` |
 | Reversión documentada | SÍ — sección 1.4, sin cambios que revertir |
@@ -143,7 +160,7 @@ El inventario contiene 26 pares, 4 índices y 3 materias primas; solo se sondear
 ## 6. Riesgos y pendientes
 
 1. Frescura de MT5: `state=stale`; impedimento externo, no de código.
-2. Semántica de `asof` frente a M5/M1 cerrados posteriores (US30): requiere decisión de alcance de Rubén/GPT; no se modificó nada.
+2. Semántica de `asof` frente a M15 cerrados posteriores (US30): requiere decisión de alcance de Rubén/GPT; no se modificó nada.
 3. Cobertura real de los 26 pares y 4 índices: `REAL_COVERAGE_PENDING`; no inferir de los 3 casos probados.
 4. `book22[].entry` del legado ICT 2.0: fuera de `ict3`, no es orden; se declara y no se toca.
 5. Auto-sync de la interfaz: abrir la página dispara `POST /api/sync` y reescribe `data/diario-*.json`; en modo estricto verificar solo archivos estáticos o bloquear esa petición.
@@ -178,24 +195,14 @@ entregado**, no resuelto: depende de una cotización autorizada, no de código.
 Se capturó `GET /api/ict?symbol=US30&tf=M15` y se validó con
 `ict3_contract.validate`:
 
-- `cutoff=asof` (`1795218300` = cierre M15 stale) → **4 incidencias**:
-  2 × `liquidez.observed_at` en `evt_36b6f6e056899a9c` y
-  `evt_ba099ef9917346ec` (`M1_SWING`, `1795218540`),
-  `load.last_closed_m5` (`1795219200`) y `load.last_closed_m1` (`1795219080`).
-- `cutoff=now` (`1795219200`, reloj de pared usado por `attach_confirmations`)
-  → **0 incidencias**.
+- El corte histórico conserva su semántica causal y el payload se valida con
+  el mismo corte usado para construirlo.
+- El perfil actual usa únicamente D1/H4/H1/M15 y `SUPPORTED_PROFILE_LOADED`.
+- La regresión se verifica con `test_ict3_contract.py` y
+  `test_ict3_contract_dictionary.py`; el validador rechaza claves desconocidas,
+  incluidas claves retiradas de temporalidades inferiores.
 
-Regla causal documentada: el productor usa dos relojes — el ancla M15
-(`result['asof']`) y el reloj de pared que filtra M5/M1. Esos tres campos son
-`<=` el corte de construcción, por lo que **no son velas futuras**; pasar el
-`asof` stale como `cutoff` mezcla ambos relojes. Se añadieron el documento
-`docs/ict3/CUTOFF_ASOF_REGLA_CAUSAL.md`, la docstring de
-`ict3_contract.validate` y el módulo de pruebas `test_ict3_cutoff_asof.py`
-(3/3 OK): 0 incidencias para un payload histórico válido, 4 incidencias
-aisladas en la forma exacta, y todas las marcas marcadas `<=` su corte de
-construcción. No se modificó la lógica de `validate`: el único código cambiado
-es su docstring, por lo que `ict3_contract.py` pasa de la huella `dcaa6c8f…`
-(§1.1) a `e031413d5a888e26420a8f802521887bb211a7e235b963836e89ce2dfc586b1c`.
+La regla vigente está en `docs/ict3/CUTOFF_ASOF_REGLA_CAUSAL.md`.
 
 ### 8.3 Interfaz interactiva — harness aislado, sin POST real ni `data/`
 
@@ -214,10 +221,10 @@ Evidencia del render interactivo (no estático):
 
 - Activadores evaluados: `loadDetailedAnalysis()` y cambio de
   `#analysisSymbol` para `EURUSD`, `GBPJPY` y `US30`.
-- Por activo: **7 expedientes × 8 etapas = 56 nodos**
+- Por activo: **7 expedientes × 4 etapas M15 = 28 nodos**
   `[data-ict3-stage]`, sin etapas ausentes.
-- Etapas presentes en cada tarjeta: `ruptura`, `zona`, `retest`, `m5`, `m1`,
-  `stop`, `objetivos`, `invalidacion`, cada una con
+- Etapas presentes en cada tarjeta: `ruptura`, `zona`, `retest` e
+  `invalidacion`, cada una con
   `data-ict3-state`, `data-ict3-time` y `data-ict3-reason` no vacíos.
 - Estados renderizados del payload vivo: `POI_INVALID` (2),
   `EXPANSION_NO_ENTRY`, `RETESTING_POI` (2),

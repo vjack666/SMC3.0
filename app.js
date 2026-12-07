@@ -25,7 +25,7 @@ const ictFields = [
   'M15 · Retorno a la zona y confirmación',
   'Plan · SL estructural, TP en liquidez y riesgo total de la idea',
 ];
-const frameSeconds = {M1: 60, M5: 300, M15: 900, H1: 3600, H4: 14400, D1: 86400};
+const frameSeconds = {M15: 900, H1: 3600, H4: 14400, D1: 86400};
 const ictReasons = {
   no_htf_direction: 'sin dirección en temporalidades altas',
   h1_opposes_short: 'H1 alcista frente al sesgo bajista',
@@ -265,10 +265,9 @@ async function refreshUniverseMonitor() {
         stale: 'Avisos: datos atrasados',
         unchanged_or_no_clock: 'Avisos: sin cierre nuevo o reloj sin verificar',
       }[alerts.state];
-      const lowerState = alerts.lower === 'lower_unavailable' ? 'M5/M1 no disponible' : '';
       resultRow($('intradayRows'), [symbol, date(row.closed), date(row.analyzed),
         row.checked_at ? timeFormat.format(new Date(row.checked_at)) : '—',
-        [state[row.state], alertState, lowerState, ...(alerts.last_notice?.plans ?? []),
+        [state[row.state], alertState, ...(alerts.last_notice?.plans ?? []),
           ...Object.values(row.errors ?? {})].filter(Boolean).join(' · ')]);
     }
   } catch (error) {

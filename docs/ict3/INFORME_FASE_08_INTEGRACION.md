@@ -42,7 +42,7 @@ instancia nueva; se consultó la ya existente. Todas las peticiones son GET.
 | `/api/poi-universe` | 200 | cabeceras `Cache-Control: no-store`, `X-Content-Type-Options: nosniff` |
 | `/api/ict?symbol=EURUSD&tf=M15` | 200 | `schema_version=0.2-research`, `mode=OBSERVE_ONLY_NO_ORDER`, 5 eventos `ict3`, 10 `ict3_breaks`, `load_reason=NOT_REQUESTED_NO_M15_RETEST` |
 | `/api/ict?symbol=GBPJPY&tf=M15` | 200 | 7 eventos `ict3`, 12 `ict3_breaks`, mismo esquema y modo |
-| `/api/ict?symbol=US30&tf=M15` | 200 | 6 eventos `ict3`, 13 `ict3_breaks`, `load_reason=M5_M1_LOADED` |
+| `/api/ict?symbol=US30&tf=M15` | 200 | 6 eventos `ict3`, 13 `ict3_breaks`, `load_reason=SUPPORTED_PROFILE_LOADED` |
 | `/api/trade`, `/api/order`, `/api/position` | 404 | no existen rutas de ejecución |
 
 Validación del contrato sobre esas respuestas reales:
@@ -56,15 +56,15 @@ Validación del contrato sobre esas respuestas reales:
 
 1. **Marca temporal mixta.** `result["asof"]` se ancla al cierre M15 más
    reciente (`2026-11-20T23:45Z`), mientras `attach_confirmations` recibe la
-   hora de reloj como `as_of`. En US30 eso produce `last_closed_m5=2026-11-21T00:00Z`,
-   `last_closed_m1=2026-11-21T00:01Z` y dos `target_liquidity[].observed_at`
-   posteriores a `asof`. El propio código de `ict.py` declara que M1/M5 pueden
+   hora de reloj como `as_of`. En US30 eso produce `supported_profile=2026-11-21T00:00Z`,
+   `supported_profile=2026-11-21T00:01Z` y dos `target_liquidity[].observed_at`
+   posteriores a `asof`. El propio código de `ict.py` declara que M15 pueden
    mostrar formaciones cerradas posteriores sin alterar la instantánea diaria;
    por eso no se cambió el comportamiento en esta entrega. La incidencia es de
    semántica de `asof`, no de uso de velas abiertas: con la hora actual como
    corte, todas las marcas son pasadas y el contrato pasa sin incidencias.
    Requiere decisión de alcance (Rubén/GPT) sobre si `asof` debe ser el cierre
-   M15 o la hora de reloj para marcos inferiores.
+   M15 o la hora de reloj del perfil soportado.
 2. **Datos de mercado no frescos.** El último cierre M15 servido es del
    `2026-11-20T23:45Z`, unas 40 horas antes de la consulta
    (`2026-11-22T15:44Z`). El servidor responde, pero el terminal MT5 parece no
@@ -100,7 +100,7 @@ módulos y documentación, y el servidor sigue sirviendo el contrato actual.
 - Cobertura completa de 26 pares y cuatro índices: solo se sondearon EURUSD,
   GBPJPY y US30. El protocolo OOS de Fase 7 marca la cobertura real como
   `REAL_COVERAGE_PENDING`; no se debe inferir cobertura de esos tres casos.
-- Decisión de alcance sobre la semántica de `asof` frente a M5/M1 en vivo.
+- Decisión de alcance sobre la semántica de `asof` frente a M15 en vivo.
 - Fase 6: dos pruebas de ganchos por etapa sin ejecutar.
 
 ## 7. Confirmación de solo lectura

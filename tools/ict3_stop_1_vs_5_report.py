@@ -14,7 +14,7 @@ def run():
     spec=json.loads((ROOT/'protocol.json').read_text(encoding='utf8'))
     parts=['<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ICT 3.0 · Stop de 1 vs 5 puntos</title>',
            '<style>body{max-width:1120px;margin:auto;padding:2rem 1rem;font:16px system-ui;color:#172337;background:#f4f7fb}h1{margin:.3rem 0}section,article,details{background:white;border:1px solid #d9e3ef;padding:1rem;margin:1rem 0;border-radius:12px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;margin:.4rem 0}td,th{text-align:left;padding:.5rem;border-bottom:1px solid #e0e7ef}a{color:#154886}.tag{color:#3b536e}.scroll{overflow-x:auto}.fine{color:#465c74}</style>',
-           '<a href="../ict3_visual/simulador-m15.html">← Simulador M15</a><h1>¿Qué cambia con cinco puntos?</h1>',
+           '<h1>¿Qué cambia con cinco puntos?</h1>',
            '<p>EUR/CAD y EUR/USD · 27 nov 2024 a 26 nov 2026 · comparación de los mismos setups M15 con stop de 1 vs 5 puntos de MT5. El spread se comprueba con los ticks; no se añade al margen. Sin órdenes reales.</p>',
            '<p><a href="cases.csv">Descargar casos CSV</a> · <a href="summary.json">Resumen JSON</a> · <a href="protocol.json">Protocolo completo</a> · <a href="https://www.metatrader5.com/en/terminal/help/trading/general_concept">Bid y Ask según MetaTrader</a></p>',
            '<p class="fine">«Sin setup» significa que la regla no se completó. «Sin toque» significa que no llegó al precio ejecutable antes de vencer. «Descartada por spread» significa que al tocar la entrada el precio de salida ya estaba en el stop o más allá. Las tasas de STOP y TP incluyen todos los casos con ticks compatibles como denominador, no solo los activados.</p>']
@@ -41,11 +41,10 @@ def run():
     parts.append('<details><summary>Cómo se hizo la simulación</summary><dl>'+''.join(f'<dt><b>{e(k)}</b></dt><dd>{e(v)}</dd>' for k,v in spec.items())+'</dl></details></html>')
     dest=ROOT/'index.html'
     dest.write_text('\n'.join(parts),encoding='utf8')
-    replay=ROOT.parent/'ict3_visual'/'simulador-m15.html'
     template=Path('tools/ict3_m15_october_section.html')
     marker='<section id="oct-month" aria-labelledby="month-title">'
     link='<p id="stop-buffer-study" class="small"><a href="../ict3_stop_1_vs_5/index.html">Comparativo histórico de stops: 1 vs 5 puntos (dos años)</a></p>'
-    for p in (replay,template):
+    for p in (template,):
         raw=p.read_bytes()
         old=raw.decode('utf8')
         if 'id="stop-buffer-study"' in old:continue

@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 import json
 from eurusd_stoch_london_ny import ROOT, raw, outcome, rate, STEP
-W=ROOT/'reports'/'ict3_filter_audit'
+W=ROOT/'reports'/'ict3_opening_filter_audit'
 S=ROOT/'reports'/'eurusd_stoch_london_ny_clock_audit'/'replay_with_h1_alignment.json'
 HOLD='2025-07-01'
 

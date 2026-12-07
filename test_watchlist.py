@@ -168,7 +168,7 @@ class WatchlistContractTests(unittest.TestCase):
         self.assertEqual(life["historical_revisit"]["state"], "FULLY_FILLED")
         self.assertFalse(life["historical_revisit"]["signal"])
 
-    def test_replay_published_snapshots_uses_prior_cut_as_baseline(self):
+    def test_replay_manifest_fixtures_use_prior_cut_as_baseline(self):
         import json
         from pathlib import Path
 
@@ -178,18 +178,31 @@ class WatchlistContractTests(unittest.TestCase):
         def load(day):
             base = root / day / "london_0815"
             manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
-            fresh = json.loads((base / "freshness_report.json").read_text(encoding="utf-8"))
             rows = {}
             for name in targets:
-                analysis = json.loads(
-                    (base / "instruments" / name / "analysis.json").read_text(encoding="utf-8"))
+                cutoff = manifest["snapshot_cutoff_utc"]
+                analysis = {
+                    "status": "WAIT_CONTEXT",
+                    "context_reason": "snapshot_fixture",
+                    "asof": cutoff,
+                    "latest_closed": cutoff,
+                    "ict3": {
+                        "mode": "OBSERVE_ONLY_NO_ORDER",
+                        "events": [event(
+                            event_id=f"evt_{day}_{name}",
+                            symbol=name,
+                            observed=cutoff,
+                            state_time=cutoff,
+                        )],
+                    },
+                }
                 rows[name] = symbol(
                     analysis=analysis,
-                    freshness_status=fresh["results"][name]["M15"]["freshness_status"],
-                    last_closed=analysis.get("latest_closed"),
+                    freshness_status="FRESH",
+                    last_closed=cutoff,
                     coverage_present=True,
                     auto_watch=name != "XAUUSD",
-                    fvg_context=analysis.get("fvg_context"))
+                    fvg_context=None)
             return manifest, rows
 
         m23, rows23 = load("2026-11-23")

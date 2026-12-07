@@ -52,8 +52,8 @@ Use native Notion subpages as folder equivalents.
 5. H4 chart and interpretation.
 6. H1 chart and interpretation.
 7. M15 chart and interpretation.
-8. M5 chart and interpretation.
-9. M1 evidence when available.
+8. M15 chart and interpretation.
+9. M15 evidence when available.
 10. Causal POI analysis.
 11. Liquidity map.
 12. Completed conditions.

@@ -4,7 +4,7 @@
 
 - Repositorio `vjack666/SMC3.0`, rama `main`; motor `ict.REVISION = f453bf2a…` coincidente con la
   fuente ICT 2.0 anclada. El repositorio local se actualizó a `origin/main` antes de cualquier cambio.
-- MT5 conectado (MetaTrader 5, build 6325), 33 símbolos del catálogo con datos D1/H4/H1/M15/M5/M1.
+- MT5 conectado (MetaTrader 5, build 6325), 33 símbolos del catálogo con datos D1/H4/H1/M15.
 - **Reloj del broker: +7200 s** respecto a UTC. Medición en vivo: tick `19:54:04Z` frente a
   sistema `17:54:04Z`; `offset_seconds_raw=7199`, redondeado a 7200 sobre rejilla horaria.
 - `result['asof']`, `latest_closed` y `last_closed_by_tf` están en reloj MT5. Se publican tal cual

@@ -31,7 +31,7 @@ from volume_context_core import (WINDOW, activity_trend, body_range,
                                  classify_context, reaction_at_level)  # noqa: E402
 
 OUT = ROOT / "reports" / "london_volume"
-TF = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900, "M5": 300, "M1": 60}
+TF = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
 FIELDS = ["time", "open", "high", "low", "close", "tick_volume", "real_volume"]
 VOLUME_REF = ROOT / "data" / "ict2" / "engine" / "_volume.py"
 

@@ -12,11 +12,6 @@ STAGE_LABELS = {
     "break": "aceptación de ruptura al cierre M15",
     "poi": "POI causal principal (FVG/OB)",
     "retest": "retorno al POI después de confirmarlo",
-    "m5_data": "datos M5/M1 disponibles al mismo corte",
-    "defense": "defensa confirmada en M5",
-    "structure": "ruptura de estructura M5 en la dirección del sesgo",
-    "stop": "stop estructural válido y unidad de riesgo definida",
-    "targets": "TP1 >= 3R y TP2 >= 5R en niveles distintos",
 }
 
 
@@ -79,7 +74,7 @@ def describe():
     }
 
 
-def trace(event, *, lower_ready=False):
+def trace(event):
     """Use the canonical executable rule while making its read-only contract explicit."""
-    result = decision_trace(event, lower_ready=lower_ready)
+    result = decision_trace(event)
     return result | {"mode": "OBSERVE_ONLY_NO_ORDER", "entry_authorized": False}

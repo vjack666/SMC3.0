@@ -2,7 +2,7 @@
 """v5 Phase 1 REVISION: H4 FVG-only first contacts, active D1 overlap, frozen outcomes.
 
 Research only. Preserves reports/v5_phase1 and all earlier versions. Reuses the
-verified MT5 loader/detectors and v5_revision_core.py. No M15/M5, volume,
+verified MT5 loader/detectors and v5_revision_core.py. No M15 intrabar confirmation, volume,
 entries, stops, targets, orders, deployment or push.
 """
 from __future__ import annotations
@@ -175,7 +175,7 @@ def main(argv=None):
     report = {
         "schema_version": "v5-phase1-revision/1.0", "mode": "OBSERVE_ONLY_NO_ORDER",
         "entry_authorized": False, "symbol": "EURCAD",
-        "preserves": ["reports/v5_phase1", "reports/ny_box_full", "reports/ny_box_v2"],
+        "preserves": ["reports/v5_phase1"],
         "detectors": "verified ICT2 f453bf2a9d35997cec774048a7ead25237399ac9 via v5_phase1_zones",
         "clock": "MT5 raw broker epochs (+2h); no session conversion",
         "dates": {"start": str(start), "end": str(end), "later_split": str(LATER)},
@@ -223,7 +223,7 @@ def main(argv=None):
             "usable_for_rates": sum(1 for row in visits if row["window_complete"]),
             "date_clusters": dict(Counter(row["date"][:7] for row in visits)),
         },
-        "limits": "Observational; not an FVG-only finding from the earlier pooled report. No M15/M5, volume, entries, stops, targets, orders or deployment.",
+        "limits": "Observational; not an FVG-only finding from the earlier pooled report. No M15 intrabar confirmation, volume, entries, stops, targets, orders or deployment.",
     }
     (out / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",

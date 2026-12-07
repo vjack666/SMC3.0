@@ -9,7 +9,7 @@ Maintain continuous causal tracking of admitted events.
 - Integrate the existing persistent monitor into the running server.
 - Preserve original event identity and causal POI identity.
 - Maintain per-event closed-candle checkpoints within the selected account scope. Preserve each feed's own radar and notice ledgers.
-- Track subsequent closed M5 candles.
+- Track subsequent closed M15 candles.
 - Recover missed closed candles chronologically.
 - Implement durable event history.
 - Distinguish waiting, retest, defense and structural confirmation.
@@ -37,7 +37,7 @@ Confirmation does not authorize an order.
 - **Owner:** B
 - **Dependencies:** 01,02,03
 - **Status:** IN_PROGRESS; no overall certification claimed.
-- **Existing implementation and verified capabilities:** OPS-01/OPS-05 retain account-scoped state and reject invalid checkpoints. A controlled replay changed the available account settings during recovery and verified that the higher and lower timeframes both use the settings captured at the start of that poll.
+- **Existing implementation and verified capabilities:** OPS-01/OPS-05 retain account-scoped state and reject invalid checkpoints. A controlled replay changed the available account settings during recovery and verified that every supported timeframe uses the settings captured at the start of that poll.
 - **Missing functionality:** verify monitor restart and deduplication on the intended active account. Recovery still pauses when a checkpoint predates the available M15 history.
 - **Automated tests:** record executed suites, outcomes and mandatory skips in [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md).
 - **Production verification:** record the dated live run and artifact separately from tests and isolated replay.

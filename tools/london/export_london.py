@@ -51,7 +51,7 @@ from watchlist import build_watchlist as build_radar  # noqa: E402
 BUNDLE_SCHEMA_VERSION = "ict3-london-snapshot/1.0"
 DEFAULT_FRAME = "M15"
 PROFILE = ("M15", "H4", "H1", "D1")
-TF_SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900, "M5": 300, "M1": 60}
+TF_SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
 STALE_TOLERANCE_SECONDS = 900          # one M15 bar of grace
 CUTOFF_LOCAL_TIME = (8, 15)            # 08:15 Europe/London
 SOURCE_REPOSITORY = "https://github.com/vjack666/SMC3.0"
@@ -1042,9 +1042,10 @@ def synthetic_engine():
             "daily_liquidity": {"pdh": 1.23500, "pdl": 1.23000, "source_open": by_tf["D1"],
                                 "session_open": by_tf["D1"], "events": []},
             "ict3_breaks": [],
-            "ict3": {"schema_version": "0.2-research", "mode": EXPECTED_MODE, "events": [event],
-                     "load": {"load_reason": "NOT_REQUESTED_NO_M15_RETEST",
-                              "coverage": {"m5_bars_closed": 0, "m1_bars_closed": 0}}},
+            "ict3": {"schema_version": "0.3-m15", "mode": EXPECTED_MODE, "events": [event],
+                     "authority_timeframes": list(PROFILE),
+                     "load": {"load_reason": "SUPPORTED_PROFILE_LOADED",
+                              "frames": list(PROFILE)}},
             "book22": [], "friday_reference": None,
         }
 

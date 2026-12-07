@@ -76,7 +76,7 @@ El caso EURAUD del 20 de noviembre de 2026 queda documentado en `docs/ict3/01_RU
 
 ## Mejoras siguientes
 
-- Correlacionar cada `ACCEPTED_BREAK_WAIT_RETEST` con FVG/OB canónico y retest M15, después bajar a M5/M1.
+- Correlacionar cada `ACCEPTED_BREAK_WAIT_RETEST` con FVG/OB canónico y retest M15, después bajar a M15.
 - Añadir estados persistentes `RETESTING_POI`, `OBSERVABLE_SETUP`, `EXPANSION_NO_ENTRY` e `INVALIDATED` al payload del motor.
 - Calibrar los umbrales de fuerza por símbolo y sesión, sin convertirlos en reglas firmadas hasta tener validación fuera de muestra.
 - Crear un expediente causal por evento con nivel roto, fuerza, contexto D1/H4/H1, POI, retest, stop disponible y motivo de espera.

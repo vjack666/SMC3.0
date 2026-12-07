@@ -22,7 +22,7 @@ inexistente. Si el cierre de referencia es antiguo, no presentarlo como vivo.
 4. reaction exige retorno desde el lado del impulso seguido por una
    vela posterior que cierra de nuevo fuera por ese lado, sin relleno total
    ni cierre adverso antes de la salida. Es evidencia histórica de reacción,
-   no MSS, defensa M5, autorización de entrada ni promesa de continuidad.
+   no MSS, autorización de entrada ni promesa de continuidad por debajo del perfil soportado.
    Si entre las tres velas hubo discontinuidad, la caja es solo contexto.
 5. Los listados tienen ocho registros por temporalidad y declaran el
    total cuando se recortan. Para consultar todas las cajas de un TF,

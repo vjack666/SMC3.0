@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from diario import DATA, read_json, save_json
 from sesiones import notify_windows
-from motor_smc.setup_alerts import book_notice, ict_notice
+from motor_smc.setup_alerts import book_notice
 
 LOG = logging.getLogger(__name__)
 MAX_AGE = 180
@@ -177,15 +177,14 @@ class MarketNotices:
             LOG.exception("No se pudo registrar o mostrar un aviso del motor")
             return None
 
-    def observe_analysis(self, identity, analysis, now, offset, tick_age, *,
-                         ict_setups=(), digits=5, lower_status="not_needed"):
+    def observe_analysis(self, identity, analysis, now, offset, tick_age, *, digits=5):
         symbol = analysis["symbol"]
         scope = (identity, symbol)
         closed = analysis["asof"]
         previous = self.watermarks.get(scope)
         self.watermarks[scope] = max(previous or closed, closed)
         status = self.setup_checks.setdefault(symbol, {})
-        status.update(checked_at=now.isoformat(), closed=closed, lower=lower_status)
+        status.update(checked_at=now.isoformat(), closed=closed)
         age = now.timestamp() + offset - closed if offset is not None else None
         if (age is not None and 0 <= age <= MAX_AGE and tick_age is not None
                 and -2 <= tick_age <= MAX_AGE):
@@ -213,13 +212,6 @@ class MarketNotices:
             if plan and plan["model"] in MODELS:
                 key = f"{account_tag}/{symbol}/{plan['id']}/{closed}"
                 candidates[key] = plan
-        for event, reference in ict_setups:
-            plan = ict_notice(event, reference, closed)
-            if plan and previous < plan["confirmed"] <= closed and (
-                    now.timestamp() + offset < plan["confirmed"] + VALIDITY_SECONDS):
-                key = f"{account_tag}/{symbol}/ict3/{plan['id']}"
-                candidates[key] = plan
-
         if candidates:
             notice = self.publish_setups(candidates.items(), symbol, now, offset, digits)
             if notice:

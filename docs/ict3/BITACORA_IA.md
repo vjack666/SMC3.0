@@ -19,11 +19,22 @@ Registrar una entrada al completar o bloquear cada tarea que lea o cambie el pro
 - **Estado:** `NEXT_TASK_DEFINED`.
 - **Contexto operativo:** GPT se usa en la app y en VS Code; Hermes queda deshabilitado por el momento. No se priorizarán trabajos para reactivarlo ni se tratará como bloqueo del sistema.
 - **Evidencia:** `ict3_oos.py` conserva `REAL_COVERAGE_PENDING`; `FASE_07_VALIDACION_OOS.md` exige inventario por activo/marco, cobertura común, separación calibración/evaluación, invariancia por prefijo y reporte de exclusiones. El protocolo supera las pruebas sintéticas, pero no demuestra cobertura real.
-- **Siguiente tarea:** construir y verificar un inventario OOS con velas reales y fuente declarada para el universo configurado, incluyendo 26 pares y cuatro índices cuando corresponda. M5 es la confirmación inferior obligatoria; M1 es opcional y se mide separado. Cada símbolo/marco debe registrar alias, fuente, primer/último cierre, cantidad, huecos y motivo de exclusión.
-- **Motivo de M1:** sirve para corroborar estructura, aportar un pivote estructural cuando M5 no lo produce y verificar si baja todavía los datos sin cambiar el estado. No sustituye a M5 ni debe excluir un símbolo que tenga cobertura M5 completa.
-- **Criterios de aceptación:** dataset reproducible y sin credenciales; partición cronológica sin solape; replay causal; `prefix_to_t == full_series_at_t`; denominadores visibles por símbolo y estado; análisis M1 separado cuando esté disponible; sin fills, lotaje, P&L ni curva de capital; ninguna ausencia convertida en cobertura inventada.
+- **Siguiente tarea:** construir y verificar un inventario OOS con velas reales y fuente declarada para el universo configurado, incluyendo 26 pares y cuatro índices cuando corresponda. D1/H4/H1/M15 es el único perfil soportado. Cada símbolo/marco debe registrar alias, fuente, primer/último cierre, cantidad, huecos y motivo de exclusión.
+- **Regla de perfil:** cualquier temporalidad no soportada se rechaza antes de leer MT5. No existe una carga de confirmación, corroboración ni fallback inferior a M15.
+- **Criterios de aceptación:** dataset reproducible y sin credenciales; partición cronológica sin solape; replay causal; `prefix_to_t == full_series_at_t`; denominadores visibles por símbolo y estado; sin fills, lotaje, P&L ni curva de capital; ninguna ausencia convertida en cobertura inventada.
 - **No hacer todavía:** añadir reglas de entrada o cambiar umbrales. Primero hay que conocer la cobertura y validación real del motor actual.
 - **Siguiente paso posterior:** cerrar cobertura OOS real antes de inspeccionar/reorganizar `herramientas/` o ampliar pares seleccionados.
+
+## 2026-12-07 — Migración a perfil M15 exclusivo
+
+- **Objetivo:** cerrar hallazgos de revisión de la retirada de temporalidades inferiores.
+- **Estado:** `COMPLETE`.
+- **Cambios vigentes:** el productor usa únicamente D1/H4/H1/M15; el contrato y OOS rechazan perfiles inferiores y claves desconocidas; se retiraron adaptadores, módulos, herramientas y documentación que requerían temporalidades menores; las referencias activas quedaron actualizadas.
+- **Artefactos:** se eliminaron 1.523 reportes versionados que contenían campos o datos de temporalidades inferiores, conservando los reportes que no dependen de ellas.
+- **Comprobación:** suite raíz 192 PASS, 3 skipped; suite London 76 PASS; OOS 19 PASS; 83 pruebas focalizadas PASS; 31 Python existentes compilan en memoria. Las únicas referencias literales restantes están en pruebas negativas que prueban rechazo de temporalidades inferiores.
+- **Límite verificado:** M1/M5 no se leen ni viajan al contrato; cualquier solicitud inferior falla antes de `read_bars`. El checkout vendorizado e ignorado de ICT2 conserva capacidades internas genéricas, pero el adaptador SMC3.0 nunca le entrega datos inferiores.
+- **Grafo:** se regenerará Graphify al cierre y se registrará el perfil `M15-ONLY-PROFILE`.
+- **Siguiente paso:** mantener la cobertura real OOS dentro del perfil D1/H4/H1/M15.
 
 ## 2026-12-07 — Memoria Engram única y contrato entre agentes
 

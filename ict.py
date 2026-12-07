@@ -13,8 +13,6 @@ import pandas as pd
 from diario import ROOT, FRAMES, checked, connection, mt5_time, workspace_key
 from ict22 import book22_setups
 from ict3_link import link_breaks
-from copy import deepcopy
-from ict3_confirm import attach_confirmations
 from motor_smc.instrumentos import MT5_SYMBOLS, resolve_mt5_symbol
 from fvg_context import context as fvg_context, fvg_marks
 
@@ -23,7 +21,7 @@ SOURCE = ROOT / "motor_smc" / "fuentes" / "ict2"
 SYMBOL = "EURUSD"
 EURUSD_DIGITS = 5
 PROFILE = ("D1", "H4", "H1", "M15")
-SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900, "M5": 300, "M1": 60}
+SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
 # Fixed warm-up for comparisons at the same market cutoff.
 BAR_COUNT = 550
 MIN_HISTORY = 40
@@ -34,7 +32,17 @@ def engine():
     head = SOURCE / ".git" / "HEAD"
     if not head.is_file() or head.read_text().strip() != REVISION:
         raise RuntimeError("Falta la revisión de ICT 2.0 indicada en el README.")
-    sys.path.insert(0, str(SOURCE))
+    source_path = str(SOURCE)
+    if not sys.path or sys.path[0] != source_path:
+        sys.path.insert(0, source_path)
+    cached_tools = sys.modules.get("tools")
+    tool_path = str(SOURCE / "tools")
+    if cached_tools is not None and hasattr(cached_tools, "__path__"):
+        paths = list(cached_tools.__path__)
+        if tool_path not in paths:
+            cached_tools.__path__ = [tool_path, *paths]
+            if cached_tools.__spec__ is not None:
+                cached_tools.__spec__.submodule_search_locations = cached_tools.__path__
     from engine.bos import detect_market_structure
     from engine.daily_motor import build_daily_motor_snapshot
     from engine.ltf_canonical_feed import build_ltf_canonical_feed
@@ -384,18 +392,12 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
             "mode": "OBSERVE_ONLY_NO_ORDER",
         })
     return {
-        "schema_version": "0.2-research",
+        "schema_version": "0.3-m15",
         "mode": "OBSERVE_ONLY_NO_ORDER",
         "authority_timeframes": ["D1", "H4", "H1", "M15"],
         "load": {
-            "m5_loaded": False,
-            "m1_loaded": False,
-            "last_closed_m5": None,
-            "last_closed_m1": None,
-            "coverage": {"m5_bars_closed": 0, "m1_bars_closed": 0,
-                         "m5_first_closed": None, "m1_first_closed": None,
-                         "events_requested": 0},
-            "load_reason": "NOT_USED_M15_AUTHORITY",
+            "frames": ["D1", "H4", "H1", "M15"],
+            "load_reason": "SUPPORTED_PROFILE_LOADED",
         },
         "events": events,
     }
@@ -412,8 +414,7 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
     # unless reviewing a historical order at its own (server-clock) timestamp.
     decision = frames["M15"]["time"].iloc[-1] if cutoff is None else pd.Timestamp(cutoff, unit="s", tz="UTC")
     decision_epoch = timestamp(decision)
-    # Context and POI use the same as-of instant; M1/M5 may show later closed
-    # formations without altering the daily snapshot.
+    # Context and POI use the same as-of instant and the same supported profile.
     context_frames = {tf: frames[tf].loc[frames[tf]["closed"] <= decision_epoch].reset_index(drop=True)
                       for tf in PROFILE}
     annotated = {tf: detect_structure(frame).frame for tf, frame in context_frames.items()}
@@ -492,31 +493,15 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
 
 
 def ict_chart(settings, symbol, frame, cutoff=None):
+    if frame not in PROFILE:
+        raise ValueError(
+            f"Marco temporal no soportado: {frame}. Usa D1, H4, H1 o M15."
+        )
     workspace_key(symbol, frame)
     if symbol not in MT5_SYMBOLS:
         return {"enabled": False, "reason": "ICT automático se aplica al universo confirmado de MT5."}
     source = read_bars(settings, symbol, tuple(dict.fromkeys((*PROFILE, frame))))
     return analyze_bars(symbol, frame, source, cutoff)
-
-
-def complete_ict_observation(result, digits, load_lower, cutoff=None):
-    """Historical M5/M1 evidence adapter; never call from the active ICT flow."""
-    block = result.get("ict3")
-    if not isinstance(block, dict):
-        return result, None, None
-    enriched = dict(result, ict3=deepcopy(block))
-    needs_lower = any(event.get("current_state") == "RETESTING_POI"
-                      for event in block.get("events", ()))
-    as_of = int(cutoff if cutoff is not None else result["asof"]) if needs_lower else 0
-    lower = None
-    loader_error = None
-    if needs_lower:
-        try:
-            lower = load_lower()
-        except Exception as error:
-            loader_error = f"MT5 M5/M1: {error}"
-    enriched = attach_confirmations(enriched, lower, as_of, digits=digits, loader_error=loader_error)
-    return enriched, lower, loader_error
 
 
 def analyze_bars(symbol, frame, source, cutoff=None):

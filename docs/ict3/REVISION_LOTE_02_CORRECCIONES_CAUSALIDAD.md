@@ -87,7 +87,7 @@ transition_history = []
 3. Ejecutar suite completa sin fallos.
 4. Probar invariancia de prefijos antes y después del horizonte de 32 M15.
 5. Confirmar que `entry_authorized=false` y `OBSERVE_ONLY_NO_ORDER` permanecen.
-6. No avanzar a M5/M1, interfaz ni rentabilidad hasta que este lote quede aceptado.
+6. No avanzar a M15, interfaz ni rentabilidad hasta que este lote quede aceptado.
 
 ## Entrega requerida
 

@@ -26,12 +26,11 @@ class Ict3ContractTests(unittest.TestCase):
     def test_payload_has_minimum_fields_and_never_authorizes_entry(self):
         studies, frame, cutoff = self.accepted_break()
         payload = ict3_payload(studies, [], frame, cutoff)
-        self.assertEqual(payload["schema_version"], "0.2-research")
+        self.assertEqual(payload["schema_version"], "0.3-m15")
         self.assertEqual(payload["mode"], "OBSERVE_ONLY_NO_ORDER")
         self.assertEqual(payload["authority_timeframes"], ["D1", "H4", "H1", "M15"])
-        self.assertEqual(payload["load"]["load_reason"], "NOT_USED_M15_AUTHORITY")
-        self.assertFalse(payload["load"]["m5_loaded"])
-        self.assertFalse(payload["load"]["m1_loaded"])
+        self.assertEqual(payload["load"]["load_reason"], "SUPPORTED_PROFILE_LOADED")
+        self.assertEqual(payload["load"]["frames"], ["D1", "H4", "H1", "M15"])
         self.assertTrue(payload["events"])
         event = payload["events"][0]
         required = {"event_id", "observed_at", "state_time", "force", "poi_candidates",
@@ -41,8 +40,7 @@ class Ict3ContractTests(unittest.TestCase):
         self.assertIs(event["entry_authorized"], False)
         forbidden = {"entry", "stop", "target", "lots", "order", "fill", "pnl"}
         self.assertFalse(forbidden.intersection(event))
-        self.assertFalse({"M5_M1_CONFIRMATION_NOT_LOADED",
-                          "STRUCTURAL_STOP_NOT_DEFINED"}.intersection(event["pending_evidence"]))
+        self.assertFalse({"STRUCTURAL_STOP_NOT_DEFINED"}.intersection(event["pending_evidence"]))
         self.assertEqual(event["force"]["strong"], True)
         assert_valid(payload, cutoff=cutoff)
         self.assertEqual(classify_wait(payload), "SIN_RETEST")
@@ -58,10 +56,10 @@ class Ict3ContractTests(unittest.TestCase):
         self.assertIn("ict3_breaks", result)
         self.assertIn("ict3", result)
         self.assertIsInstance(result["ict3_breaks"], list)
-        self.assertEqual(result["ict3"]["schema_version"], "0.2-research")
+        self.assertEqual(result["ict3"]["schema_version"], "0.3-m15")
         self.assertEqual(result["ict3"]["mode"], "OBSERVE_ONLY_NO_ORDER")
         self.assertEqual(result["ict3"]["authority_timeframes"], ["D1", "H4", "H1", "M15"])
-        self.assertEqual(result["ict3"]["load"]["load_reason"], "NOT_USED_M15_AUTHORITY")
+        self.assertEqual(result["ict3"]["load"]["load_reason"], "SUPPORTED_PROFILE_LOADED")
 
     def test_invalid_cutoff_produces_no_ict3_block(self):
         cutoff = 1795111200

@@ -10,8 +10,8 @@ Generate professional multi-timeframe charts for every selected instrument.
 - H4: directional context and relevant supply/demand zones.
 - H1: intermediate structure and liquidity.
 - M15: accepted break and causal POI.
-- M5: retest, defense and structural confirmation.
-- M1: additional confirmation when supported.
+- M15: retest, defense and structural confirmation.
+- M15: additional confirmation when supported.
 - W1/MN1: optional context when relevant and available.
 
 ## Tasks

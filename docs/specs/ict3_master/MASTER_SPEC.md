@@ -22,7 +22,7 @@ The final system must autonomously:
 2. Analyze the complete supported instrument universe.
 3. Discover valid ICT events.
 4. Persist and monitor their lifecycle.
-5. Verify closed-M5 structural confirmations.
+5. Verify closed-M15 structural confirmations.
 6. Generate real multi-timeframe charts.
 7. Publish traceable technical evidence.
 8. Enable GPT to interpret technical and macroeconomic context.

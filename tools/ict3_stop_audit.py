@@ -61,7 +61,7 @@ def run():
     payload=json.dumps(result,separators=(',',':'),ensure_ascii=True).replace('<','\\u003c')
     assert template.count('__CASE_DATA__')==1
     (OUT/'replay.html').write_text(template.replace('__CASE_DATA__',payload),encoding='utf8')
-    for p in (Path('reports/ict3_visual/simulador-m15.html'),Path('tools/ict3_m15_october_section.html'),OUT/'index.html'):
+    for p in (Path('tools/ict3_m15_october_section.html'),OUT/'index.html'):
         txt=p.read_bytes().decode('utf8')
         href='replay.html' if p.parent==OUT else '../ict3_stop_1_vs_5/replay.html'
         banner=f'<p id="audit-stops"><a href="{href}"><strong>Ver la simulación vela por vela: entrada, FVG y stop</strong></a></p>'

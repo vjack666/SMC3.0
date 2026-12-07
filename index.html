@@ -57,7 +57,7 @@
       <p id="marketStatus" class="status" role="status">Conectando con el motor local…</p>
       <form id="chartForm" class="toolbar">
         <label>Símbolo<select id="symbol" required aria-label="Símbolo Forex"></select></label>
-        <label>Marco<select id="tf"><option selected>D1</option><option>H4</option><option>H1</option><option>M15</option><option>M5</option><option>M1</option></select></label>
+        <label>Marco<select id="tf"><option selected>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>
         <button type="submit">Cargar gráfico</button>
         <label>Velas visibles<select id="windowSize"><option value="auto" selected>Por ancho</option><option>80</option><option>160</option><option>320</option><option id="customWindowSize" hidden></option></select></label>
         <button type="button" id="back" aria-label="Velas anteriores">←</button>
@@ -123,7 +123,7 @@
         <form id="referenceForm">
           <div class="toolbar">
             <label>Símbolo de TradingView<input id="referenceSymbol" placeholder="FXCM:EURUSD" maxlength="48" spellcheck="false" required></label>
-            <label>Marco<select id="referenceFrame"><option>D1</option><option>H4</option><option>H1</option><option>M15</option><option>M5</option><option>M1</option></select></label>
+            <label>Marco<select id="referenceFrame"><option>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>
             <label>Precio de referencia<input id="referencePrice" inputmode="decimal" maxlength="18" placeholder="1.09850" required></label>
           </div>
           <button type="submit">Guardar referencia</button>

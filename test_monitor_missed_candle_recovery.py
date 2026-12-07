@@ -132,8 +132,7 @@ def test_replay_uses_only_the_closed_m15_authority_profile():
     settings.assert_called_once_with()
     assert [call.args[0] for call in bars.call_args_list] == [SETTINGS]
     assert bars.call_args_list[0].args[2] == ("D1", "H4", "H1", "M15")
-    assert panel.notices.observe_analysis.call_args.kwargs["ict_setups"] == []
-    assert panel.notices.observe_analysis.call_args.kwargs["lower_status"] == "not_used_m15_authority"
+    assert panel.notices.observe_analysis.call_args.kwargs == {"digits": 5}
 
 
 def test_checkpoint_older_than_available_mt5_history_does_not_skip_gap():

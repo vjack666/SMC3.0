@@ -1,100 +1,26 @@
-"""Historical ICT notice compatibility; active monitoring is M15-only."""
-from copy import deepcopy
-from contextlib import contextmanager
-from datetime import datetime, timezone
-from pathlib import Path
-from unittest.mock import Mock
-from uuid import uuid4
-
-from motor_smc.avisos import MarketNotices
-from motor_smc.setup_alerts import book_notice, current_setups, ict_notice
-from test_ict3_confirm import T0, bullish_bars, make_event, make_result, m1_bullish_bars, source
-from test_market_notices import snapshot
-
-CLOSE = T0 + 1200
-OFFSET = 7200
-NOW = datetime.fromtimestamp(CLOSE - OFFSET + 10, timezone.utc)
+"""Focused tests for the supported M15 plan adapter."""
+from motor_smc.setup_alerts import book_notice
 
 
-@contextmanager
-def temporary_json_path(label):
-    """Use a unique flat file in the authorized workspace; clean that file only."""
-    root = Path(__file__).resolve().parent
-    path = root / f".ict3-test-{label}-{uuid4().hex}.json"
-    if path.exists():
-        raise RuntimeError(f"Refusing to overwrite existing test artifact: {path}")
-    try:
-        yield path
-    finally:
-        if path.exists():
-            resolved = path.resolve()
-            if resolved.parent != root or not path.is_file():
-                raise RuntimeError(f"Refusing unsafe test cleanup: {path}")
-            path.unlink()
+def _setup(**changes):
+    setup = {
+        "status": "qualified", "evaluated": 1_700_000_000, "id": "book-1",
+        "model": "continuation", "direction": 1, "entry": 1.10,
+        "sl": 1.09, "tp": 1.13, "rr": 3.0,
+    }
+    setup.update(changes)
+    return setup
 
 
-def ict_setup():
-    raw = make_result([make_event()])
-    setup = current_setups(raw, source(bullish_bars(), m1_bullish_bars()), CLOSE, 3)
-    assert len(setup) == 1
-    assert raw["ict3"]["events"][0]["current_state"] == "RETESTING_POI"
-    return setup[0]
+def test_book_notice_uses_only_closed_m15_setup_evidence():
+    plan = book_notice(_setup(), 1_700_000_000)
+    assert plan["source"] == "Libro 22"
+    assert plan["entry"] == 1.10
+    assert plan["targets"][0][0] == 1.13
+    assert abs(plan["targets"][0][1] - 3.0) < 1e-10
 
 
-def test_ict_replay_retains_real_prices_and_no_invented_second_target():
-    event, reference = ict_setup()
-    plan = ict_notice(event, reference, CLOSE)
-    assert plan is not None, (event, reference)
-    assert reference > plan["stop"]
-    assert len(plan["targets"]) == 2
-    assert plan["targets"][1][0] == 1.216
-    one = event | {"target_liquidity": [row for row in event["target_liquidity"]
-                                         if row["price"] == event["target_price"]]}
-    assert ict_notice(one, reference, CLOSE) is None
-    assert plan["targets"][0][0] == event["target_price"]
-    assert event["entry_authorized"] is False
-    assert plan["zone"] == ("FVG", 1.195, 1.205)
-
-
-def test_no_ict_alert_with_future_data_missing_m5_or_wrong_side():
-    raw = make_result([make_event()])
-    rows = source(bullish_bars(), m1_bullish_bars())
-    assert not current_setups(raw, rows, CLOSE - 600, 3)
-    raw = make_result([make_event()])
-    assert not current_setups(raw, source(tuple(r for r in bullish_bars() if r[0]+300 < CLOSE)), CLOSE, 3)
-    event, reference = ict_setup()
-    assert ict_notice(event | {"direction": -1}, reference, CLOSE) is None
-    assert ict_notice(event | {"entry_authorized": True}, reference, CLOSE) is None
-    assert ict_notice(event | {"defense_at": CLOSE + 1}, reference, CLOSE) is None
-    assert ict_notice(event | {"pending_evidence": [], "stop_price": reference + .01}, reference, CLOSE) is None
-
-
-def test_group_book_and_ict_once_without_backfill():
-    setup = ict_setup()
-    with temporary_json_path("seen") as path:
-        notify = Mock()
-        monitor = MarketNotices(notify, path)
-        monitor.observe_analysis(("test",), snapshot(CLOSE-900), NOW, OFFSET, 1)
-        monitor.observe_analysis(("test",), snapshot(CLOSE), NOW, OFFSET, 1,
-                                 ict_setups=[setup], digits=5)
-        monitor.observe_analysis(("test",), snapshot(CLOSE), NOW, OFFSET, 1,
-                                 ict_setups=[setup], digits=5)
-        assert notify.call_count == 1
-        assert "ICT3" in notify.call_args.args[1]
-        assert "L22" in notify.call_args.args[1]
-        reboot = MarketNotices(notify, path)
-        reboot.observe_analysis(("test",), snapshot(CLOSE-900), NOW, OFFSET, 1)
-        reboot.observe_analysis(("test",), snapshot(CLOSE), NOW, OFFSET, 1,
-                                ict_setups=[setup], digits=5)
-        assert notify.call_count == 1
-
-
-def test_refuses_invalid_geometry_and_stale_quote():
-    wrong = snapshot(CLOSE)["book22"][0] | {"sl": 1.09900}
-    assert book_notice(wrong, CLOSE) is None
-    notify = Mock()
-    monitor = MarketNotices(notify)
-    monitor.observe_analysis(("test",), snapshot(CLOSE-900), NOW, OFFSET, 1)
-    monitor.observe_analysis(("test",), snapshot(CLOSE), NOW, OFFSET, 181,
-                             ict_setups=[ict_setup()])
-    notify.assert_not_called()
+def test_book_notice_rejects_future_or_invalid_geometry():
+    assert book_notice(_setup(), 1_700_000_900) is None
+    assert book_notice(_setup(sl=1.11), 1_700_000_000) is None
+    assert book_notice(_setup(rr=2.0), 1_700_000_000) is None

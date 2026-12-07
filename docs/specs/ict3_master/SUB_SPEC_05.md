@@ -10,7 +10,7 @@ This is a critical missing capability for the Notion research library.
 
 - Identify the existing MT5 historical-data interfaces.
 - Bind the clock, opening proof and native ICT reads to one privately verified MT5 feed per capture. Report provider, cutoff and clock offset without a login, terminal path or private state key.
-- Export OHLC and timestamps for D1, H4, H1, M15, M5 and M1 where supported.
+- Export OHLC and timestamps for D1, H4, H1, M15, M15 and M15 where supported.
 - Support W1 and MN1 when genuinely available.
 - Include volume and spread fields only when available and relevant.
 - Distinguish closed and open candles.

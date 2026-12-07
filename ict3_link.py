@@ -3,7 +3,7 @@
 Este módulo es deliberadamente independiente de ``ict.py`` y de ``test_ict.py``:
 consume eventos de ruptura ya producidos por ``daily_break_studies`` y objetos
 FVG/OB M15 producidos por ``build_ltf_canonical_feed`` de la revisión fijada
-``f453bf2``. No crea zonas propias, no lee M5/M1, no calcula entrada, stop,
+``f453bf2``. No crea zonas propias, no lee marcos por debajo de M15, no calcula entrada, stop,
 objetivo, lotaje ni órdenes.
 
 Tarea 2 -- asociación causal
