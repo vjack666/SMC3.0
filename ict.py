@@ -31,6 +31,11 @@ def engine():
     head = SOURCE / ".git" / "HEAD"
     if not head.is_file() or head.read_text().strip() != REVISION:
         raise RuntimeError("Falta la revisión de ICT 2.0 indicada en el README.")
+    source_tools = str(SOURCE / "tools").casefold()
+    for name, module in tuple(sys.modules.items()):
+        location = str(getattr(module, "__file__", "") or "").casefold()
+        if (name == "tools" or name.startswith("tools.")) and source_tools not in location:
+            sys.modules.pop(name, None)
     sys.path.insert(0, str(SOURCE))
     from engine.bos import detect_market_structure
     from engine.daily_motor import build_daily_motor_snapshot
