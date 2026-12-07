@@ -12,6 +12,8 @@ flowchart LR
   Graphify["graphify-out/graph.json\níndice generado local"]
   Log["docs/ict3/BITACORA_IA.md"]
   Evidence["Código · configuración · pruebas · registros"]
+  MT5PythonWatch["Monitor semanal MT5/Python\ncompatibilidad · arranque · exportación"]
+  WeeklyICT3Report["Bitácora semanal ICT 3.0\nIMPLEMENTADO · VALIDADO · OPERATIVO"]
 
   AI -->|lee instrucciones| Rules
   AI -->|busca contexto al iniciar| Cloud
@@ -20,6 +22,11 @@ flowchart LR
   AI -->|añade handoff al cerrar| Cloud
   AI -->|registra objetivo, estado y evidencia| Log
   AI -->|actualiza relaciones| Source
+  AI -->|revisa novedades oficiales sin cambiar configuración| MT5PythonWatch
+  MT5PythonWatch -->|deja seguimiento en| Log
+  AI -->|prepara cada viernes con evidencia del proyecto| WeeklyICT3Report
+  WeeklyICT3Report -->|cita commits, pruebas y registros existentes| Evidence
+  WeeklyICT3Report -->|añade cierre sin alterar las fuentes de trabajo| Log
   Source -->|graphify update cuando esté permitido| Graphify
   Local -.->|sin copia ni sincronización| Cloud
 ```
@@ -32,10 +39,12 @@ flowchart LR
 | `ENGRAM-CLOUD` | Única memoria compartida activa, por MCP HTTP y OAuth. | Fuente de contexto y handoffs entre Codex, VS Code, Hermes y clientes MCP compatibles. |
 | `ENGRAM-LOCAL` | Base local antigua preservada. | Sin uso ni espejo: el ejecutable sin firma fue bloqueado por App Control (evento 3077). |
 | `AI-GRAPH-SOURCE` | Este documento, mantenido por tarea. | Fuente de relaciones; Graphify lo indexa cuando pueda ejecutarse la herramienta. |
-| `GRAPHIFY-LOCAL` | `graphify-out/graph.json`, mapa local regenerable. | Se consulta y actualiza con Graphify; la invocación fue bloqueada por App Control el 2026-12-07. |
+| `GRAPHIFY-LOCAL` | `graphify-out/graph.json`, mapa local regenerable. | Se consulta y actualiza con Graphify; regenerado el 2026-12-07 tras el cierre de la bitácora semanal: 1.202 nodos, 2.971 aristas y 70 comunidades. |
 | `AI-LOG` | Bitácora de tareas IA en `docs/ict3/BITACORA_IA.md`. | Registra estado, cambios, comprobaciones, bloqueos y siguiente paso. |
 | `PROJECT-EVIDENCE` | Código y registros actuales del proyecto. | Autoridad para comportamiento y resultados; memoria y grafos solo orientan la búsqueda. |
 | `M15-ONLY-PROFILE` | Política vigente de lectura y contrato ICT3. | Solo D1/H4/H1/M15; M1/M5 se rechazan antes de MT5 y no existen campos, cargas, herramientas, documentación ni reportes activos para esas temporalidades. |
+| `MT5-PYTHON-WEEKLY-MONITOR` | Revisión semanal de novedades oficiales que puedan afectar ICT 3.0 en Windows. | Contrasta MetaTrader 5, integración Python de MQL5, Python.org y wheels de MetaTrader5; entrega riesgos y pruebas sugeridas sin cambiar ajustes. |
+| `WEEKLY-ICT3-REPORT` | Informe semanal de objetivos completados, programado los viernes a las 15:00 America/Guayaquil. | Crea un archivo fechado en `docs/ict3/bitacoras_semanales/`; separa implementación, validación y operación; cita commits, pruebas y evidencias; preserva los registros fuente y enumera pendientes. |
 | `TASK-QUEUE` | Lista de pendientes vigentes a partir del contraste Engram + grafo + bitácora. | Prioriza cobertura real OOS; Hermes queda deshabilitado y no bloquea el trabajo con GPT/Codex y VS Code. |
 
 ## Criterio de frescura

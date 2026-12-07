@@ -58,3 +58,24 @@ Registrar una entrada al completar o bloquear cada tarea que lea o cambie el pro
 - **Comprobación:** lectura posterior de la página índice y del informe; la lista de subpáginas devuelve solo EUR/USD. El escenario permanece condicional; la referencia de 1,08010 se identifica como dato BCE del 4 de diciembre, no como cotización actual. No se añadieron resultados de operaciones.
 - **Limitaciones:** no hay OHLC actual del bróker ni cierre, entrada, R:R o ejecución verificados para el escenario. La regeneración de `graphify-out/` queda pendiente por el bloqueo de App Control ya registrado para esta sesión. No se ejecutaron pruebas, pues la tarea fue documental.
 - **Siguiente paso:** regenerar Graphify cuando Windows permita el binario firmado. Añadir otro par solo cuando exista una selección explícita respaldada.
+
+## 2026-12-07 — Monitor semanal de compatibilidad MT5 y Python
+
+- **Objetivo:** vigilar novedades oficiales de MetaTrader 5 y Python que puedan afectar compatibilidad, arranque automático y exportación de datos de ICT 3.0 en Windows.
+- **Estado:** `COMPLETE_GRAPHIFY_PENDING`.
+- **Automatización:** heartbeat activo en este chat, lunes 08:00 America/Guayaquil, id `81b48c84-22ab-49d9-bedd-b8718cb5fd34`. El informe incluye cambios, riesgos, pruebas preventivas propuestas y enlaces oficiales; las pruebas no se ejecutan.
+- **Revisión inicial:** MetaTrader 5 Build 6380 (3-dic-2026) amplía las herramientas MCP para iniciar/detener/registrar/eliminar servicios MQL5 y cambiar perfiles/gráficos; además, amplía `FileWrite` a binarios, añade lectura universal y corrige escrituras ANSI/CSV. El repositorio no contiene fuentes `.mq5`/`.mqh`, por lo que el cambio de `FileWrite` tiene bajo impacto directo en el flujo ICT3 actual, pero conviene probarlo si entra un exportador MQL5. Python 3.15.2 (25-oct-2026) es la versión estable más reciente; Python 3.12.16 es la última de la rama fijada. Desde Python 3.14 el lanzador clásico de Windows está obsoleto y el Install Manager puede cambiar la resolución de runtimes/alias. PyPI muestra MetaTrader5 5.0.6231 como versión publicada más reciente: hay wheels Windows para CPython 3.12 y 3.14, pero no aparece wheel CPython 3.15; actualizar ICT3 a 3.15 puede impedir instalar ese paquete binario.
+- **Contraste del proyecto:** `repro/RUNBOOK.md` fija Python 3.12.14, MetaTrader5 5.0.6231 y pandas 3.1.1; `requirements.txt` conserva esas dependencias y `server_lifecycle.py` invoca `.venv/Scripts/python.exe` de forma explícita. El riesgo del lanzador global es menor para el supervisor actual y el pin 3.12 evita la ausencia observada de wheel 3.15. Recomendar una prueba aislada de importación/API de solo lectura y arranque tras inicio/reinicio al evaluar 3.12.16; para 3.15, esperar un wheel compatible y validar la exportación comparando filas, timestamps, columnas, codificación y delimitador. Si se introduce exportación MQL5, añadir round-trip CSV/binario.
+- **Cambios locales:** actualizada la relación de seguimiento en `docs/AI_MEMORY_GRAPH.md` y esta bitácora; no se cambió configuración, código, tareas de Windows, terminal ni entorno Python.
+- **Limitaciones:** no se ejecutaron pruebas ni se conectó a MT5. La consulta/regeneración Graphify queda pendiente por el bloqueo de App Control ya documentado; no se intentó eludirlo.
+- **Siguiente paso:** revisar semanalmente las fuentes oficiales, comparar con esta línea base y recomendar pruebas sin ejecutarlas.
+
+## 2026-12-07 — Bitácora semanal de objetivos ICT 3.0
+
+- **Objetivo:** programar un resumen semanal de objetivos completados con evidencia del repositorio y del registro de trabajo, preservando las fuentes originales.
+- **Estado:** `SCHEDULED`.
+- **Automatización:** activa en este chat, cada viernes a las 15:00 (America/Guayaquil), id `c7d3ad86-a27a-46a3-bcb4-82794aef5e03`.
+- **Salida prevista:** un archivo nuevo por fecha en `docs/ict3/bitacoras_semanales/ICT3_bitacora_YYYY-MM-DD.md`; cada informe separa `IMPLEMENTADO`, `VALIDADO` y `OPERATIVO`, cita commits, pruebas existentes y evidencias, y enumera verificaciones pendientes.
+- **Fuentes y límites:** la automatización contrasta `git log`, `docs/ict3/BITACORA_IA.md`, `docs/ict3/COLA_TECNICA_CONTINUA.md`, planes y evidencias del propio SMC3.0. No ejecutará pruebas ni MT5, ni cambiará los registros de trabajo, código, resultados, commits o configuración. No consultará otros proyectos.
+- **Comprobaciones:** Engram Cloud respondió como organización `v_jack666`; Graphify consultó el índice local (1.200 nodos) y lo regeneró tras los cambios de trazabilidad (1.202 nodos, 2.971 aristas, 70 comunidades); el checkout SMC3.0 estaba en `aef478c` al configurar la tarea. No se ejecutaron pruebas.
+- **Siguiente paso:** primer informe programado para el viernes 2026-12-11.
