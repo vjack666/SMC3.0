@@ -33,7 +33,8 @@ Registrar una entrada al completar o bloquear cada tarea que lea o cambie el pro
 - **Artefactos:** se eliminaron 1.523 reportes versionados que contenían campos o datos de temporalidades inferiores, conservando los reportes que no dependen de ellas.
 - **Comprobación:** suite raíz 192 PASS, 3 skipped; suite London 76 PASS; OOS 19 PASS; 83 pruebas focalizadas PASS; 31 Python existentes compilan en memoria. Las únicas referencias literales restantes están en pruebas negativas que prueban rechazo de temporalidades inferiores.
 - **Límite verificado:** M1/M5 no se leen ni viajan al contrato; cualquier solicitud inferior falla antes de `read_bars`. El checkout vendorizado e ignorado de ICT2 conserva capacidades internas genéricas, pero el adaptador SMC3.0 nunca le entrega datos inferiores.
-- **Grafo:** se regenerará Graphify al cierre y se registrará el perfil `M15-ONLY-PROFILE`.
+- **Grafo:** Graphify regenerado con 1.200 nodos, 2.969 aristas y 77 comunidades; incorpora `M15-ONLY-PROFILE`.
+- **Publicación:** commit `f131248` publicado en `origin/ict3-ny-read-test-20261127`; la rama quedó sincronizada (`0/0`).
 - **Siguiente paso:** mantener la cobertura real OOS dentro del perfil D1/H4/H1/M15.
 
 ## 2026-12-07 — Memoria Engram única y contrato entre agentes
