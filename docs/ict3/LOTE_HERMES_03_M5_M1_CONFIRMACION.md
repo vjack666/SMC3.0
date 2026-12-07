@@ -1,6 +1,11 @@
 # Lote Hermes 03 — confirmación M5/M1 y stop estructural
 
-**Estado:** autorizado después de aceptar C4–C7.  
+> **Registro histórico, no operativo.** Este lote conserva la especificación y
+> evidencia de la ruta M5/M1 anterior. El flujo activo usa autoridad M15 y no
+> solicita ni depende de marcos inferiores después del retest.
+
+**Estado histórico:** autorizado después de aceptar C4–C7; supersedido por la
+autoridad M15-only vigente. No ejecutar este lote.
 **Alcance:** extender la evidencia de `RETESTING_POI` hacia una observación M5/M1; no crear órdenes.  
 **Autoridad:** ICT 2.0 `f453bf2`; ICT 3.0 continúa como investigación.
 

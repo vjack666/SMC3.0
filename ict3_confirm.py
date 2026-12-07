@@ -1,13 +1,15 @@
-"""Confirmación observacional M5/M1 para eventos ICT 3.0 en ``RETESTING_POI``.
+"""Adaptador histórico de confirmación M5/M1 para payloads ICT 3.0.
 
-Módulo puro: no importa MT5, pandas, ``ict.py`` ni ningún cliente de órdenes.
+Este módulo se conserva para reproducir y validar evidencia histórica; el
+flujo activo de ``ict.py`` no lo importa ni lo ejecuta. Es un módulo puro: no
+importa MT5, pandas ni ningún cliente de órdenes.
 Solo lee las velas que se le entregan y muta el dict de resultado que recibe.
 No crea ``entry``, ``order``, ``fill``, ``lots``, riesgo monetario ni usa ATR
 como sustituto de estructura. Todo evento conserva ``entry_authorized=False``
 y ``mode=OBSERVE_ONLY_NO_ORDER``.
 
-API
----
+API histórica
+-------------
 ``attach_confirmations(result, lower_source, cutoff, *, digits=2, loader_error=None)``
 
 * ``result``: dict devuelto por ``analyze_cached``; contiene ``result['ict3']['events']``.

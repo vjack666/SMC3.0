@@ -22,12 +22,12 @@ Contrato esperado de nombres claros
 ------------------------------------
 * Contenedor: ``#ict3Final`` con ``aria-live="polite"``.
 * Cada etapa: ``[data-ict3-stage="<clave>"]`` con clave en
-  ``ruptura | zona | retest | m5 | m1 | stop | objetivos | invalidacion``.
+  ``ruptura | zona | retest | invalidacion``.
 * Cada etapa expone estado, hora y motivo:
   ``[data-ict3-state]``, ``[data-ict3-time]``, ``[data-ict3-reason]``
   (o el texto visible equivalente en español).
 * Escenarios obligatorios con texto visible: evento sin zona, zona sin retest,
-  espera de M5, M1 ausente, POI invalidado y setup observable.
+  retest M15, POI invalidado y estado de observación.
 """
 from __future__ import annotations
 
@@ -86,10 +86,8 @@ FORBIDDEN_PROFIT = (
     "ejecutar orden",
 )
 
-# Claves canónicas del contrato de etapas (ver docstring).
-STAGE_KEYS = (
-    "ruptura", "zona", "retest", "m5", "m1", "stop", "objetivos", "invalidacion",
-)
+# Active ICT3 stages use the closed-candle M15 authority.
+STAGE_KEYS = ("ruptura", "zona", "retest", "invalidacion")
 
 
 class UiWiringContractTests(unittest.TestCase):
@@ -152,6 +150,21 @@ class UiWiringContractTests(unittest.TestCase):
         # La nota de la ficha niega explícitamente ser una orden.
         self.assertIn("no una orden", lowered)
 
+    def test_analysis_legend_matches_m15_observation_only_display(self):
+        legend = self.dom.by_id["ict3Legend"]
+        self.assertEqual(legend[0], "p")
+        match = re.search(
+            r'<p\b[^>]*id="ict3Legend"[^>]*>(.*?)</p>',
+            self.html,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(match)
+        legend_text = visible_text(match.group(1)).lower()
+        self.assertIn("observado", legend_text)
+        self.assertIn("hipótesis", legend_text)
+        self.assertNotIn("simulación", legend_text)
+        self.assertNotIn("3r/5r", legend_text)
+
     def test_no_new_polling_mechanism(self):
         # El panel conserva su mecanismo existente: cuatro intervalos Known.
         intervals = re.findall(r"setInterval\(\s*(\w+)", self.js)
@@ -185,14 +198,13 @@ class Ict3DetailVocabularyTests(unittest.TestCase):
         cls.html = _read(INDEX)
         cls.source = cls.js + "\n" + cls.html
 
-    def test_all_six_scenarios_have_visible_spanish_vocabulary(self):
+    def test_m15_scenarios_have_visible_spanish_vocabulary(self):
         scenarios = {
             "evento sin zona": r"sin\s+(poi|fvg|zona)|sin\s+poi\s+candidato",
             "zona sin retest": r"sin\s+retest|falta\s+retorno|sin\s+retorno",
-            "espera M5": r"m5\s*/\s*m1|esper[^\n]{0,40}m5|m5[^\n]{0,40}(espera|pendiente|confirmación)",
-            "M1 ausente": r"sin\s+m1|falta\s+m1|m1[^\n]{0,40}(ausente|no\s+disponible)|m5\s*/\s*m1",
+            "retest M15": r"retest\s+observado\s+al\s+cierre\s+m15|esperar\s+retest\s+m15",
+            "estado M15": r"estado e invalidación m15|evidencia m15",
             "POI invalidado": r"invalidaci|invalidado|pierde\s+validez|cuándo\s+descartar",
-            "setup observable": r"setup\s+observable|configuración\s+observable|\bobservable\b",
         }
         for name, pattern in scenarios.items():
             with self.subTest(escenario=name):
@@ -200,6 +212,15 @@ class Ict3DetailVocabularyTests(unittest.TestCase):
                     re.search(pattern, self.source, re.IGNORECASE),
                     "No aparece el vocabulario del escenario: " + name,
                 )
+
+    def test_active_analysis_does_not_require_m5_or_m1(self):
+        self.assertNotRegex(
+            self.source,
+            r"(?:exigir|esperar|falta|pendiente)[^\n]{0,60}M5/M1|"
+            r"M5/M1[^\n]{0,60}(?:exigir|esperar|falta|pendiente)",
+        )
+        self.assertNotIn("Defensa y estructura M5", self.js)
+        self.assertNotIn("Corroboración M1", self.js)
 
     def test_time_and_reason_are_rendered(self):
         self.assertIn("hora MT5", self.js)
@@ -231,16 +252,12 @@ class Ict3StructuredStageContractTests(unittest.TestCase):
         if not hook:
             self.skipTest(
                 "El agente de presentación aún no publicó los ganchos "
-                "data-ict3-stage='ruptura|zona|retest|m5|m1|stop|objetivos|"
-                "invalidacion' (ni ict3Stage*). No se puede verificar una "
+                "data-ict3-stage='ruptura|zona|retest|invalidacion' "
+                "(ni ict3Stage*). No se puede verificar una "
                 "etapa por etapa; queda reportado como no verificado."
             )
         found = [key for key in STAGE_KEYS if key in self.js.lower()]
-        self.assertGreaterEqual(
-            len(found), 6,
-            "El contrato exige al menos 6 de las 8 etapas claramente nombradas; "
-            "encontradas: " + ", ".join(found),
-        )
+        self.assertEqual(set(found), set(STAGE_KEYS))
 
     def test_each_stage_exposes_state_time_and_reason(self):
         source = self.js + self.html

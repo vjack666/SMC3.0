@@ -1,7 +1,12 @@
 # Revisión Lote Hermes 03 — corrección causal M5/M1
 
-**Estado:** corrección aplicada y validada por Hermes. Sin operaciones, sin
-credenciales y sin cambios en `data/`.
+> **Estado histórico:** corrección validada en su alcance original, pero no
+> activa para el flujo ICT 3.0 vigente. Este documento conserva evidencia y
+> compatibilidad de confirmaciones M5/M1; no instruye a cargarlas ni a calcular
+> confirmación, stop, objetivo o entrada en el flujo activo M15-only.
+
+**Estado registrado:** corrección aplicada y validada por Hermes. Sin operaciones,
+credenciales ni cambios en `data/`.
 
 ## Hallazgo
 

@@ -1,8 +1,14 @@
 # Plan de trabajo de Hermes — ICT 3.0 y servidor SMC 3.0
 
+> **Autoridad vigente (2026-12-07):** ICT 3.0 usa velas cerradas D1/H4/H1/M15.
+> M15 gobierna la observación de ruptura, POI y retest. No solicitar ni requerir
+> M5/M1, ni definir confirmación de entrada, stop, objetivo, R, ATR o expiración
+> en el flujo activo. Las instrucciones incompatibles de este plan pertenecen
+> a la captura histórica del 22 de noviembre y no son ejecutables hoy.
+
 **Responsables:** Hermes implementa; GPT revisa, prueba y corrige; Rubén decide cambios de alcance.  
 **Modo:** ejecución continua por fases. Hermes delega trabajos independientes y avanza según sus dependencias. GPT conserva la aceptación final de cada fase.  
-**Estado inicial verificado:** 30 pruebas aprobadas; `/api/ict?symbol=EURUSD&tf=M15` responde en `127.0.0.1:8766`; ICT 3.0 expone rupturas, pero todavía no enlaza cada ruptura aceptada con su FVG/OB, retest M15 y confirmación M5/M1.  
+**Estado histórico (22 de noviembre de 2026):** 30 pruebas aprobadas; `/api/ict?symbol=EURUSD&tf=M15` respondía en `127.0.0.1:8766`; ICT 3.0 exponía rupturas, pero todavía no enlazaba cada ruptura aceptada con su FVG/OB, retest M15 y confirmación M5/M1.
 **Autoridad:** ICT 2.0, revisión `f453bf2a9d35997cec774048a7ead25237399ac9`. ICT 3.0 permanece como investigación.
 
 ## Objetivo
@@ -22,8 +28,8 @@ La cadena debe separar siempre:
 1. lectura de liquidez;
 2. existencia de FVG/OB canónico;
 3. retorno al POI;
-4. confirmación estructural M5/M1;
-5. setup observable.
+4. observación del retest M15 y continuidad causal de la POI;
+5. estado informativo de observación, sin setup operable.
 
 Un setup observable no es una orden. El servidor no puede enviar, modificar ni cerrar operaciones.
 
@@ -34,7 +40,7 @@ Un setup observable no es una orden. El servidor no puede enviar, modificar ni c
 - Mantener `entry_authorized == false` y `policy == OBSERVE_ONLY_NO_ORDER`.
 - No introducir llamadas de trading de MT5.
 - No reintroducir OTE/Fibonacci.
-- El ATR solo puede añadir margen a una estructura ya existente.
+- El flujo activo no define entrada, stop, objetivo, R, ATR ni expiración. Las reglas históricas de Tarea 4 no son operativas.
 - No usar tick volume como confirmación institucional.
 - Distinguir dato observado, hipótesis de investigación y simulación.
 - No modificar credenciales, cuenta, tickets, posiciones ni archivos privados de `data/`.
@@ -58,12 +64,12 @@ GPT revisará causalidad, alcance, seguridad, pruebas y compatibilidad del servi
 
 El [índice de ejecución](00_INDICE_PLAN_CONTINUO_HERMES.md) enlaza los ocho encargos detallados y define el protocolo de delegación. Hermes continúa con los encargos disponibles sin esperar una orden manual por cada fase.
 
-**Fase activa:** cierre de la **Tarea 8 — Integración y operación del servidor**.
+**Fase activa en esa captura histórica:** cierre de la **Tarea 8 — Integración y operación del servidor**.
 
 - `[x]` Tarea 1 — Identidad causal y contrato de eventos: aceptada.
 - `[x]` Tarea 2 — Asociación causal con FVG/OB M15: aceptada.
 - `[x]` Tarea 3 — Máquina de estados M15: aceptada.
-- `[x]` Tarea 4 — Confirmación M5/M1 y stop estructural: aceptada por GPT; esta sesión reverificó la base en 107/107.
+- `[x]` Tarea 4 — Confirmación M5/M1 y stop estructural: aceptada en su alcance histórico; supersedida y no activa bajo la autoridad M15-only vigente.
 - `[x]` Tarea 5 — Contrato del servidor local: aceptada por GPT tras revisar el diccionario de 61 campos y las pruebas de esquema.
 - `[x]` Tarea 6 — Interfaz de análisis detallado: aceptada por GPT; la prueba específica de UI pasó 13/13 y los ganchos por etapa quedaron verificados.
 - `[x]` Tarea 7 — Simulación y validación fuera de muestra: aceptada por GPT como protocolo sintético; la cobertura real permanece correctamente marcada `REAL_COVERAGE_PENDING`.
@@ -116,7 +122,7 @@ La marca `[~]` significa “trabajo entregado, revisión/corrección pendiente�
 
 **Aceptación:** cada estado es reproducible desde velas cerradas y conserva la ruptura original aunque no exista entrada.
 
-## Tarea 4 — Confirmación M5/M1 y stop estructural
+## Tarea 4 — Confirmación M5/M1 y stop estructural (histórica; no ejecutar)
 
 **Meta:** llegar a `OBSERVABLE_SETUP` sin autorizar ejecución.
 
@@ -148,7 +154,7 @@ La marca `[~]` significa “trabajo entregado, revisión/corrección pendiente�
 **Meta:** mostrar qué se sabe y qué falta.
 
 - Renderizar la transición actual y su hora.
-- Separar: contexto HTF, ruptura, POI, retest, confirmación M5/M1, stop, objetivos e invalidación.
+- Separar: contexto HTF, ruptura, POI, retest M15 e invalidación, sin presentar confirmaciones de entrada, stops u objetivos como reglas activas.
 - Mostrar “esperar” cuando falte cualquiera de los requisitos.
 - Etiquetar de forma visible investigación, simulación y datos observados.
 - No presentar una zona candidata como entrada confirmada.

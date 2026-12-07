@@ -4,6 +4,7 @@ import unittest
 
 from ict import (PROFILE, SECONDS, analyze_cached, closed_frame, daily_break_studies,
                  ict3_payload)
+from ict3_contract import assert_valid, classify_wait
 from smc import LOCAL, Handler, LocalServer
 
 
@@ -27,6 +28,10 @@ class Ict3ContractTests(unittest.TestCase):
         payload = ict3_payload(studies, [], frame, cutoff)
         self.assertEqual(payload["schema_version"], "0.2-research")
         self.assertEqual(payload["mode"], "OBSERVE_ONLY_NO_ORDER")
+        self.assertEqual(payload["authority_timeframes"], ["D1", "H4", "H1", "M15"])
+        self.assertEqual(payload["load"]["load_reason"], "NOT_USED_M15_AUTHORITY")
+        self.assertFalse(payload["load"]["m5_loaded"])
+        self.assertFalse(payload["load"]["m1_loaded"])
         self.assertTrue(payload["events"])
         event = payload["events"][0]
         required = {"event_id", "observed_at", "state_time", "force", "poi_candidates",
@@ -36,7 +41,11 @@ class Ict3ContractTests(unittest.TestCase):
         self.assertIs(event["entry_authorized"], False)
         forbidden = {"entry", "stop", "target", "lots", "order", "fill", "pnl"}
         self.assertFalse(forbidden.intersection(event))
+        self.assertFalse({"M5_M1_CONFIRMATION_NOT_LOADED",
+                          "STRUCTURAL_STOP_NOT_DEFINED"}.intersection(event["pending_evidence"]))
         self.assertEqual(event["force"]["strong"], True)
+        assert_valid(payload, cutoff=cutoff)
+        self.assertEqual(classify_wait(payload), "SIN_RETEST")
 
     def test_ict3_block_keeps_legacy_ict3_breaks(self):
         cutoff = 1795111200
