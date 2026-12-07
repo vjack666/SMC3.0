@@ -16,6 +16,8 @@ flowchart LR
   Validation["VALIDATION-20261207"]
   PullRequest["PR #2\n108ce21"]
   ICT2["motor_smc/fuentes/ict2 @ f453bf2"]
+  Lifecycle["Supervisor 8766\nlifecycle + weekly shutdown"]
+  Desktop["Windows launcher\nfocus/maximize"]
   Canonical["docs/specs/ict3_master/"]
   M15["Perfil D1/H4/H1/M15"]
   Weekly["Informes semanales documentales"]
@@ -28,6 +30,9 @@ flowchart LR
   Validation -->|registra evidencia| Log
   Validation -->|contrasta| Evidence
   Validation -->|ejecuta suites con| ICT2
+  Lifecycle -->|mantiene observe-only y token local| Evidence
+  Lifecycle -->|controla worker único en| Desktop
+  Desktop -->|conserva política de ventana| Evidence
   PullRequest -->|integrable sin conflictos hacia| Validation
   PullRequest -->|sin checks remotos registrados| Evidence
   Source -->|update cuando esté permitido| Graphify
@@ -50,6 +55,8 @@ flowchart LR
 | `WEEKLY-DOC-REPORT` | Bitácora y reportes semanales. | Puede resumir implementación, verificación y operación por separado. Su calendario o ID debe comprobarse antes de llamarlo activo. |
 | `ICT2-PINNED` | `motor_smc/fuentes/ict2`, HEAD `f453bf2a9d35997cec774048a7ead25237399ac9`. | Runtime externo presente y fijado en el árbol validado. |
 | `VALIDATION-20261207` | `docs/ict3/BITACORA_IA.md`, validación integral del diff no comprometido. | `pytest -q`: 222/222; `unittest discover -v`: 186/186; compileall, `node --check app.js` y `git diff --check`: PASS. Sin fallos ni skips; una advertencia no fatal de Pandas4 en ICT2. |
+| `ICT3-SERVER-LIFECYCLE` | `server_lifecycle.py`, `smc.py`, scripts Windows bajo `tools/`. | Supervisor autenticado, un worker en 8766, health poll, restart/recovery/circuit breaker, backup/rollback que cubre frontend y herramientas, cierre semanal y compatibilidad con el token Bearer propietario. |
+| `ICT3-DESKTOP-LAUNCHER` | `tools/ict3_open_app.py` y `register_ict3_desktop.ps1`. | Reutiliza una ventana propia, la restaura/maximiza y evita un segundo lanzador concurrente. |
 | `PR-ICT3-CONSOLIDATION-2` | Pull request `vjack666/SMC3.0#2`. | Abierto contra `main`, `mergeable_state=clean`; no se ha fusionado. El primer HEAD `108ce21` no tenía workflow en `main`/HEAD y recibió cero checks. El corte siguiente añade `.github/workflows/ict3-validation.yml` para PR/push a `main` con ICT2 fijado y suites completas. |
 
 ## Relaciones de arquitectura
@@ -58,6 +65,9 @@ flowchart LR
 - `ict.py` fija el perfil D1/H4/H1/M15, el corte causal y el payload.
 - `ict3_link.py` conserva la identidad causal del POI y la máquina de estados.
 - `ict3_contract.py` publica y valida los invariantes observe-only.
+- `server_lifecycle.py` es el único propietario previsto del listener 8766;
+  `abrir-smc.cmd` y `monitor_8766.pyw` delegan a ese supervisor y no inician
+  `smc.py` directamente.
 - `ict3_confirm.py` conserva compatibilidad histórica M5/M1, pero el productor
   M15 activo no la usa para confirmar.
 - `ict3_oos.py` mantiene cobertura sintética y real pendiente; su implementación

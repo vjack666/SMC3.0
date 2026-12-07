@@ -3,6 +3,57 @@
 Registrar cada cierre documental o técnico con estado, evidencia, límites y
 siguiente paso. Fechas y horas en America/Guayaquil.
 
+## 2026-12-07 18:14 — Cierre de revisión del supervisor ICT3
+
+- **Objetivo:** cerrar los tres hallazgos de la revisión fresca del ciclo de
+  vida: bypass directo de `abrir-smc.cmd`, ausencia de recuperación por salud
+  de un worker vivo y cobertura incompleta del fingerprint/rollback.
+- **Estado:** `IMPLEMENTED_AND_VERIFIED`; no se creó commit.
+- **Cambios:** `abrir-smc.cmd` delega exclusivamente a
+  `.venv\Scripts\pythonw.exe tools\ict3_open_app.py`, preservando ejecución sin
+  consola, mutex, reutilización de ventana, foco y maximización. El supervisor
+  sondea `/api/health` cada 5 segundos; después de 15 segundos persistentes en
+  estado stalled/degraded/inaccesible ejecuta stop/restart controlado, cuenta
+  esas recuperaciones en el circuito y abre el circuito tras tres fallos en
+  10 minutos. El fingerprint y releases incluyen ahora frontend desplegable,
+  launcher CMD, Python/Pythonw y PowerShell/CMD de `tools/`, con validación de
+  rutas para restauración.
+- **Evidencia:** regresiones focales 71 passed, 7 skipped; IPC/proceso Windows
+  real 5 passed; parser PowerShell 5/5; `pytest -q` 273 passed, 7 skipped;
+  `unittest discover -q` 201 passed, 2 skipped; compileall y `git diff --check`
+  PASS. Persiste únicamente la advertencia Pandas4 no fatal del ICT2 fijado.
+- **Límite:** no se registraron tareas ni se ejecutó MT5 real. Los skips
+  corresponden a superficies GUI/IPC marcadas como interactivas.
+- **Siguiente paso:** revisión final del diff; después, validación operativa
+  interactiva con MT5 si se requiere.
+
+## 2026-12-07 18:02 — Recuperación selectiva del supervisor ICT3
+
+- **Objetivo:** recuperar desde `origin/ict3-ny-read-test-20261127` solo el
+  ciclo de vida del servidor requerido por los lanzadores Windows, sin traer
+  publicación London/NY ni rutas de órdenes.
+- **Estado:** `IMPLEMENTED_AND_VERIFIED`; no se creó commit.
+- **Cambios:** supervisor único autenticado por named pipe, listener exclusivo
+  en `127.0.0.1:8766`, mutex y comprobación de identidad/propietario,
+  reinicio con circuito de fallos, backup de estado, rollback de fuentes en
+  reload, cierre controlado por stdin y reconciliación semanal Ecuador
+  viernes 15:00/lunes 00:00. El servidor conserva el token Bearer propietario,
+  añade `/api/health` solo lectura y `mode=OBSERVE_ONLY_NO_ORDER`. Se recuperaron
+  las rutas Windows/desktop necesarias y se convirtió el lanzador legado
+  `monitor_8766.pyw` en compatibilidad que delega al supervisor.
+- **Compatibilidad:** `tools/__init__.py` evita que los nuevos módulos de
+  herramientas oculten `tools.*` del ICT2 fijado. El shortcut usa el icono del
+  `pythonw.exe` real porque el árbol no contiene `assets/ict3.ico`.
+- **Matriz:** focused lifecycle/health/desktop/weekend/auth: 88 passed, 7
+  skipped; Windows IPC/propiedad/recovery real: 5 passed; PowerShell parser:
+  5 scripts PASS; `pytest -q`: 270 passed, 7 skipped; `unittest discover -q`:
+  200 passed, 2 skipped; compileall PASS. Una advertencia Pandas4 no fatal del
+  checkout ICT2 permanece.
+- **Limitaciones:** no se registraron tareas de Windows ni se tocó una
+  instancia MT5 real; los skips normales son GUI/interfaz interactiva.
+- **Siguiente paso:** revisar el diff y registrar tareas Windows en una sesión
+  interactiva cuando se quiera operar la instancia local.
+
 ## 2026-12-07 17:39 — Verificación remota del PR #2
 
 - **Objetivo:** comprobar que el pull request creado para la consolidación
