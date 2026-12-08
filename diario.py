@@ -81,7 +81,9 @@ def connection(settings):
         if not mt5.initialize(settings["terminal"], timeout=5000):
             raise MT5ConnectionError(f"Abre MetaTrader 5 en la cuenta del diario. {mt5.last_error()}")
         try:
-            verify_account(settings)
+            account = verify_account(settings)
+            if settings.get("ict3_demo_only") and account.trade_mode != mt5.ACCOUNT_TRADE_MODE_DEMO:
+                raise MT5ConnectionError("La captura de sesiones ICT3 requiere una cuenta demo.")
             yield
         finally:
             mt5.shutdown()

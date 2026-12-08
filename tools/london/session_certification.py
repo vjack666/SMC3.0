@@ -1,0 +1,284 @@
+"""Evidence required to promote an ICT 3.0 session snapshot."""
+from datetime import date
+from math import isfinite
+from pathlib import Path
+import sys
+
+import export_london as exporter
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from motor_smc.instrumentos import MT5_SYMBOLS  # noqa: E402
+
+CATALOG_SIZE = 33
+PROFILE = {"D1", "H4", "H1", "M15"}
+PERIOD = 900
+LIVE = "LIVE_CURRENT_SESSION"
+RECOVERY = "LOCAL_HISTORICAL_RECOVERY"
+LOCAL_ONLY = "LOCAL_DIAGNOSTIC"
+CERTIFIED = "CANONICAL_CERTIFIED"
+EVIDENCE_FILES = {
+    "capture.json", "opening_m15.json", "freshness_report.json",
+    "symbol_resolution.json", "data_quality.json", "validation.json",
+}
+CHECKS = {
+    "cutoff_matches_session_date", "all_requested_symbols_accounted", "no_raw_dump_paths",
+    "entry_authorized_preserved_false", "mode_observe_only", "engine_cutoff_preserved",
+    "causal_event_times", "no_lifecycle_invented", "causal_poi_times", "compact_size",
+    "coverage_hook_present", "freshness_hook_present",
+}
+INSTRUMENT_FILES = (
+    "analysis.json", "analysis.md", "chart_objects.json", "events.json", "liquidity.json", "poi.json",
+)
+
+
+def folder_for(window, session_date):
+    return f"{window.report_base}/snapshots/{session_date}/{window.name}"
+
+
+def exact_catalog(values):
+    return (isinstance(values, (list, tuple, set)) and len(values) == CATALOG_SIZE
+            and all(isinstance(value, str) for value in values)
+            and set(values) == set(MT5_SYMBOLS))
+
+
+def artifact_paths():
+    return EVIDENCE_FILES | {"snapshot_global.md"} | {
+        f"instruments/{exporter.safe_symbol(symbol)}/{source}"
+        for symbol in MT5_SYMBOLS for source in INSTRUMENT_FILES
+    }
+
+
+def _valid_prices(bar):
+    prices = [bar.get(field) for field in ("open", "high", "low", "close")]
+    if not all(type(value) in (int, float) and isfinite(value) for value in prices):
+        return False
+    opened, high, low, close = prices
+    return low <= min(opened, close) <= max(opened, close) <= high
+
+
+def opening_seconds(window, cutoff):
+    periods = 2 if window.name == "london_0830" else 1
+    return range(cutoff - periods * PERIOD, cutoff, PERIOD)
+
+
+def collect_opening(mt5, broker_symbol, window, cutoff, offset, observed_at):
+    """Observe finalized M15 only. An open at MT5 index zero cannot be evidence."""
+    if not broker_symbol or observed_at < cutoff:
+        return {"status": "MISSING", "bars": [], "reason": "UNRESOLVED_OR_BEFORE_CUTOFF"}
+    matches = {opened: [] for opened in opening_seconds(window, cutoff)}
+    try:
+        rows = mt5.copy_rates_from_pos(broker_symbol, mt5.TIMEFRAME_M15, 1, 512)
+        if rows is None:
+            raise ValueError("MT5 returned no rates")
+        for row in rows:
+            opened = int(row["time"]) - offset
+            if opened in matches:
+                matches[opened].append({
+                    "open_utc_epoch": opened,
+                    "close_utc_epoch": opened + PERIOD,
+                    "finalized": True,
+                    **{field: float(row[field]) for field in ("open", "high", "low", "close")},
+                })
+    except (ValueError, TypeError, KeyError, AttributeError, OSError, RuntimeError):
+        return {"status": "MISSING", "bars": [], "reason": "MT5_READ_FAILED"}
+    if any(len(found) != 1 or not _valid_prices(found[0]) for found in matches.values()):
+        return {"status": "MISSING", "bars": [], "reason": "MISSING_DUPLICATE_OR_INVALID_M15"}
+    return {"status": "VERIFIED", "bars": [found[0] for found in matches.values()]}
+
+
+def _opening_valid(proof, window, cutoff):
+    expected = list(opening_seconds(window, cutoff))
+    bars = proof.get("bars", [])
+    return (proof.get("status") == "VERIFIED" and len(bars) == len(expected)
+            and all(bar.get("finalized") is True and bar.get("open_utc_epoch") == opened
+                    and bar.get("close_utc_epoch") == opened + PERIOD and _valid_prices(bar)
+                    for bar, opened in zip(bars, expected)))
+
+
+def _frames_ok(rows):
+    return isinstance(rows, (list, tuple, dict)) and len(rows) == len(PROFILE) and set(rows) == PROFILE
+
+
+def instrument_artifact_valid(path, document, engine_cutoff):
+    """Check engine evidence independently of its structural report."""
+    _, symbol, name = path.split("/")
+    if name == "events.json":
+        return (
+            document.get("instrument") == symbol and document.get("mode") == exporter.EXPECTED_MODE
+            and isinstance(document.get("events"), list)
+            and all(event.get("entry_authorized") is False and event.get("mode") == exporter.EXPECTED_MODE
+                    for event in document["events"])
+        )
+    context = document.get("ict3", {})
+    frames = document.get("exported_frames", {})
+    return (
+        document.get("symbol") == symbol and document.get("frame") == "M15"
+        and document.get("enabled") is True and context.get("mode") == exporter.EXPECTED_MODE
+        and isinstance(context.get("events"), list)
+        and all(event.get("entry_authorized") is False and event.get("mode") == exporter.EXPECTED_MODE
+                for event in context["events"])
+        and type(document.get("asof")) is int and document["asof"] <= engine_cutoff
+        and document.get("latest_closed") == engine_cutoff and _frames_ok(frames)
+        and all(row.get("enabled") is True and type(row.get("latest_closed")) is int
+                and 0 < row["latest_closed"] <= engine_cutoff for row in frames.values())
+        and frames["M15"]["latest_closed"] == engine_cutoff
+    )
+
+
+def _engine_symbol_ok(coverage, freshness, quality, engine_cutoff):
+    close_by_tf = quality.get("last_closed_by_tf", {})
+    return (
+        _frames_ok(coverage) and _frames_ok(freshness) and _frames_ok(close_by_tf)
+        and type(quality.get("asof")) is int and quality["asof"] <= engine_cutoff
+        and quality.get("status") == "FRESH" and quality.get("latest_closed") == engine_cutoff
+        and close_by_tf["M15"] == engine_cutoff
+        and all(type(close) is int and 0 < close <= engine_cutoff
+                and coverage[tf].get("present") is True
+                and coverage[tf].get("last_closed") == close
+                and freshness[tf].get("last_closed") == close
+                for tf, close in close_by_tf.items())
+        and freshness["M15"].get("freshness_status") == "FRESH"
+    )
+
+
+def _clock_sample_ok(clock, capture_at, offset):
+    measured = clock.get("system_utc_epoch")
+    raw = clock.get("offset_seconds_raw")
+    return (
+        type(offset) is int and -43200 <= offset <= 50400
+        and clock.get("source") == "max_last_tick_time"
+        and clock.get("override_applied") is False
+        and clock.get("offset_seconds") == offset
+        and type(raw) is int and abs(raw - offset) <= 120
+        and type(measured) is int and abs(measured - capture_at) <= 120
+        and clock.get("broker_clock_epoch") == measured + raw
+        and type(clock.get("symbols_used")) is int and clock["symbols_used"] > 0
+    )
+
+
+def _live_clock_ok(report, followup, capture_at, offset):
+    primary = report.get("broker_clock", {})
+    return (_clock_sample_ok(primary, capture_at, offset)
+            and _clock_sample_ok(followup, capture_at, offset)
+            and followup["system_utc_epoch"] >= primary["system_utc_epoch"]
+            and followup["broker_clock_epoch"] > primary["broker_clock_epoch"])
+
+
+def assess(window, session_date, manifest, evidence):
+    """Recompute local eligibility from both local and downloaded bundle bytes."""
+    day = date.fromisoformat(str(session_date))
+    cutoff = int(window.cutoff(day).timestamp())
+    capture = evidence["capture.json"]
+    capture_at = capture.get("captured_at_epoch")
+    kind = capture.get("kind")
+    validation = evidence["validation.json"]
+    opening = evidence["opening_m15.json"]
+    quality = evidence["data_quality.json"]
+    fresh_report = evidence["freshness_report.json"]
+    resolution = evidence["symbol_resolution.json"]
+    offset = manifest.get("broker_clock_offset_seconds")
+    engine_cutoff = cutoff + offset if type(offset) is int else None
+    expected_id_prefix = f"{window.name.replace('_', '')}_{day:%Y%m%d}_{cutoff}_"
+    doc_id = manifest.get("snapshot_id")
+    coverage = manifest.get("coverage", {}).get("coverage_by_symbol_tf", {})
+    freshness = manifest.get("freshness", {}).get("freshness_by_symbol_tf", {})
+    quality_rows = quality.get("per_symbol", {})
+    opening_rows = opening.get("symbols", {})
+    report_rows = fresh_report.get("results", {})
+    resolved = resolution.get("symbols", {})
+    broker_names = [row.get("broker_symbol") for row in resolved.values()]
+    checks = validation.get("checks", [])
+    found_checks = {row.get("name"): row.get("passed") is True for row in checks}
+
+    gates = {
+        "structural_validation": (
+            validation.get("scope") == "BUNDLE_STRUCTURE" and validation.get("ok") is True
+            and validation.get("status") == "PASS" and manifest.get("validation_ok") is True
+            and manifest.get("validation_status") == "PASS" and len(found_checks) == len(checks)
+            and CHECKS <= found_checks.keys() and all(found_checks.values())
+        ),
+        "session_identity": (
+            window.is_weekday(day) and manifest.get("session") == window.name
+            and validation.get("session") == window.name
+            and manifest.get("session_date") == validation.get("session_date") == str(day)
+            and manifest.get("snapshot_cutoff_utc") == validation.get("cutoff") == cutoff
+            and manifest.get("snapshot_cutoff_local") == window.cutoff(day).isoformat()
+            and manifest.get("expected_cutoff_from_date") == cutoff and manifest.get("cutoff_matches_date") is True
+            and isinstance(doc_id, str) and doc_id.startswith(expected_id_prefix)
+            and validation.get("snapshot_id") == quality.get("snapshot_id") == doc_id
+            and opening.get("session") == window.name and opening.get("session_date") == str(day)
+            and opening.get("cutoff_epoch") == cutoff
+            and capture.get("session") == window.name and capture.get("session_date") == str(day)
+        ),
+        "live_capture": (
+            kind == LIVE and type(capture_at) is int
+            and window.capture_at(day).timestamp() <= capture_at < window.read_at(day).timestamp()
+        ),
+        "broker_clock": (
+            type(capture_at) is int
+            and _live_clock_ok(fresh_report, capture.get("broker_clock_followup", {}), capture_at, offset)
+            and fresh_report.get("clock_interpretation") == "compensate"
+            and fresh_report.get("cutoff_epoch") == quality.get("cutoff") == cutoff
+            and fresh_report.get("broker_clock_offset_seconds") == quality.get("broker_clock_offset_seconds") == offset
+            and fresh_report.get("engine_cutoff_epoch") == manifest.get("engine_cutoff")
+            == quality.get("engine_cutoff") == engine_cutoff
+        ),
+        "exact_catalog": (
+            exact_catalog(manifest.get("symbols_requested")) and exact_catalog(manifest.get("symbols_exported"))
+            and manifest.get("symbols_stale") == [] and manifest.get("symbols_unavailable") == []
+            and quality.get("unavailable") == []
+            and all(exact_catalog(list(rows)) for rows in
+                    (coverage, freshness, quality_rows, opening_rows, report_rows, resolved))
+            and all(isinstance(name, str) and name for name in broker_names)
+            and len({name.casefold() for name in broker_names}) == CATALOG_SIZE
+        ),
+        "timeframe_profile": (
+            _frames_ok(manifest.get("profile")) and _frames_ok(quality.get("profile"))
+            and _frames_ok(fresh_report.get("timeframes"))
+        ),
+        "observe_only": (
+            manifest.get("engine_mode") == exporter.EXPECTED_MODE
+            and capture.get("account_mode") == "DEMO" and capture.get("entry_authorized") is False
+        ),
+        "complete_artifact_inventory": (
+            manifest.get("file_count") == len(artifact_paths())
+            and {entry["path"] for entry in manifest.get("files", [])} == artifact_paths()
+        ),
+    }
+
+    verified, issues = [], {}
+    for symbol in MT5_SYMBOLS:
+        problems = []
+        row = resolved.get(symbol, {})
+        if (row.get("status") != "RESOLVED" or row.get("canonical_symbol") != symbol
+                or row.get("broker_symbol") != symbol):
+            problems.append("BROKER_SYMBOL_UNRESOLVED")
+        if not _opening_valid(opening_rows.get(symbol, {}), window, cutoff):
+            problems.append("OPENING_M15_NOT_VERIFIED")
+        candle = report_rows.get(symbol, {}).get("M15", {})
+        # Generic historical gaps are diagnostic. Exact finalized opening OHLC
+        # and corroborating feed timestamps determine freshness at the cutoff.
+        if (not _frames_ok(report_rows.get(symbol, {}))
+                or candle.get("freshness_status") not in {"FRESH", "PARTIAL_FEED"}
+                or candle.get("last_bar_open_epoch") != cutoff - PERIOD
+                or candle.get("last_bar_close_epoch") != cutoff):
+            problems.append("MT5_M15_NOT_AT_CUTOFF")
+        if engine_cutoff is None or not _engine_symbol_ok(
+                coverage.get(symbol, {}), freshness.get(symbol, {}),
+                quality_rows.get(symbol, {}), engine_cutoff):
+            problems.append("ENGINE_PROFILE_OR_M15_NOT_AT_CUTOFF")
+        if problems:
+            issues[symbol] = problems
+        else:
+            verified.append(symbol)
+
+    eligible = all(gates.values()) and exact_catalog(verified)
+    return {
+        "status": "LOCAL_CANONICAL_CANDIDATE" if eligible else "CANONICAL_BLOCKED",
+        "eligible": eligible,
+        "checks": gates,
+        "symbols_expected": CATALOG_SIZE,
+        "symbols_verified": len(verified),
+        "verified_symbols": verified,
+        "issues_by_symbol": issues,
+    }

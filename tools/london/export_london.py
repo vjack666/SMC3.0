@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compact, path-independent, idempotent London 08:15 ICT 3.0 snapshot exporter.
+"""Compact, path-independent ICT 3.0 session snapshot exporter.
 
 Reads ONLY the real output of ``ict.ict_chart`` (with an explicit causal
 ``cutoff``) and writes a compact, reproducible bundle.  No second engine, no
@@ -21,9 +21,8 @@ symbols, engine output).  ``generated_at_utc`` defaults to ``cutoff``
 ``--generated-at`` / ``ICT3_GENERATED_AT`` when a real export stamp is wanted.
 Re-running with the same cutoff and data overwrites the same bytes.
 
-``write_latest_json`` is deliberately a standalone function; it is NEVER
-called by ``main()``.  It updates ``latest.json`` only after an explicit
-validation result with ``ok is True`` is handed to it.
+The export validates bundle structure locally. Canonical publication is handled
+by the daily runner after independent opening-bar and remote verification.
 """
 from __future__ import annotations
 
@@ -196,6 +195,8 @@ def load_engine(root):
         MT5_SYMBOLS=tuple(instrumentos.MT5_SYMBOLS),
         CATALOG=jsonable(getattr(instrumentos, "CATALOG", {})),
         config=getattr(diario, "config", lambda: {}),
+        connection=diario.connection,
+        mt5=diario.mt5,
         module=ict,
     )
 
@@ -398,12 +399,13 @@ def build_analysis(primary, results, cutoff, broker_offset=0):
     return analysis
 
 
-def md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset=0):
+def md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset=0,
+                  session="london_0815"):
     ict3 = primary.get("ict3", {}) or {}
     regime = primary.get("regime", {}) or {}
     lines = []
     add = lines.append
-    add(f"# {symbol} - ICT 3.0 London 08:15 snapshot\n")
+    add(f"# {symbol} - ICT 3.0 {session} snapshot\n")
     add(f"> Built from the real output of `ict.ict_chart` (revision `{primary.get('source')}`). "
         f"Engine mode: **{ict3.get('mode')}**. `entry_authorized` is preserved verbatim.\n")
     add("## 1. Identification\n")
@@ -447,7 +449,7 @@ def symbol_freshness(primary, cutoff):
     if last is None:
         return "UNAVAILABLE"
     diff = int(cutoff) - int(last)
-    return "FRESH" if diff <= STALE_TOLERANCE_SECONDS else "STALE_FEED"
+    return "FRESH" if 0 <= diff <= STALE_TOLERANCE_SECONDS else "STALE_FEED"
 
 
 def tf_freshness(tf, last_closed, cutoff):
@@ -455,7 +457,7 @@ def tf_freshness(tf, last_closed, cutoff):
         return "NOT_EXPOSED"
     if tf == "M15":
         diff = int(cutoff) - int(last_closed)
-        return "FRESH" if diff <= STALE_TOLERANCE_SECONDS else "STALE_FEED"
+        return "FRESH" if 0 <= diff <= STALE_TOLERANCE_SECONDS else "STALE_FEED"
     return "SCHEDULE_DEPENDENT"
 
 
@@ -479,14 +481,14 @@ def reading_index(symbols):
 
 
 def build_validation(*, london_date, cutoff, expected, symbols, exported, stale, unavailable,
-                     files, records, coverage, freshness):
+                     files, records, coverage, freshness, session="london_0815"):
     checks = []
 
     def check(name, passed, detail=""):
         checks.append({"name": name, "passed": bool(passed), "detail": detail})
 
-    check("cutoff_matches_london_date", cutoff == expected,
-          f"cutoff={cutoff}, expected(08:15 {london_date} Europe/London)={expected}")
+    check("cutoff_matches_session_date", cutoff == expected,
+          f"cutoff={cutoff}, expected({session} {london_date})={expected}")
     check("all_requested_symbols_accounted", len(exported) + len(stale) + len(unavailable) == len(symbols),
           f"requested={len(symbols)} exported={len(exported)} stale={len(stale)} "
           f"unavailable={len(unavailable)}")
@@ -498,13 +500,31 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
           f"values={sorted({repr(v) for v in all_auth})}")
 
     modes = sorted({m for r in records for m in r.get("modes", [])})
-    check("mode_observe_only", all(m == EXPECTED_MODE for m in modes) and bool(modes),
+    check("mode_observe_only", bool(records) and all(r["modes"] == [EXPECTED_MODE] for r in records)
+          and all(e.get("mode") == EXPECTED_MODE for r in records for e in r.get("events", [])),
           f"modes={modes}")
+    check("engine_cutoff_preserved",
+          all(type(r["asof"]) is int and r["asof"] <= freshness["engine_cutoff"] for r in records))
+
+    event_time_keys = ("observed_at", "state_time", "accept_time", "retest_at")
+    event_times = [
+        value for record in records for event in record["events"]
+        for value in ([event.get(key) for key in event_time_keys]
+                      + [item.get("at") for item in event.get("transition_history", [])])
+        if value is not None
+    ]
+    check("causal_event_times",
+          all(type(value) is int and value <= freshness["engine_cutoff"] for value in event_times))
 
     poi_docs = [json.loads(files[k].decode("utf-8")) for k in files if k.endswith("/poi.json")]
     lifecycle = [key for doc in poi_docs for row in doc.get("pois", [])
                  for key in row if "lifecycle" in str(key).lower()]
     check("no_lifecycle_invented", not lifecycle, f"unexpected lifecycle keys: {sorted(set(lifecycle))}")
+    poi_time_keys = ("opened_at", "open", "confirmed_at", "confirmed", "first_touch_at", "touch", "created_at")
+    poi_times = [row[key] for doc in poi_docs for row in doc.get("pois", [])
+                 for key in poi_time_keys if row.get(key) is not None]
+    check("causal_poi_times",
+          all(type(value) is int and value <= freshness["engine_cutoff"] for value in poi_times))
 
     checks.append(compact_size_check(files))
 
@@ -517,10 +537,12 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
     return {
         "schema_version": BUNDLE_SCHEMA_VERSION,
         "snapshot_id": coverage.get("snapshot_id"),
-        "cutoff": int(cutoff), "cutoff_utc": iso_utc(cutoff), "london_date": london_date,
+        "cutoff": int(cutoff), "cutoff_utc": iso_utc(cutoff),
+        "session": session, "session_date": london_date,
+        **({"london_date": london_date} if session.startswith("london_") else {}),
         "checks": checks, "ok": ok,
         "status": "PASS" if ok else "FAIL",
-        "note": "latest.json may be updated only when ok is true; main() never updates it automatically.",
+        "scope": "BUNDLE_STRUCTURE",
     }
 
 
@@ -529,14 +551,17 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
 # --------------------------------------------------------------------------
 def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                  generated_at=None, source_repository=SOURCE_REPOSITORY, provider=PROVIDER,
-                 broker_offset=0, extra_files=None):
-    cutoff = int(cutoff)                      # real UTC cutoff (London 08:15)
+                 broker_offset=0, extra_files=None, window=None, settings=None):
+    cutoff = int(cutoff)
     broker_offset = int(broker_offset or 0)
     engine_cutoff = cutoff + broker_offset    # cutoff in MT5 encoded-clock space
     generated_at = int(generated_at) if generated_at is not None else cutoff
+    session = window.name if window else "london_0815"
+    session_zone = window.timezone if window else "Europe/London"
     if london_date is None:
-        london_date = zoned_iso(cutoff, "Europe/London")[:10]
-    expected = expected_cutoff(london_date)
+        london_date = zoned_iso(cutoff, session_zone)[:10]
+    expected = (int(window.cutoff(date_cls.fromisoformat(london_date)).timestamp())
+                if window else expected_cutoff(london_date))
     wanted = list(symbols) if symbols else list(engine.MT5_SYMBOLS)
     # de-duplicate deterministically, preserve first-seen order
     seen, ordered = set(), []
@@ -547,7 +572,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     wanted = ordered
 
     try:
-        settings = engine.config()
+        settings = engine.config() if settings is None else settings
     except Exception as exc:
         raise RuntimeError("Cannot load engine settings (no credentials are written): " + sanitize_reason(exc))
 
@@ -581,7 +606,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
 
         files[folder + "/analysis.json"] = json_bytes(analysis)
         files[folder + "/analysis.md"] = (
-            md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset)
+            md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset, session)
         ).encode("utf-8")
         files[folder + "/poi.json"] = json_bytes(poi)
         files[folder + "/liquidity.json"] = json_bytes(liquidity)
@@ -619,13 +644,14 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             stale.append({"symbol": symbol, "latest_closed": primary.get("latest_closed"),
                           "latest_closed_utc": iso_utc(primary.get("latest_closed")),
                           "freshness_status": status})
+        elif status == "UNAVAILABLE":
+            unavailable.append({"symbol": symbol, "reason": "M15_CLOSE_NOT_EXPOSED"})
         else:
             exported.append(symbol)
 
     exported = sorted(exported)
     stale = sorted(stale, key=lambda x: x["symbol"])
     unavailable = sorted(unavailable, key=lambda x: x["symbol"])
-    exported_syms = [r["symbol"] for r in records if r["status"] != "STALE_FEED"]
 
     coverage = {
         "snapshot_id": None, "coverage_by_symbol_tf": coverage_tf,
@@ -640,7 +666,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "tolerance_seconds": STALE_TOLERANCE_SECONDS,
         "rule": ("M15 freshness compares the engine latest_closed to the engine cutoff "
                  "(real UTC cutoff + broker clock offset). D1/H4/H1 are "
-                 "SCHEDULE_DEPENDENT and are never called stale merely for closing before 08:15."),
+                 "SCHEDULE_DEPENDENT and are evaluated against their own close calendar."),
         "hook": "freshness_by_symbol_tf[symbol][tf] = {last_closed, freshness_status}",
     }
 
@@ -648,18 +674,19 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     config_identity = json.dumps(
         {"cutoff": cutoff, "date": london_date, "symbols": wanted,
          "broker_offset": broker_offset}, sort_keys=True).encode("utf-8")
-    snapshot_id = "london0815_{}_{}_{}".format(
-        london_date.replace("-", ""), cutoff, hashlib.sha256(config_identity).hexdigest()[:10])
+    snapshot_id = "{}_{}_{}_{}".format(
+        session.replace("_", ""), london_date.replace("-", ""), cutoff,
+        hashlib.sha256(config_identity).hexdigest()[:10])
     coverage["snapshot_id"] = snapshot_id
     freshness["snapshot_id"] = snapshot_id
 
     validation = build_validation(
         london_date=london_date, cutoff=cutoff, expected=expected, symbols=wanted,
         exported=exported, stale=stale, unavailable=unavailable, files=files,
-        records=records, coverage=coverage, freshness=freshness)
+        records=records, coverage=coverage, freshness=freshness, session=session)
 
     schema_versions = sorted({str((json.loads(files[k + "/events.json"].decode("utf-8"))).get("schema_version"))
-                              for k in ["instruments/" + safe_symbol(s) for s in exported_syms]
+                              for k in ["instruments/" + safe_symbol(s) for s in exported]
                               if k + "/events.json" in files})
     modes_all = sorted({m for r in records for m in r["modes"]})
 
@@ -709,10 +736,14 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "schema_version": BUNDLE_SCHEMA_VERSION,
         "engine_schema_version": schema_versions,
         "snapshot_id": snapshot_id,
-        "london_date": london_date,
+        "session": session,
+        "session_date": london_date,
+        **({"london_date": london_date} if session.startswith("london_") else {}),
         "snapshot_cutoff_utc": cutoff,
         "snapshot_cutoff_utc_iso": iso_utc(cutoff),
-        "snapshot_cutoff_london": zoned_iso(cutoff, "Europe/London"),
+        "snapshot_cutoff_local": zoned_iso(cutoff, session_zone),
+        ("snapshot_cutoff_london" if session.startswith("london_") else "snapshot_cutoff_new_york"):
+            zoned_iso(cutoff, session_zone),
         "snapshot_cutoff_guayaquil": zoned_iso(cutoff, "America/Guayaquil"),
         "broker_clock_offset_seconds": broker_offset,
         "engine_cutoff": engine_cutoff,
@@ -745,11 +776,11 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     }
 
     files["snapshot_global.md"] = (
-        "# ICT 3.0 London 08:15 snapshot\n\n"
+        f"# ICT 3.0 {session} snapshot\n\n"
         f"- snapshot_id: `{snapshot_id}`\n"
-        f"- London date: `{london_date}`\n"
+        f"- Session date: `{london_date}`\n"
         f"- cutoff (UTC): `{cutoff}` ({iso_utc(cutoff)})\n"
-        f"- cutoff (Europe/London): `{manifest['snapshot_cutoff_london']}`\n"
+        f"- cutoff ({session_zone}): `{manifest['snapshot_cutoff_local']}`\n"
         f"- cutoff (America/Guayaquil): `{manifest['snapshot_cutoff_guayaquil']}`\n"
         f"- broker clock offset: `{broker_offset}` s; engine cutoff: `{engine_cutoff}` "
         f"({iso_utc(engine_cutoff)} in MT5 encoded clock)\n"
@@ -758,7 +789,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         f"- schema: `{BUNDLE_SCHEMA_VERSION}`; engine schema: `{schema_versions}`\n"
         f"- symbols: requested={len(wanted)}, exported={len(exported)}, "
         f"stale={len(stale)}, unavailable={len(unavailable)}\n"
-        f"- validation: **{validation['status']}**\n"
+        f"- bundle structure: **{validation['status']}**\n"
         f"- hashes: SHA-256 over LF-normalized bytes; {manifest['file_count']} files, "
         f"{manifest['total_bytes']} bytes (see `manifest.json`).\n\n"
         "Read `manifest.json` for `coverage_by_symbol_tf` and `freshness_by_symbol_tf`; "
@@ -791,38 +822,12 @@ def write_bundle(bundle):
 
 def export_snapshot(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                     generated_at=None, source_repository=SOURCE_REPOSITORY, provider=PROVIDER,
-                    broker_offset=0, extra_files=None):
+                    broker_offset=0, extra_files=None, window=None):
     bundle = build_bundle(engine, cutoff=cutoff, london_date=london_date, out_dir=out_dir,
                           symbols=symbols, generated_at=generated_at,
                           source_repository=source_repository, provider=provider,
-                          broker_offset=broker_offset, extra_files=extra_files)
+                          broker_offset=broker_offset, extra_files=extra_files, window=window)
     return write_bundle(bundle), bundle
-
-
-# --------------------------------------------------------------------------
-# Explicit latest.json writer -- gated on explicit validation success
-# --------------------------------------------------------------------------
-def write_latest_json(latest_path, snapshot_rel_path, validation, *, snapshot_id=None,
-                      generated_at=None):
-    """Update ``latest.json`` ONLY when an explicit validation dict says ok.
-
-    This function is intentionally NOT invoked by ``main()`` or ``export_snapshot``.
-    """
-    if not isinstance(validation, dict) or validation.get("ok") is not True:
-        raise ValueError("refusing to update latest.json: explicit validation success required")
-    latest_path = Path(latest_path)
-    latest_path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "schema_version": BUNDLE_SCHEMA_VERSION,
-        "status": "VALIDATED",
-        "snapshot_id": snapshot_id or validation.get("snapshot_id"),
-        "snapshot_rel_path": str(snapshot_rel_path).replace("\\", "/"),
-        "generated_at_utc": int(generated_at) if generated_at is not None else None,
-        "validation_status": validation.get("status"),
-        "note": "Written explicitly after validation; never by the export path itself.",
-    }
-    latest_path.write_bytes(json_bytes(payload))
-    return latest_path
 
 
 # --------------------------------------------------------------------------
@@ -844,6 +849,7 @@ def synthetic_engine():
             "state_time": last, "level_name": "PDH", "level": 1.23450, "direction": 1,
             "current_state": "ACCEPTED_BREAK_WAIT_RETEST", "wait_reason": "RETEST_NOT_OBSERVED",
             "pending_evidence": ["RETEST_NOT_OBSERVED"], "entry_authorized": False,
+            "mode": EXPECTED_MODE,
         }
         return {
             "enabled": True, "source": "synthetic-revision", "symbol": symbol, "frame": frame,
@@ -897,15 +903,6 @@ def self_test(verbose=True):
         assert [s["symbol"] for s in m["symbols_stale"]] == ["USDJPY"]
         assert [s["symbol"] for s in m["symbols_unavailable"]] == ["US30"]
         assert set(m["symbols_exported"]) == {"EURUSD", "GBPJPY"}
-        # latest.json gating
-        try:
-            write_latest_json(Path(tmp) / "latest.json", "a", {"ok": False})
-        except ValueError:
-            pass
-        else:
-            raise AssertionError("write_latest_json accepted failed validation")
-        write_latest_json(Path(tmp) / "latest.json", "snapshots/x", bundle_a["validation"],
-                          snapshot_id=m["snapshot_id"])
         if verbose:
             print(f"SELF-TEST PASS: {len(names_a)} files byte-identical across two runs; "
                   f"snapshot_id={m['snapshot_id']}")
@@ -964,7 +961,7 @@ def main(argv=None):
     print("COUNTS", "exported", len(m["symbols_exported"]), "stale", len(m["symbols_stale"]),
           "unavailable", len(m["symbols_unavailable"]), "files", m["file_count"],
           "bytes", m["total_bytes"], "validation", m["validation_status"], flush=True)
-    print("NOTE", "latest.json was NOT updated; call write_latest_json explicitly after validation.",
+    print("NOTE", "Local structural validation completed; publication requires canonical certification.",
           flush=True)
     return 0 if bundle["validation"]["ok"] else 2
 

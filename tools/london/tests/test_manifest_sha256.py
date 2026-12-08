@@ -1,6 +1,9 @@
 """INVARIANT 6: manifest SHA-256 computed on LF-normalized bytes."""
 
 import json
+from pathlib import Path
+
+import pytest
 
 from helpers import (
     normalize_lf,
@@ -64,3 +67,40 @@ def test_corrupted_checksum_is_detected():
         assert errors
         assert any("data_quality.json" in e for e in errors)
         assert result["hashes"]["data_quality.json"] != sha256(target.read_bytes())
+
+
+@pytest.mark.parametrize(
+    ("market", "snapshot_id", "file_count", "manifest_hash"),
+    [
+        (
+            "london",
+            "local_recovery_e6244f7d9f2c4272aa542a07cbd378c0",
+            192,
+            "2a2a10a0e2b2d0a63a057c444368ef382e1e15b5b097aa6df57edf5d1c838b12",
+        ),
+        (
+            "newyork",
+            "local_recovery_45a9dd6415eb4bf781effdf437b87a67",
+            193,
+            "8b4f6217fb899b89c752507d0c4e37eda9e6efd8e66a18b481a2e58bcaac3104",
+        ),
+    ],
+)
+def test_december_8_partial_recovery_keeps_published_hashes(
+    market, snapshot_id, file_count, manifest_hash
+):
+    root = Path(__file__).resolve().parents[3] / "reports" / f"ict3_{market}"
+    snapshot = root / "snapshots" / "2026-12-08" / snapshot_id
+    manifest_bytes = normalize_lf((snapshot / "manifest.json").read_bytes())
+    assert sha256(manifest_bytes) == manifest_hash
+
+    manifest = json.loads(manifest_bytes)
+    listed_paths = {entry["path"] for entry in manifest["files"]}
+    assert len(listed_paths) == len(manifest["files"]) == file_count
+    assert verify_manifest(snapshot, manifest) == []
+    assert {path.relative_to(snapshot).as_posix() for path in snapshot.rglob("*") if path.is_file()} == (
+        listed_paths | {"manifest.json"}
+    )
+
+    latest = json.loads((root / "latest.json").read_bytes())
+    assert str(latest.get("path", "")).split("/")[-1] == f"{market}_0815"

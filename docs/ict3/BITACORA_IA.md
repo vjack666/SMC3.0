@@ -3,6 +3,69 @@
 Registrar cada cierre documental o técnico con estado, evidencia, límites y
 siguiente paso. Fechas y horas en America/Guayaquil.
 
+## 2026-12-08 14:05 — Reparación candidata y auditoría independiente
+
+- **Estado:** `READY_FOR_REVIEW`, producción `NO-GO`. La rama añade un certificador común para Londres 08:15/08:30 y Nueva York 08:15, un lector que falla cerrado y un plan DST para Windows. `latest.json` no se cambió.
+- **MT5:** el modo DEMO se exige en la conexión de sesión. Solo se permiten `GER30→DE40`, `NDX100→USTEC` y `SPX500→US500`, ligados a la descripción exacta de la cuenta. `UKOUSD` y `USOUSD` siguen `UNAVAILABLE`.
+- **Publicación:** se verifica el inventario completo, todos los hashes, evidencia observe-only por instrumento, manifiesto fijado en `main` y `verified_at_utc` dentro de la ventana. Los commits usan un índice temporal y un fallo de transporte no adelanta el checkout. La prueba con repositorio Git aislado pasó.
+- **Pruebas:** `pytest -q -rs` dio `262 passed, 1 warning`; `unittest discover -q` dio 186 aprobadas. El warning proviene de Pandas4 en ICT2. Sintaxis JavaScript, compilación Python y `git diff --check` pasaron.
+- **Lectura remota:** contra `25ec6a3d242f1c85faa2581b746c2b62f2edd004`, las tres ventanas devolvieron `CANONICAL_BLOCKED` y `advance_gpt=false`, como corresponde a los punteros históricos y a la recuperación 31/33.
+- **Auditoría:** se corrigieron el resolver inexistente y el error de sanitización del CLI. Graphify local se actualizó. Las seis tareas temporales de auditoría fueron retiradas y su ausencia se comprobó. No se enviaron órdenes, no se usó una cuenta REAL, no se reinició MT5 y no se publicó producción.
+
+## 2026-12-08 — Certificación de los snapshots de Londres y Nueva York
+
+- **Estado operativo:** `PARTIAL`. La publicación canónica de ambos mercados
+  sigue bloqueada hasta comprobar 33 de 33 instrumentos frescos, publicación
+  verificada y lectura GPT en las dos sesiones.
+- **Base auditada:** `main` remoto y `reports/ict3-partial-20261208` apuntaban a
+  `25ec6a3d242f1c85faa2581b746c2b62f2edd004`. El `main` del checkout en el
+  Escritorio apuntaba al commit hermano `081cdf9` y quedó intacto. La rama de
+  reparación parte de `main` remoto.
+- **Integridad remota:** el archivo de GitHub del commit inmutable contenía
+  exactamente los 192 archivos listados de Londres y los 193 de Nueva York,
+  más sus respectivos manifiestos. Coincidieron el tamaño y SHA-256 de cada
+  entrada con bytes normalizados a LF. Los SHA-256 de los manifiestos fueron
+  `2a2a10a0e2b2d0a63a057c444368ef382e1e15b5b097aa6df57edf5d1c838b12` y
+  `8b4f6217fb899b89c752507d0c4e37eda9e6efd8e66a18b481a2e58bcaac3104`.
+  El commit conserva los blobs de ambos `latest.json` de su padre. Los punteros
+  seguían en Londres 2026-12-02 y Nueva York 2026-12-01. Londres registraba
+  validación estructural `PASS` con 31 exportados. Nueva York registraba
+  `PARTIAL` y `publishable=false` con 31 exportados.
+- **Catálogo MT5 DEMO:** el 8-dic a las 11:07, `MetaQuotes-Demo` conectado, modo
+  `DEMO`, build 6380, devolvió 13.166 símbolos y `Terminal: Not found` (`-4`)
+  para `UKOUSD` y `USOUSD`. Las búsquedas por nombres, descripciones, grupos
+  y especificaciones de contrato encontraron acciones, ETF y ETN, sin un
+  contrato Brent o WTI equivalente. Se conserva `UNAVAILABLE` para ambos.
+- **Automatización instalada:** las dos tareas de Londres estaban habilitadas
+  y su última ejecución devolvió `1`. El registro de 08:15 mostraba un primer
+  disparo prematuro y un segundo intento sin publicación por problemas de
+  frescura/disponibilidad. La tarea de 08:30 apuntaba a un archivo ausente.
+  No había tarea de captura de Nueva York en Windows. La automatización
+  existente de las 09:00 Ecuador era un monitor, posterior a la lectura
+  prevista de Nueva York a las 08:30 de su mercado. Se conservaron las tareas
+  existentes y no se reinició MT5. Durante la auditoría, una simulación de
+  registro creó seis tareas temporales `ICT3_Session_*` del checkout aislado.
+  El auditor verificó estado `Ready`, retiró las seis y comprobó que habían
+  desaparecido. Una consulta posterior confirmó las dos tareas de Londres
+  originales con las mismas horas y códigos de salida.
+- **Horarios de la reparación:** en `Europe/London`, cortes 08:15 y 08:30,
+  captura a las 08:20 y 08:35 y lectura a las 08:40. En `America/New_York`,
+  corte 08:15, captura 08:16 y lectura 08:30. El despachador calcula el día
+  de mercado y registra la hora equivalente en `America/Guayaquil`. El
+  registro de Windows presenta un plan al ejecutarse sin `-Register`.
+  Londres 08:30 usa `latest_0830.json`; el puntero de 08:15 conserva su ruta.
+- **Lectura remota de control:** el lector consultó el SHA remoto auditado
+  para ambas sesiones del 8-dic y devolvió `CANONICAL_BLOCKED` con
+  `advance_gpt=false`. El resultado es verificable sin arrancar MT5 ni
+  escribir en GitHub.
+- **Base reproducida:** con Windows, Python 3.12.16, pytest 8.3.5 e ICT2
+  `f453bf2a9d35997cec774048a7ead25237399ac9`, `python -m pytest -q -rs` dio
+  222 aprobadas (186 en raíz y 36 en `tools/london`) y `python -m unittest
+  discover -q` dio 186 aprobadas. Coinciden con el job remoto
+  `147598808859` del run `48100673476`. El dato anterior de 376 aprobadas
+  y 7 omitidas carece de un log, comando y lista de casos verificables para
+  ese mismo árbol. La colección en el `main` local también reunió 222 casos.
+
 ## 2026-12-07 17:39 — Verificación remota del PR #2
 
 - **Objetivo:** comprobar que el pull request creado para la consolidación
