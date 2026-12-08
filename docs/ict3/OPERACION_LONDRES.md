@@ -24,12 +24,21 @@ las primeras dos. Una fecha hábil solo habilita el intento de captura.
 ## Plan de Windows y salida para GPT
 
 Desde la raíz del checkout, `tools\london\registrar_londres.cmd` muestra el
-plan de seis tareas. El parámetro `-Python` permite indicar el ejecutable de
-Python si el entorno no está en `.venv`. `-Register` aplica el plan y exige
-que las tareas equivalentes antiguas estén deshabilitadas. Reutiliza los mismos
-nombres al aplicar el plan nuevamente. La migración en producción requiere
-resolver la divergencia del checkout y comprobar primero la cuenta DEMO y los
-33 instrumentos bajo el usuario que ejecutará las tareas.
+plan de seis tareas; esta es la ruta pasiva y no registra tareas. El parámetro
+`-Python` acepta una ruta absoluta o una ruta relativa al checkout (por
+ejemplo, `-Python ..\..\..\..\Desktop\MT5-POI-Compartido\SMC3.0\.venv\Scripts\python.exe`)
+si el entorno no está en `.venv`. `-Register` es explícito y aplica el plan
+solo después de exigir que las tareas equivalentes antiguas estén
+deshabilitadas. Reutiliza los mismos nombres al aplicar el plan nuevamente y
+`-WhatIf` permite revisar la intención de cada cambio sin registrar nada.
+
+El plan incluye ejemplos GMT/BST de `Europe/London`, EDT/EST de
+`America/New_York` y la conversión fija a `America/Guayaquil`; el despachador
+vuelve a comprobar la zona IANA antes de capturar o certificar. El wrapper
+`tools\london\ejecutar_londres_0830.cmd` mantiene la referencia de la tarea
+legacy de 08:30, pero la migración en producción sigue bloqueada hasta
+resolver la divergencia del checkout, eliminar duplicados y comprobar primero
+la cuenta DEMO y los 33 instrumentos bajo el usuario que ejecutará las tareas.
 
 Las dos fases llaman a `tools/london/session_dispatch.py`. Un intento en la
 ventana correspondiente deja un registro JSONL en `data/ict3_schedule/`.

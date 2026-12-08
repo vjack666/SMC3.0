@@ -6,12 +6,57 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-if (-not $Python) {
-    $Python = Join-Path $repo '.venv\Scripts\python.exe'
+
+function Resolve-PythonExecutable {
+    param(
+        [AllowEmptyString()][string]$Candidate,
+        [Parameter(Mandatory)][string]$Repository
+    )
+
+    # A relative -Python value is relative to the checkout, not the caller's
+    # current directory. This keeps a passive plan reproducible from a clean
+    # worktree and avoids resolving against an unrelated working directory.
+    $paths = @()
+    if ($Candidate) {
+        if ([IO.Path]::IsPathRooted($Candidate)) {
+            $paths += $Candidate
+        } else {
+            $paths += (Join-Path $Repository $Candidate)
+            $paths += $Candidate
+        }
+    } else {
+        $paths += (Join-Path $Repository '.venv\Scripts\python.exe')
+    }
+
+    foreach ($path in $paths) {
+        $resolved = Resolve-Path -LiteralPath $path -ErrorAction SilentlyContinue
+        if ($resolved -and -not (Test-Path -LiteralPath $resolved.Path -PathType Container)) {
+            return $resolved.Path
+        }
+    }
+
+    # Permit an explicitly named interpreter on PATH (for example, a managed
+    # Python install) while retaining a clear error for missing executables.
+    if ($Candidate -and -not [IO.Path]::IsPathRooted($Candidate)) {
+        $command = Get-Command $Candidate -CommandType Application -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+        if ($command) {
+            return $command.Source
+        }
+    }
+
+    $hint = if ($Candidate) { "-Python '$Candidate'" } else { "el entorno .venv del checkout" }
+    throw "No se encontró un ejecutable de Python para $hint. Usa -Python con una ruta absoluta o relativa al checkout."
 }
-$Python = (Resolve-Path -LiteralPath $Python).Path
+
+$Python = Resolve-PythonExecutable -Candidate $Python -Repository $repo
 $schedule = Join-Path $PSScriptRoot 'session_schedule.py'
 $dispatcher = Join-Path $PSScriptRoot 'session_dispatch.py'
+$requiredFiles = @($schedule, $dispatcher, (Join-Path $PSScriptRoot 'run_daily.py'))
+$missingFiles = @($requiredFiles | Where-Object { -not (Test-Path -LiteralPath $_ -PathType Leaf) })
+if ($missingFiles) {
+    throw "Faltan referencias del planificador: $($missingFiles -join ', ')"
+}
 $taskPlanJson = & $Python $schedule
 if ($LASTEXITCODE -ne 0) {
     throw 'No se pudo calcular el horario de sesiones. Comprueba Python y sus zonas IANA.'

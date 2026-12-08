@@ -50,6 +50,26 @@ def test_only_one_utc_trigger_is_due_per_market_phase(day):
         assert sum(window.is_due(entry["phase"], instant) for instant in instants) == 1
 
 
+def test_plan_carries_independent_london_new_york_and_guayaquil_dst_evidence():
+    plan = windows_task_plan(2026)
+    assert {SESSIONS[item["session"]].timezone for item in plan} == {
+        "Europe/London", "America/New_York"
+    }
+    for item in plan:
+        window = SESSIONS[item["session"]]
+        for example in item["examples"]:
+            market = datetime.fromisoformat(example["market"])
+            utc = datetime.fromisoformat(example["utc"])
+            guayaquil = datetime.fromisoformat(example["guayaquil"])
+            assert market.tzinfo is not None
+            assert utc.tzinfo is not None and utc.utcoffset() == timedelta(0)
+            assert guayaquil.tzinfo is not None
+            assert market.astimezone(timezone.utc) == utc
+            assert guayaquil.utcoffset() == timedelta(hours=-5)
+            assert guayaquil == utc.astimezone(guayaquil.tzinfo)
+            assert market.utcoffset() == window.cutoff(market.date()).utcoffset()
+
+
 def test_market_windows_close_at_read_deadline_and_skip_weekends():
     window = SESSIONS["newyork_0815"]
     day = date(2026, 3, 9)

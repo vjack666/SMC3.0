@@ -3,6 +3,36 @@
 Registrar cada cierre documental o técnico con estado, evidencia, límites y
 siguiente paso. Fechas y horas en America/Guayaquil.
 
+## 2026-12-08 — Revalidación operativa MT5 DEMO en el checkout de certificación
+
+- **Estado:** `PARTIAL / NO-GO`; no se habilita publicación canónica.
+- **Terminal activo:** `MetaQuotes-Demo`, modo `DEMO`, build 6380, conectado.
+  La comprobación fue de solo lectura (`terminal_info`, `account_info`,
+  catálogo y velas); no se enviaron órdenes ni se reinició MT5.
+- **Catálogo y resolución:** el catálogo ICT3 contiene exactamente 33
+  instrumentos. El terminal expuso 13.166 símbolos; `run_daily._resolve_symbols`
+  resolvió 31/33: `GER30→DE40`, `NDX100→USTEC` y `SPX500→US500`, cada uno con
+  su descripción de índice exacta. `ict.read_bars` leyó 551 velas M15 para los
+  tres alias, confirmando que el mapa broker se propaga al lector.
+- **Bloqueo de contratos:** `UKOUSD` y `USOUSD` permanecen
+  `UNAVAILABLE` con razón `SYMBOL_MISSING_VERIFIED_BROKER_MAPPING`. No existe
+  símbolo directo ni alias contractual explícito; la búsqueda del catálogo solo
+  encontró acciones, ETF/ETN y otros valores relacionados, no un contrato Brent
+  o WTI equivalente. `ict.read_bars` rechaza ambos sin mapa, sin inventar una
+  equivalencia.
+- **Identidad de configuración:** este checkout no tiene `data/cuenta.json`.
+  La configuración vecina conserva `FundedNext-Server 3` y no coincide con el
+  terminal DEMO activo. Se usaron ajustes efímeros en memoria únicamente para
+  las comprobaciones anteriores; no se copiaron credenciales ni se modificó la
+  cuenta. La ejecución controlada de `run_daily --no-publish` quedó bloqueada
+  con `Falta configurar data/cuenta.json`; para una captura real hace falta una
+  configuración DEMO revisada por el operador.
+- **Pruebas focalizadas:** `tools/london/tests/test_session_certification.py`
+  y `test_failure_modes.py`: 25 aprobadas.
+- **Siguiente paso:** resolver la identidad de configuración bajo el usuario
+  operador y repetir la captura observe-only; hasta entonces, conservar 31/33,
+  `UKOUSD`/`USOUSD` como `UNAVAILABLE` y la publicación bloqueada.
+
 ## 2026-12-08 14:05 — Reparación candidata y auditoría independiente
 
 - **Estado:** `READY_FOR_REVIEW`, producción `NO-GO`. La rama añade un certificador común para Londres 08:15/08:30 y Nueva York 08:15, un lector que falla cerrado y un plan DST para Windows. `latest.json` no se cambió.
