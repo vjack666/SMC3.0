@@ -1,0 +1,42 @@
+{
+  "broker_clock_offset_seconds": 7200,
+  "cutoff": 1796804100,
+  "cutoff_guayaquil": "2026-12-09T03:15:00-05:00",
+  "cutoff_london": "2026-12-09T08:15:00+00:00 GMT",
+  "date": "2026-12-09",
+  "started_at": "2026-12-09T08:20:02Z",
+  "steps": [
+    {
+      "at": "2026-12-09T08:20:29Z",
+      "detail": {
+        "offset": 7200,
+        "statuses": [
+          "FRESH",
+          "PARTIAL_FEED",
+          "SYMBOL_MISSING"
+        ],
+        "symbols": 33
+      },
+      "status": "ok",
+      "step": "freshness"
+    },
+    {
+      "at": "2026-12-09T08:24:47Z",
+      "detail": {
+        "files": 190,
+        "snapshot_id": "london0815_20261209_1796804100_ba6b12adc7",
+        "validation": "PASS"
+      },
+      "status": "ok",
+      "step": "export"
+    },
+    {
+      "at": "2026-12-09T08:24:49Z",
+      "detail": [
+        ".....................................                                    [100%]"
+      ],
+      "status": "ok",
+      "step": "invariants"
+    }
+  ]
+}
