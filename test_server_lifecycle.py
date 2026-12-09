@@ -627,6 +627,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = json.dumps({
             'pid': os.getpid(), 'instance_id': os.environ['ICT3_INSTANCE_ID'],
             'repository': str(Path.cwd()), 'source_revision': os.environ['ICT3_TEST_REVISION'],
+            'status': 'HEALTHY', 'mt5_connected': True,
             'mode': 'OBSERVE_ONLY_NO_ORDER', 'entry_authorized': False,
             'frontend_ready': True, 'engine': {'state': 'LIVE'},
         }).encode()
