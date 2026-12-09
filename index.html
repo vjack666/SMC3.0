@@ -17,6 +17,7 @@
       "commodities": {"Oro": "XAUUSD", "Brent": "UKOUSD", "US Oil · WTI": "USOUSD"}
     }
   </script>
+  <script src="/multi_chart.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -100,6 +101,15 @@
         <span id="chartTooltipFrame"></span>
         <p id="chartTooltipDetails"></p>
       </div>
+      <section class="multichart" aria-labelledby="multiChartTitle">
+        <div class="section-title"><h3 id="multiChartTitle">Cuatro gráficos ICT 3.0</h3><span id="multiChartStatus" role="status">Esperando instrumento…</span></div>
+        <div class="multichart-grid">
+          <article class="multichart-card"><h4>D1</h4><canvas id="chartD1" data-frame="D1" aria-label="Velas cerradas diarias"></canvas><p id="chartStatusD1" class="status"></p></article>
+          <article class="multichart-card"><h4>H4</h4><canvas id="chartH4" data-frame="H4" aria-label="Velas cerradas de cuatro horas"></canvas><p id="chartStatusH4" class="status"></p></article>
+          <article class="multichart-card"><h4>H1</h4><canvas id="chartH1" data-frame="H1" aria-label="Velas cerradas horarias"></canvas><p id="chartStatusH1" class="status"></p></article>
+          <article class="multichart-card"><h4>M15</h4><canvas id="chartM15" data-frame="M15" aria-label="Velas cerradas de quince minutos"></canvas><p id="chartStatusM15" class="status"></p></article>
+        </div>
+      </section>
     </article>
     <aside class="panel marks">
       <div class="section-title"><h2>Marcaje</h2><span id="markScope">EURUSD · D1</span></div>
