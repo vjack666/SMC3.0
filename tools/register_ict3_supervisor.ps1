@@ -83,7 +83,7 @@ if ($existing) {
 # project-owned definition still launches one of the legacy server entrypoints.
 $serverTargetPattern = '(?i)(monitor_8766\.pyw|smc\.py.{0,16}\bserve\b|' +
     'server_lifecycle\.(py|ps1|cmd)|server_supervisor\.py|ict3_server_supervisor\.py|' +
-    'abrir-smc\.cmd)'
+    'run_ict3_supervisor\.py|abrir-smc\.cmd)'
 $legacyServerTasks = foreach ($task in Get-ScheduledTask) {
     # A disabled legacy definition cannot launch a competing listener. The
     # running state is checked separately by the operator before migration.

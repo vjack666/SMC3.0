@@ -395,7 +395,7 @@ def test_scheduled_stop_reports_unverified_exit(lifecycle_case, monkeypatch, exi
 def test_health_rejects_stalled_engine_and_foreign_listener(lifecycle_case, monkeypatch):
     health = {"pid": 123, "instance_id": "expected", "source_revision": "rev",
               "repository": str(lifecycle_case.resolve()), "mode": "OBSERVE_ONLY_NO_ORDER",
-              "entry_authorized": False, "engine": {"state": "LIVE"},
+              "entry_authorized": False, "status": "HEALTHY", "engine": {"state": "LIVE"},
               "frontend_ready": True, "mt5_connected": False}
     monkeypatch.setattr(lifecycle, "_listener_pid", lambda: 123)
     monkeypatch.setattr(lifecycle, "_is_worker_process", lambda pid, wrapper: (pid, wrapper) == (123, 456))
@@ -404,12 +404,46 @@ def test_health_rejects_stalled_engine_and_foreign_listener(lifecycle_case, monk
         return lifecycle._managed_health_ready({**health, **changes}, "rev", lifecycle_case,
                                                456, "expected")
 
-    assert readiness()
+    assert not readiness()
+    assert readiness(mt5_connected=True)
     assert not readiness(engine={"state": "STALLED"})
+    assert not readiness(status="DEGRADED")
+    assert not readiness(mt5_connected=False)
     assert not readiness(instance_id="other")
     assert not readiness(frontend_ready=False)
     monkeypatch.setattr(lifecycle, "_listener_pid", lambda: 321)
     assert not readiness()
+
+
+def test_reload_restores_previous_release_when_candidate_fails(lifecycle_case, monkeypatch):
+    supervisor = lifecycle.LifecycleSupervisor(lifecycle_case)
+    supervisor.private = lifecycle_case / "data" / "server-lifecycle"
+    supervisor.status_file = supervisor.private / "status.json"
+    supervisor.log_file = supervisor.private / "supervisor.log"
+    supervisor.private.mkdir(parents=True)
+    supervisor.revision = "previous-revision"
+    supervisor.known_good = {"path": str(supervisor.private / "releases" / "previous.zip")}
+    monkeypatch.setattr(lifecycle, "snapshot_state", lambda _root: {"path": "state-backup"})
+    monkeypatch.setattr(supervisor, "_predeploy_checks", lambda: setattr(
+        supervisor, "revision", "candidate-revision"))
+    monkeypatch.setattr(supervisor, "_stop_worker", lambda: True)
+    monkeypatch.setattr(lifecycle, "source_revision", lambda _root: "candidate-revision")
+    restore = Mock()
+    monkeypatch.setattr(lifecycle, "restore_source_set", restore)
+    start = Mock(side_effect=[RuntimeError("candidate health failed"),
+                              {"status": "HEALTHY"}])
+    monkeypatch.setattr(supervisor, "_start_worker", start)
+
+    result = supervisor._restart_worker(reload_code=True)
+
+    assert result["rolled_back"] is True
+    assert "Candidato rechazado" in result["error"]
+    assert "previous-revision" in result["error"]
+    restore.assert_called_once_with(
+        lifecycle_case.resolve(), Path(supervisor.known_good["path"]), "previous-revision")
+    assert start.call_count == 2
+    assert supervisor.revision == "previous-revision"
+    assert supervisor.state == "RUNNING_ROLLED_BACK"
 
 
 def test_persistent_stalled_worker_gets_one_controlled_restart(lifecycle_case, monkeypatch):
