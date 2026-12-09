@@ -25,7 +25,7 @@ const ictFields = [
   'M15 · Retorno a la zona y confirmación',
   'Plan · SL estructural, TP en liquidez y riesgo total de la idea',
 ];
-const frameSeconds = {M1: 60, M5: 300, M15: 900, H1: 3600, H4: 14400, D1: 86400};
+const frameSeconds = {M15: 900, H1: 3600, H4: 14400, D1: 86400};
 const ictReasons = {
   no_htf_direction: 'sin dirección en temporalidades altas',
   h1_opposes_short: 'H1 alcista frente al sesgo bajista',
@@ -597,6 +597,7 @@ async function loadChart(changeScope = false) {
     $('book22Panel').hidden = true;
     message('ictStatus', 'Leyendo velas cerradas…');
     message('ictZones', '');
+    message('fvgContext', '');
     message('dailyLevels', '');
     message('fridayLevels', '');
     message('dailyEvents', '');
@@ -702,6 +703,7 @@ async function loadIct(scope, cutoff, request) {
     $('book22Panel').hidden = true;
     message('ictStatus', error.message, true);
     message('ictZones', '');
+    message('fvgContext', '');
     message('dailyLevels', '');
     message('dailyEvents', '');
     render();
@@ -725,11 +727,92 @@ function showIct(result, scope) {
     + price(poi.low) + '–' + price(poi.high));
   message('ictZones', 'Ventana ' + scope.tf + ' · ' + count('FVG') + ' FVG · ' + count('OB') + ' OB'
     + ' · ' + (candidates.length ? 'POI al corte · ' + candidates.join(' · ') : 'Sin POI candidato al corte'));
+  showFvgContext(result.fvg_context);
   showDailyLiquidity(result.daily_liquidity);
   showFridayReference(result.friday_reference);
   renderIct3Detail(result, scope);
   updateBook22();
   render();
+}
+
+const fvgLifecycleLabels = {
+  UNTOUCHED: 'sin toque', TOUCHED: 'toque del borde',
+  PARTIALLY_MITIGATED: 'relleno parcial', FULLY_FILLED: 'relleno completo',
+  CLOSED_THROUGH: 'cierre fuera del borde',
+};
+function showFvgContext(context) {
+  if (!context?.reference) return message('fvgContext', '');
+  const rows = Object.entries(context.by_tf ?? {}).flatMap(([tf, data]) => {
+    const zone = data.inside_original?.[0] ?? data.candle_only_overlaps?.[0];
+    if (!zone) return [];
+    const additional = (data.inside_original_count ?? 0) + (data.candle_only_overlap_count ?? 0) - 1;
+    return [tf + ' ' + price(zone.low) + '–' + price(zone.high)
+      + (zone.inside_remaining ? ' (tramo pendiente)' : zone.inside_original ? ' (caja original)' : ' (toque de vela)')
+      + ', ' + (fvgLifecycleLabels[zone.lifecycle?.state] ?? 'estado sin clasificar')
+      + (additional > 0 ? ' (+' + additional + ' zonas)' : '')];
+  });
+  message('fvgContext', rows.length
+    ? 'FVG al cierre M15 ' + price(context.reference.price) + ' · ' + rows.join(' · ')
+      + '. El toque no confirma entrada.'
+    : 'Sin FVG coincidentes con el cierre M15.');
+}
+
+async function loadRadar() {
+  const body = $('radarRows');
+  try {
+    const radar = await api('/api/watchlist');
+    if (radar.mode !== 'OBSERVE_ONLY_NO_ORDER' || radar.entry_authorized !== false) {
+      throw new Error('El servidor devolvió un estado de autorización inválido.');
+    }
+    const scenarios = radar.scenarios ?? [];
+    body.replaceChildren();
+    for (const scenario of scenarios) {
+      const tr = document.createElement('tr');
+      const symbolCell = document.createElement('td');
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'radar-symbol';
+      open.textContent = scenario.symbol;
+      open.addEventListener('click', () => {
+        const symbol = $('symbol');
+        if (![...symbol.options].some(option => option.value === scenario.symbol)) {
+          symbol.add(new Option(scenario.symbol, scenario.symbol));
+        }
+        symbol.value = scenario.symbol;
+        $('tf').value = 'M15';
+        loadChart(true);
+      });
+      symbolCell.append(open);
+      const freshness = radar.symbols?.[scenario.symbol]?.freshness ?? 'UNKNOWN';
+      const zone = radar.symbols?.[scenario.symbol]?.fvg_lifecycle?.original_zone;
+      const fvgText = zone ? `${zone.tf} ${zone.state} ${price(zone.low)}–${price(zone.high)}` : 'sin FVG residual confirmado';
+      const stateLabels = {
+        ACCEPTED_BREAK_WAIT_RETEST: 'ruptura aceptada · esperando retest',
+        RETESTING_POI: 'retest M15 observado',
+        EXPANSION_NO_ENTRY: 'expansión observada · sin entrada',
+        ACCEPTANCE_LOST: 'aceptación perdida', POI_INVALID: 'POI invalidado',
+      };
+      const values = [stateLabels[scenario.current_state] ?? scenario.current_state ?? '—',
+        scenario.level_to_watch == null ? '—' : price(scenario.level_to_watch),
+        scenario.next_condition ?? scenario.reason ?? '—', fvgText];
+      for (const value of values) {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.append(td);
+      }
+      tr.dataset.freshness = freshness;
+      body.append(tr);
+    }
+    $('radarCutoff').textContent = radar.cutoff_utc_iso ? 'Corte M15 ' + radar.cutoff_utc_iso : '';
+    const stale = radar.feed_state === 'stale' || radar.radar_stale;
+    const empty = scenarios.length === 0;
+    message('radarStatus', radar.status === 'NO_RADAR_YET'
+      ? 'El monitor aún no ha publicado su primer corte M15.'
+      : (stale ? 'Datos atrasados o no disponibles · ' : '')
+        + (empty ? 'Cero oportunidades válidas en este corte.' : scenarios.length + ' escenarios observados; el radar no autoriza entradas.'));
+  } catch (error) {
+    message('radarStatus', 'No se pudo leer el radar M15: ' + error.message, true);
+  }
 }
 
 function analysisCard(title, body, tone = '') {
@@ -2066,10 +2149,12 @@ async function start() {
     api('/api/journal').then(data => showJournal(data.journal))
       .catch(error => message('syncStatus', error.message, true)),
     loadChart(true),
+    loadRadar(),
   ]);
   refreshJournal();
   setInterval(refreshJournal, 30000);
   setInterval(loadChart, 10000);
+  setInterval(loadRadar, 30000);
   setInterval(refreshOpenings, 10000);
   refreshUniverseMonitor();
   setInterval(refreshUniverseMonitor, 30000);
