@@ -14,13 +14,15 @@ from diario import ROOT, FRAMES, checked, connection, mt5_time, workspace_key
 from ict22 import book22_setups
 from ict3_link import link_breaks
 from motor_smc.instrumentos import MT5_SYMBOLS
+from fvg_context import context as fvg_context, fvg_marks
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
 SOURCE = ROOT / "motor_smc" / "fuentes" / "ict2"
 SYMBOL = "EURUSD"
 EURUSD_DIGITS = 5
 PROFILE = ("D1", "H4", "H1", "M15")
-SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900, "M5": 300, "M1": 60}
+SUPPORTED_FRAMES = frozenset(PROFILE)
+SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
 # Fixed warm-up for comparisons at the same market cutoff.
 BAR_COUNT = 550
 MIN_HISTORY = 40
@@ -47,6 +49,10 @@ def engine():
 
 
 def read_bars(settings, symbol, timeframes):
+    timeframes = tuple(timeframes)
+    unsupported = set(timeframes) - SUPPORTED_FRAMES
+    if unsupported:
+        raise ValueError("Marcos no soportados por ICT 3.0: " + ", ".join(sorted(unsupported)))
     with connection(settings):
         info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
         rates = {
@@ -64,6 +70,8 @@ def read_bars(settings, symbol, timeframes):
 
 
 def closed_frame(rows, tf, cutoff=None):
+    if tf not in SUPPORTED_FRAMES:
+        raise ValueError("Marco no soportado por ICT 3.0: %r" % (tf,))
     # The MT5 position-zero bar is never sent to the engine. A successor
     # confirms that the previous bar is no longer the terminal's live bar.
     # Nominal maturity prevents a weekend gap from stretching Friday's bar.
@@ -351,7 +359,9 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
         state = link.get("current_state")
         primary = link.get("primary_poi")
         pending = []
-        if not primary:
+        if link.get("continuity_status") == "PRIMARY_HISTORY_UNAVAILABLE":
+            pending.append("PRIMARY_POI_HISTORY_UNAVAILABLE")
+        elif not primary:
             pending.append("CAUSAL_POI_NOT_CONFIRMED")
         if state == "ACCEPTED_BREAK_WAIT_RETEST" and primary:
             pending.append("RETEST_NOT_OBSERVED")
@@ -414,6 +424,13 @@ def ict3_payload(breaks, zones, m15, cutoff, *, symbol=""):
 @lru_cache(maxsize=20)
 def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, symbol=SYMBOL,
                    digits=EURUSD_DIGITS, tick=None, spreads=()):
+    if selected not in SUPPORTED_FRAMES:
+        raise ValueError("Marco no soportado por ICT 3.0: %r" % (selected,))
+    history = tuple(history)
+    unsupported = {tf for tf, _ in history} - SUPPORTED_FRAMES
+    if unsupported:
+        raise ValueError("Marcos no soportados en el replay ICT 3.0: "
+                         + ", ".join(sorted(unsupported)))
     detect_structure, daily, feed, dealing_range, displacement = engine()
     frames = {tf: closed_frame(rows, tf, cutoff) for tf, rows in history}
     if any(len(frames[tf]) < MIN_HISTORY for tf in PROFILE):
@@ -446,8 +463,17 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
                              exec_tf=selected, include_sequence=False, symbol=symbol)
     relations = {object_id for rel in selected_feed.get("relations", [])
                  for object_id in (rel["fvg_id"], rel["ob_id"])}
-    marks = [zone_payload(obj, selected_frame, relations)
-             for obj in selected_feed["zones"][selected]]
+    marks = fvg_marks([zone_payload(obj, selected_frame, relations)
+                       for obj in selected_feed["zones"][selected]],
+                      selected_frame, SECONDS[selected], digits)
+    context_marks = {
+        tf: (marks if tf == selected and selected_feed is output[tf]
+             else fvg_marks([zone_payload(obj, context_frames[tf], set()) for obj in objects[tf]],
+                            context_frames[tf], SECONDS[tf], digits))
+        for tf in ("H4", "H1", "M15")
+    }
+    imbalance_context = fvg_context(context_frames, context_marks, context_frames["M15"].iloc[-1],
+                                    decision_epoch, digits)
     pois = candidate_pois(objects, context_frames, annotated, snapshot, dealing_range, displacement)
     daily_rows = dict(history)["D1"]
     level_cutoff = max(decision_epoch, daily_rows[-1][0]) if cutoff is None else decision_epoch
@@ -482,7 +508,7 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
         "sequence": snapshot["sequence"],
         "last_closed_by_tf": {tf: int(frame["closed"].iloc[-1]) for tf, frame in context_frames.items()},
         "ltf_zones": [zone_payload(obj, context_frames["M15"], set()) for obj in objects["M15"]],
-        "marks": marks, "pois": pois,
+        "marks": marks, "pois": pois, "fvg_context": imbalance_context,
         "daily_liquidity": daily_liquidity(daily_rows, context_frames["M15"], level_cutoff, digits=digits),
         "ict3_breaks": breaks,
         "ict3": ict3_payload(breaks, objects["M15"], context_frames["M15"], level_cutoff,
@@ -492,16 +518,18 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
 
 
 def ict_chart(settings, symbol, frame, cutoff=None):
+    if frame not in PROFILE:
+        raise ValueError("Marco temporal no soportado: %s. Usa D1, H4, H1 o M15." % frame)
     workspace_key(symbol, frame)
     if symbol not in MT5_SYMBOLS:
         return {"enabled": False, "reason": "ICT automático se aplica al universo confirmado de MT5."}
-    if frame not in PROFILE:
-        return {"enabled": False, "reason": "Estrategia ICT3 limitada a D1/H4/H1/M15."}
     source = read_bars(settings, symbol, PROFILE)
     return analyze_bars(symbol, frame, source, cutoff)
 
 
 def analyze_bars(symbol, frame, source, cutoff=None):
+    if frame not in PROFILE:
+        raise ValueError("Marco temporal no soportado: %s. Usa D1, H4, H1 o M15." % frame)
     digits, tick, bars, spreads = source
     # Exclude the evolving OHLC of position zero from the cache and analysis.
     history = tuple((tf, (*rows[:-1], (rows[-1][0], 0, 0, 0, 0)) if rows else ())

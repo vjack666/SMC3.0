@@ -47,7 +47,7 @@
       <p id="marketStatus" class="status" role="status">Conectando con el motor local…</p>
       <form id="chartForm" class="toolbar">
         <label>Símbolo<select id="symbol" required aria-label="Símbolo Forex"></select></label>
-        <label>Marco<select id="tf"><option selected>D1</option><option>H4</option><option>H1</option><option>M15</option><option>M5</option><option>M1</option></select></label>
+        <label>Marco<select id="tf"><option selected>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>
         <button type="submit">Cargar gráfico</button>
         <label>Velas visibles<select id="windowSize"><option value="auto" selected>Por ancho</option><option>80</option><option>160</option><option>320</option><option id="customWindowSize" hidden></option></select></label>
         <button type="button" id="back" aria-label="Velas anteriores">←</button>
@@ -70,6 +70,7 @@
         </div>
         <p id="ictStatus" class="status" role="status">Esperando velas cerradas de EURUSD…</p>
         <p id="ictZones" class="status"></p>
+        <p id="fvgContext" class="status"></p>
         <p id="dailyLevels" class="status"></p>
         <p id="fridayLevels" class="status"></p>
         <p id="dailyEvents" class="status"></p>
@@ -132,6 +133,16 @@
       </details>
       <div id="marks"></div>
     </aside>
+  </section>
+  <section class="panel radar" aria-labelledby="radarHeading">
+    <div class="section-title"><h2 id="radarHeading">Radar ICT · M15</h2><span id="radarCutoff"></span></div>
+    <p id="radarStatus" class="status" role="status">Esperando el primer cierre M15 del monitor.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Activo</th><th scope="col">Estado M15</th><th scope="col">Nivel observado</th><th scope="col">Siguiente condición</th><th scope="col">FVG residual</th></tr></thead>
+        <tbody id="radarRows"></tbody>
+      </table>
+    </div>
   </section>
   </section>
   <section id="analysisPanel" class="tab-panel" role="tabpanel" aria-labelledby="analysisTab" hidden>

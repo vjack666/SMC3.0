@@ -227,6 +227,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, self.server.market.universe())
             if url.path == "/api/health":
                 return self.reply(200, server_health(self.server.market))
+            if url.path == "/api/watchlist":
+                return self.reply(200, self.server.market.watchlist())
             if url.path in {"/api/chart", "/api/ict"}:
                 query = parse_qs(url.query)
                 symbol = query.get("symbol", [""])[0]

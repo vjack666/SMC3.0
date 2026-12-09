@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FRAMES = {name: getattr(mt5, "TIMEFRAME_" + name)
           for name in ("M1", "M5", "M15", "H1", "H4", "D1")}
+ICT3_TIMEFRAMES = frozenset(("D1", "H4", "H1", "M15"))
 EXECUTIONS = {mt5.DEAL_TYPE_BUY, mt5.DEAL_TYPE_SELL}
 OUT = {mt5.DEAL_ENTRY_OUT, mt5.DEAL_ENTRY_OUT_BY}
 MONEY = ("profit", "commission", "swap", "fee")
@@ -233,6 +234,8 @@ def workspace_key(symbol, frame):
 
 
 def chart(settings, symbol, frame):
+    if frame not in ICT3_TIMEFRAMES:
+        raise ValueError("Marco no soportado por ICT 3.0: %s. Usa D1, H4, H1 o M15." % frame)
     workspace_key(symbol, frame)
     with connection(settings):
         info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
