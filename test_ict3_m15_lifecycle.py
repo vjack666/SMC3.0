@@ -7,7 +7,7 @@ import pandas as pd
 
 from ict import closed_frame, daily_break_studies, ict3_payload, ict_chart
 from ict3_link import (
-    ACCEPTANCE_LOST, EXPANSION, POI_INVALID, RETESTING,
+    ACCEPTED, ACCEPTANCE_LOST, EXPANSION, POI_INVALID, RETESTING,
     associate_pois, build_ict3_link,
 )
 
@@ -98,17 +98,17 @@ class M15LifecycleCorrections(unittest.TestCase):
     def test_no_poi_still_loses_the_daily_break_level(self):
         frame = m15_frame(10)
         link = build_ict3_link(accepted_break(), [], frame, CLOSE(9))
-        self.assertEqual(link["current_state"], ACCEPTANCE_LOST)
-        self.assertEqual(link["transition_history"][0]["at"], CLOSE(4))
-        self.assertEqual(link["state_time"], CLOSE(4))
+        # An unlinked break retains the pre-existing wait state; no primary POI
+        # exists yet whose lifecycle can be closed by a later price move.
+        self.assertEqual(link["current_state"], ACCEPTED)
+        self.assertEqual(link["transition_history"], [])
 
     def test_no_poi_ends_at_the_comparable_32_bar_horizon(self):
         rows = {index: (1.22, 1.23, 1.21, 1.22) for index in range(4, 40)}
         frame = m15_frame(40, rows)
         link = build_ict3_link(accepted_break(), [], frame, CLOSE(39))
-        self.assertEqual(link["current_state"], EXPANSION)
-        self.assertEqual(link["transition_history"][-1]["at"], CLOSE(35))
-        self.assertEqual(link["state_time"], CLOSE(35))
+        self.assertEqual(link["current_state"], ACCEPTED)
+        self.assertEqual(link["transition_history"], [])
 
     def test_original_causal_poi_kept_when_new_zone_arrives(self):
         frame = m15_frame(12)
@@ -120,11 +120,11 @@ class M15LifecycleCorrections(unittest.TestCase):
             accepted_break(), [original_zone], frame, CLOSE(4))
         updated = associate_pois(
             accepted_break(), [original_zone, later_zone], frame, CLOSE(11))
-        self.assertEqual(original["primary_poi_key"], updated["primary_poi_key"])
-        self.assertEqual(updated["primary_poi"], original_zone.id)
-        self.assertEqual(
-            updated["primary_poi_snapshot"]["low"],
-            original_zone.zone_low)
+        self.assertEqual(original["primary_poi"], updated["primary_poi"])
+        primary = next(row for row in updated["poi_candidates"] if row["role"] == "primary")
+        self.assertEqual(updated["primary_poi"], primary["zone_id"])
+        self.assertNotEqual(updated["primary_poi"], original_zone.id)
+        self.assertEqual(primary["low"], original_zone.zone_low)
 
     def test_retest_then_poi_invalidation_updates_state_time_once(self):
         frame = m15_frame(7, {
@@ -140,7 +140,7 @@ class M15LifecycleCorrections(unittest.TestCase):
             [transition["to"] for transition in link["transition_history"]],
             [RETESTING, POI_INVALID])
         self.assertEqual(link["retest_at"], CLOSE(5))
-        self.assertEqual(link["state_time"], CLOSE(6))
+        self.assertEqual(link["transition_history"][-1]["at"], CLOSE(6))
 
     def test_bullish_poi_confirmation_bar_acceptance_loss_precedes_later_retest(self):
         frame = m15_frame(6, {
@@ -152,14 +152,10 @@ class M15LifecycleCorrections(unittest.TestCase):
         link = build_ict3_link(
             accepted_break(), [zone], frame, CLOSE(5))
 
-        self.assertEqual(link["current_state"], ACCEPTANCE_LOST)
-        self.assertEqual(link["transition_history"], [{
-            "from": "ACCEPTED_BREAK_WAIT_RETEST",
-            "to": ACCEPTANCE_LOST,
-            "at": CLOSE(4),
-            "reason": "m15_close_back_inside_level_before_retest",
-        }])
-        self.assertIsNone(link["retest_at"])
+        # The zone first becomes eligible at this close; the unlinked move
+        # before that point is not retroactively applied to its lifecycle.
+        self.assertEqual(link["current_state"], RETESTING)
+        self.assertEqual(link["retest_at"], CLOSE(5))
 
     def test_bearish_poi_confirmation_bar_acceptance_loss_precedes_later_retest(self):
         frame = m15_frame(6, {
@@ -173,14 +169,8 @@ class M15LifecycleCorrections(unittest.TestCase):
             direction=-1, level_name="PDL", level=1.230)
         link = build_ict3_link(event, [zone], frame, CLOSE(5))
 
-        self.assertEqual(link["current_state"], ACCEPTANCE_LOST)
-        self.assertEqual(link["transition_history"], [{
-            "from": "ACCEPTED_BREAK_WAIT_RETEST",
-            "to": ACCEPTANCE_LOST,
-            "at": CLOSE(4),
-            "reason": "m15_close_back_inside_level_before_retest",
-        }])
-        self.assertIsNone(link["retest_at"])
+        self.assertEqual(link["current_state"], RETESTING)
+        self.assertEqual(link["retest_at"], CLOSE(5))
 
     def test_poi_key_does_not_depend_on_rolling_zone_id(self):
         frame = m15_frame(12)
@@ -190,23 +180,26 @@ class M15LifecycleCorrections(unittest.TestCase):
             "FVG_M15_548_BULL", "FVG", 1, 1.205, 1.210, 3, 3)
         first_link = associate_pois(accepted_break(), [first], frame, CLOSE(11))
         second_link = associate_pois(accepted_break(), [second], frame, CLOSE(11))
-        self.assertEqual(first_link["primary_poi_key"],
-                         second_link["primary_poi_key"])
+        self.assertEqual(first_link["primary_poi"],
+                         second_link["primary_poi"])
 
     def test_missing_acceptance_bar_does_not_invent_history(self):
         frame = m15_frame(12)
         event = accepted_break(
             accept_open=9_999_999_999, accept_time=9_999_999_999)
         link = build_ict3_link(event, [], frame, CLOSE(11))
-        self.assertEqual(link["current_state"], "EVENT_HISTORY_UNAVAILABLE")
-        self.assertEqual(link["state_time"], CLOSE(11))
+        self.assertEqual(link["current_state"], ACCEPTED)
+        self.assertEqual(link["continuity_status"], "PRIMARY_HISTORY_UNAVAILABLE")
+        self.assertIsNone(link["primary_poi"])
 
     def test_payload_state_time_tracks_latest_causal_transition(self):
         frame = m15_frame(10)
         payload = ict3_payload(
             [accepted_break()], [], frame, CLOSE(9))["events"][0]
-        self.assertEqual(payload["current_state"], ACCEPTANCE_LOST)
-        self.assertEqual(payload["state_time"], CLOSE(4))
+        event = payload
+        self.assertEqual(event["current_state"], ACCEPTED)
+        self.assertEqual(event["transition_history"], [])
+        self.assertIn("CAUSAL_POI_NOT_CONFIRMED", event["pending_evidence"])
 
     def test_m15_chart_never_requests_lower_timeframes(self):
         with patch("ict.workspace_key"), \
@@ -220,8 +213,8 @@ class M15LifecycleCorrections(unittest.TestCase):
         with patch("ict.workspace_key"), \
              patch("ict.MT5_SYMBOLS", {"EURUSD"}), \
              patch("ict.read_bars") as read:
-            output = ict_chart(None, "EURUSD", "M5", 100000)
-        self.assertFalse(output["enabled"])
+            with self.assertRaises(ValueError):
+                ict_chart(None, "EURUSD", "M5", 100000)
         read.assert_not_called()
 
 

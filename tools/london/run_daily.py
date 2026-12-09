@@ -110,7 +110,9 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
                 frame: freshness.classify_series(
                     [{"time": row[0], "open": row[1], "high": row[2], "low": row[3],
                       "close": row[4], "tick_volume": 0, "spread": 0, "real_volume": 0}
-                     for row in source[2][frame]],
+                     for row in source[2][frame]
+                     if not (frame == "D1" and not by_frame["D1"].opened
+                             and row[0] == cutoff // 86400 * 86400)],
                     period_seconds=dukascopy_session.FRAMES[frame][1], cutoff_epoch=cutoff,
                     broker_clock_offset_seconds=0, interpretation="compensate",
                     symbol=symbol, timeframe=frame,
@@ -136,12 +138,22 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
                     "symbols": sorted(broker_symbols),
                 },
                 DUKASCOPY: {
-                    "status": ("MEASURED" if all(
+                    "status": ("PARTIAL" if any(
+                        symbol in dukascopy_bars and "D1" in dukascopy_bars[symbol]
+                        and not dukascopy_bars[symbol]["D1"].opened
+                        for symbol, route in allocation.items() if route.provider == DUKASCOPY
+                    ) else "MEASURED" if all(
                         symbol in dukascopy_bars and set(dukascopy_bars[symbol]) == set(exporter.PROFILE)
                         for symbol, route in allocation.items() if route.provider == DUKASCOPY
                     ) else "PARTIAL" if dukascopy_bars else "NOT_CONFIGURED"),
                     "clock_offset_seconds": 0,
                     "timestamp_semantics": "UTC",
+                    "daily_bar_mode": {
+                        symbol: ("ARCHIVE_CLOSED_HISTORY_WITH_UTC_BOUNDARY"
+                                 if "D1" in dukascopy_bars.get(symbol, {})
+                                 and not dukascopy_bars[symbol]["D1"].opened else "LIVE_SESSION_BAR")
+                        for symbol, route in allocation.items() if route.provider == DUKASCOPY
+                    },
                     "symbols": sorted(symbol for symbol, route in allocation.items()
                                       if route.provider == DUKASCOPY),
                 },
@@ -243,10 +255,12 @@ def run_session(repo, window, *, requested_day=None, recovery=False, no_publish=
         fetch = session_fetcher or dukascopy_session.fetch_day
         for symbol in duka_symbols:
             try:
-                duka_bars[symbol] = {
-                    frame: fetch(symbol, frame, day, cutoff=cutoff)
-                    for frame in exporter.PROFILE
-                }
+                duka_bars[symbol] = {}
+                for frame in exporter.PROFILE:
+                    options = {"cutoff": cutoff}
+                    if frame == "D1":
+                        options["allow_empty"] = True
+                    duka_bars[symbol][frame] = fetch(symbol, frame, day, **options)
                 external_results[symbol] = dukascopy_ict.analyze_results(
                     engine, archive_root, symbol, duka_bars[symbol], cutoff)
             except Exception as exc:

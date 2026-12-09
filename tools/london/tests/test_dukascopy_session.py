@@ -96,3 +96,12 @@ def test_fetch_day_applies_exact_session_cutoff_before_returning_bars():
     with pytest.raises(ValueError, match="inside the requested UTC date"):
         duka.fetch_day("UKOUSD", "M15", day, cutoff=cutoff + 86400,
                        runner=simulated, npx="fake")
+
+
+def test_empty_headerless_daily_response_is_opt_in(tmp_path):
+    path = tmp_path / "empty.csv"
+    path.write_text("", encoding="utf-8")
+    cutoff = int(datetime(2026, 12, 9, 8, 15, tzinfo=timezone.utc).timestamp())
+    with pytest.raises(ValueError, match="schema"):
+        duka.parse_raw(path, "D1", cutoff)
+    assert duka.parse_raw(path, "D1", cutoff, allow_empty=True) == duka.SessionBars("D1", (), ())

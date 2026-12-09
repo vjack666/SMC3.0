@@ -83,6 +83,19 @@ def test_builds_four_frame_source_from_hash_verified_archive_and_cutoff(tmp_path
     assert all(len(rows) == 46 for rows in bars.values())
 
 
+def test_empty_d1_uses_zero_price_boundary_and_discards_archive_same_day_ohlc(tmp_path):
+    cutoff = int(datetime(2026, 12, 9, 8, 15, tzinfo=timezone.utc).timestamp())
+    archive = make_archive(tmp_path / "archive", cutoff)
+    sessions_without_d1 = sessions(cutoff)
+    sessions_without_d1["D1"] = SessionBars("D1", (), ())
+    _digits, _tick, bars, _spreads = source_from_archive(
+        archive, "UKOUSD", sessions_without_d1, cutoff)
+    boundary = cutoff // 86400 * 86400
+    marker = next(row for row in bars["D1"] if row[0] == boundary)
+    assert marker == (boundary, 0.0, 0.0, 0.0, 0.0)
+    assert bars["D1"][-1][0] == boundary
+
+
 def test_rejects_archive_hash_mismatch(tmp_path):
     cutoff = 1_735_689_600
     archive = make_archive(tmp_path / "archive", cutoff)
@@ -140,3 +153,26 @@ def test_capture_evidence_records_verified_dukascopy_profile_and_opening(tmp_pat
         assert evidence["provider_report.json"]["symbols"][symbol]["status"] == "VERIFIED"
         assert evidence["opening_m15.json"]["symbols"][symbol]["status"] == "VERIFIED"
         assert evidence["freshness_report.json"]["results"][symbol]["M15"]["last_bar_close_epoch"] == cutoff
+    assert evidence["provider_report.json"]["providers"]["Dukascopy"]["status"] == "MEASURED"
+
+
+def test_capture_evidence_marks_empty_daily_session_as_partial(tmp_path, monkeypatch):
+    window = SESSIONS["london_0815"]
+    day = date(2026, 12, 9)
+    cutoff = int(window.cutoff(day).timestamp())
+    archive = make_archive(tmp_path / "archive", cutoff)
+    by_symbol = {symbol: session_evidence(cutoff, window) for symbol in ("UKOUSD", "USOUSD")}
+    for frames in by_symbol.values():
+        frames["D1"] = SessionBars("D1", (), ())
+
+    monkeypatch.setattr(run_daily.freshness, "build_report", lambda _mt5, _epoch, symbols, **_kwargs: {
+        "broker_clock_offset_seconds": 0, "broker_clock": {"source": "disabled"},
+        "results": {symbol: {} for symbol in symbols}, "summary": {}})
+    engine = SimpleNamespace(connection=lambda _settings: nullcontext(), mt5=object())
+    _, evidence = run_daily.capture_evidence(
+        engine, {}, tuple(by_symbol), window, day, cutoff,
+        kind="LOCAL_DIAGNOSTIC", offset_override=0, dukascopy_bars=by_symbol,
+        history_archive_root=archive)
+    duka = evidence["provider_report.json"]["providers"]["Dukascopy"]
+    assert duka["status"] == "PARTIAL"
+    assert duka["daily_bar_mode"]["UKOUSD"] == "ARCHIVE_CLOSED_HISTORY_WITH_UTC_BOUNDARY"

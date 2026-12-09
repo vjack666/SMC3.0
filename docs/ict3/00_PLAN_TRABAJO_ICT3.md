@@ -20,11 +20,11 @@ Consolidar ICT 3.0 como un sistema local de observación reproducible: recibir d
 | Módulo | Estado | Salida requerida |
 | --- | --- | --- |
 | 1. Infraestructura del servidor | **PARCIAL / BLOQUEADO operacionalmente** | Código y pruebas focales integrados. La última inspección encontró 8766 cerrado, registros PID obsoletos, tareas ICT3 habilitadas con último resultado `4294770688`; la política de Windows bloqueó la prevalidación PowerShell. No iniciar ni cambiar políticas hasta resolver el bloqueo de seguridad. |
-| 2. Publicación de sesiones | **IMPLEMENTADO / VERIFICADO offline** | La captura cablea Dukascopy al ICT fijado usando archivo hash-verificado + día actual, solo hasta el corte UTC; reporta procedencia, frescura y apertura M15. Faltan sesiones reales/cortes controlados y promoción; no activar tareas aún. |
+| 2. Publicación de sesiones | **IMPLEMENTADO / VERIFICADO offline; proveedor Dukascopy parcial** | Prueba real de solo lectura: ambos símbolos entregan H4/H1/M15 y el motor produce D1/H4/H1/M15 usando archivo hash-verificado al corte. Dukascopy devuelve D1 vacío mientras el día UTC sigue abierto; se usa historial cerrado más marcador temporal sin precios y se informa `PARTIAL`. Falta una captura de sesión controlada MT5/Dukascopy y promoción; no activar tareas aún. |
 | 3. Motor ICT y radar | **IMPLEMENTADO / VERIFICADO (offline)** | Radar/FVG/causalidad M15 y cuatro gráficos OHLC D1/H4/H1/M15 integrados; suites focales pasan. La operación real del servidor y el flujo proveedor→informe siguen pendientes. |
 | 4. Certificación histórica | **PARCIAL** | Verificador offline da integridad PASS (3.284 archivos, 2.143.909 filas); cobertura PARTIAL y elegibilidad de replay INELIGIBLE por dos velas H4 abiertas. Offset histórico MT5/calendario y atribución original de Dukascopy sin verificar. |
 | 5. Investigación y simulación | **BLOQUEADO POR DATOS** | No iniciar métricas ni calibración hasta resolver offset/calendario y cobertura; preservar replay causal, OOS y denominadores. No afirmar rentabilidad. |
-| 6. Integración y versión final | **EN CURSO / NO CERTIFICADA** | Los grupos M1–M4 tienen evidencia parcial. La suite integral aún no es limpia: un conjunto legado de ciclo M15 registra expectativas incompatibles con la continuidad primaria actual; requiere reconciliación con pruebas de ambas ramas antes del cierre. |
+| 6. Integración y versión final | **VERIFICADA OFFLINE / NO OPERACIONAL** | Suite integral: 409 aprobadas, 1 omitida y una advertencia heredada de Pandas4. La certificación operacional sigue abierta por M1 (servidor y tareas) y M2 (captura controlada y promoción); el módulo histórico permanece parcial. |
 
 ## Módulo 1 — Integración y reparación del servidor local
 

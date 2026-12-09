@@ -273,3 +273,28 @@ siguiente paso. Fechas y horas en America/Guayaquil.
   impedido por la política de ejecución y no se cambiaron tareas, ACL ni
   políticas. No se habilitaron órdenes; se mantienen los invariantes de solo
   observación.
+
+## 2026-12-09 15:13 America/Guayaquil — D1 parcial y regresión integral
+
+- **Dukascopy real, solo lectura:** UKOUSD y USOUSD devolvieron D1 vacío,
+  H4 con 2 barras cerradas/3 abiertas, H1 con 8/9 y M15 con 33/34 al corte
+  `2026-12-09T08:15:00Z`. El motor ICT fijado produjo D1/H4/H1/M15 para ambos.
+- **Tratamiento D1:** cuando el proveedor no entrega una vela diaria abierta,
+  el adaptador conserva el histórico diario cerrado y sustituye la posible
+  fila del día por un marcador UTC con OHLC cero, que el motor excluye como
+  vela en formación. La frescura no cuenta ese marcador; `provider_report.json`
+  especifica `ARCHIVE_CLOSED_HISTORY_WITH_UTC_BOUNDARY` y el estado del
+  proveedor es `PARTIAL`. No se fabrican precios ni se afirma cobertura D1 en
+  vivo.
+- **Pruebas:** suite completa en el worktree con el motor ICT2 fijado:
+  `409 passed, 1 skipped`; queda una advertencia heredada de Pandas4.
+  Las pruebas focales del lector/adaptador/certificación también pasan.
+- **Estado M6:** verificado offline; no operacional. M1 sigue bloqueado por
+  política ACL/PowerShell, y M2 aún necesita captura controlada y promoción.
+  M4 permanece con cobertura parcial y replay no elegible. No se arrancaron
+  servicios, no se tocaron tareas ni políticas y no se publicaron sesiones.
+- **Seguridad:** `OBSERVE_ONLY_NO_ORDER`; `entry_authorized=false`.
+- **Trazabilidad:** `docs/AI_MEMORY_GRAPH.md` quedó actualizado. Graphify no se
+  regeneró: el ejecutable no existe en este worktree aislado y previamente
+  Windows App Control bloqueó su ejecución en el checkout principal. No se
+  eludió esa política. Se guardará el handoff de este avance en Engram.

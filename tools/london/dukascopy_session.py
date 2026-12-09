@@ -52,7 +52,7 @@ def command(symbol, frame, day, npx="npx.cmd", output_dir=None):
             "--retries", "0", "--no-fail-after-retries", "--batch-size", "10"]
 
 
-def parse_raw(path, frame, cutoff):
+def parse_raw(path, frame, cutoff, *, allow_empty=False):
     if frame not in FRAMES:
         raise ValueError(f"unsupported frame: {frame}")
     period = FRAMES[frame][1]
@@ -60,6 +60,8 @@ def parse_raw(path, frame, cutoff):
     with Path(path).open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         required = {"timestamp", "open", "high", "low", "close"}
+        if not (reader.fieldnames or ()) and allow_empty:
+            return SessionBars(frame, (), ())
         if not required.issubset(reader.fieldnames or ()):
             raise ValueError("Dukascopy CSV schema mismatch")
         for row in reader:
@@ -92,10 +94,12 @@ def parse_raw(path, frame, cutoff):
         opened_rows.append((*row, finalized))
         if finalized:
             closed_rows.append(row)
+    if not opened_rows and not allow_empty:
+        raise ValueError("Dukascopy CSV contains no bars")
     return SessionBars(frame, tuple(closed_rows), tuple(opened_rows))
 
 
-def fetch_day(symbol, frame, day, *, cutoff=None, runner=subprocess.run, npx=None):
+def fetch_day(symbol, frame, day, *, cutoff=None, allow_empty=False, runner=subprocess.run, npx=None):
     """Fetch a UTC date but admit bars only through the requested causal cutoff."""
     npx = npx or shutil.which("npx.cmd") or "npx.cmd"
     day_start = int(datetime.combine(day, time.min, UTC).timestamp())
@@ -113,7 +117,7 @@ def fetch_day(symbol, frame, day, *, cutoff=None, runner=subprocess.run, npx=Non
         paths = list(Path(temp).glob(pattern))
         if len(paths) != 1:
             raise RuntimeError(f"Dukascopy provider returned {len(paths)} matching files")
-        parsed = parse_raw(paths[0], frame, cutoff)
+        parsed = parse_raw(paths[0], frame, cutoff, allow_empty=allow_empty)
         start = int(datetime.combine(day, time.min, UTC).timestamp())
         opened = tuple(row for row in parsed.opened if start <= row[0] <= cutoff)
         closed = tuple(row for row in parsed.closed if start <= row[0] < cutoff)

@@ -94,12 +94,22 @@ def source_from_archive(root, symbol, session_bars, cutoff):
                     or high < max(o, close) or low > min(o, close)):
                 raise ValueError("DUKASCOPY_SESSION_OHLC_INVALID")
             rows[int(opened)] = (int(opened), *values)
+        d1_boundary = None
+        if frame == "D1" and not session.opened:
+            # Dukascopy may return a headerless CSV while the UTC daily candle
+            # is still forming. Use a timestamp-only marker so the pinned
+            # reader excludes it as the final, unclosed row. Never retain the
+            # archive's same-day OHLC: it may include prices after cutoff.
+            d1_boundary = cutoff // FRAMES[frame][1] * FRAMES[frame][1]
+            rows[d1_boundary] = (d1_boundary, 0.0, 0.0, 0.0, 0.0)
         ordered = tuple(rows[key] for key in sorted(rows))
         if len(ordered) < 40:
             raise ValueError(f"DUKASCOPY_HISTORY_INSUFFICIENT:{symbol}:{frame}:{len(ordered)}")
         # Never infer a final close from an archive-only last row.
         forming = [row for row in session.opened if not bool(row[5]) and int(row[0]) <= cutoff]
-        if len(forming) != 1 or int(forming[0][0]) != int(session.opened[-1][0]):
+        if d1_boundary is not None:
+            forming = [(d1_boundary, 0, 0, 0, 0, False)]
+        if len(forming) != 1 or (session.opened and int(forming[0][0]) != int(session.opened[-1][0])):
             raise ValueError(f"DUKASCOPY_FORMING_BAR_UNAVAILABLE:{symbol}:{frame}")
         period = FRAMES[frame][1]
         if ordered[-1][0] > cutoff or ordered[-1][0] - ordered[-2][0] > period * 3:

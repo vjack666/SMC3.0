@@ -7,7 +7,7 @@ from unittest.mock import Mock
 from diario import read_json
 from motor_smc.avisos import MarketNotices
 from motor_smc.servicio import MarketPanel
-from motor_smc.instrumentos import FOREX_SYMBOLS
+from motor_smc.instrumentos import MT5_SYMBOLS
 
 
 NOW = datetime(2026, 11, 20, 15, tzinfo=timezone.utc)
@@ -67,27 +67,28 @@ class MarketNoticesTest(TestCase):
         self.assertIn("sin conexión", notify.call_args_list[0].args[1])
         self.assertIn("recuperada", notify.call_args_list[1].args[1])
 
-    def test_forex_and_us30_are_pinned_without_using_view_slots(self):
+    def test_full_catalog_is_monitored_without_using_view_slots(self):
         panel = MarketPanel(notices=Mock())
-        self.assertEqual(panel.watch_scopes, tuple((symbol, "M15") for symbol in (*FOREX_SYMBOLS, "US30")))
+        self.assertEqual(panel.watch_scopes, tuple((symbol, "M15") for symbol in MT5_SYMBOLS))
         for symbol in ("EURAUD", "EURCAD", "EURJPY", "AUDUSD", "USDJPY", "GER30", "SPX500"):
             panel.read(symbol, "H1")
-        self.assertEqual(len(panel.scopes), 33)
+        self.assertEqual(len(panel.scopes), 39)  # 33 pinned M15 watches + six view leases
         self.assertTrue(set(panel.watch_scopes) <= panel.scopes.keys())
 
     def test_batch_reuses_calculation_until_closed_signature_changes(self):
         from test_motor_smc import bars_at
 
-        source = bars_at(10)
+        source = bars_at(AT)
         full = Mock(return_value=(5, .00001, source, ()))
         probe = Mock(return_value={"EURUSD": ({"M15": source["M15"]}, AT, AT)})
         monitor = MarketPanel(lambda: {"terminal": "mock", "login": 1, "server": "demo"},
-                              bars=full, analysis=Mock(return_value={"asof": 10}),
-                              openings=Mock(), clock=lambda: NOW, notices=Mock(), watch_heads=probe)
+                              bars=full, analysis=Mock(return_value={"asof": AT, "latest_closed": AT}),
+                              openings=Mock(), clock=lambda: NOW, notices=Mock(), watch_heads=probe,
+                              state_path=None)
         key = ("EURUSD", "M15")
         batch = [(key, monitor.scopes[key])]
         monitor.refresh_watch_batch(batch)
         monitor.refresh_watch_batch(batch)
         self.assertEqual(full.call_count, 1)
         self.assertEqual(monitor.notices.observe_analysis.call_count, 1)
-        self.assertEqual(monitor.universe()["intraday"]["EURUSD"]["closed"], 10)
+        self.assertEqual(monitor.universe()["intraday"]["EURUSD"]["closed"], AT)

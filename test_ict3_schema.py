@@ -1,4 +1,4 @@
-"""Compatibilidad histórica de esquema para campos M5/M1 del bloque ``ict3``.
+"""M15-only schema for the active ICT3 payload.
 
 Fase 5, agente de contrato y esquema.  Los payloads NO se escriben a mano: se
 producen con las funciones reales del pipeline -- ``ict.analyze_cached`` (que
@@ -7,12 +7,11 @@ internamente usa ``ict.ict3_payload`` + ``ict3_link.link_breaks``) y
 estructuralmente válidas.  No se contacta MT5, no se escribe en ``data/`` y no
 se crean rutas de orden, cuenta ni posición.
 
-La ruta activa no usa ``attach_confirmations``; estas pruebas conservan la
-validación del subcontrato histórico. Se comprueba que:
+La ruta activa no usa ``attach_confirmations`` ni carga datos M5/M1. Se comprueba que:
   * los campos obligatorios están presentes y con el tipo declarado;
   * ``entry_authorized`` es ``False`` en TODOS los eventos;
   * no aparecen ``entry/order/fill/lots/volume/pnl`` en ningún nivel;
-  * los casos de espera legítima (sin retest, sin M5, sin stop, sin liquidez)
+  * los casos de espera legítima (sin retest o sin POI causal)
     se explican con un motivo explícito y sin inventar evidencia.
 
 Este archivo es autónomo: no importa ``ict3_contract`` (que puede cambiar en
@@ -24,7 +23,7 @@ import copy
 import unittest
 
 from ict import analyze_cached, closed_frame, ict3_payload
-from ict3_confirm import MODE, attach_confirmations
+from ict3_confirm import MODE
 
 SCHEMA_VERSION = "0.2-research"
 NUMBER = (int, float)
@@ -176,18 +175,10 @@ def _histories():
     return flat, break_hist
 
 
-def _lower_source():
-    """Velas M5/M1 cerradas, todas con cierre <= cutoff."""
-    m5 = tuple((BASE + i * 300, 1.20, 1.201, 1.199, 1.20) for i in range(-10, 21))
-    m1 = tuple((BASE + i * 60, 1.20, 1.201, 1.199, 1.20) for i in range(-10, 21))
-    return (5, 0.00001, {"M5": m5, "M1": m1}, ())
-
-
 def _flat_payload():
     flat, _ = _histories()
     cutoff = BASE - 55 * 86400 + 55 * 86400  # BASE, suficiente para 56 velas D1
     result = copy.deepcopy(analyze_cached(flat, "M15", cutoff, symbol="EURUSD", digits=5))
-    attach_confirmations(result, None, cutoff, digits=5)
     return result, cutoff
 
 
@@ -197,12 +188,11 @@ def _break_payload():
     cutoff = BASE + 20 * 900
     result = copy.deepcopy(analyze_cached(break_hist, "M15", cutoff,
                                           symbol="EURUSD", digits=5))
-    attach_confirmations(result, None, cutoff, digits=5)
     return result, cutoff
 
 
-def _confirmed_payload(lower=True):
-    """Retest causal real, con o sin datos M5/M1.  Todo vía funciones reales."""
+def _post_break_payload():
+    """Post-break M15 payload; lower timeframes are never loaded."""
     _, break_hist = _histories()
     cutoff = BASE + 20 * 900
     result = copy.deepcopy(analyze_cached(break_hist, "M15", cutoff,
@@ -211,7 +201,6 @@ def _confirmed_payload(lower=True):
     # ict3_payload es exactamente la función que analyze_cached usa para el bloque.
     result["ict3"] = ict3_payload(result["ict3_breaks"], [_causal_zone()], frame,
                                   cutoff, symbol="EURUSD")
-    attach_confirmations(result, _lower_source() if lower else None, cutoff, digits=5)
     return result, cutoff
 
 
@@ -248,8 +237,7 @@ class Ict3SchemaTests(unittest.TestCase):
         cls.payloads = {
             "flat": _flat_payload(),
             "no_retest": _break_payload(),
-            "confirmed_nodata": _confirmed_payload(lower=False),
-            "confirmed_m5": _confirmed_payload(lower=True),
+            "post_break": _post_break_payload(),
         }
 
     def check_section(self, node, fields, label):
@@ -319,16 +307,16 @@ class Ict3SchemaTests(unittest.TestCase):
             self.check_event(event, f"ict3.event[{i}](no_retest)", confirm=False)
             self.assertFalse(EVENT_CONFIRMATION.keys() & event.keys())
 
-    def test_03_full_event_schema_with_confirmations(self):
-        """RETESTING real + M5/M1: todos los campos base y de confirmación."""
-        result, _ = self.payloads["confirmed_m5"]
+    def test_03_full_event_schema_remains_m15_only(self):
+        """Post-break events retain the base schema without M5/M1 fields."""
+        result, _ = self.payloads["post_break"]
         block = result["ict3"]
         self.check_top(block, "ict3(confirmed)")
         self.check_load(block["load"], "ict3.load(confirmed)")
         self.assertTrue(block["events"])
         for i, event in enumerate(block["events"]):
-            self.check_event(event, f"ict3.event[{i}](confirmed)", confirm=True)
-            self.assertEqual(event["current_state"], "RETESTING_POI")
+            self.check_event(event, f"ict3.event[{i}](post_break)", confirm=False)
+            self.assertFalse(EVENT_CONFIRMATION.keys() & event.keys())
 
     def test_04_entry_authorized_is_always_false(self):
         """Invariante de observación en los cuatro payloads reales."""
@@ -361,38 +349,30 @@ class Ict3SchemaTests(unittest.TestCase):
         load = result["ict3"]["load"]
         self.assertFalse(load["m5_loaded"])
         self.assertFalse(load["m1_loaded"])
-        self.assertEqual(load["load_reason"], "NOT_REQUESTED_NO_M15_RETEST")
+        self.assertEqual(load["load_reason"], "NOT_USED_M15_AUTHORITY")
         self.assertEqual(load["coverage"]["events_requested"], 0)
         for event in result["ict3"]["events"]:
             self.assertTrue(event["wait_reason"])
             self.assertIs(event["entry_authorized"], False)
             self.assertFalse(EVENT_CONFIRMATION.keys() & event.keys())
 
-    def test_08_wait_without_m5_data_never_invents(self):
-        """Sin M5: estado WAIT, motivos explícitos, campos nulos y sin entrada."""
-        result, _ = self.payloads["confirmed_nodata"]
+    def test_08_wait_without_m15_retest_never_requests_lower_data(self):
+        """Without an M15 retest the producer must not load M5/M1."""
+        result, _ = self.payloads["post_break"]
         load = result["ict3"]["load"]
-        self.assertEqual(load["load_reason"], "LOWER_SOURCE_UNAVAILABLE")
+        self.assertEqual(load["load_reason"], "NOT_USED_M15_AUTHORITY")
         self.assertFalse(load["m5_loaded"])
+        self.assertFalse(load["m1_loaded"])
         for event in result["ict3"]["events"]:
-            self.check_event(event, "ict3.event(confirmed_nodata)", confirm=True)
-            self.assertEqual(event["confirmation_state"], "WAIT_M5_M1_CONFIRMATION")
-            self.assertIn("M5_M1_CONFIRMATION_NOT_LOADED", event["pending_evidence"])
-            self.assertIsNone(event["defense_at"])
-            self.assertIsNone(event["stop_price"])
+            self.assertFalse(EVENT_CONFIRMATION.keys() & event.keys())
+            self.assertTrue(event["pending_evidence"])
             self.assertIs(event["entry_authorized"], False)
 
-    def test_09_wait_without_stop_and_liquidity(self):
-        """Sin stop ni liquidez: pendiente observable, nunca invalidación/entrada."""
-        result, _ = self.payloads["confirmed_m5"]
+    def test_09_active_payload_has_no_lower_timeframe_stop_or_target_fields(self):
+        """The active observation payload exposes no M5/M1 trade fields."""
+        result, _ = self.payloads["post_break"]
         for event in result["ict3"]["events"]:
-            pending = event["pending_evidence"]
-            if "NO_STRUCTURAL_STOP" in pending:
-                self.assertEqual(event["stop_basis"], "NO_STRUCTURAL_STOP")
-                self.assertIsNone(event["stop_price"])
-            if event["target_policy_status"] == "NO_STRUCTURAL_REFERENCE":
-                self.assertIsNone(event["target_price"])
-                self.assertEqual(event["target_liquidity"], [])
+            self.assertFalse(EVENT_CONFIRMATION.keys() & event.keys())
             self.assertIs(event["entry_authorized"], False)
             self.assertTrue(event["wait_reason"])
 
