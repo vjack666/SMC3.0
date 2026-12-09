@@ -315,3 +315,20 @@ siguiente paso. Fechas y horas en America/Guayaquil.
   procesos ni tareas, no se modificaron ACL/políticas y no se abrieron órdenes.
   M1 queda parcial/bloqueado a la espera de un arranque verificable bajo las
   restricciones del propietario.
+
+## 2026-12-09 17:26 America/Guayaquil — Revalidación del preflight M1
+
+- `Get-ExecutionPolicy -List` informa `RemoteSigned` en LocalMachine, sin
+  políticas de proceso/usuario/máquina. La tarea apunta al script local sin
+  firma y sin `Zone.Identifier`; el parser AST no encuentra errores.
+- Ejecutado el modo estrictamente de solo lectura
+  `ict3_windows_startup_gate.ps1 -Mode Supervisor -CheckOnly`: devuelve
+  `Normal`, código 0. Esta rama solo calcula la decisión de horario y retorna;
+  no inicia worker ni crea archivos. Se corrige el dato operativo anterior:
+  este preflight ya no aparece bloqueado en el estado actual.
+- La certificación M1 sigue parcial: terminal64 no está ejecutándose, puerto
+  8766 sigue cerrado, el supervisor reportó código 1 y su log anterior registró
+  falta de respuesta HTTP. `-CheckOnly` no prueba ACL, conexión DEMO ni salud.
+  No se activó el modo Supervisor, no se inició MetaTrader ni se modificaron
+  tareas o políticas. Próximo paso: resolver/verificar el arranque de cuenta y
+  ACL por un camino permitido antes de activar.
