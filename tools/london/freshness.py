@@ -439,10 +439,13 @@ def build_report(mt5, cutoff_epoch: int, symbols: Sequence[str], *,
                  clock_offset_override: Optional[int] = None,
                  clock_source: str = "ticks",
                  clock_snap_seconds: int = 3600,
-                 weekend_days: Sequence[int] = WEEKEND_DAYS) -> dict:
+                 weekend_days: Sequence[int] = WEEKEND_DAYS,
+                 timeframes: Sequence[str] = TIMEFRAME_ORDER,
+                 broker_symbols: Optional[dict[str, str]] = None) -> dict:
     symbols = sorted(set(symbols))
+    names = {symbol: symbol for symbol in symbols} if broker_symbols is None else broker_symbols
     if clock_source == "ticks":
-        clock = measure_broker_clock(mt5, symbols, clock_snap_seconds)
+        clock = measure_broker_clock(mt5, [names[s] for s in symbols if names.get(s)], clock_snap_seconds)
     else:
         clock = {
             "source": "disabled",
@@ -466,12 +469,13 @@ def build_report(mt5, cutoff_epoch: int, symbols: Sequence[str], *,
 
     results: dict[str, dict] = {}
     for symbol in symbols:
-        info = mt5.symbol_info(symbol)
+        broker_symbol = names.get(symbol)
+        info = mt5.symbol_info(broker_symbol) if broker_symbol else None
         present = info is not None
         if present:
-            mt5.symbol_select(symbol, True)
+            mt5.symbol_select(broker_symbol, True)
         cells: dict[str, dict] = {}
-        for timeframe in TIMEFRAME_ORDER:
+        for timeframe in timeframes:
             if not present:
                 cells[timeframe] = _empty_cell(
                     symbol, timeframe, "SYMBOL_MISSING", "SYMBOL_NOT_FOUND",
@@ -480,7 +484,7 @@ def build_report(mt5, cutoff_epoch: int, symbols: Sequence[str], *,
                     offset_seconds=offset, interpretation=interpretation)
                 continue
             try:
-                raw = mt5.copy_rates_from_pos(symbol, mt5_timeframe(mt5, timeframe),
+                raw = mt5.copy_rates_from_pos(broker_symbol, mt5_timeframe(mt5, timeframe),
                                               0, int(max_bars))
                 if raw is None:
                     cell = _empty_cell(
@@ -524,7 +528,7 @@ def build_report(mt5, cutoff_epoch: int, symbols: Sequence[str], *,
         "broker_clock": clock,
         "clock_interpretation": interpretation,
         "weekend_days": list(weekend_days),
-        "timeframes": list(TIMEFRAME_ORDER),
+        "timeframes": list(timeframes),
         "max_bars": int(max_bars),
         "summary": summary,
         "results": results,
