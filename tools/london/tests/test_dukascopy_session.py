@@ -78,3 +78,21 @@ def test_successful_fetch_uses_only_simulated_csv_and_discards_future_rows():
     bars = duka.fetch_day("UKOUSD", "M15", day, runner=simulated, npx="fake")
     assert [x[0] for x in bars.closed] == [cutoff - 900]
     assert [x[0] for x in bars.opened] == [cutoff - 900, cutoff]
+
+
+def test_fetch_day_applies_exact_session_cutoff_before_returning_bars():
+    day = date(2026, 12, 9)
+    cutoff = int(datetime(2026, 12, 9, 8, 30, tzinfo=timezone.utc).timestamp())
+
+    def simulated(args, **kwargs):
+        out = Path(args[args.index("-dir") + 1])
+        csv_file(out, [row(cutoff - 900), row(cutoff), row(cutoff + 900)])
+        return type("Proc", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+    bars = duka.fetch_day("UKOUSD", "M15", day, cutoff=cutoff,
+                          runner=simulated, npx="fake")
+    assert [item[0] for item in bars.closed] == [cutoff - 900]
+    assert [item[0] for item in bars.opened] == [cutoff - 900, cutoff]
+    with pytest.raises(ValueError, match="inside the requested UTC date"):
+        duka.fetch_day("UKOUSD", "M15", day, cutoff=cutoff + 86400,
+                       runner=simulated, npx="fake")

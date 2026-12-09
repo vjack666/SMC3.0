@@ -95,10 +95,14 @@ def parse_raw(path, frame, cutoff):
     return SessionBars(frame, tuple(closed_rows), tuple(opened_rows))
 
 
-def fetch_day(symbol, frame, day, *, runner=subprocess.run, npx=None):
-    """Fetch a single UTC session date. `runner` is injectable; tests never use network."""
+def fetch_day(symbol, frame, day, *, cutoff=None, runner=subprocess.run, npx=None):
+    """Fetch a UTC date but admit bars only through the requested causal cutoff."""
     npx = npx or shutil.which("npx.cmd") or "npx.cmd"
-    cutoff = int(datetime.combine(day + timedelta(days=1), time.min, UTC).timestamp())
+    day_start = int(datetime.combine(day, time.min, UTC).timestamp())
+    day_end = int(datetime.combine(day + timedelta(days=1), time.min, UTC).timestamp())
+    cutoff = int(cutoff) if cutoff is not None else day_end
+    if not day_start <= cutoff <= day_end:
+        raise ValueError("session cutoff must fall inside the requested UTC date")
     with tempfile.TemporaryDirectory(prefix="ict3-duka-session-") as temp:
         proc = runner(command(symbol, frame, day, npx, temp), capture_output=True,
                       text=True, timeout=900, shell=False)
