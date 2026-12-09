@@ -21,6 +21,11 @@ flowchart LR
   Canonical["docs/specs/ict3_master/"]
   M15["Perfil D1/H4/H1/M15"]
   Weekly["Informes semanales documentales"]
+  Sessions["Publicación Londres/NY · D1/H4/H1/M15"]
+  Duka["Dukascopy Brent/WTI · lector diario offline"]
+  Radar["Watchlist + FVG + cuatro gráficos OHLC"]
+  History["Archivo 2y · integridad PASS / replay INELIGIBLE"]
+  Operations["Servidor 8766 · OFFLINE / tareas habilitadas"]
 
   Agents -->|lee| Rules
   Agents -->|busca y guarda handoff| Engram
@@ -40,6 +45,12 @@ flowchart LR
   Canonical -->|cita| Evidence
   Weekly -->|resume sin alterar fuentes| Log
   Weekly -.->|estado de automatización debe verificarse| Evidence
+  Sessions -->|usa rutas por proveedor y cortes| Duka
+  Sessions -->|emite snapshot tras validación| Evidence
+  Duka -->|falta cableado para contexto completo| Sessions
+  Radar -->|usa continuidad causal M15| M15
+  History -->|califica cobertura y velas abiertas| Evidence
+  Operations -->|no certificado; estado real prevalece| Evidence
 ```
 
 ## Nodos vigentes
@@ -58,6 +69,11 @@ flowchart LR
 | `ICT3-SERVER-LIFECYCLE` | `server_lifecycle.py`, `smc.py`, scripts Windows bajo `tools/`. | Supervisor autenticado, un worker en 8766, health poll, restart/recovery/circuit breaker, backup/rollback que cubre frontend y herramientas, cierre semanal y compatibilidad con el token Bearer propietario. |
 | `ICT3-DESKTOP-LAUNCHER` | `tools/ict3_open_app.py` y `register_ict3_desktop.ps1`. | Reutiliza una ventana propia, la restaura/maximiza y evita un segundo lanzador concurrente. |
 | `PR-ICT3-CONSOLIDATION-2` | Pull request `vjack666/SMC3.0#2`. | Abierto contra `main`, `mergeable_state=clean`; no se ha fusionado. El primer HEAD `108ce21` no tenía workflow en `main`/HEAD y recibió cero checks. El corte siguiente añade `.github/workflows/ict3-validation.yml` para PR/push a `main` con ICT2 fijado y suites completas. |
+| `ICT3-SESSION-PIPELINE` | `tools/london/run_daily.py`, `tools/ny/`, commits `77e7cf8`, `8e061f0`. | 107 pruebas offline pasan; lector Dukascopy solo obtiene un día y no está cableado al contexto ICT completo. Sin captura ni promoción. |
+| `ICT3-RADAR-MULTICHART` | `watchlist.py`, `fvg_context.py`, `ict3_link.py`, `multi_chart.js`, commits `642c5fe`, `ed976a9`. | Radar causal M15/FVG, cuatro gráficos OHLC D1/H4/H1/M15; pruebas focales pasan. No demuestra servidor operativo. |
+| `ICT3-HISTORY-CERT` | `tools/verify_ict3_history.py`, manifiesto del archivo existente. | Integridad PASS; cobertura PARTIAL; replay INELIGIBLE por dos velas H4 abiertas. Offset/calendario MT5 y atribución original Dukascopy no verificados. |
+| `ICT3-WINDOWS-OPS-20261209` | `server_lifecycle.py status`, Programador de tareas y Windows PowerShell. | 8766 cerrado; PID almacenados obsoletos; supervisor y reconciliación semanal habilitados con `LastTaskResult=4294770688`. Preflight PowerShell impedido por política local. No iniciar ni cambiar política/ACL sin resolución permitida. |
+| `ICT3-INTEGRATION-REGRESSION-20261209` | `docs/ict3/BITACORA_IA.md`, asiento 14:27 GYE. | Suite focal de continuidad actual: 35 passed, 1 skipped; suite legada `test_ict3_m15_lifecycle.py` conserva diez expectativas discordantes. M6 sigue sin certificar. |
 
 ## Relaciones de arquitectura
 

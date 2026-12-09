@@ -204,3 +204,45 @@ siguiente paso. Fechas y horas en America/Guayaquil.
   conserva `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`.
 - **Siguiente paso:** continuar M1/M2/M4 en worktrees aislados; integrar sus
   commits solo después de ejecutar sus pruebas sobre la revisión consolidada.
+
+## 2026-12-09 14:27 America/Guayaquil — Integración ICT3 M1–M4
+
+- **Checkout de integración:** `codex/m2-session-integration-20261209`, HEAD
+  `ed976a9` antes de este asiento. Cambios aislados, commits locales; no se
+  publicó a GitHub, no se conectó a MT5 ni se ejecutaron tareas programadas.
+- **M1 — IMPLEMENTADO / BLOQUEADO operacionalmente:** status en el checkout
+  real devuelve `SUPERVISOR_OFFLINE`; 8766 no escucha y los PID guardados no
+  existen. `ICT3_Server_Supervisor` e `ICT3_Weekend_Reconcile` están habilitadas
+  (`Ready`) con último resultado `4294770688`. `-CheckOnly` de PowerShell fue
+  bloqueado por la política de ejecución de scripts. No se cambió la política,
+  ACL, tareas ni estado del servidor. Sigue vigente el bloqueo ACL ya
+  documentado; requiere resolución permitida en Windows antes de arrancar.
+- **M2 — PARCIAL:** `pytest tools/london/tests tools/ny/test_export_newyork.py
+  tools/tests/test_verify_ict3_history.py -o addopts= -q` — 107 passed. La
+  lectura Dukascopy de un día (commit `8e061f0`) solo está implementada offline;
+  no se integra aún a `capture_evidence` ni da contexto suficiente para la
+  salida ICT completa D1/H4/H1/M15. No hubo red, descarga, captura ni promoción.
+- **M3 — IMPLEMENTADO / VERIFICADO offline:** `test_ict3_link.py
+  test_ict3_primary_continuity.py test_ict3_m15_only.py test_watchlist_panel.py`
+  — 35 passed, 1 skipped; `test_watchlist_panel.py` junto a los contratos de
+  chart — 7 passed. `node --check app.js` y `node --check multi_chart.js`
+  pasaron. Radar causal M15/FVG y cuatro gráficos OHLC D1/H4/H1/M15 están
+  integrados en `642c5fe` y `ed976a9`.
+- **M4 — PARCIAL:** verificación offline del archivo existente dio integridad
+  PASS, 3.284 archivos y 2.143.909 filas; cobertura PARTIAL y replay INELIGIBLE
+  por dos velas H4 Dukascopy abiertas. SHA-256 del manifiesto:
+  `caaf8ea7cc9af4aa42524d0c25d79311c260b2dd846c56147e8611b2f105f601`. No se
+  cambió el CSV crudo ni se reconstruyó el histórico.
+- **Regresión pendiente:** al incluir la suite legada `test_ict3_m15_lifecycle.py`
+  junto a la revisión consolidada, 10 casos fallaron por expectativas/API que
+  no concuerdan con la continuidad primaria actual; el resto de esa invocación
+  pasó. No se modificó ni debilitó el test. La suite actual de enlace causal,
+  continuidad primaria y M15-only pasó 35/1. M6 queda abierto hasta reconciliar
+  ambos contratos y correr la batería integral en la misma revisión.
+- **Seguridad/datos:** se mantiene `OBSERVE_ONLY_NO_ORDER` y
+  `entry_authorized=false`. No se actualizó Graphify: su ejecutable permanece
+  bloqueado por App Control; el grafo fuente se actualiza abajo.
+- **Siguientes pasos:** cablear el adaptador Dukascopy con replay offline de
+  contexto completo; resolver sin bypass la política/ACL del arranque Windows;
+  conciliar las pruebas del ciclo M15 y volver a correr toda la regresión.
+  M5 queda bloqueado por elegibilidad de datos y M6 no certificado.

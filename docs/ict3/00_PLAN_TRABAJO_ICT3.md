@@ -1,105 +1,90 @@
 # Plan de trabajo ICT 3.0
 
-> **Alcance vigente:** este plan conserva propuestas históricas para trazabilidad.
-> El flujo activo usa velas cerradas D1/H4/H1/M15 y M15 es la autoridad para
-> ruptura, POI y retest. M5/M1 no se solicitan ni condicionan el flujo, incluso
-> después del retest. Las propuestas históricas de entrada, stop, objetivo y
-> expiración que siguen tampoco son reglas activas.
+> **Plan maestro vigente: 2026-12-09.** La Fase 0 ya fue realizada y no se repite. Este archivo es la hoja de ruta única para la integración, validación y operación del sistema.
 
 ## Objetivo
 
-Extender ICT 2.0 sin romper su autoridad: mejorar la lectura de rupturas de
-PDH/PDL, conservar evidencia causal, separar contexto de setup y permitir que
-la IA explique por qué una ruptura fue aceptada, falló o continuó sin entrada.
+Consolidar ICT 3.0 como un sistema local de observación reproducible: recibir datos de sus proveedores aprobados, analizar estructura únicamente en D1/H4/H1/M15, publicar cortes verificables y medir la estrategia con replay causal. El sistema permanece en `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`.
 
-## Reglas heredadas de ICT 2.0
+## Decisiones cerradas
 
-Se mantienen como contrato:
+- Universo: 33 instrumentos. MetaTrader 5 aporta 31; Dukascopy aporta Brent y WTI.
+- La selección de proveedor para Brent/WTI está resuelta. No investigar símbolos equivalentes ni volver a comparar proveedores. La integración operativa en vivo de Dukascopy se valida por separado.
+- El archivo local de dos años ya existe en `datasets/ict3_history_2y_2024-12-09_2026-12-09/` (132 series, 3.284 CSV, 2.143.909 filas). Reutilizarlo; no descargar ni recrear el histórico.
+- Temporalidades autorizadas para ICT 3.0: D1, H4, H1 y M15. M5/M1 no deben participar en análisis, confirmación, seguimiento ni replay.
+- Solo lecturas desde la cuenta DEMO autorizada y verificada. Cero órdenes, también en DEMO.
+- Ejecución local en Windows; sin Codex Cloud, GitHub Actions ni Hermes. No publicar cambios a GitHub sin verificar primero sus triggers.
 
-- D1/H4/H1 aportan contexto; M15 aporta la evidencia activa de ruptura, POI y retest.
-- Sweep: rompe el nivel y cierra de vuelta dentro en la misma vela.
-- Displacement: cuerpo dominante y desplazamiento observable.
-- BOS/CHOCH/MSS requieren estructura cerrada y confirmada.
-- El POI es FVG/OB canónico creado por el desplazamiento.
-- La entrada solo ocurre en retorno al POI, nunca persiguiendo el BOS.
-- El stop es estructural; ATR solo aporta margen a una estructura existente.
-- Sin retorno, no hay entrada.
-- Todo análisis usa `as_of(t)` y no mira velas futuras.
+## Estado de ejecución
 
-## Fases
+| Módulo | Estado | Salida requerida |
+| --- | --- | --- |
+| 1. Infraestructura del servidor | **PARCIAL / BLOQUEADO operacionalmente** | Código y pruebas focales integrados. La última inspección encontró 8766 cerrado, registros PID obsoletos, tareas ICT3 habilitadas con último resultado `4294770688`; la política de Windows bloqueó la prevalidación PowerShell. No iniciar ni cambiar políticas hasta resolver el bloqueo de seguridad. |
+| 2. Publicación de sesiones | **PARCIAL** | Pipeline común Londres/NY y lector Dukascopy de un día implementados y probados offline. Falta cablear resultados completos D1/H4/H1/M15 de Brent/WTI y ejecutar cortes locales controlados; sin promoción ni activación. |
+| 3. Motor ICT y radar | **IMPLEMENTADO / VERIFICADO (offline)** | Radar/FVG/causalidad M15 y cuatro gráficos OHLC D1/H4/H1/M15 integrados; suites focales pasan. La operación real del servidor y el flujo proveedor→informe siguen pendientes. |
+| 4. Certificación histórica | **PARCIAL** | Verificador offline da integridad PASS (3.284 archivos, 2.143.909 filas); cobertura PARTIAL y elegibilidad de replay INELIGIBLE por dos velas H4 abiertas. Offset histórico MT5/calendario y atribución original de Dukascopy sin verificar. |
+| 5. Investigación y simulación | **BLOQUEADO POR DATOS** | No iniciar métricas ni calibración hasta resolver offset/calendario y cobertura; preservar replay causal, OOS y denominadores. No afirmar rentabilidad. |
+| 6. Integración y versión final | **EN CURSO / NO CERTIFICADA** | Los grupos M1–M4 tienen evidencia parcial. La suite integral aún no es limpia: un conjunto legado de ciclo M15 registra expectativas incompatibles con la continuidad primaria actual; requiere reconciliación con pruebas de ambas ramas antes del cierre. |
 
-### Fase 0 — Baseline y trazabilidad
+## Módulo 1 — Integración y reparación del servidor local
 
-- Congelar la revisión ICT 2.0 `f453bf2`.
-- Registrar limitaciones del motor actual y del feed MT5.
-- Conservar el expediente EURAUD como caso de referencia.
+Recuperar selectivamente `fix/ict3-server-lifecycle` (`c70e65b`) y completar su integración. El código de supervisor, salud, recuperación, ciclo semanal, acceso directo y aislamiento de runtime está en el checkout local; la rama aislada `codex/module1-server-lifecycle-20261209` contiene `6642845`, `0ddf86a` y `a0a5cdc`. Se creó `codex/rollback-module1-20261209` como referencia de reversión al `main` local `28d16fd` previo a la integración. El runtime se separó de `data/` y conserva lectura de estado/clave heredados; no se borraron registros previos.
 
-### Fase 1 — Detector ICT 3.0 de ruptura diaria
+**Evidencia vigente:** el acceso directo existente apunta a `pythonw.exe` y `tools/ict3_open_app.py`; Python 3.12.16, MetaTrader5 5.0.6231, pandas 3.1.1, pytest 8.3.5 e ICT2 `f453bf2a9d35997cec774048a7ead25237399ac9` coinciden con las fijaciones. La verificación local confirmó que la configuración coincide con una cuenta DEMO. Se añadieron guardas que rechazan otras modalidades de cuenta y que no consideran listo un servidor degradado.
 
-- Detectar el primer cruce de PDH/PDL por cierre.
-- Separar `BREAK_CANDIDATE`, `SWEEP`, `FAILED_BREAK` y aceptación por dos cierres.
-- Calcular fuerza como vector explicable, no como score opaco:
-  `body_ratio`, `body_multiple`, `close_extension`, `close_location`.
-- No descartar la ruptura porque aún no exista stop.
+**Bloqueo operativo:** el puerto 8766 no está escuchando. Se aisló el estado nuevo en `runtime/ict3-server-lifecycle`, conservando `data/server-lifecycle` sin cambios. En el arranque real la sesión permitió crear/escribir en carpetas nuevas, pero denegó la protección ACL que exige el supervisor: `icacls.exe /inheritance:r /grant:r` devolvió `Acceso denegado`; la ACL heredada contiene dos SID no resueltos con permiso `Modify`. También se denegó crear archivos dentro de una carpeta con ACL explícita segura. No se relajaron permisos ni se almacenó una clave nueva bajo una ACL no verificada. El servidor y el launcher no llegaron a arrancar. La consulta del Programador de tareas y su interfaz sigue bloqueada; no se puede afirmar que no haya duplicados ni verificar la reapertura.
 
-### Fase 2 — Máquina de estados de continuación
+**Revisión adicional 2026-12-09:** el estado real del repo principal y el inventario de tareas sí fueron legibles: `server_lifecycle.py status` confirma `SUPERVISOR_OFFLINE`, puerto cerrado, PID almacenados obsoletos; `ICT3_Server_Supervisor` y `ICT3_Weekend_Reconcile` están habilitadas y ambas reportan `LastTaskResult=4294770688`. El preflight `-CheckOnly` no pudo ejecutarse porque la política local bloquea scripts PowerShell. No se usó `-ExecutionPolicy Bypass` ni se arrancó el servidor.
 
-Estados objetivo:
+**Pruebas disponibles:** tras mover el runtime, la batería focal ejecutada tanto en la rama aislada como en el checkout local reportó **50 PASS, 5 SKIP**; compilación Python y `git diff --check` pasaron. Las pruebas omitidas requieren sesión/IPC Windows autorizada. La batería amplia anterior reportó 55 PASS, 7 SKIP y 2 FAIL por `WinError 5`; la suite integral no terminó por temporales inaccesibles y una aserción previa del catálogo que espera `GER30`. El bloqueo de ACL impide completar prueba de launcher, recuperación, rollback y puerto en operación. No declarar el módulo operacional.
 
-```text
-INSIDE_RANGE
-→ BREAK_CANDIDATE
-→ ACCEPTED_BREAK_WAIT_RETEST
-→ RETESTING_POI
-→ OBSERVABLE_SETUP
-→ EXPANSION_NO_ENTRY / INVALIDATED
-```
+**Criterios de cierre:** una instancia saludable en 8766 con revisión y ejecutable correctos; launcher que reutiliza una instancia y maximiza la ventana; recuperación/rollback observados; tareas instaladas sin duplicados; cierre viernes 15:00 y reapertura lunes 00:00 America/Guayaquil confirmados; pruebas aprobadas o bloqueos del sistema aislados con evidencia; cero órdenes.
 
-- Correlacionar con FVG/OB canónico.
-- Registrar los estados de ruptura, asociación causal del POI y retest con evidencia M15 cerrada; no inferir reglas de entrada, stop ni objetivo.
-- Registrar el motivo exacto de cada espera o descarte.
+## Módulo 2 — Automatización de Londres y Nueva York
 
-### Fase 3 — Simulación causal de observación
+**Estado actual: PARCIAL.** Commit `77e7cf8` unifica los pipelines y el lector
+offline de Dukascopy está en `8e061f0`. En la revisión consolidada pasaron
+107 pruebas de `tools/london/tests`, NY y verificador histórico. El lector
+`dukascopy_session.py` obtiene un único día; todavía no alimenta la captura ni
+construye contexto completo para `external_results`. No ejecutar ni promover
+una sesión canónica hasta que el adaptador produzca los cuatro marcos con
+procedencia validada y pase pruebas sin red.
 
-- Pedir al terminal el máximo de historial que devuelva MT5.
-- Ejecutar la lectura en los 26 pares confirmados.
-- No calcular P&L, fills, lotaje ni órdenes.
-- Comparar el etiquetado actual con ICT 3.0 propuesto.
-- Separar resultados por símbolo, sesión, PDH/PDL y alineación D1/H4/H1.
+Unificar publicaciones de Londres y NY a apertura +15 minutos, usando zona IANA y reportando hora Ecuador. Integrar los 31 símbolos MT5 y los dos activos aprobados de Dukascopy con frescura y procedencia específicas por proveedor. Validar vela cerrada, corte, cobertura solicitada, hashes SHA-256, idempotencia y promoción atómica. Diferenciar `PASS/FAIL` técnico de cobertura `FULL/PARTIAL`; nunca llamar actual a un `latest` viejo. Probar ambos cortes de forma controlada antes de activar recurrencias.
 
-### Fase 4 — Auditoría de mediocridades
+## Módulo 3 — Motor ICT y radar
 
-Buscar:
+**Estado actual: IMPLEMENTADO y VERIFICADO offline.** Commit `642c5fe` integra
+radar/FVG/continuidad M15; `ed976a9` añade cuatro gráficos OHLC genuinos y
+separados D1/H4/H1/M15. Verificación focal: 35 passed, 1 skipped en enlace
+causal, continuidad, M15-only e interfaz; otras pruebas de panel/chart: 7
+passed; `node --check app.js` y `multi_chart.js` pasaron. La suite legada
+`test_ict3_m15_lifecycle.py` tiene diez expectativas antiguas incompatibles
+con la API/semántica consolidada y debe reconciliarse, sin rebajar las pruebas
+de causalidad y continuidad que sí pasan. No es certificación operativa.
 
-- duplicación de BOS o rupturas;
-- confusión entre mecha y cierre;
-- entradas sin retest;
-- stops inventados o no estructurales;
-- targets que usan futuro;
-- uso indebido de tick volume;
-- umbrales únicos para símbolos con microestructura distinta;
-- estados que ocultan información causal bajo `discarded`.
+Mantener el descubrimiento dinámico sin selección de oportunidades codificada; la watchlist es salida, no filtro de descubrimiento. Validar BOS, CHOCH, FVG, OB, PDH/PDL, liquidez, retest e invalidación con datos cerrados y sin mirar el futuro. El radar, contexto FVG, restricciones M15 y cuatro gráficos genuinos por instrumento están integrados; conciliar el conjunto de pruebas legado antes del cierre. Cero oportunidades es un resultado válido.
 
-### Fase 5 — Validación fuera de muestra
+## Módulo 4 — Certificación de datos
 
-- Separar calibración y evaluación.
-- Verificar invariancia PIT: el resultado al corte no cambia al añadir futuro.
-- Solo después proponer cambios normativos a la tesis.
+**Estado actual: PARCIAL.** El verificador offline pasó; manifiesto actual
+`caaf8ea7cc9af4aa42524d0c25d79311c260b2dd846c56147e8611b2f105f601`, 3.284
+archivos/particiones y 2.143.909 filas. Integridad `PASS`, cobertura
+`PARTIAL`, replay `INELIGIBLE`: hay dos velas H4 Dukascopy abiertas en el corte.
+No se alteró el histórico crudo ni se volvió a descargar. Continúan sin
+verificar el offset/calendario histórico de MT5 y la procedencia original de
+Dukascopy.
 
-## Criterios de aceptación
+No volver a bajar el histórico. Mantener separadas las procedencias MetaTrader 5 y Dukascopy y preservar los datos crudos. Resolver semántica temporal y offset histórico, calendario, huecos inesperados, atribución de proveedor, normalización del manifiesto, elegibilidad de vela cerrada y restauración offline determinista. Entregar inventario aceptado, rechazado y no verificado; no fabricar velas.
 
-- Cero órdenes enviadas.
-- Cero datos futuros en la simulación.
-- 26/26 pares procesados o error explícito por símbolo.
-- Cada evento conserva nivel, hora, fuerza, estado y motivo.
-- El motor distingue “ruptura correcta sin entrada” de “ruptura inválida”.
-- Tests unitarios y de contrato pasan.
+## Módulo 5 — Investigación cuantitativa y replay
 
-## Entregables
+Comenzar cuando estén satisfechas la certificación de datos y las reglas causales. Medir motivos de rechazo y estados de espera; distinguir guardas de seguridad obligatorias de criterios ajustables. Comparar un perfil conservador y uno adaptativo cambiando una variable por vez. Usar calibración cronológica, OOS y walk-forward; reportar denominadores, esperanza, acierto, profit factor, drawdown y sensibilidad solo cuando la muestra lo permita. Mantener la simulación fuera del motor de observación y no autorizar ejecución.
 
-1. Detector y payload ICT 3.0 en `ict.py`.
-2. Simulación en `ict3_simulation.py`.
-3. Informe generado en `docs/research/ICT3_SIMULACION_26_PARES.md`.
-4. Expediente EURAUD en `docs/ict3/01_RUPTURA_FUERTE_LIQUIDEZ_DIARIA.md`.
-5. Este plan como control de alcance.
+## Módulo 6 — Integración y release
 
+Ejecutar suites pertinentes de pytest/unittest, compilación Python y sintaxis JS, contratos HTTP/UI, supervisor/IPC, scheduler, recuperación, proveedores, snapshots/manifiestos, replay causal, M15-only y pruebas negativas de órdenes. Verificar el flujo completo desde proveedor hasta informe. Conservar el contenido útil de las ramas; no borrar ni forzar ramas. Mantener `docs/ict3/` como directorio canónico del plan y registrar cada cierre en bitácora, grafo fuente y Engram.
+
+## Protocolo de cierre
+
+Por módulo, registrar estado (`IMPLEMENTED`, `VERIFIED`, `OPERATIONAL`, `PARTIAL` o `BLOCKED`), archivos y commits, comandos y resultados de pruebas, evidencia operacional, bloqueos y siguiente módulo elegible. La existencia de código no equivale a operación certificada. Una sesión futura recurrente requiere una ejecución real observada; no se simula.
