@@ -16,7 +16,8 @@ flowchart LR
   Validation["VALIDATION-20261207"]
   PullRequest["PR #2\n108ce21"]
   ICT2["motor_smc/fuentes/ict2 @ f453bf2"]
-  Canonical["docs/specs/ict3_master/"]
+  Canonical["docs/ict3/"]
+  Plan["00_PLAN_TRABAJO_ICT3.md"]
   M15["Perfil D1/H4/H1/M15"]
   Weekly["Informes semanales documentales"]
 
@@ -29,8 +30,10 @@ flowchart LR
   Validation -->|contrasta| Evidence
   Validation -->|ejecuta suites con| ICT2
   PullRequest -->|integrable sin conflictos hacia| Validation
-  PullRequest -->|sin checks remotos registrados| Evidence
+  PullRequest -->|CI success en HEAD final| Evidence
   Source -->|update cuando esté permitido| Graphify
+  Canonical -->|contiene única cola| Plan
+  Plan -->|aceptación verificable| Evidence
   Canonical -->|describe| M15
   Canonical -->|cita| Evidence
   Weekly -->|resume sin alterar fuentes| Log
@@ -44,13 +47,13 @@ flowchart LR
 | `ENGRAM-CLOUD` | Memoria compartida activa por OAuth. | Contexto entre sesiones y handoffs; no sustituye evidencia local. |
 | `AI-GRAPH-SOURCE` | `docs/AI_MEMORY_GRAPH.md`. | Fuente de relaciones para Graphify y actualización por tarea. |
 | `AI-LOG` | `docs/ict3/BITACORA_IA.md`. | Registra cierres, evidencia, bloqueos y siguientes pasos. |
-| `ICT3-CANONICAL-DOCS` | `docs/specs/ict3_master/`. | Centraliza arquitectura, estado, datos, dependencias, detectores y especificación. |
+| `ICT3-CANONICAL-DOCS` | `docs/ict3/`. | Centraliza arquitectura, estado, datos, dependencias, detectores y especificación. |
 | `M15-ONLY-PROFILE` | `ict.py`, `ict3_contract.py` y tests del flujo activo. | D1/H4/H1/M15; M15 observa ruptura, POI y retest. M5/M1 no se solicitan en el flujo M15 activo. |
 | `OBSERVE-ONLY` | `ict3_contract.py` y payload ICT3. | `mode=OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`. No constituye autorización de trading. |
 | `WEEKLY-DOC-REPORT` | Bitácora y reportes semanales. | Puede resumir implementación, verificación y operación por separado. Su calendario o ID debe comprobarse antes de llamarlo activo. |
 | `ICT2-PINNED` | `motor_smc/fuentes/ict2`, HEAD `f453bf2a9d35997cec774048a7ead25237399ac9`. | Runtime externo presente y fijado en el árbol validado. |
 | `VALIDATION-20261207` | `docs/ict3/BITACORA_IA.md`, validación integral del diff no comprometido. | `pytest -q`: 222/222; `unittest discover -v`: 186/186; compileall, `node --check app.js` y `git diff --check`: PASS. Sin fallos ni skips; una advertencia no fatal de Pandas4 en ICT2. |
-| `PR-ICT3-CONSOLIDATION-2` | Pull request `vjack666/SMC3.0#2`. | Abierto contra `main`, `mergeable_state=clean`; no se ha fusionado. El primer HEAD `108ce21` no tenía workflow en `main`/HEAD y recibió cero checks. El corte siguiente añade `.github/workflows/ict3-validation.yml` para PR/push a `main` con ICT2 fijado y suites completas. |
+| `PR-ICT3-CONSOLIDATION-2` | Pull request `vjack666/SMC3.0#2`. | Fusionado el 07-12 22:49:53Z; HEAD final 9d34da4e4a629da7ae53d2ea76bde83fa18ed9d0, CI run 47937511753 success. El primer HEAD `108ce21` no tenía workflow en `main`/HEAD y recibió cero checks. El corte siguiente añade `.github/workflows/ict3-validation.yml` para PR/push a `main` con ICT2 fijado y suites completas. |
 
 ## Relaciones de arquitectura
 
@@ -73,3 +76,7 @@ bitácora entre los documentos del proyecto; no incluye `data/`, `datasets/`,
 `logs/`, runtime ni auditorías históricas. El índice resultante debe
 regenerarse y verificarse después de cada cambio de esos cuatro documentos.
 Los conteos de otras ramas o chats no se tratan como estado actual.
+
+## Consolidación 09-12-2026
+
+`docs/ict3/00_PLAN_TRABAJO_ICT3.md` es la única cola activa. Las seis especificaciones se centralizan en `docs/ict3/`; rutas previas redirigen. Hermes y los encargos M5/M1 son históricos; ChatGPT coordina y los agentes locales implementan. El grafo generado local no se ha regenerado en esta revisión remota.

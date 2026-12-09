@@ -1,22 +1,7 @@
-# Fase 1 — Causalidad e identidad de eventos
+# Registro histórico — FASE_01_CAUSALIDAD_EVENTOS
 
-## Orden de trabajo para los agentes
+**HISTORICAL — aceptada en alcance histórico según plan del 22-11; no certifica revisión actual.**
 
-**Mandato.** Conserva la fase aceptada como base de regresión. Reabre únicamente ante un fallo reproducible.
+Este archivo es una referencia de compatibilidad, no una cola de trabajo. La evidencia íntegra del documento se conserva en la [versión Git fijada a la revisión anterior](https://github.com/vjack666/SMC3.0/blob/28d16fdadca5ad363ef2070cb3b24c319982c49c/docs/ict3/FASE_01_CAUSALIDAD_EVENTOS.md).
 
-1. **Agente de dominio · `ict.py`.** Traza de dónde salen símbolo, sesión, nivel, dirección y vela de señal. Verifica que un candidato ya observado conserve su ID cuando se acepta o falla. Comprueba que un candidato abierto carezca de una hora de fallo inventada.
-2. **Agente de pruebas · `test_ict.py`.** Construye una secuencia que termine justo antes de la señal, en el primer cierre fuera y en cada desenlace. Repite con PDH y PDL y con dos símbolos. Compara el corte de la serie completa con el prefijo disponible.
-3. **Entregable de Hermes.** Matriz de identidad y tiempos por transición, con un evento que evoluciona y un par que deba distinguirse. Aceptación: mismo evento conserva ID y hora de observación, los eventos distintos se distinguen y la salida anterior sigue disponible.
-
-## Objetivo
-Eventos de ruptura reproducibles, identificables y auditables sin información posterior al corte.
-
-## Trabajo
-- Revisar `daily_break_studies()` y sus llamadas.
-- Generar `event_id` determinista por símbolo, sesión, nivel, dirección y vela.
-- Conservar `observed_at`, `state_time`, `signal_open` y `signal_close`.
-- Probar replay por prefijos: `prefix_to_t == full_series_at_t`.
-- Mantener PDH y PDL como identidades distintas.
-
-## Delegación y aceptación
-Delegar identidad/hash, replay temporal y contrato/payload en agentes separados. La suite debe estar verde, los identificadores ser estables y no deben aparecer datos futuros, órdenes ni riesgo monetario.
+Consultar [plan maestro](00_PLAN_TRABAJO_ICT3.md), [estado](IMPLEMENTATION_STATUS.md) y [contrato vigente](CONTRATO_ICT3_DICCIONARIO.md). No ejecutar instrucciones históricas, no reactivar Hermes ni considerar la aceptación de una fase anterior prueba de operación actual.

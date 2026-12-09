@@ -3,6 +3,13 @@
 Registrar cada cierre documental o técnico con estado, evidencia, límites y
 siguiente paso. Fechas y horas en America/Guayaquil.
 
+## 2026-12-09 — Consolidación documental y plan único
+
+- **Estado:** PARTIAL_GRAPHIFY_PENDING. Revisión base `28d16fdadca5ad363ef2070cb3b24c319982c49c`; reorganización exclusivamente documental, sin modificar motor, runtime, datos, snapshots, tareas programadas ni órdenes.
+- **Cambios:** carpeta canónica `docs/ict3/`, plan único de 12 objetivos; seis especificaciones centralizadas, rutas anteriores redirigidas. Planes Hermes y registros de fase anteriores retirados de la cola activa, evidencia original enlazada por commit. README, AGENTS y grafo fuente alineados.
+- **Evidencia:** PR #2 fusionado 07-12 22:49:53Z, HEAD 9d34da4e4a629da7ae53d2ea76bde83fa18ed9d0; [CI success](https://github.com/vjack666/SMC3.0/actions/runs/47937511753). Londres 09-12 PASS técnico, 31/33 y 190 archivos declarados verificados; NY latest 01-12. No reejecución de tests, acceso a 8766 ni rehash integral.
+- **Siguiente paso:** certificar 8766 y catálogo MT5, UKOUSD/USOUSD, snapshot NY nuevo, política de cobertura, OHLC/gráficos, macro y restricción OOS M5/M1. Regenerar Graphify local y comprobar handoff Engram antes de cierre integral.
+
 ## 2026-12-07 17:39 — Verificación remota del PR #2
 
 - **Objetivo:** comprobar que el pull request creado para la consolidación

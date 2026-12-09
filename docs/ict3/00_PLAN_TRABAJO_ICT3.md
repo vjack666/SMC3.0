@@ -1,105 +1,74 @@
-# Plan de trabajo ICT 3.0
+# Plan maestro de trabajo ICT 3.0
 
-> **Alcance vigente:** este plan conserva propuestas históricas para trazabilidad.
-> El flujo activo usa velas cerradas D1/H4/H1/M15 y M15 es la autoridad para
-> ruptura, POI y retest. M5/M1 no se solicitan ni condicionan el flujo, incluso
-> después del retest. Las propuestas históricas de entrada, stop, objetivo y
-> expiración que siguen tampoco son reglas activas.
+**Única autoridad de tareas · 09-12-2026.** Directorio canónico: `docs/ict3/`. Este plan sustituye las colas anteriores; la evidencia histórica se conserva. Estado general: motor observacional implementado en repositorio; certificación de servicio local y cobertura recurrente pendientes.
 
-## Objetivo
+## Índice canónico
 
-Extender ICT 2.0 sin romper su autoridad: mejorar la lectura de rupturas de
-PDH/PDL, conservar evidencia causal, separar contexto de setup y permitir que
-la IA explique por qué una ruptura fue aceptada, falló o continuó sin entrada.
+| Documento | Función |
+| --- | --- |
+| Este plan | Prioridades, responsables, dependencias, aceptación y pruebas |
+| [MASTER_SPEC.md](MASTER_SPEC.md) | Autoridad técnica y alcance |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Componentes y flujo |
+| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Estado por revisión y evidencia |
+| [DATA_AUDIT.md](DATA_AUDIT.md) | Procedencia e integridad de datos |
+| [DEPENDENCY_MAP.md](DEPENDENCY_MAP.md) | Dependencias y bloqueos |
+| [DETECTOR_AUDIT.md](DETECTOR_AUDIT.md) | Detectores, causalidad y límites |
+| [Contrato del payload](CONTRATO_ICT3_DICCIONARIO.md) | Contrato versionado |
+| [Tesis](THESIS_ICT3.md), [causalidad](CUTOFF_ASOF_REGLA_CAUSAL.md) | Reglas de observación |
+| [Operación Londres](OPERACION_LONDRES.md) | Procedimiento y evidencia histórica |
+| [Protocolo OOS](FASE_07_PROTOCOLO_OOS.md) | Evaluación observacional, no rentabilidad |
+| [BITACORA_IA.md](BITACORA_IA.md) | Registro de hitos y bloqueos |
 
-## Reglas heredadas de ICT 2.0
+Los seis documentos antes situados en `docs/specs/ict3_master/` se centralizan aquí; sus rutas antiguas solo redirigen. Los archivos históricos de fase y lotes no constituyen nuevas colas de trabajo. Los snapshots, auditorías y datasets son evidencia y no se mueven.
 
-Se mantienen como contrato:
+## Invariantes y responsables
 
-- D1/H4/H1 aportan contexto; M15 aporta la evidencia activa de ruptura, POI y retest.
-- Sweep: rompe el nivel y cierra de vuelta dentro en la misma vela.
-- Displacement: cuerpo dominante y desplazamiento observable.
-- BOS/CHOCH/MSS requieren estructura cerrada y confirmada.
-- El POI es FVG/OB canónico creado por el desplazamiento.
-- La entrada solo ocurre en retorno al POI, nunca persiguiendo el BOS.
-- El stop es estructural; ATR solo aporta margen a una estructura existente.
-- Sin retorno, no hay entrada.
-- Todo análisis usa `as_of(t)` y no mira velas futuras.
+- Fuente técnica exclusiva MT5; velas cerradas D1/H4/H1/M15; M15 mínimo. M5/M1 retirados de la autoridad activa; no usarlos en confirmación, seguimiento o replay vigente. Restringir OOS donde todavía los admita.
+- `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`; cero órdenes, también en DEMO en este flujo observacional. Un POI o retest no autoriza entrada.
+- Corte causal PIT/as_of, identidad del POI original, cero velas futuras o niveles inventados. No reemplazar precios MT5 con fuente externa.
+- Universo solicitado en snapshots actuales: 33 instrumentos; 26 pares son el estudio histórico, no el denominador actual. Discovery dinámico; watchlist es salida; cambio de universo requiere aprobación.
+- Separar IMPLEMENTED, VERIFIED, OPERATIONAL, FULL/PARTIAL y CANONICAL/RECOVERY. Solo cerrar un alcance concreto con commit, prueba y evidencia.
+- ChatGPT coordina auditorías Londres/NY, macro e informes. Codex/agentes locales ejecutan tareas técnicas autorizadas. Hermes inactivo hasta autorización. Rubén aprueba alcance, universo y riesgos. Un propietario de escritura por tarea, revisión independiente y sin duplicados.
 
-## Fases
+## Resultados constatados, no extrapolar
 
-### Fase 0 — Baseline y trazabilidad
+- **VERIFIED por revisión:** [PR #2](https://github.com/vjack666/SMC3.0/pull/2) fusionado el 07-12 a las 22:49:53Z; HEAD final `9d34da4e4a629da7ae53d2ea76bde83fa18ed9d0`, [CI run 47937511753](https://github.com/vjack666/SMC3.0/actions/runs/47937511753) completed/success. No acredita el servicio local.
+- **VERIFIED documental histórico:** bitácora 07-12 17:30 registra 222 pytest PASS, 186 unittest OK, compileall, sintaxis JS y diff check PASS con ICT2 fijado. No reejecutadas aquí. 236 pruebas del corte anterior no equivalen a suite integral.
+- **VERIFIED técnico / PARTIAL cobertura:** [manifiesto Londres 09-12](../../reports/ict3_london/snapshots/2026-12-09/london_0815/manifest.json), [validación Londres 09-12](../../reports/ict3_london/snapshots/2026-12-09/london_0815/validation.json): 190 archivos declarados verificados, 31/33 = 93,94%, 9 checks PASS, corte 03:15 Ecuador, MT5, modo observación, esquema 0.2-research. No se recalcularon todos los hashes.
+- **PARTIAL:** [recuperación parcial 08-12](https://github.com/vjack666/SMC3.0/commit/25ec6a3d242f1c85faa2581b746c2b62f2edd004), Londres/NY 31/33; Londres PASS estructural, NY PARTIAL/no publicable. UKOUSD y USOUSD faltan también el 09-12.
+- **PENDING al corte consultado:** [latest NY](../../reports/ict3_newyork/latest.json) apunta al 01-12; no hay NY 09-12 en el árbol base. No tratar el puntero como información del día.
+- **SUPERSEDED:** órdenes de trabajo de Hermes y confirmación M5/M1 histórica, no se reactivan ni cuentan como pendientes.
+- Consultar [estado detallado](IMPLEMENTATION_STATUS.md). Ninguna de estas comprobaciones cierra por sí sola la certificación operativa.
 
-- Congelar la revisión ICT 2.0 `f453bf2`.
-- Registrar limitaciones del motor actual y del feed MT5.
-- Conservar el expediente EURAUD como caso de referencia.
+## Backlog único
 
-### Fase 1 — Detector ICT 3.0 de ruptura diaria
+P0 bloquea certificación; P1 entrega análisis; P2 investigación y control. Cada entrega incluye revisión, comando, resultado, evidencia, límites y siguiente paso. Los criterios de recurrencia y simulación son propuestas sujetas a aprobación.
 
-- Detectar el primer cruce de PDH/PDL por cierre.
-- Separar `BREAK_CANDIDATE`, `SWEEP`, `FAILED_BREAK` y aceptación por dos cierres.
-- Calcular fuerza como vector explicable, no como score opaco:
-  `body_ratio`, `body_multiple`, `close_extension`, `close_location`.
-- No descartar la ruptura porque aún no exista stop.
+| ID, prioridad, estado | Responsable | Dependencias | Aceptación y pruebas |
+| --- | --- | --- | --- |
+| ICT-01 · P0 · PENDING — activación | Codex/local; ChatGPT verifica | Contrato y acceso PC | HEAD, PID/ruta/intérprete, health/API/UI 8766, feed DEMO, modo y rollback verificados; probar arranque, reinicio, reconexión, no duplicación y apertura de app sin reiniciar servidor. Suite con ICT2 fijado de revisión exacta, cero órdenes. |
+| ICT-02 · P0 · BLOCKED — cobertura | Agente MT5 | Catálogo real | Verificar UKOUSD/USOUSD, especificación, sufijos, sesiones, permisos; no asumir equivalencias. 33/33 o excepción aprobada con denominador explícito. Probar ausencia, alias, histórico insuficiente, reconexión. |
+| ICT-03 · P0 · PARTIAL — snapshots | Publicador local; ChatGPT audita | ICT-01/02 para FULL | Fecha/corte +15, IANA/DST, offset real, hash, esquema, versión, proveedor, cobertura/frescura por TF, sin vela futura/abierta; puntero mismo commit. Probar fecha, offset, falta M15, hash, dato viejo, DST. |
+| ICT-04 · P0 · PENDING — publicación | Agente publicación; ChatGPT revisa | ICT-02/03 | Política común PASS/FAIL técnico, FULL/PARTIAL cobertura, CANONICAL/RECOVERY procedencia. Promoción atómica tras verificación remota; distinguir último completo y disponible si se aprueba. Probar 33/33, 31/33, fallo, timeout, idempotencia, recuperación y esquemas. |
+| ICT-05 · P0 · PENDING — recurrencia | Supervisor local; ChatGPT auditor | ICT-01–04 | Propuesta: cinco días hábiles, 10/10 sesiones completas del universo aprobado, logs/horas/hash, sin intervención ni duplicación. Probar reinicio, caída MT5/red/GitHub, permisos, tamaño y reanudación semanal. |
+| ICT-06 · P1 · PENDING — OHLC | Agente datos MT5 | ICT-01/03/04 | Cuatro series cerradas por par/corte, precisión, timestamps UTC, procedencia, huecos, conteos, hash. Validar OHLC, orden, duplicados y muestra terminal; separar barras del bundle compacto. |
+| ICT-07 · P1 · BLOCKED — gráficos | Agente visualización; ChatGPT | ICT-06, POI/eventos/liquidez del mismo corte | 4/4 gráficos D1/H4/H1/M15 con velas reales y leyenda; contexto, PDH/PDL, zonas, estructura, ruptura/retest; verificar niveles y coordenadas contra JSON/OHLC, fuente y corte. Chart objects no sustituyen velas. |
+| ICT-08 · P1 · PARTIAL — macro | ChatGPT | ICT-03, fuentes oficiales | Tesis fechada por divisa: catalizadores, anterior/consenso/publicado si verificables, hora Ecuador, transmisión, riesgo, confirmación/invalidez. Probar conflicto/revisión y desfase. No sustituir precios MT5. |
+| ICT-09 · P1 · PARTIAL — selección e informes | ChatGPT + local | ICT-03/06–08 | Selección dinámica, cero candidatos válido; EUR/USD piloto no hard-code. Informe DD-MM-AAAA sesión, cuatro gráficos, POI/liquidez, condiciones cumplidas/pendientes, macro, escenarios e invalidación. Probar cero candidatos, cambio prioridad, doble sesión, parcial, idempotencia. No inventar stop/TP/R:R. |
+| ICT-10 · P2 · PENDING — filtros y rigidez | ChatGPT + cuantitativo | ICT-03/06, contrato | Razones WAIT y transiciones por símbolo, sesión, esquema, revisión y denominador; distinguir bloqueos duros vs filtros candidatos. Muestra histórica de 15 evaluaciones no representativa. Replay causal, conservador/adaptativo, un cambio a la vez. |
+| ICT-11 · P2 · PENDING — simulación independiente | Cuantitativo; ChatGPT revisa | ICT-06/10; reglas aprobadas | Restringir OOS activo a D1/H4/H1/M15, prueba negativa M5/M1; separar observación de simulación de riesgo: reglas causales, stop/TP hipotéticos, costes, ambigüedad intrabar conservadora, OOS/walk-forward, expectativa y drawdown. Cero órdenes. |
+| ICT-12 · P2 · PENDING — control documental | ChatGPT; local aporta logs | Transversal | Registro por tarea: fecha Ecuador, revisión, evidencia, límites, siguiente paso; no duplicar planes. Grafo fuente, Graphify local, handoff Engram y resumen semanal verificables. |
 
-### Fase 2 — Máquina de estados de continuación
+## Puertas y siguiente paso
 
-Estados objetivo:
+1. G1 (01/02): revisión activa y universo.
+2. G2 (03/04): snapshots y política de promoción verificables.
+3. G3 (06–09): piloto EUR/USD con cuatro series/gráficos y macro.
+4. G4 (05/12): recurrencia propuesta 10/10 sesiones y registro.
+5. G5 (10/11): replay y simulación reproducibles, sin autorización de ejecución.
 
-```text
-INSIDE_RANGE
-→ BREAK_CANDIDATE
-→ ACCEPTED_BREAK_WAIT_RETEST
-→ RETESTING_POI
-→ OBSERVABLE_SETUP
-→ EXPANSION_NO_ENTRY / INVALIDATED
-```
+Prioridad inmediata: certificar 8766 y catálogo MT5, validar NY nuevo solo con evidencia de su fecha, resolver cobertura y publicación, producir OHLC piloto. No ejecutar modificaciones del motor o trading desde este documento.
 
-- Correlacionar con FVG/OB canónico.
-- Registrar los estados de ruptura, asociación causal del POI y retest con evidencia M15 cerrada; no inferir reglas de entrada, stop ni objetivo.
-- Registrar el motivo exacto de cada espera o descarte.
+## Archivo histórico
 
-### Fase 3 — Simulación causal de observación
-
-- Pedir al terminal el máximo de historial que devuelva MT5.
-- Ejecutar la lectura en los 26 pares confirmados.
-- No calcular P&L, fills, lotaje ni órdenes.
-- Comparar el etiquetado actual con ICT 3.0 propuesto.
-- Separar resultados por símbolo, sesión, PDH/PDL y alineación D1/H4/H1.
-
-### Fase 4 — Auditoría de mediocridades
-
-Buscar:
-
-- duplicación de BOS o rupturas;
-- confusión entre mecha y cierre;
-- entradas sin retest;
-- stops inventados o no estructurales;
-- targets que usan futuro;
-- uso indebido de tick volume;
-- umbrales únicos para símbolos con microestructura distinta;
-- estados que ocultan información causal bajo `discarded`.
-
-### Fase 5 — Validación fuera de muestra
-
-- Separar calibración y evaluación.
-- Verificar invariancia PIT: el resultado al corte no cambia al añadir futuro.
-- Solo después proponer cambios normativos a la tesis.
-
-## Criterios de aceptación
-
-- Cero órdenes enviadas.
-- Cero datos futuros en la simulación.
-- 26/26 pares procesados o error explícito por símbolo.
-- Cada evento conserva nivel, hora, fuerza, estado y motivo.
-- El motor distingue “ruptura correcta sin entrada” de “ruptura inválida”.
-- Tests unitarios y de contrato pasan.
-
-## Entregables
-
-1. Detector y payload ICT 3.0 en `ict.py`.
-2. Simulación en `ict3_simulation.py`.
-3. Informe generado en `docs/research/ICT3_SIMULACION_26_PARES.md`.
-4. Expediente EURAUD en `docs/ict3/01_RUPTURA_FUERTE_LIQUIDEZ_DIARIA.md`.
-5. Este plan como control de alcance.
-
+El [plan anterior](https://github.com/vjack666/SMC3.0/blob/28d16fdadca5ad363ef2070cb3b24c319982c49c/docs/ict3/00_PLAN_TRABAJO_ICT3.md), el [plan Hermes histórico](https://github.com/vjack666/SMC3.0/blob/28d16fdadca5ad363ef2070cb3b24c319982c49c/docs/ict3/PLAN_HERMES_REVISION_IA.md) y el [estudio histórico de 26 pares](../research/ICT3_SIMULACION_26_PARES.md) son antecedentes. Las fases 1–3, 5–7 se registraron aceptadas en alcance histórico; la fase 4 M5/M1 fue aceptada históricamente y está supersedida. Fase 8 seguía parcial. No elevar esos estados a operación actual. Los registros originales permanecen accesibles mediante historial Git.
