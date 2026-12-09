@@ -38,7 +38,21 @@ from ict3_weekend import weekend_period
 ROOT = Path(__file__).resolve().parent
 PORT = 8766
 HOST = "127.0.0.1"
-PRIVATE = ROOT / "data" / "server-lifecycle"
+PRIVATE_RELATIVE = Path("runtime") / "ict3-server-lifecycle"
+LEGACY_PRIVATE_RELATIVE = Path("data") / "server-lifecycle"
+
+
+def private_directory(root: Path = ROOT) -> Path:
+    """Return the isolated, ignored runtime directory for supervisor state."""
+    return root / PRIVATE_RELATIVE
+
+
+def legacy_private_directory(root: Path = ROOT) -> Path:
+    """Return the pre-migration directory for read-only compatibility."""
+    return root / LEGACY_PRIVATE_RELATIVE
+
+
+PRIVATE = private_directory(ROOT)
 KEY_FILE = PRIVATE / "control.key"
 STATUS_FILE = PRIVATE / "status.json"
 LOG_FILE = PRIVATE / "supervisor.log"
@@ -139,7 +153,7 @@ def archive_source_set(root: Path = ROOT) -> dict:
     root = root.resolve()
     paths = _application_sources(root)
     revision = source_revision(root)
-    releases = root / "data" / "server-lifecycle" / "releases"
+    releases = private_directory(root) / "releases"
     release = releases / (revision.removeprefix("sha256:") + ".zip")
     if release.is_file():
         manifest = _release_manifest(release)
@@ -180,7 +194,7 @@ def _release_manifest(release_path: Path) -> dict:
 def restore_source_set(root: Path, release_path: Path, expected_revision: str) -> None:
     """Restore archived application files atomically after validating the entire release."""
     root, release_path = root.resolve(), release_path.resolve()
-    if release_path.parent != (root / "data" / "server-lifecycle" / "releases").resolve():
+    if release_path.parent != (private_directory(root) / "releases").resolve():
         raise ValueError("El archivo de rollback debe estar dentro de releases del proyecto.")
     with zipfile.ZipFile(release_path, "r") as archive:
         names = archive.namelist()
@@ -371,7 +385,7 @@ def _apply_private_acl(path: Path, sid: str, *, directory: bool) -> None:
 
 
 def _secure_private_directory(root: Path = ROOT) -> Path:
-    directory = root / "data" / "server-lifecycle"
+    directory = private_directory(root)
     directory.mkdir(parents=True, exist_ok=True)
     sid = _current_user_sid()
     _apply_private_acl(directory, sid, directory=True)
@@ -381,7 +395,19 @@ def _secure_private_directory(root: Path = ROOT) -> Path:
 def _ensure_key(root: Path = ROOT) -> bytes:
     directory = _secure_private_directory(root)
     path = directory / "control.key"
+    legacy_path = legacy_private_directory(root) / "control.key"
     if not path.exists():
+        # Reuse the existing protected key when migrating from the previous
+        # supervisor. This preserves IPC with a live instance and leaves all
+        # historical files and ACLs untouched.
+        if legacy_path.is_file():
+            if os.name == "nt" and not _private_acl_is_safe(
+                    legacy_path, _current_user_sid(), directory=False):
+                raise PermissionError("La ACL de la clave IPC heredada no es segura.")
+            key = legacy_path.read_bytes()
+            if len(key) != 32:
+                raise RuntimeError("La clave IPC local tiene longitud inválida.")
+            return key
         try:
             with path.open("xb") as handle:
                 handle.write(secrets.token_bytes(32))
@@ -397,7 +423,9 @@ def _ensure_key(root: Path = ROOT) -> bytes:
 
 
 def _load_key(root: Path = ROOT) -> bytes:
-    path = root / "data" / "server-lifecycle" / "control.key"
+    path = private_directory(root) / "control.key"
+    if not path.is_file():
+        path = legacy_private_directory(root) / "control.key"
     key = path.read_bytes()
     if len(key) != 32:
         raise RuntimeError("La clave IPC local tiene longitud inválida.")
@@ -425,7 +453,7 @@ def _append_log(path: Path, event: str, **details) -> None:
 def snapshot_state(root: Path = ROOT) -> dict:
     """Create a read-only backup of non-secret state before controlled restart."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
-    target_dir = root / "data" / "server-lifecycle" / "backups" / stamp
+    target_dir = private_directory(root) / "backups" / stamp
     target_dir.mkdir(parents=True, exist_ok=False)
     names = ("ict3-monitor-state.json", "avisos-motor.json", "avisos-apertura.json",
              "marcajes.json")
@@ -514,11 +542,16 @@ def offline_status(root: Path = ROOT, *, inspector=None, health_reader=None,
                    port_checker=None) -> dict:
     """Return read-only status if no authenticated supervisor is reachable."""
     root = root.resolve()
-    status_path = root / "data" / "server-lifecycle" / "status.json"
-    try:
-        stored = json.loads(status_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError, TypeError):
-        stored = None
+    status_paths = (private_directory(root) / "status.json",
+                    legacy_private_directory(root) / "status.json")
+    stored = None
+    for status_path in status_paths:
+        try:
+            stored = json.loads(status_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError):
+            continue
+        if isinstance(stored, dict):
+            break
     inspect = inspector or _inspect_process
     health = (health_reader or _health)()
     port_open = (port_checker or _port_open)()
@@ -800,7 +833,7 @@ def request(action: str, root: Path = ROOT, timeout_ms: int = 5000,
 class LifecycleSupervisor:
     def __init__(self, root: Path = ROOT, *, manual_open: bool = False):
         self.root = root.resolve()
-        self.private = self.root / "data" / "server-lifecycle"
+        self.private = private_directory(self.root)
         self.status_file = self.private / "status.json"
         self.log_file = self.private / "supervisor.log"
         self.python = self.root / ".venv" / "Scripts" / "python.exe"

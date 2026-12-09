@@ -18,7 +18,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIMARY_LOG = ROOT / "data" / "server-lifecycle" / "supervisor-entry.log"
+PRIMARY_LOG = ROOT / "runtime" / "ict3-server-lifecycle" / "supervisor-entry.log"
 FALLBACK_LOG = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "ICT3" / "logs" / "supervisor-entry.log"
 
 

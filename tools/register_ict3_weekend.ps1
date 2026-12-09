@@ -149,7 +149,7 @@ $null = $folder.RegisterTask($null, $definition, 1, $userSid, $null, 3, $null)
 $backup = $null
 if ($Install) {
     if ($legacy) {
-        $backupDir = Join-Path $repo 'data\server-lifecycle\task-backups'
+        $backupDir = Join-Path $repo 'runtime\ict3-server-lifecycle\task-backups'
         $null = New-Item -Path $backupDir -ItemType Directory -Force
         $backup = Join-Path $backupDir ("$taskName-{0}.xml" -f [guid]::NewGuid())
         Export-ScheduledTask -TaskPath '\' -TaskName $taskName -ErrorAction Stop |
