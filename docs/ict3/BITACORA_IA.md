@@ -298,3 +298,20 @@ siguiente paso. Fechas y horas en America/Guayaquil.
   regeneró: el ejecutable no existe en este worktree aislado y previamente
   Windows App Control bloqueó su ejecución en el checkout principal. No se
   eludió esa política. Se guardará el handoff de este avance en Engram.
+
+## 2026-12-09 17:21 America/Guayaquil — Revisión actual M1
+
+- `server_lifecycle.py status` volvió a informar `SUPERVISOR_OFFLINE`, puerto
+  8766 cerrado, PID de supervisor/worker obsoletos y canal de administración
+  no disponible (`WinError 2`). La última lectura de tareas muestra ambas
+  habilitadas; `ICT3_Server_Supervisor` terminó con código 1 y
+  `ICT3_Weekend_Reconcile` con código 0.
+- `runtime/ict3-server-lifecycle/supervisor.log` registra en el último intento
+  que el worker terminó con código 0 y la recuperación falló porque no obtuvo
+  respuesta HTTP de salud (`None`). El código exige revisión, identidad,
+  cuenta DEMO conectada y guardas observe-only antes de declarar listo; no se
+  relajó esa validación.
+- La política local sigue bloqueando el preflight PowerShell. No se reiniciaron
+  procesos ni tareas, no se modificaron ACL/políticas y no se abrieron órdenes.
+  M1 queda parcial/bloqueado a la espera de un arranque verificable bajo las
+  restricciones del propietario.
