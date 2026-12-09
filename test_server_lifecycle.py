@@ -16,7 +16,9 @@ import server_lifecycle as lifecycle
 
 @pytest.fixture
 def lifecycle_case():
-    root = Path.cwd() / (".ict3-lifecycle-case-" + uuid.uuid4().hex)
+    # Keep Windows paths below MAX_PATH when the checkout is nested in a
+    # worktree and the test creates timestamped, content-addressed releases.
+    root = Path.cwd() / (".i3-" + uuid.uuid4().hex[:12])
     root.mkdir()
     try:
         yield root
