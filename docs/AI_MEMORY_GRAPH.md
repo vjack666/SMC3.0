@@ -60,9 +60,9 @@ flowchart LR
 - `ict3_contract.py` publica y valida los invariantes observe-only.
 - `ict3_confirm.py` conserva compatibilidad histórica M5/M1, pero el productor
   M15 activo no la usa para confirmar.
-- `ict3_oos.py` mantiene cobertura sintética y real pendiente; su implementación
-  todavía conoce segundos M5/M1, por lo que no se debe afirmar que rechaza esos
-  marcos sin una comprobación adicional.
+- `ict3_oos.py` mantiene cobertura sintética y real pendiente. Solo acepta
+  D1/H4/H1/M15; inventario, cobertura común y cobertura pendiente rechazan M1/M5.
+  La suite OOS valida también que los iteradores de marcos se preservan.
 
 ## Frescura
 

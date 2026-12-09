@@ -138,3 +138,18 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Política útil conservada:** un informe semanal cita evidencia existente,
   no ejecuta pruebas ni MT5 por sí solo, no altera código/configuración y
   distingue una automatización programada de una ejecución realmente operada.
+
+## 2026-12-09 13:45 America/Guayaquil — OOS solo marcos autorizados
+
+- **Objetivo:** cerrar el hueco verificable que permitía temporalidades M1/M5
+  en el inventario de cobertura OOS.
+- **Estado:** `IMPLEMENTED` y `VERIFIED` en el worktree de integración.
+- **Cambio integrado:** commit `7cee763` limita los marcos OOS a D1/H4/H1/M15;
+  inventario pendiente y cobertura común rechazan marcos no autorizados. La
+  normalización a tuplas conserva los marcos si el llamador entrega iteradores.
+- **Pruebas:** `python -m pytest test_ict3_oos.py -q` — 20 passed; además
+  `python -m unittest -v test_ict3_oos` — 20 tests OK; `git diff --check` pasó.
+- **Seguridad:** cambio puro; no accede a MT5/datos ni habilita órdenes. Se
+  conserva `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`.
+- **Siguiente paso:** continuar M1/M2/M4 en worktrees aislados; integrar sus
+  commits solo después de ejecutar sus pruebas sobre la revisión consolidada.
