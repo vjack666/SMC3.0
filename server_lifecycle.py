@@ -649,6 +649,8 @@ def _managed_health_ready(health: dict | None, revision: str, root: Path,
         and health.get("repository") == str(root.resolve())
         and health.get("mode") == "OBSERVE_ONLY_NO_ORDER"
         and health.get("entry_authorized") is False
+        and health.get("status") == "HEALTHY"
+        and health.get("mt5_connected") is True
         and health.get("frontend_ready") is True
         and isinstance(health.get("engine"), dict)
         and health["engine"].get("state") == "LIVE"
@@ -900,6 +902,9 @@ class LifecycleSupervisor:
         self._write_status()
         try:
             health = _wait_health(self.revision, self.root, self.worker.pid, self.worker_instance_id)
+            if self.known_good is None:
+                self.known_good = archive_source_set(self.root)
+                _append_log(self.log_file, "known_good_release_archived", release=self.known_good)
         except Exception:
             child = self.worker
             if child and child.poll() is None:
@@ -1264,12 +1269,9 @@ class LifecycleSupervisor:
         failures = 0
         retry_at = time.monotonic()
         try:
-            if self._weekly_state() != WEEKEND_SHUTDOWN:
-                self.known_good = archive_source_set(self.root)
-                _append_log(self.log_file, "known_good_release_archived", release=self.known_good)
-                if self.override_period:
-                    _append_log(self.log_file, "weekend_exception_requested", period=self.override_period,
-                                reason=WEEKEND_OVERRIDE)
+            if self._weekly_state() != WEEKEND_SHUTDOWN and self.override_period:
+                _append_log(self.log_file, "weekend_exception_requested", period=self.override_period,
+                            reason=WEEKEND_OVERRIDE)
             while not self.stop_requested.is_set():
                 if self.shutdown_pending and self.worker.poll() is not None:
                     if self._finish_stop(self.worker) and self.stop_after_drain:
