@@ -242,7 +242,34 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Seguridad/datos:** se mantiene `OBSERVE_ONLY_NO_ORDER` y
   `entry_authorized=false`. No se actualizó Graphify: su ejecutable permanece
   bloqueado por App Control; el grafo fuente se actualiza abajo.
-- **Siguientes pasos:** cablear el adaptador Dukascopy con replay offline de
-  contexto completo; resolver sin bypass la política/ACL del arranque Windows;
-  conciliar las pruebas del ciclo M15 y volver a correr toda la regresión.
-  M5 queda bloqueado por elegibilidad de datos y M6 no certificado.
+- **Siguientes pasos a esa hora:** cablear el adaptador Dukascopy con contexto
+  completo, resolver el bloqueo del arranque Windows sin bypass y conciliar
+  las pruebas del ciclo M15. Los dos primeros puntos se revisaron después en
+  los asientos 14:51 y continúan con límites operativos explícitos.
+
+## 2026-12-09 14:51 America/Guayaquil — Adaptador Dukascopy al motor ICT
+
+- **Estado M2:** `IMPLEMENTED` y `VERIFIED` offline en `c7d9fcf` sobre
+  `77e7cf8`/`8e061f0`. `run_daily` obtiene las cuatro temporalidades Dukascopy
+  hasta el corte UTC, une solo particiones declaradas en el manifiesto y
+  comprueba hash, filas, UTC, alineación, OHLC y procedencia. El análisis usa
+  `analyze_bars` del ICT fijado y emite resultados completos D1/H4/H1/M15.
+- **Pruebas:** suites Londres/NY/verificador `112 passed`; M1 seguridad,
+  supervisor, ciclo semanal y OOS `75 passed`; radar/continuidad/FVG/watchlist
+  `55 passed, 1 skipped` (una advertencia Pandas4 heredada del motor ICT2).
+  `py_compile`, `git diff --check`, `node --check app.js` y
+  `node --check multi_chart.js` pasaron. Prueba puntual offline con el archivo
+  real y el motor ICT fijado produjo cuatro salidas habilitadas en UTC. La
+  captura de evidencia Duka con perfil, frescura y apertura M15 pasó en fixture.
+- **Límites:** no se llamó al proveedor real, no se ejecutó captura Londres/NY,
+  no hubo promoción, tareas ni publicación. El archivo M4 sigue PARTIAL y el
+  replay histórico INELIGIBLE; una salida calculada no convierte ese archivo
+  en elegible. M2 aún requiere una sesión controlada y evidencia real de corte.
+- **Suite legada:** `test_ict3_m15_lifecycle.py` mantiene 10 expectativas/API
+  incompatibles con el contrato consolidado; no se modificó. La suite vigente
+  de continuidad causal y M15-only pasó. M6 sigue abierto hasta reconciliar
+  ambos conjuntos y aprobar la regresión integral.
+- **Operación:** el servidor continúa offline, el preflight PowerShell sigue
+  impedido por la política de ejecución y no se cambiaron tareas, ACL ni
+  políticas. No se habilitaron órdenes; se mantienen los invariantes de solo
+  observación.

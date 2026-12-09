@@ -20,7 +20,7 @@ Consolidar ICT 3.0 como un sistema local de observación reproducible: recibir d
 | Módulo | Estado | Salida requerida |
 | --- | --- | --- |
 | 1. Infraestructura del servidor | **PARCIAL / BLOQUEADO operacionalmente** | Código y pruebas focales integrados. La última inspección encontró 8766 cerrado, registros PID obsoletos, tareas ICT3 habilitadas con último resultado `4294770688`; la política de Windows bloqueó la prevalidación PowerShell. No iniciar ni cambiar políticas hasta resolver el bloqueo de seguridad. |
-| 2. Publicación de sesiones | **PARCIAL** | Pipeline común Londres/NY y lector Dukascopy de un día implementados y probados offline. Falta cablear resultados completos D1/H4/H1/M15 de Brent/WTI y ejecutar cortes locales controlados; sin promoción ni activación. |
+| 2. Publicación de sesiones | **IMPLEMENTADO / VERIFICADO offline** | La captura cablea Dukascopy al ICT fijado usando archivo hash-verificado + día actual, solo hasta el corte UTC; reporta procedencia, frescura y apertura M15. Faltan sesiones reales/cortes controlados y promoción; no activar tareas aún. |
 | 3. Motor ICT y radar | **IMPLEMENTADO / VERIFICADO (offline)** | Radar/FVG/causalidad M15 y cuatro gráficos OHLC D1/H4/H1/M15 integrados; suites focales pasan. La operación real del servidor y el flujo proveedor→informe siguen pendientes. |
 | 4. Certificación histórica | **PARCIAL** | Verificador offline da integridad PASS (3.284 archivos, 2.143.909 filas); cobertura PARTIAL y elegibilidad de replay INELIGIBLE por dos velas H4 abiertas. Offset histórico MT5/calendario y atribución original de Dukascopy sin verificar. |
 | 5. Investigación y simulación | **BLOQUEADO POR DATOS** | No iniciar métricas ni calibración hasta resolver offset/calendario y cobertura; preservar replay causal, OOS y denominadores. No afirmar rentabilidad. |
@@ -42,13 +42,15 @@ Recuperar selectivamente `fix/ict3-server-lifecycle` (`c70e65b`) y completar su 
 
 ## Módulo 2 — Automatización de Londres y Nueva York
 
-**Estado actual: PARCIAL.** Commit `77e7cf8` unifica los pipelines y el lector
-offline de Dukascopy está en `8e061f0`. En la revisión consolidada pasaron
-107 pruebas de `tools/london/tests`, NY y verificador histórico. El lector
-`dukascopy_session.py` obtiene un único día; todavía no alimenta la captura ni
-construye contexto completo para `external_results`. No ejecutar ni promover
-una sesión canónica hasta que el adaptador produzca los cuatro marcos con
-procedencia validada y pase pruebas sin red.
+**Estado actual: IMPLEMENTADO / VERIFICADO offline.** Commit `77e7cf8` unifica
+los pipelines, `8e061f0` añade el lector de sesión y `c7d9fcf` cablea la serie
+hash-verificada con el lector al motor ICT fijado para producir D1/H4/H1/M15,
+procedencia UTC, frescura por marco y apertura M15. La suite consolidada de
+Londres/NY/histórico pasa 112 pruebas; las nuevas pruebas simulan proveedor y
+captura sin red. Una comprobación puntual del motor real con el archivo
+existente generó los cuatro marcos habilitados, sin órdenes ni sesión en vivo.
+Falta verificar una captura local real con el proveedor, cortes, promoción y
+publicación; no activar tareas hasta observarlos y certificar la cobertura.
 
 Unificar publicaciones de Londres y NY a apertura +15 minutos, usando zona IANA y reportando hora Ecuador. Integrar los 31 símbolos MT5 y los dos activos aprobados de Dukascopy con frescura y procedencia específicas por proveedor. Validar vela cerrada, corte, cobertura solicitada, hashes SHA-256, idempotencia y promoción atómica. Diferenciar `PASS/FAIL` técnico de cobertura `FULL/PARTIAL`; nunca llamar actual a un `latest` viejo. Probar ambos cortes de forma controlada antes de activar recurrencias.
 
