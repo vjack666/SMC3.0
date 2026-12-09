@@ -109,6 +109,7 @@ const book22Reasons = {
   in_range: 'El primer TP estructural está dentro de 3R–5R',
 };
 let journal, chartData, chartScope, pending, geometry;
+let fourChartCache = null;
 let ictData, reviewAt;
 let book22Selection = '';
 let openings, lastOpeningNotice;
@@ -595,6 +596,13 @@ async function loadChart(changeScope = false) {
     ictData = null;
     book22Selection = '';
     $('book22Panel').hidden = true;
+    fourChartCache = null;
+    for (const frame of window.ICT3MultiChart.FRAMES) {
+      const mini = $('chart' + frame);
+      mini.getContext('2d').clearRect(0, 0, mini.width, mini.height);
+      message('chartStatus' + frame, 'Cargando ' + frame + '…');
+    }
+    message('multiChartStatus', 'Cargando cuatro series del instrumento…');
     message('ictStatus', 'Leyendo velas cerradas…');
     message('ictZones', '');
     message('fvgContext', '');
@@ -635,6 +643,7 @@ async function loadChart(changeScope = false) {
       ? 'Revisión · ' + dateFormat.format(new Date(cutoff * 1000)) + ' · hora MT5'
       : data.rows.length + ' velas de MT5');
     render();
+    loadFourCharts(scope.symbol, cutoff, request);
     if (market) {
       if (market.analysis && market.analysis_at !== shownAnalysis) {
         showIct(market.analysis, scope);
@@ -652,6 +661,50 @@ async function loadChart(changeScope = false) {
       message('chartStatus', error.message + (chartData ? ' · Se conserva el último gráfico' : ''), true);
     }
   }
+}
+
+async function loadFourCharts(symbol, cutoff, request) {
+  const frames = window.ICT3MultiChart.FRAMES;
+  message('multiChartStatus', symbol + (cutoff ? ' · corte ' + chartTime(cutoff) : ' · barras cerradas'));
+  const results = await Promise.all(frames.map(async frame => {
+    try {
+      const data = await api('/api/chart?' + new URLSearchParams({symbol, tf: frame}));
+      if (request !== chartRequest || symbol !== $('symbol').value.trim().toUpperCase()) return null;
+      return data;
+    } catch (error) {
+      return {error};
+    }
+  }));
+  if (request !== chartRequest) return;
+  fourChartCache = {symbol, cutoff, data: Object.fromEntries(frames.map((frame, index) => [frame, results[index]]))};
+  const ready = drawFourCharts();
+  message('multiChartStatus', ready === frames.length
+    ? symbol + ' · D1 / H4 / H1 / M15 · cuatro series OHLC cerradas'
+    : symbol + ' · ' + ready + ' de 4 series disponibles', ready !== frames.length);
+}
+
+function drawFourCharts() {
+  if (!fourChartCache) return 0;
+  let ready = 0;
+  for (const frame of window.ICT3MultiChart.FRAMES) {
+    const status = $('chartStatus' + frame);
+    const data = fourChartCache.data[frame];
+    if (!data || data.error) {
+      message(status.id, data?.error?.message || 'Datos no disponibles', true);
+      continue;
+    }
+    try {
+      const result = window.ICT3MultiChart.draw($('chart' + frame), data, frame, fourChartCache.cutoff);
+      const last = result.rows.at(-1);
+      message(status.id, last
+        ? result.rows.length + ' velas cerradas · última ' + chartTime(Math.min(last[0] + window.ICT3MultiChart.SECONDS[frame], fourChartCache.cutoff ?? Infinity))
+        : 'Sin velas cerradas al corte', !last);
+      if (last) ready++;
+    } catch (error) {
+      message(status.id, error.message, true);
+    }
+  }
+  return ready;
 }
 
 async function readMarket(scope, request) {
@@ -2141,6 +2194,8 @@ document.addEventListener('fullscreenchange', () => {
 });
 $('sync').addEventListener('click', refreshJournal);
 new ResizeObserver(render).observe(canvas);
+document.querySelectorAll('.multichart-card canvas').forEach(miniCanvas =>
+  new ResizeObserver(() => drawFourCharts()).observe(miniCanvas));
 
 async function start() {
   await Promise.all([
