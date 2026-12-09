@@ -48,6 +48,29 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(row["gaps"], 0)
             self.assertFalse(row["declared_synthetic"])
 
+    def test_frame_iterators_are_validated_and_preserved(self):
+        rows = oos.pending_inventory(
+            symbols=("EURUSD",), frames=(frame for frame in ("D1", "M15")))
+        self.assertEqual([row["frame"] for row in rows], ["D1", "M15"])
+        coverage = oos.common_coverage(
+            oos.build_inventory({"EURUSD": {"D1": [(START, 1, 1.1, 0.9, 1.05)],
+                                               "M15": [(START, 1, 1.1, 0.9, 1.05)]}}),
+            frames=(frame for frame in ("D1", "M15")))
+        self.assertEqual(coverage["frames"], ("D1", "M15"))
+        self.assertEqual(coverage["included"], ["EURUSD"])
+
+    def test_inventory_rejects_unsupported_timeframes(self):
+        for frame in ("M1", "M5"):
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.build_inventory({"EURUSD": {frame: []}})
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.common_coverage([], frames=(frame,))
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.common_coverage(
+                    [{"symbol": "EURUSD", "frame": frame, "candles": 1}])
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                oos.pending_inventory(symbols=("EURUSD",), frames=(frame,))
+
     def test_common_coverage_records_exclusions(self):
         dataset = {
             "EURUSD": {"M15": [(START, 1, 1.1, 0.9, 1.05)], "D1": []},
