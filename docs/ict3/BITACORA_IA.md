@@ -332,3 +332,29 @@ siguiente paso. Fechas y horas en America/Guayaquil.
   No se activó el modo Supervisor, no se inició MetaTrader ni se modificaron
   tareas o políticas. Próximo paso: resolver/verificar el arranque de cuenta y
   ACL por un camino permitido antes de activar.
+
+## 2026-12-09 17:40 America/Guayaquil — M1 operativo en sesión actual
+
+- **Causa localizada:** la puerta real falló en PowerShell porque asignaba a
+  `$home`, alias reservado de `$HOME`, y salía antes de invocar el punto de
+  entrada. Se corrigió el nombre a `$pythonHome` en el script del checkout
+  operativo; el worktree integrado ya contenía esa corrección en `7ac2cbd`.
+- **Cuenta:** se abrió MetaTrader 5; la ventana confirmó `MetaQuotes-Demo`.
+  `diario.verify_account` verificó conexión, coincidencia del login/servidor
+  autorizados y `ACCOUNT_TRADE_MODE_DEMO`. No se mostraron identificadores.
+- **Arranque/salud:** parser PowerShell 0 errores; `-CheckOnly` devolvió
+  `Normal`/0; la puerta real terminó 0. `server_lifecycle.py status` confirmó
+  `RUNNING`, listener 8766, worker listo, revisión coincidente,
+  `HEALTHY`, `mt5_connected=true`, `engine=LIVE`,
+  `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`. Cinco sondeos espaciados
+  5 segundos dieron el mismo estado saludable.
+- **Pruebas:** cuatro suites focales de M1 en el checkout operativo:
+  `50 passed, 2 skipped`.
+- **Alcance pendiente:** M1 está operativo en esta sesión. No se verificó un
+  nuevo logon/reinicio, rollback ni recuperación inducida. Las tareas siguen
+  habilitadas y conservan `LastTaskResult=1` (supervisor, intento anterior) y
+  `0` (reconciliación); no se modificaron ni reiniciaron. No se tocaron ACL ni
+  políticas y no se emitieron órdenes. El checkout principal ya tenía cambios
+  ajenos; solo se corrigió la variable de la puerta y no se hizo commit allí.
+- **Trazabilidad:** plan, bitácora y grafo fuente actualizados; Graphify no se
+  regeneró por ausencia/bloqueo ya documentado. Engram recibe el handoff.
