@@ -23,7 +23,7 @@ if ($CheckOnly) {
     return
 }
 
-$now = [DateTimeOffset]::UtcNow
+$now = $At
 $portOpen = $false
 if ((Get-Ict3LaunchDecision $now $Mode $false) -eq 'WeekendOff' -and $Mode -eq 'WeeklyCycle') {
     # Only the existing authenticated lifecycle can reconcile an active listener.
@@ -48,11 +48,11 @@ $venv = Join-Path $repo '.venv'
 $python = Join-Path $venv 'Scripts\pythonw.exe'
 $entry = Join-Path $repo 'tools\run_ict3_supervisor.py'
 $cfg = Join-Path $venv 'pyvenv.cfg'
-$home = if (Test-Path -LiteralPath $cfg -PathType Leaf) {
+$pythonHome = if (Test-Path -LiteralPath $cfg -PathType Leaf) {
     Get-Content -LiteralPath $cfg | Where-Object {$_ -match '^\s*home\s*='} |
         Select-Object -First 1 | ForEach-Object {($_ -replace '^\s*home\s*=\s*','').Trim()}
 }
-if (-not $home -or -not (Test-Path -LiteralPath (Join-Path $home 'python.exe') -PathType Leaf) -or
+if (-not $pythonHome -or -not (Test-Path -LiteralPath (Join-Path $pythonHome 'python.exe') -PathType Leaf) -or
     -not (Test-Path -LiteralPath $python -PathType Leaf) -or
     -not (Test-Path -LiteralPath $entry -PathType Leaf)) {
     Write-Ict3GateLog 'PYTHON_BASE_MISSING: no launcher or Legacy invoked'
