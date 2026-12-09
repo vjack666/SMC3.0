@@ -203,7 +203,7 @@ def test_worker_recovers_after_unexpected_exit_in_normal_period(isolated_supervi
     assert latest.get("instance_id") and latest["instance_id"] != first["instance_id"]
     events = [
         json.loads(line)
-        for line in (root / "data" / "server-lifecycle" / "supervisor.log").read_text().splitlines()
+        for line in (root / "runtime" / "ict3-server-lifecycle" / "supervisor.log").read_text().splitlines()
     ]
     assert any(event["event"] == "worker_crashed" and event["exit_code"] == 7 for event in events)
     assert json.loads((root / "data" / "checkpoint.json").read_text()) == {"checkpoint": 42}

@@ -245,6 +245,54 @@ def test_state_backup_is_lossless_and_does_not_copy_credentials(lifecycle_case):
     assert not (backup_dir / credentials.name).exists()
     assert state.read_bytes() == state_bytes
     assert notifications.read_bytes() == notification_bytes
+    assert backup_dir.is_relative_to(lifecycle.private_directory(lifecycle_case))
+
+
+def test_private_runtime_paths_are_isolated_from_legacy_data(lifecycle_case):
+    runtime = lifecycle.private_directory(lifecycle_case)
+    legacy = lifecycle.legacy_private_directory(lifecycle_case)
+    assert runtime == lifecycle_case / "runtime" / "ict3-server-lifecycle"
+    assert legacy == lifecycle_case / "data" / "server-lifecycle"
+    assert runtime != legacy
+
+
+def test_existing_legacy_key_is_reused_without_copy_or_acl_rewrite(
+        lifecycle_case, monkeypatch):
+    legacy = lifecycle.legacy_private_directory(lifecycle_case)
+    legacy.mkdir(parents=True)
+    key = b"k" * 32
+    (legacy / "control.key").write_bytes(key)
+    acl_checks = Mock(return_value=True)
+    monkeypatch.setattr(lifecycle, "_private_acl_is_safe", acl_checks)
+    monkeypatch.setattr(lifecycle, "_current_user_sid", lambda: "S-1-5-21-100")
+    monkeypatch.setattr(lifecycle, "_apply_private_acl", Mock())
+
+    assert lifecycle._ensure_key(lifecycle_case) == key
+    assert lifecycle._load_key(lifecycle_case) == key
+    assert not (lifecycle.private_directory(lifecycle_case) / "control.key").exists()
+    acl_checks.assert_called_once_with(legacy / "control.key", "S-1-5-21-100",
+                                      directory=False)
+
+
+def test_runtime_key_takes_priority_and_legacy_status_is_readable(lifecycle_case):
+    runtime = lifecycle.private_directory(lifecycle_case)
+    legacy = lifecycle.legacy_private_directory(lifecycle_case)
+    runtime.mkdir(parents=True)
+    legacy.mkdir(parents=True)
+    (runtime / "control.key").write_bytes(b"r" * 32)
+    (legacy / "control.key").write_bytes(b"l" * 32)
+    (legacy / "status.json").write_text(
+        json.dumps({"repository": str(lifecycle_case.resolve()), "worker_pid": 4567}),
+        encoding="utf-8")
+
+    assert lifecycle._load_key(lifecycle_case) == b"r" * 32
+    observed = []
+    result = lifecycle.offline_status(
+        lifecycle_case,
+        inspector=lambda pid: observed.append(pid) or {"state": "DEAD"},
+        health_reader=lambda: None, port_checker=lambda: False)
+    assert result["worker_identity_state"] == "STALE_RECORD"
+    assert observed == [4567]
 
 
 class _FakeWorker:
