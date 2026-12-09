@@ -43,6 +43,7 @@ class Handler(BaseHTTPRequestHandler):
             "engine": {"state": "LIVE"},
             "frontend_ready": True,
             "mt5_connected": True,
+            "status": "HEALTHY",
             "mode": "OBSERVE_ONLY_NO_ORDER",
             "entry_authorized": False,
         }).encode()
