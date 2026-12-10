@@ -19,11 +19,14 @@ HERE = Path(__file__).resolve().parent
 def capture(window, repo):
     command = [
         sys.executable, str(HERE / "run_daily.py"),
-        "--repo", str(repo), "--session", window.name,
+        "--repo", str(repo), "--engine-root", str(HERE.parents[1]),
+        "--session", window.name,
     ]
     result = subprocess.run(
         command, cwd=repo, text=True, encoding="utf-8", errors="replace",
-        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        env={**os.environ, "PYTHONIOENCODING": "utf-8",
+             "ICT3_ACCOUNT_CONFIG": os.environ.get(
+                 "ICT3_ACCOUNT_CONFIG", str(Path(repo) / "data" / "cuenta.json"))},
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
     )
     return {
@@ -80,10 +83,18 @@ def dispatch(window, phase, repo, now, *, capture_action=capture, read_action=re
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=HERE.parents[1])
+    parser.add_argument("--account-config", type=Path,
+                        help="archivo de cuenta externo al checkout de código")
+    parser.add_argument("--archive-root", type=Path,
+                        help="archivo histórico Dukascopy externo al checkout de código")
     parser.add_argument("--session", choices=SESSIONS, required=True)
     parser.add_argument("--phase", choices=PHASES, required=True)
     parser.add_argument("--log", type=Path, help="Append evidence for the due run to this JSONL file.")
     args = parser.parse_args(argv)
+    if args.account_config:
+        os.environ["ICT3_ACCOUNT_CONFIG"] = str(args.account_config.expanduser().resolve())
+    if args.archive_root:
+        os.environ["ICT3_DUKASCOPY_ARCHIVE"] = str(args.archive_root.expanduser().resolve())
     now = datetime.now(timezone.utc)
     window = SESSIONS[args.session]
     try:
