@@ -273,3 +273,11 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Verificación de código:** `pytest -q tools/london/tests tools/ny/test_export_newyork.py`, `compileall -q tools/london tools/ny` y `git diff --check` finalizaron con código 0 tras corregir el mapa de aliases y el muestreo del reloj. GitHub Actions run 11 completó node, compileall, pytest y unittest con success.
 - **Límites vigentes:** no captura canónica en ventana, no nueva promoción/lectura remota, no fallo real de proveedor reproducido desde una tarea recurrente y no 10/10. Las tareas Windows continúan deshabilitadas; no se publicó el snapshot diagnóstico.
 - **Siguiente paso:** ejecutar canarios LIVE de Londres y NY en ventanas reales desde el checkout operativo; después observar recuperación y lectura remota y acumular 10/10 antes de activar recurrencia permanente o cerrar M2.
+## 2026-12-10 10:41 Ecuador — Continuación M2 / CI del HEAD vigente
+
+- **Estado:** `PARTIAL / NO-GO`; PR #3 sigue abierto, mergeable y sin fusionar, HEAD `fcb7d0a9f74cc9d99cfdd61c3c3fe68093c48ea7`.
+- **CI y PR:** Actions run 12 (`48583086039`) sobre HEAD vigente terminó `success`. La descripción del PR se actualizó con commit, evidencia y gates pendientes.
+- **Estado Windows:** tareas de captura/lectura consultadas permanecen deshabilitadas (`Ready`); supervisor aparece `Running`. No se activó ninguna tarea.
+- **Evidencia conservada:** los diagnósticos read-only del 10-dic para Londres y NY son FULL 33/33 y 132/132, pero fuera de ventana y `no_publish`; no equivalen a captura canónica. Los lectores remotos rechazaron latest antiguo para ambas sesiones (`CANONICAL_BLOCKED`, `advance_gpt=false`).
+- **Limitaciones:** aún faltan capturas `LIVE_CURRENT_SESSION` en ventana, promoción/lectura remota positiva, fallos live recuperados y recurrencia 10/10 durante cinco días laborables. No fusionar ni habilitar la recurrencia.
+- **Siguiente paso:** ejecutar canarios DEMO en las ventanas de mercado y verificar publicación/lectura por sesión; después probar recuperación y completar 10/10.

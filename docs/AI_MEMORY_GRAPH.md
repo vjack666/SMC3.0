@@ -106,3 +106,9 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - `certify_latest` leyó remotamente ambos punteros al solicitar 2026-12-10: Londres/NY respondieron `CANONICAL_BLOCKED` y `advance_gpt=false`; esto verifica el rechazo de latest de fecha anterior, pero no prueba lectura positiva de una publicación nueva.
 - Diagnósticos locales de ambos cortes verificaron 33/33 y 132/132 con estructura, reloj y observe-only en PASS. Son `LOCAL_DIAGNOSTIC`, sin promoción; `live_capture=false` por ejecución fuera de ventana y `no_publish`.
 - Módulo 2 sigue PARTIAL: canarios LIVE, promoción/lectura positiva, recuperación de proveedor real y 10/10 faltan.
+### Módulo 2 — actualización CI/estado operativo (2026-12-10)
+
+- `PR-ICT3-M2-3` apunta a `fcb7d0a9f74cc9d99cfdd61c3c3fe68093c48ea7`, abierto y mergeable; Actions run 12 success.
+- Read-only diagnostics London/NY: 33/33 instrumentos y 132/132 series en ambas; `LOCAL_DIAGNOSTIC`, `no_publish`, fuera de ventana, sin avance del puntero.
+- El lector remoto solicita fecha 2026-12-10 y rechaza los latest anteriores para ambos mercados (`CANONICAL_BLOCKED`, `advance_gpt=false`).
+- Las tareas capture/read continúan deshabilitadas. M2 permanece `PARTIAL / NO-GO`; bloquean canarios LIVE, promoción/lectura positiva, recuperación live y recurrencia 10/10.
