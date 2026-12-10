@@ -99,3 +99,10 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 
 - Diagnósticos read-only end-to-end en MetaQuotes-Demo el 2026-12-10: NY 08:15 y Londres 08:15 alcanzaron 33/33 instrumentos y 132/132 marcos, con estructura y reloj PASS; `live_capture=false`/GPT bloqueado por ser ejecuciones `LOCAL_DIAGNOSTIC` fuera de ventana. No se modificaron punteros ni se publicaron.
 - Hallazgos corregidos localmente: extracción incorrecta de `symbol_resolution.json`, rechazo de los tres aliases exactos account-scoped y requisito de progreso del último tick demasiado estricto para muestras con misma resolución temporal. Tests verifican la clave del artefacto, la allowlist de aliases y muestreo de reloj distinto.
+
+### Módulo 2 — CI y gate contra latest obsoleto (2026-12-10)
+
+- El candidato PR #3 en `417666b` pasa CI run 11 (Node, compileall, pytest, unittest). Está abierto y mergeable.
+- `certify_latest` leyó remotamente ambos punteros al solicitar 2026-12-10: Londres/NY respondieron `CANONICAL_BLOCKED` y `advance_gpt=false`; esto verifica el rechazo de latest de fecha anterior, pero no prueba lectura positiva de una publicación nueva.
+- Diagnósticos locales de ambos cortes verificaron 33/33 y 132/132 con estructura, reloj y observe-only en PASS. Son `LOCAL_DIAGNOSTIC`, sin promoción; `live_capture=false` por ejecución fuera de ventana y `no_publish`.
+- Módulo 2 sigue PARTIAL: canarios LIVE, promoción/lectura positiva, recuperación de proveedor real y 10/10 faltan.
