@@ -118,3 +118,9 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - El publicador exige checkout Git de salida sincronizado con main. La raíz operativa local tiene una rama distinta y cambios de usuario; no debe usarse para publicación.
 - La siguiente integración separa checkout de salida, engine_root, archivo externo de configuración de cuenta y archivo histórico Dukascopy. El dispatcher acepta los dos paths externos sin escribir secretos al repositorio.
 - Suite candidata: 108 tests pass, compileall y diff check pass. Las tareas siguen deshabilitadas; primero requiere PR/CI, checkout runtime limpio y canario LIVE.
+### Módulo 2 — inicio de los canarios LIVE (2026-12-10)
+
+- PR #4 merge commit `e4cca4793febc282f4c9d110de7f82bbcdef2459`; Actions run 17 success.
+- Runtime checkout limpio coincide con main; engine/profile 33 símbolos y rutas externas de cuenta `MetaQuotes-Demo` + archivo histórico Dukascopy fueron preflight read-only.
+- Cuatro tareas de captura/lectura Londres 08:15 y Nueva York 08:15 habilitadas para iniciar el 11-12. Londres 08:30 y publishers legacy siguen deshabilitados; la consulta no encontró publicadores de sesión duplicados.
+- La recurrencia 10/10 está en curso, sin canario live contabilizado aún. El primer push real a main y lectura canónica deben confirmarse en las ventanas.
