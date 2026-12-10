@@ -18,7 +18,7 @@ Corte documental 09-12-2026, revisión base `28d16fdadca5ad363ef2070cb3b24c31998
 | PR #3 sesiones Londres/NY | VERIFIED por revisión | Fusionado en `105f2c985a57316bc3622e8ccf3480c65f1c6980`; Actions run 13 success en HEAD `a2745bf`; cobertura operativa aún pendiente |
 | Captura diagnóstica 10-12 | VERIFIED local / NO-PUBLISH | Londres y NY: 33/33 símbolos, 132/132 series, reloj y estructura PASS; `live_capture=false`, `advance_gpt=false` |
 | Publicación remota M2 | PARTIAL | Latest remoto antiguo fue rechazado para 10-12; falta promoción y lectura positiva de snapshots nuevos |
-| Recurrencia M2 | PENDING | Tareas de sesión preparadas pero deshabilitadas; no hay observación 10/10 |
+| Recurrencia M2 | IN_PROGRESS | Cuatro tareas de captura/lectura Londres 08:15 y NY 08:15 habilitadas con siguiente ventana el 11-12; aún no hay canario ni 10/10 |
 | OHLC real y cobertura histórica | INSUFFICIENT_EVIDENCE | [DATA_AUDIT](DATA_AUDIT.md), bundle no sustituye barras |
 | Gráficos, selección, macro recurrente | PENDING/PARTIAL | No evidencia de entrega automatizada integral |
 | 8766 y recurrencia | PENDING | Sin acceso al PC/terminal; no evidencia de 10/10 sesiones FULL |
