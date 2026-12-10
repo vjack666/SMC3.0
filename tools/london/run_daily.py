@@ -292,7 +292,7 @@ def _measure_followup_clock(mt5, broker_symbols, first_sample, *, timeout_second
     return freshness.measure_broker_clock(mt5, broker_symbols)
 
 
-def run_session(repo, window, *, requested_day=None, recovery=False, no_publish=False,
+def run_session(repo, window, *, engine_root=None, requested_day=None, recovery=False, no_publish=False,
                 requested_symbols=None, offset_override=None, now_override=None):
     now = now_override or utc_now()
     if now.tzinfo is None or now.utcoffset() is None:
@@ -323,7 +323,7 @@ def run_session(repo, window, *, requested_day=None, recovery=False, no_publish=
         # Never regenerate a canonical folder in place. Only retry its exact bytes.
         return publisher.promote(repo, window, day)
 
-    engine = exporter.load_engine(str(repo))
+    engine = exporter.load_engine(str(Path(engine_root).resolve() if engine_root else repo))
     settings = {**engine.config(), "ict3_demo_only": True}
     symbols = tuple(engine.MT5_SYMBOLS) if requested_symbols is None else requested_symbols
     allocation = build_routes(symbols)
@@ -382,6 +382,7 @@ def run_session(repo, window, *, requested_day=None, recovery=False, no_publish=
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default=os.environ.get("ICT3_ROOT"), required=not os.environ.get("ICT3_ROOT"))
+    parser.add_argument("--engine-root", help="checkout del motor y código ICT3; por defecto --repo")
     parser.add_argument("--session", choices=SESSIONS, default="london_0815")
     parser.add_argument("--date", type=date.fromisoformat, help="Fecha local de la sesión")
     parser.add_argument("--no-publish", action="store_true", help="Genera evidencia diagnóstica local")
@@ -395,7 +396,8 @@ def main(argv=None):
     requested_symbols = tuple(x.strip() for x in args.symbols.split(",") if x.strip()) if args.symbols else None
     try:
         result = run_session(
-            repo, SESSIONS[args.session], requested_day=args.date, recovery=args.recovery,
+            repo, SESSIONS[args.session], engine_root=args.engine_root,
+            requested_day=args.date, recovery=args.recovery,
             no_publish=args.no_publish, requested_symbols=requested_symbols, offset_override=args.offset,
         )
     except (OSError, RuntimeError, ValueError) as exc:

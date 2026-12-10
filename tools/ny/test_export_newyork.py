@@ -129,7 +129,54 @@ def test_dispatch_invokes_new_york_capture_id_without_starting_a_service(monkeyp
     assert result["exit_code"] == 0
     assert "--session" in observed["command"]
     assert observed["command"][observed["command"].index("--session") + 1] == "newyork_0815"
+    assert observed["command"][observed["command"].index("--engine-root") + 1] == str(LONDON.parents[1])
+    assert observed["env"]["ICT3_ACCOUNT_CONFIG"] == str(tmp_path / "data" / "cuenta.json")
     assert observed["cwd"] == tmp_path
+
+
+def test_dispatch_cli_injects_external_account_and_archive_roots(monkeypatch, tmp_path, capsys):
+    import os
+
+    account = tmp_path / "operator" / "cuenta.json"
+    archive = tmp_path / "operator" / "history"
+    observed = {}
+
+    def fake_dispatch(window, phase, repo, now):
+        observed.update(window=window.name, phase=phase, repo=repo,
+                        account=os.environ.get("ICT3_ACCOUNT_CONFIG"),
+                        archive=os.environ.get("ICT3_DUKASCOPY_ARCHIVE"))
+        return 0, {"status": "NOT_SCHEDULED"}
+
+    monkeypatch.setattr(session_dispatch, "dispatch", fake_dispatch)
+    code = session_dispatch.main([
+        "--repo", str(tmp_path / "runtime"), "--account-config", str(account),
+        "--archive-root", str(archive), "--session", "newyork_0815", "--phase", "capture",
+    ])
+
+    assert code == 0
+    assert observed["window"] == "newyork_0815"
+    assert observed["phase"] == "capture"
+    assert observed["repo"] == (tmp_path / "runtime").resolve()
+    assert observed["account"] == str(account.resolve())
+    assert observed["archive"] == str(archive.resolve())
+
+
+def test_capture_forwards_injected_account_and_archive_paths(monkeypatch, tmp_path):
+    account = tmp_path / "operator" / "cuenta.json"
+    archive = tmp_path / "operator" / "history"
+    observed = {}
+
+    def fake_run(command, *, cwd, text, encoding, errors, env, stdout, stderr):
+        observed.update(command=command, cwd=cwd, env=env)
+        return SimpleNamespace(returncode=0, stdout="local fixture run")
+
+    monkeypatch.setenv("ICT3_ACCOUNT_CONFIG", str(account))
+    monkeypatch.setenv("ICT3_DUKASCOPY_ARCHIVE", str(archive))
+    monkeypatch.setattr(session_dispatch.subprocess, "run", fake_run)
+    session_dispatch.capture(WINDOW, tmp_path)
+
+    assert observed["env"]["ICT3_ACCOUNT_CONFIG"] == str(account)
+    assert observed["env"]["ICT3_DUKASCOPY_ARCHIVE"] == str(archive)
 
 
 def test_new_york_publisher_facade_delegates_to_shared_fail_closed_gate(monkeypatch, tmp_path):

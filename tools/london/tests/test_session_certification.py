@@ -359,14 +359,19 @@ def test_partial_or_recovery_runner_never_promotes(tmp_path, monkeypatch, recove
     _, evidence, engine = _bundle(window, tmp_path, kind=cert.RECOVERY if recovery else cert.LIVE)
     evidence["opening_m15.json"]["symbols"].pop(cert.MT5_SYMBOLS[0])
     monkeypatch.setattr(run_daily, "utc_now", lambda: window.capture_at(DAY).astimezone(timezone.utc))
-    monkeypatch.setattr(exporter, "load_engine", lambda root: engine)
+    loaded_roots = []
+    monkeypatch.setattr(exporter, "load_engine",
+                        lambda root: loaded_roots.append(Path(root).resolve()) or engine)
     monkeypatch.setattr(run_daily, "capture_evidence", lambda *args, **kwargs: (OFFSET, evidence))
     monkeypatch.setattr(publisher, "promote", lambda *args: pytest.fail("partial/recovery promoted"))
-    result = run_daily.run_session(tmp_path, window, recovery=recovery)
+    selected_engine_root = tmp_path / "reviewed-engine"
+    result = run_daily.run_session(tmp_path, window, engine_root=selected_engine_root,
+                                   recovery=recovery)
     assert result["advance_gpt"] is False
     assert result["structural_validation"] == "PASS"
     # 31 MT5 routes less the injected missing opening = 30.
     assert result["symbols_verified"] == 30
+    assert loaded_roots == [selected_engine_root.resolve()]
     assert not (tmp_path / cert.folder_for(window, DAY)).exists()
     assert not (tmp_path / window.latest_path).exists()
     assert (tmp_path / result["snapshot_path"] / "local_certification.json").is_file()

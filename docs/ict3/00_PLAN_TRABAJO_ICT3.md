@@ -1,6 +1,6 @@
 # Plan maestro de trabajo ICT 3.0
 
-**Única autoridad de tareas · 09-12-2026.** Directorio canónico: `docs/ict3/`. Este plan sustituye las colas anteriores; la evidencia histórica se conserva. Estado general: motor observacional implementado en repositorio; certificación de servicio local y cobertura recurrente pendientes.
+**Única autoridad de tareas · 10-12-2026.** Directorio canónico: `docs/ict3/`. Este plan sustituye las colas anteriores; la evidencia histórica se conserva. Estado general: motor observacional implementado; certificación operativa y cobertura recurrente siguen pendientes.
 
 ## Índice canónico
 
@@ -23,9 +23,9 @@ Los seis documentos antes situados en `docs/specs/ict3_master/` se centralizan a
 
 ## Invariantes y responsables
 
-- Fuente técnica exclusiva MT5; velas cerradas D1/H4/H1/M15; M15 mínimo. M5/M1 retirados de la autoridad activa; no usarlos en confirmación, seguimiento o replay vigente. Restringir OOS donde todavía los admita.
+- Proveedores de sesiones: MT5 para 31 instrumentos y Dukascopy exclusivamente para UKOUSD/USOUSD (Brent/WTI), con procedencia, reloj, frescura y velas cerradas propios por proveedor. No sustituir MT5 por Dukascopy para los otros instrumentos. D1/H4/H1/M15; M15 mínimo. M5/M1 retirados de la autoridad activa; no usarlos en confirmación, seguimiento o replay vigente.
 - `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`; cero órdenes, también en DEMO en este flujo observacional. Un POI o retest no autoriza entrada.
-- Corte causal PIT/as_of, identidad del POI original, cero velas futuras o niveles inventados. No reemplazar precios MT5 con fuente externa.
+- Corte causal PIT/as_of, identidad del POI original, cero velas futuras o niveles inventados. No reemplazar precios MT5 con fuente externa fuera de la excepción explícita UKOUSD/USOUSD.
 - Universo solicitado en snapshots actuales: 33 instrumentos; 26 pares son el estudio histórico, no el denominador actual. Discovery dinámico; watchlist es salida; cambio de universo requiere aprobación.
 - Separar IMPLEMENTED, VERIFIED, OPERATIONAL, FULL/PARTIAL y CANONICAL/RECOVERY. Solo cerrar un alcance concreto con commit, prueba y evidencia.
 - ChatGPT coordina auditorías Londres/NY, macro e informes. Codex/agentes locales ejecutan tareas técnicas autorizadas. Hermes inactivo hasta autorización. Rubén aprueba alcance, universo y riesgos. Un propietario de escritura por tarea, revisión independiente y sin duplicados.
@@ -47,10 +47,10 @@ P0 bloquea certificación; P1 entrega análisis; P2 investigación y control. Ca
 | ID, prioridad, estado | Responsable | Dependencias | Aceptación y pruebas |
 | --- | --- | --- | --- |
 | ICT-01 · P0 · PENDING — activación | Codex/local; ChatGPT verifica | Contrato y acceso PC | HEAD, PID/ruta/intérprete, health/API/UI 8766, feed DEMO, modo y rollback verificados; probar arranque, reinicio, reconexión, no duplicación y apertura de app sin reiniciar servidor. Suite con ICT2 fijado de revisión exacta, cero órdenes. |
-| ICT-02 · P0 · BLOCKED — cobertura | Agente MT5 | Catálogo real | Verificar UKOUSD/USOUSD, especificación, sufijos, sesiones, permisos; no asumir equivalencias. 33/33 o excepción aprobada con denominador explícito. Probar ausencia, alias, histórico insuficiente, reconexión. |
-| ICT-03 · P0 · PARTIAL — snapshots | Publicador local; ChatGPT audita | ICT-01/02 para FULL | Fecha/corte +15, IANA/DST, offset real, hash, esquema, versión, proveedor, cobertura/frescura por TF, sin vela futura/abierta; puntero mismo commit. Probar fecha, offset, falta M15, hash, dato viejo, DST. |
-| ICT-04 · P0 · PENDING — publicación | Agente publicación; ChatGPT revisa | ICT-02/03 | Política común PASS/FAIL técnico, FULL/PARTIAL cobertura, CANONICAL/RECOVERY procedencia. Promoción atómica tras verificación remota; distinguir último completo y disponible si se aprueba. Probar 33/33, 31/33, fallo, timeout, idempotencia, recuperación y esquemas. |
-| ICT-05 · P0 · PENDING — recurrencia | Supervisor local; ChatGPT auditor | ICT-01–04 | Propuesta: cinco días hábiles, 10/10 sesiones completas del universo aprobado, logs/horas/hash, sin intervención ni duplicación. Probar reinicio, caída MT5/red/GitHub, permisos, tamaño y reanudación semanal. |
+| ICT-02 · P0 · PARTIAL — cobertura | Agente MT5/proveedor; ChatGPT verifica | Catálogo y rutas aprobadas | PR #3 incorpora Dukascopy para UKOUSD/USOUSD; diagnósticos DEMO Londres/NY dieron 33/33 y 132/132. Falta una captura LIVE dentro de ventana y procedencia fresca por sesión. No atribuir el diagnóstico local a producción. |
+| ICT-03 · P0 · PARTIAL — snapshots | Publicador local; ChatGPT audita | ICT-01/02 para FULL | PR #3 fusionado: corte +15, IANA/DST, frescura, hashes, proveedor y corte causal; CI y pruebas pasan. Falta promoción canónica nueva y lectura remota positiva de Londres y NY. Probar fecha, offset, falta M15, hash, dato viejo, DST. |
+| ICT-04 · P0 · PARTIAL — publicación | Agente publicación; ChatGPT revisa | ICT-02/03 | Implementada promoción atómica/idempotente y lectura que rechaza latest viejo. Diagnósticos del 10-12 siguen `no_publish`; falta publicación remota y lectura certificada de ambos mercados. Probar 33/33, 31/33, fallo, timeout, recuperación y esquemas. |
+| ICT-05 · P0 · PENDING — recurrencia | Supervisor local; ChatGPT auditor | ICT-01–04 | Criterio: cinco días hábiles, 10/10 sesiones completas del universo aprobado, logs/horas/hash, sin intervención ni duplicación. Tareas correctas preparadas pero deshabilitadas; falta ejecutar y observar recurrencia, caídas MT5/red/GitHub, permisos y reanudación semanal. |
 | ICT-06 · P1 · PENDING — OHLC | Agente datos MT5 | ICT-01/03/04 | Cuatro series cerradas por par/corte, precisión, timestamps UTC, procedencia, huecos, conteos, hash. Validar OHLC, orden, duplicados y muestra terminal; separar barras del bundle compacto. |
 | ICT-07 · P1 · BLOCKED — gráficos | Agente visualización; ChatGPT | ICT-06, POI/eventos/liquidez del mismo corte | 4/4 gráficos D1/H4/H1/M15 con velas reales y leyenda; contexto, PDH/PDL, zonas, estructura, ruptura/retest; verificar niveles y coordenadas contra JSON/OHLC, fuente y corte. Chart objects no sustituyen velas. |
 | ICT-08 · P1 · PARTIAL — macro | ChatGPT | ICT-03, fuentes oficiales | Tesis fechada por divisa: catalizadores, anterior/consenso/publicado si verificables, hora Ecuador, transmisión, riesgo, confirmación/invalidez. Probar conflicto/revisión y desfase. No sustituir precios MT5. |
@@ -67,7 +67,7 @@ P0 bloquea certificación; P1 entrega análisis; P2 investigación y control. Ca
 4. G4 (05/12): recurrencia propuesta 10/10 sesiones y registro.
 5. G5 (10/11): replay y simulación reproducibles, sin autorización de ejecución.
 
-Prioridad inmediata: certificar 8766 y catálogo MT5, validar NY nuevo solo con evidencia de su fecha, resolver cobertura y publicación, producir OHLC piloto. No ejecutar modificaciones del motor o trading desde este documento.
+Prioridad inmediata M2: canarios LIVE de Londres y NY dentro de ventana, publicación y lectura remota positiva, recuperación bajo fallos y recurrencia 10/10. En paralelo, conservar los otros gates P0/P1 sin declarar su certificación. No ejecutar órdenes desde este documento.
 
 ## Archivo histórico
 

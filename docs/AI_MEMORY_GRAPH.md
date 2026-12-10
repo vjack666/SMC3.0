@@ -112,3 +112,9 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - Read-only diagnostics London/NY: 33/33 instrumentos y 132/132 series en ambas; `LOCAL_DIAGNOSTIC`, `no_publish`, fuera de ventana, sin avance del puntero.
 - El lector remoto solicita fecha 2026-12-10 y rechaza los latest anteriores para ambos mercados (`CANONICAL_BLOCKED`, `advance_gpt=false`).
 - Las tareas capture/read continúan deshabilitadas. M2 permanece `PARTIAL / NO-GO`; bloquean canarios LIVE, promoción/lectura positiva, recuperación live y recurrencia 10/10.
+### Módulo 2 — aislamiento del runtime de publicación (2026-12-10)
+
+- PR #3 se fusionó en main como `105f2c985a57316bc3622e8ccf3480c65f1c6980`; run 13 pasó en el HEAD `a2745bf`.
+- El publicador exige checkout Git de salida sincronizado con main. La raíz operativa local tiene una rama distinta y cambios de usuario; no debe usarse para publicación.
+- La siguiente integración separa checkout de salida, engine_root, archivo externo de configuración de cuenta y archivo histórico Dukascopy. El dispatcher acepta los dos paths externos sin escribir secretos al repositorio.
+- Suite candidata: 108 tests pass, compileall y diff check pass. Las tareas siguen deshabilitadas; primero requiere PR/CI, checkout runtime limpio y canario LIVE.

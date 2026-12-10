@@ -75,4 +75,4 @@ dos, debe conservarse el estado conservador.
 
 ## Reglas complementarias del 09-12-2026
 
-MT5 es la única fuente técnica. Universo solicitado actual 33 instrumentos; el estudio de 26 es histórico. Separar PASS técnico de cobertura FULL y procedencia de publicación. ChatGPT coordina, Hermes inactivo. La simulación hipotética de riesgo será independiente del contrato observe-only.
+Las sesiones ICT3 usan MT5 para 31 instrumentos y Dukascopy únicamente para UKOUSD/USOUSD (Brent/WTI), conforme a la ruta de proveedor aprobada; cada feed conserva su propio reloj, procedencia, frescura y prueba de vela cerrada. No usar Dukascopy para sustituir precios MT5 en los otros 31 instrumentos. Universo solicitado actual 33; el estudio de 26 es histórico. Separar PASS técnico de cobertura FULL y procedencia de publicación. ChatGPT coordina, Hermes inactivo. La simulación hipotética de riesgo será independiente del contrato observe-only.

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
@@ -54,9 +55,10 @@ def checked(result, operation):
 
 
 def config():
-    settings = read_json(DATA / "cuenta.json")
+    settings_path = Path(os.environ.get("ICT3_ACCOUNT_CONFIG", DATA / "cuenta.json")).expanduser()
+    settings = read_json(settings_path)
     if not settings or not settings.get("login"):
-        raise RuntimeError("Falta configurar data/cuenta.json.")
+        raise RuntimeError("Falta configurar el archivo de cuenta ICT3.")
     return settings
 
 
