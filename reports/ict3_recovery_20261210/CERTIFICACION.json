@@ -1,0 +1,1342 @@
+{
+  "generated_at_utc": 1796917352,
+  "all_checks_passed": true,
+  "total_snapshots": 24,
+  "historical_replays": 21,
+  "replays_passed": 21,
+  "unrecoverable": 3,
+  "matrix": {
+    "2026-12-01": {
+      "Asia": "✅ REPLAY",
+      "Londres": "✅ REPLAY",
+      "Nueva York": "✅ REPLAY"
+    },
+    "2026-12-02": {
+      "Asia": "✅ REPLAY",
+      "Londres": "✅ REPLAY",
+      "Nueva York": "✅ REPLAY"
+    },
+    "2026-12-03": {
+      "Asia": "✅ REPLAY",
+      "Londres": "✅ REPLAY",
+      "Nueva York": "✅ REPLAY"
+    },
+    "2026-12-04": {
+      "Asia": "✅ REPLAY",
+      "Londres": "✅ REPLAY",
+      "Nueva York": "✅ REPLAY"
+    },
+    "2026-12-05": {
+      "Asia": "—",
+      "Londres": "—",
+      "Nueva York": "—"
+    },
+    "2026-12-06": {
+      "Asia": "—",
+      "Londres": "—",
+      "Nueva York": "—"
+    },
+    "2026-12-07": {
+      "Asia": "✅ REPLAY",
+      "Londres": "✅ REPLAY",
+      "Nueva York": "✅ REPLAY"
+    },
+    "2026-12-08": {
+      "Asia": "✅ REPLAY",
+      "Londres": "✅ REPLAY",
+      "Nueva York": "✅ REPLAY"
+    },
+    "2026-12-09": {
+      "Asia": "✅ REPLAY",
+      "Londres": "✅ REPLAY",
+      "Nueva York": "✅ REPLAY"
+    },
+    "2026-12-10": {
+      "Asia": "⛔ SIN DATOS",
+      "Londres": "⛔ SIN DATOS",
+      "Nueva York": "⛔ SIN DATOS"
+    }
+  },
+  "snapshots": [
+    {
+      "session": "ict3_london",
+      "date": "2026-12-01",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261201_1796112900_f163add0ac",
+      "cutoff_utc": 1796112900,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796112900, expected=1796112900"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 24533957
+    },
+    {
+      "session": "ict3_london",
+      "date": "2026-12-02",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261202_1796199300_07d679a74f",
+      "cutoff_utc": 1796199300,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796199300, expected=1796199300"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 25276344
+    },
+    {
+      "session": "ict3_london",
+      "date": "2026-12-03",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261203_1796285700_c738608507",
+      "cutoff_utc": 1796285700,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796285700, expected=1796285700"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 25685940
+    },
+    {
+      "session": "ict3_london",
+      "date": "2026-12-04",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261204_1796372100_99ec84c6e2",
+      "cutoff_utc": 1796372100,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796372100, expected=1796372100"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 27047126
+    },
+    {
+      "session": "ict3_london",
+      "date": "2026-12-07",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261207_1796631300_daeb98c3ff",
+      "cutoff_utc": 1796631300,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796631300, expected=1796631300"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 26161543
+    },
+    {
+      "session": "ict3_london",
+      "date": "2026-12-08",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261208_1796717700_a379887949",
+      "cutoff_utc": 1796717700,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796717700, expected=1796717700"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 25966721
+    },
+    {
+      "session": "ict3_london",
+      "date": "2026-12-09",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261209_1796804100_ba6b12adc7",
+      "cutoff_utc": 1796804100,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796804100, expected=1796804100"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 26591534
+    },
+    {
+      "session": "ict3_london",
+      "date": "2026-12-10",
+      "folder": "london_0815",
+      "snapshot_id": "london0815_20261210_1796890500_9df91fb733",
+      "cutoff_utc": 1796890500,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "UNRECOVERABLE",
+      "ok": true,
+      "structural_ok": false,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "202 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": false,
+          "detail": "status=DATA_UNAVAILABLE"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796890500, expected=1796890500"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 202,
+      "total_bytes": 26475258
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-01",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261201_1796130900_88013838b6",
+      "cutoff_utc": 1796130900,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796130900, expected=1796130900"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 24552702
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-02",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261202_1796217300_70645a6098",
+      "cutoff_utc": 1796217300,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796217300, expected=1796217300"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 25362238
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-03",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261203_1796303700_13f80894ab",
+      "cutoff_utc": 1796303700,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796303700, expected=1796303700"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 25901680
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-04",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261204_1796390100_2e51b7b682",
+      "cutoff_utc": 1796390100,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796390100, expected=1796390100"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 27492252
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-07",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261207_1796649300_b42c7270b0",
+      "cutoff_utc": 1796649300,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796649300, expected=1796649300"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 26291486
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-08",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261208_1796735700_a228a655e3",
+      "cutoff_utc": 1796735700,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796735700, expected=1796735700"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 25752800
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-09",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261209_1796822100_9eb12dbe72",
+      "cutoff_utc": 1796822100,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "201 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796822100, expected=1796822100"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 201,
+      "total_bytes": 26243231
+    },
+    {
+      "session": "ict3_newyork",
+      "date": "2026-12-10",
+      "folder": "newyork_0815",
+      "snapshot_id": "newyork0815_20261210_1796908500_2c829f9b60",
+      "cutoff_utc": 1796908500,
+      "engine_revision": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "classification": "UNRECOVERABLE",
+      "ok": true,
+      "structural_ok": false,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "202 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": false,
+          "detail": "status=DATA_UNAVAILABLE"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796908500, expected=1796908500"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=f453bf2a9d35997cec774048a7ead25237399ac9"
+        },
+        {
+          "name": "instrument_coverage",
+          "passed": true,
+          "detail": "requested=33"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=['D1', 'H4', 'H1', 'M15']"
+        }
+      ],
+      "file_count": 202,
+      "total_bytes": 26459887
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-01",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261201_1796112000_4fc39e72cb",
+      "cutoff_utc": 1796112000,
+      "engine_revision": null,
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "36 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796112000, expected=1796112000"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 36,
+      "total_bytes": 148188
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-02",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261202_1796198400_7434889fdb",
+      "cutoff_utc": 1796198400,
+      "engine_revision": null,
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "36 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796198400, expected=1796198400"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 36,
+      "total_bytes": 148167
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-03",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261203_1796284800_5d356d9f90",
+      "cutoff_utc": 1796284800,
+      "engine_revision": null,
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "36 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796284800, expected=1796284800"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 36,
+      "total_bytes": 148171
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-04",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261204_1796371200_a668e497e9",
+      "cutoff_utc": 1796371200,
+      "engine_revision": null,
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "36 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796371200, expected=1796371200"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 36,
+      "total_bytes": 148125
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-07",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261207_1796630400_5c563a9c28",
+      "cutoff_utc": 1796630400,
+      "engine_revision": null,
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "36 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796630400, expected=1796630400"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 36,
+      "total_bytes": 147906
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-08",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261208_1796716800_c70aab71c1",
+      "cutoff_utc": 1796716800,
+      "engine_revision": null,
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "36 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796716800, expected=1796716800"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 36,
+      "total_bytes": 147977
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-09",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261209_1796803200_6d5036f1ff",
+      "cutoff_utc": 1796803200,
+      "engine_revision": null,
+      "classification": "HISTORICAL_REPLAY",
+      "ok": true,
+      "structural_ok": true,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "36 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": true,
+          "detail": "status=PASS"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796803200, expected=1796803200"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 36,
+      "total_bytes": 148090
+    },
+    {
+      "session": "ict3_asia",
+      "date": "2026-12-10",
+      "folder": "asia_close",
+      "snapshot_id": "asia_close_20261210_1796889600_cf5f010967",
+      "cutoff_utc": 1796889600,
+      "engine_revision": null,
+      "classification": "UNRECOVERABLE",
+      "ok": true,
+      "structural_ok": false,
+      "checks": [
+        {
+          "name": "checksums",
+          "passed": true,
+          "detail": "37 files verified, 0 mismatches"
+        },
+        {
+          "name": "validation_ok",
+          "passed": false,
+          "detail": "status=DATA_UNAVAILABLE"
+        },
+        {
+          "name": "entry_authorized_false",
+          "passed": true,
+          "detail": "all false"
+        },
+        {
+          "name": "mode_observe_only",
+          "passed": true,
+          "detail": "OBSERVE_ONLY_NO_ORDER"
+        },
+        {
+          "name": "cutoff_integrity",
+          "passed": true,
+          "detail": "cutoff=1796889600, expected=1796889600"
+        },
+        {
+          "name": "engine_revision",
+          "passed": true,
+          "detail": "rev=None"
+        },
+        {
+          "name": "timeframe_profile",
+          "passed": true,
+          "detail": "profile=[]"
+        }
+      ],
+      "file_count": 37,
+      "total_bytes": 29613
+    }
+  ]
+}
