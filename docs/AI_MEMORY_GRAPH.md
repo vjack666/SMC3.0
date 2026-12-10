@@ -20,6 +20,9 @@ flowchart LR
   Plan["00_PLAN_TRABAJO_ICT3.md"]
   M15["Perfil D1/H4/H1/M15"]
   Weekly["Informes semanales documentales"]
+  Sessions["Certificación Londres / Nueva York"]
+  Recovery["25ec6a3 · recuperación 31/33"]
+  DemoCatalog["MetaQuotes-Demo · catálogo verificado"]
 
   Agents -->|lee| Rules
   Agents -->|busca y guarda handoff| Engram
@@ -38,6 +41,10 @@ flowchart LR
   Canonical -->|cita| Evidence
   Weekly -->|resume sin alterar fuentes| Log
   Weekly -.->|estado de automatización debe verificarse| Evidence
+  Sessions -->|exige cobertura 33/33 y frescura| DemoCatalog
+  Sessions -->|regresión de publicación parcial| Recovery
+  Recovery -->|SHA-256 cotejado con GitHub| Evidence
+  Sessions -->|avance y bloqueos operativos| Log
 ```
 
 ## Nodos vigentes
@@ -51,6 +58,8 @@ flowchart LR
 | `M15-ONLY-PROFILE` | `ict.py`, `ict3_contract.py` y tests del flujo activo. | D1/H4/H1/M15; M15 observa ruptura, POI y retest. M5/M1 no se solicitan en el flujo M15 activo. |
 | `OBSERVE-ONLY` | `ict3_contract.py` y payload ICT3. | `mode=OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`. No constituye autorización de trading. |
 | `WEEKLY-DOC-REPORT` | Bitácora y reportes semanales. | Puede resumir implementación, verificación y operación por separado. Su calendario o ID debe comprobarse antes de llamarlo activo. |
+| `SESSION-CERTIFICATION` | Herramientas y pruebas de `tools/london/`. | Frescura, cobertura de 33 instrumentos y validación remota condicionan el puntero que consume GPT. La bitácora registra la evidencia operativa por separado. |
+| `DEC08-PARTIAL-RECOVERY` | Manifiestos en el commit `25ec6a3`. | 31 de 33 instrumentos en ambas sesiones. Los hashes corroboran integridad de la evidencia parcial. |
 | `ICT2-PINNED` | `motor_smc/fuentes/ict2`, HEAD `f453bf2a9d35997cec774048a7ead25237399ac9`. | Runtime externo presente y fijado en el árbol validado. |
 | `VALIDATION-20261207` | `docs/ict3/BITACORA_IA.md`, validación integral del diff no comprometido. | `pytest -q`: 222/222; `unittest discover -v`: 186/186; compileall, `node --check app.js` y `git diff --check`: PASS. Sin fallos ni skips; una advertencia no fatal de Pandas4 en ICT2. |
 | `PR-ICT3-CONSOLIDATION-2` | Pull request `vjack666/SMC3.0#2`. | Fusionado el 07-12 22:49:53Z; HEAD final 9d34da4e4a629da7ae53d2ea76bde83fa18ed9d0, CI run 47937511753 success. El primer HEAD `108ce21` no tenía workflow en `main`/HEAD y recibió cero checks. El corte siguiente añade `.github/workflows/ict3-validation.yml` para PR/push a `main` con ICT2 fijado y suites completas. |
@@ -80,3 +89,26 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 ## Consolidación 09-12-2026
 
 `docs/ict3/00_PLAN_TRABAJO_ICT3.md` es la única cola activa. Las seis especificaciones se centralizan en `docs/ict3/`; rutas previas redirigen. Hermes y los encargos M5/M1 son históricos; ChatGPT coordina y los agentes locales implementan. El grafo generado local no se ha regenerado en esta revisión remota.
+
+### Módulo 2 — integración local del PR #3 y Dukascopy (2026-12-10)
+
+- `tools/london/run_daily.py` es el pipeline compartido por las tres ventanas de sesión; `tools/ny/run_daily.py` delega `newyork_0815` al mismo `run_session`.
+- `provider_routing.py` mantiene MT5 para 31 símbolos y Dukascopy para UKOUSD/USOUSD. Las pruebas ejercitan corte IANA, selección de proveedor, feed/hash, certificación, idempotencia, gate remoto y fachada NY.
+- Candidato local en checkout PR: merge de `ed9f4a3` y `cb07ef3`; suites `tools/london/tests` + `tools/ny/test_export_newyork.py` y `compileall` terminaron con código 0. Estos son resultados offline, no certificación live.
+- Faltan captura MT5 integral en checkout operativo, promoción/lectura remota de ambos mercados y 10/10 ciclos. Las tareas siguen deshabilitadas y no se publicó el candidato.
+
+- Diagnósticos read-only end-to-end en MetaQuotes-Demo el 2026-12-10: NY 08:15 y Londres 08:15 alcanzaron 33/33 instrumentos y 132/132 marcos, con estructura y reloj PASS; `live_capture=false`/GPT bloqueado por ser ejecuciones `LOCAL_DIAGNOSTIC` fuera de ventana. No se modificaron punteros ni se publicaron.
+- Hallazgos corregidos localmente: extracción incorrecta de `symbol_resolution.json`, rechazo de los tres aliases exactos account-scoped y requisito de progreso del último tick demasiado estricto para muestras con misma resolución temporal. Tests verifican la clave del artefacto, la allowlist de aliases y muestreo de reloj distinto.
+
+### Módulo 2 — CI y gate contra latest obsoleto (2026-12-10)
+
+- El candidato PR #3 en `417666b` pasa CI run 11 (Node, compileall, pytest, unittest). Está abierto y mergeable.
+- `certify_latest` leyó remotamente ambos punteros al solicitar 2026-12-10: Londres/NY respondieron `CANONICAL_BLOCKED` y `advance_gpt=false`; esto verifica el rechazo de latest de fecha anterior, pero no prueba lectura positiva de una publicación nueva.
+- Diagnósticos locales de ambos cortes verificaron 33/33 y 132/132 con estructura, reloj y observe-only en PASS. Son `LOCAL_DIAGNOSTIC`, sin promoción; `live_capture=false` por ejecución fuera de ventana y `no_publish`.
+- Módulo 2 sigue PARTIAL: canarios LIVE, promoción/lectura positiva, recuperación de proveedor real y 10/10 faltan.
+### Módulo 2 — actualización CI/estado operativo (2026-12-10)
+
+- `PR-ICT3-M2-3` apunta a `fcb7d0a9f74cc9d99cfdd61c3c3fe68093c48ea7`, abierto y mergeable; Actions run 12 success.
+- Read-only diagnostics London/NY: 33/33 instrumentos y 132/132 series en ambas; `LOCAL_DIAGNOSTIC`, `no_publish`, fuera de ventana, sin avance del puntero.
+- El lector remoto solicita fecha 2026-12-10 y rechaza los latest anteriores para ambos mercados (`CANONICAL_BLOCKED`, `advance_gpt=false`).
+- Las tareas capture/read continúan deshabilitadas. M2 permanece `PARTIAL / NO-GO`; bloquean canarios LIVE, promoción/lectura positiva, recuperación live y recurrencia 10/10.

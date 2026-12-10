@@ -10,6 +10,99 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Evidencia:** PR #2 fusionado 07-12 22:49:53Z, HEAD 9d34da4e4a629da7ae53d2ea76bde83fa18ed9d0; [CI success](https://github.com/vjack666/SMC3.0/actions/runs/47937511753). Londres 09-12 PASS técnico, 31/33 y 190 archivos declarados verificados; NY latest 01-12. No reejecución de tests, acceso a 8766 ni rehash integral.
 - **Siguiente paso:** certificar 8766 y catálogo MT5, UKOUSD/USOUSD, snapshot NY nuevo, política de cobertura, OHLC/gráficos, macro y restricción OOS M5/M1. Regenerar Graphify local y comprobar handoff Engram antes de cierre integral.
 
+## 2026-12-08 — Revalidación operativa MT5 DEMO en el checkout de certificación
+
+- **Estado:** `PARTIAL / NO-GO`; no se habilita publicación canónica.
+- **Terminal activo:** `MetaQuotes-Demo`, modo `DEMO`, build 6380, conectado.
+  La comprobación fue de solo lectura (`terminal_info`, `account_info`,
+  catálogo y velas); no se enviaron órdenes ni se reinició MT5.
+- **Catálogo y resolución:** el catálogo ICT3 contiene exactamente 33
+  instrumentos. El terminal expuso 13.166 símbolos; `run_daily._resolve_symbols`
+  resolvió 31/33: `GER30→DE40`, `NDX100→USTEC` y `SPX500→US500`, cada uno con
+  su descripción de índice exacta. `ict.read_bars` leyó 551 velas M15 para los
+  tres alias, confirmando que el mapa broker se propaga al lector.
+- **Bloqueo de contratos:** `UKOUSD` y `USOUSD` permanecen
+  `UNAVAILABLE` con razón `SYMBOL_MISSING_VERIFIED_BROKER_MAPPING`. No existe
+  símbolo directo ni alias contractual explícito; la búsqueda del catálogo solo
+  encontró acciones, ETF/ETN y otros valores relacionados, no un contrato Brent
+  o WTI equivalente. `ict.read_bars` rechaza ambos sin mapa, sin inventar una
+  equivalencia.
+- **Identidad de configuración:** este checkout no tiene `data/cuenta.json`.
+  La configuración vecina conserva `FundedNext-Server 3` y no coincide con el
+  terminal DEMO activo. Se usaron ajustes efímeros en memoria únicamente para
+  las comprobaciones anteriores; no se copiaron credenciales ni se modificó la
+  cuenta. La ejecución controlada de `run_daily --no-publish` quedó bloqueada
+  con `Falta configurar data/cuenta.json`; para una captura real hace falta una
+  configuración DEMO revisada por el operador.
+- **Pruebas focalizadas:** `tools/london/tests/test_session_certification.py`
+  y `test_failure_modes.py`: 25 aprobadas.
+- **Siguiente paso:** resolver la identidad de configuración bajo el usuario
+  operador y repetir la captura observe-only; hasta entonces, conservar 31/33,
+  `UKOUSD`/`USOUSD` como `UNAVAILABLE` y la publicación bloqueada.
+
+## 2026-12-08 14:05 — Reparación candidata y auditoría independiente
+
+- **Estado:** `READY_FOR_REVIEW`, producción `NO-GO`. La rama añade un certificador común para Londres 08:15/08:30 y Nueva York 08:15, un lector que falla cerrado y un plan DST para Windows. `latest.json` no se cambió.
+- **MT5:** el modo DEMO se exige en la conexión de sesión. Solo se permiten `GER30→DE40`, `NDX100→USTEC` y `SPX500→US500`, ligados a la descripción exacta de la cuenta. `UKOUSD` y `USOUSD` siguen `UNAVAILABLE`.
+- **Publicación:** se verifica el inventario completo, todos los hashes, evidencia observe-only por instrumento, manifiesto fijado en `main` y `verified_at_utc` dentro de la ventana. Los commits usan un índice temporal y un fallo de transporte no adelanta el checkout. La prueba con repositorio Git aislado pasó.
+- **Pruebas:** `pytest -q -rs` dio `262 passed, 1 warning`; `unittest discover -q` dio 186 aprobadas. El warning proviene de Pandas4 en ICT2. Sintaxis JavaScript, compilación Python y `git diff --check` pasaron.
+- **Lectura remota:** contra `25ec6a3d242f1c85faa2581b746c2b62f2edd004`, las tres ventanas devolvieron `CANONICAL_BLOCKED` y `advance_gpt=false`, como corresponde a los punteros históricos y a la recuperación 31/33.
+- **Auditoría:** se corrigieron el resolver inexistente y el error de sanitización del CLI. Graphify local se actualizó. Las seis tareas temporales de auditoría fueron retiradas y su ausencia se comprobó. No se enviaron órdenes, no se usó una cuenta REAL, no se reinició MT5 y no se publicó producción.
+
+## 2026-12-08 — Certificación de los snapshots de Londres y Nueva York
+
+- **Estado operativo:** `PARTIAL`. La publicación canónica de ambos mercados
+  sigue bloqueada hasta comprobar 33 de 33 instrumentos frescos, publicación
+  verificada y lectura GPT en las dos sesiones.
+- **Base auditada:** `main` remoto y `reports/ict3-partial-20261208` apuntaban a
+  `25ec6a3d242f1c85faa2581b746c2b62f2edd004`. El `main` del checkout en el
+  Escritorio apuntaba al commit hermano `081cdf9` y quedó intacto. La rama de
+  reparación parte de `main` remoto.
+- **Integridad remota:** el archivo de GitHub del commit inmutable contenía
+  exactamente los 192 archivos listados de Londres y los 193 de Nueva York,
+  más sus respectivos manifiestos. Coincidieron el tamaño y SHA-256 de cada
+  entrada con bytes normalizados a LF. Los SHA-256 de los manifiestos fueron
+  `2a2a10a0e2b2d0a63a057c444368ef382e1e15b5b097aa6df57edf5d1c838b12` y
+  `8b4f6217fb899b89c752507d0c4e37eda9e6efd8e66a18b481a2e58bcaac3104`.
+  El commit conserva los blobs de ambos `latest.json` de su padre. Los punteros
+  seguían en Londres 2026-12-02 y Nueva York 2026-12-01. Londres registraba
+  validación estructural `PASS` con 31 exportados. Nueva York registraba
+  `PARTIAL` y `publishable=false` con 31 exportados.
+- **Catálogo MT5 DEMO:** el 8-dic a las 11:07, `MetaQuotes-Demo` conectado, modo
+  `DEMO`, build 6380, devolvió 13.166 símbolos y `Terminal: Not found` (`-4`)
+  para `UKOUSD` y `USOUSD`. Las búsquedas por nombres, descripciones, grupos
+  y especificaciones de contrato encontraron acciones, ETF y ETN, sin un
+  contrato Brent o WTI equivalente. Se conserva `UNAVAILABLE` para ambos.
+- **Automatización instalada:** las dos tareas de Londres estaban habilitadas
+  y su última ejecución devolvió `1`. El registro de 08:15 mostraba un primer
+  disparo prematuro y un segundo intento sin publicación por problemas de
+  frescura/disponibilidad. La tarea de 08:30 apuntaba a un archivo ausente.
+  No había tarea de captura de Nueva York en Windows. La automatización
+  existente de las 09:00 Ecuador era un monitor, posterior a la lectura
+  prevista de Nueva York a las 08:30 de su mercado. Se conservaron las tareas
+  existentes y no se reinició MT5. Durante la auditoría, una simulación de
+  registro creó seis tareas temporales `ICT3_Session_*` del checkout aislado.
+  El auditor verificó estado `Ready`, retiró las seis y comprobó que habían
+  desaparecido. Una consulta posterior confirmó las dos tareas de Londres
+  originales con las mismas horas y códigos de salida.
+- **Horarios de la reparación:** en `Europe/London`, cortes 08:15 y 08:30,
+  captura a las 08:20 y 08:35 y lectura a las 08:40. En `America/New_York`,
+  corte 08:15, captura 08:16 y lectura 08:30. El despachador calcula el día
+  de mercado y registra la hora equivalente en `America/Guayaquil`. El
+  registro de Windows presenta un plan al ejecutarse sin `-Register`.
+  Londres 08:30 usa `latest_0830.json`; el puntero de 08:15 conserva su ruta.
+- **Lectura remota de control:** el lector consultó el SHA remoto auditado
+  para ambas sesiones del 8-dic y devolvió `CANONICAL_BLOCKED` con
+  `advance_gpt=false`. El resultado es verificable sin arrancar MT5 ni
+  escribir en GitHub.
+- **Base reproducida:** con Windows, Python 3.12.16, pytest 8.3.5 e ICT2
+  `f453bf2a9d35997cec774048a7ead25237399ac9`, `python -m pytest -q -rs` dio
+  222 aprobadas (186 en raíz y 36 en `tools/london`) y `python -m unittest
+  discover -q` dio 186 aprobadas. Coinciden con el job remoto
+  `147598808859` del run `48100673476`. El dato anterior de 376 aprobadas
+  y 7 omitidas carece de un log, comando y lista de casos verificables para
+  ese mismo árbol. La colección en el `main` local también reunió 222 casos.
+
 ## 2026-12-07 17:39 — Verificación remota del PR #2
 
 - **Objetivo:** comprobar que el pull request creado para la consolidación
@@ -145,3 +238,46 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Política útil conservada:** un informe semanal cita evidencia existente,
   no ejecuta pruebas ni MT5 por sí solo, no altera código/configuración y
   distingue una automatización programada de una ejecución realmente operada.
+
+## 2026-12-10 — Reconciliación local del PR #3 con main
+
+- **Estado:** merge local resuelto y suites de Londres verificadas; sin publicación ni activación.
+- **Integración:** se incorporó `main` remoto `5b2a882` en el checkout del PR #3 (`75c1d992`). Los dos conflictos documentales (`BITACORA_IA.md` y `OPERACION_LONDRES.md`) se resolvieron preservando el registro histórico de ambos lados y diferenciando la evidencia del 9 de diciembre de la observación operativa actual. El snapshot Londres importado permanece como evidencia histórica, no como nueva validación.
+- **Verificación:** `python -m pytest -q tools/london` — 77 passed; `git diff --cached --check` limpio; sin marcadores de conflicto restantes.
+- **Límites:** este resultado está solo en el checkout local del PR. No se empujó ni fusionó en GitHub. El merge de `main` incorpora un cambio documental amplio y el snapshot histórico de Londres; no convierte Nueva York, cobertura 33/33 y 132/132, hashes/frescura, recuperación/idempotencia, rechazo GPT, publicación/lectura remota ni recurrencia 10/10 en criterios certificados. Las seis tareas programadas siguen deshabilitadas; no se activó GitHub Actions.
+- **Siguiente paso:** revisar el diff local del PR y obtener aprobación técnica para publicar el merge. Después completar certificación y ventana de recurrencia antes de marcar Módulo 2 como completo.
+
+## 2026-12-10 09:52 Ecuador — Merge local PR #3 con integración Dukascopy
+
+- **Estado:** candidato local integrado y verificado por suites focalizadas; Módulo 2 permanece `PARTIAL / NO-GO` operativo.
+- **Integración:** se combinaron el merge local de PR #3 (`ed9f4a3`, incluye main `5b2a882`) y la implementación M2 Dukascopy (`cb07ef3`) en este checkout. Se resolvieron conflictos de `export_london.py`, `publish_london.py`, `registrar_sesiones.ps1`, `run_daily.py`, `session_certification.py` y sus tests, tomando la versión del pipeline compartido con routing por proveedor y preservando la documentación consolidada del PR.
+- **Verificación del árbol combinado:** `pytest -q tools/london/tests tools/ny/test_export_newyork.py` finalizó con código 0; `compileall -q tools/london tools/ny` finalizó con código 0; `git diff --cached --check` limpio; no quedan marcadores de conflicto.
+- **Límite:** el candidato está solo en el worktree local del PR. No hubo push, Actions, publicación remota, activación de tareas ni órdenes. Este worktree aislado no contiene `data/cuenta.json`, por lo que no se pudo capturar el catálogo integral desde MT5.
+- **Criterios aún pendientes:** 33/33 instrumentos y 132/132 series de una sesión operativa, evidencia nueva de Nueva York, publicación y lectura remota, tolerancia live ante caída de MT5/Dukascopy/GitHub, no duplicación de tareas activas y recurrencia 10/10.
+- **Siguiente paso:** revisar el diff combinado candidato y hacer una captura DEMO de cada sesión en sus ventanas desde el checkout operativo con configuración ya presente; no activar publicación remota hasta superar esas comprobaciones.
+
+## 2026-12-10 10:34 Ecuador — Correcciones detectadas por diagnóstico MT5+proveedores
+
+- **Estado:** `IMPLEMENTED_PARTIAL`; ambas sesiones tienen cobertura diagnóstica completa, no captura canónica.
+- **Causa corregida:** `run_session` leía la resolución desde una clave sin sufijo `.json`, por lo que el motor ICT recibía un mapa de broker vacío. La certificación además rechazaba `DE40`, `USTEC` y `US500` aunque los aliases estaban verificados. Se añadió extracción del artefacto exacto y allowlist de aliases account-scoped para los tres contratos aprobados.
+- **Reloj corregido:** las muestras MT5 consecutivas podían caer en el mismo segundo. El capturador ahora espera un segundo del sistema distinto; la certificación acepta un epoch de último tick igual si la hora de muestra avanzó y el reloj del broker no retrocedió.
+- **Evidencia real de solo lectura:** en el checkout candidato, usando la configuración `MetaQuotes-Demo` del checkout operativo sin copiar credenciales, Nueva York y Londres 08:15 produjeron diagnósticos separados del 10-dic con `coverage_status=FULL`, 33/33 símbolos, 132/132 símbolo-marco, `structural_validation=true`, `broker_clock=true`, `observe_only=true`, y sin símbolos faltantes. En ambos `live_capture=false`, `advance_gpt=false`, porque se usó `no_publish` fuera de la ventana; no movieron `latest.json` ni se publicaron como canónicos.
+- **Pruebas del candidato:** `pytest -q tools/london/tests tools/ny/test_export_newyork.py` código 0; `compileall -q tools/london tools/ny` código 0; `git diff --check` código 0.
+- **Pendiente:** captura dentro de la ventana con `kind=LIVE`, promoción/lectura remota de Londres y NY, recuperación bajo fallas reales y 10/10 sesiones. El PR actualizado a `43cfae2` aún no incluye estas dos últimas correcciones; publicarlas en la rama del PR y repetir CI antes de cualquier merge.
+
+## 2026-12-10 10:38 Ecuador — Auditoría M2 postintegración y rechazo de latest obsoleto
+
+- **Estado:** `PARTIAL / NO-GO`; candidato PR #3 abierto y mergeable en HEAD `417666b`, CI run 11 success.
+- **Cobertura diagnóstica local:** Londres 08:15 y Nueva York 08:15, 10-dic, cada una generó `LOCAL_DIAGNOSTIC`, `coverage_status=FULL`, 33 símbolos verificados y 132 series; estructura e inventario PASS, `broker_clock=true`, observe-only y cero símbolos faltantes. Ambas tienen `live_capture=false` por ser `no_publish` fuera de la ventana; `advance_gpt=false`; no son candidatas a `latest` ni snapshots remotos.
+- **Rechazo GPT remoto:** `publish_london.certify_latest` consultó main para el 10-dic en ambas sesiones; Londres y Nueva York devolvieron `CANONICAL_BLOCKED`, `advance_gpt=false`, error `latest remoto no certifica la sesión solicitada`. latest remoto observado sigue Londres 09-dic y Nueva York 01-dic.
+- **Verificación de código:** `pytest -q tools/london/tests tools/ny/test_export_newyork.py`, `compileall -q tools/london tools/ny` y `git diff --check` finalizaron con código 0 tras corregir el mapa de aliases y el muestreo del reloj. GitHub Actions run 11 completó node, compileall, pytest y unittest con success.
+- **Límites vigentes:** no captura canónica en ventana, no nueva promoción/lectura remota, no fallo real de proveedor reproducido desde una tarea recurrente y no 10/10. Las tareas Windows continúan deshabilitadas; no se publicó el snapshot diagnóstico.
+- **Siguiente paso:** ejecutar canarios LIVE de Londres y NY en ventanas reales desde el checkout operativo; después observar recuperación y lectura remota y acumular 10/10 antes de activar recurrencia permanente o cerrar M2.
+## 2026-12-10 10:41 Ecuador — Continuación M2 / CI del HEAD vigente
+
+- **Estado:** `PARTIAL / NO-GO`; PR #3 sigue abierto, mergeable y sin fusionar, HEAD `fcb7d0a9f74cc9d99cfdd61c3c3fe68093c48ea7`.
+- **CI y PR:** Actions run 12 (`48583086039`) sobre HEAD vigente terminó `success`. La descripción del PR se actualizó con commit, evidencia y gates pendientes.
+- **Estado Windows:** tareas de captura/lectura consultadas permanecen deshabilitadas (`Ready`); supervisor aparece `Running`. No se activó ninguna tarea.
+- **Evidencia conservada:** los diagnósticos read-only del 10-dic para Londres y NY son FULL 33/33 y 132/132, pero fuera de ventana y `no_publish`; no equivalen a captura canónica. Los lectores remotos rechazaron latest antiguo para ambas sesiones (`CANONICAL_BLOCKED`, `advance_gpt=false`).
+- **Limitaciones:** aún faltan capturas `LIVE_CURRENT_SESSION` en ventana, promoción/lectura remota positiva, fallos live recuperados y recurrencia 10/10 durante cinco días laborables. No fusionar ni habilitar la recurrencia.
+- **Siguiente paso:** ejecutar canarios DEMO en las ventanas de mercado y verificar publicación/lectura por sesión; después probar recuperación y completar 10/10.

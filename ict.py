@@ -43,9 +43,10 @@ def engine():
 
 def read_bars(settings, symbol, timeframes):
     with connection(settings):
-        info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
+        broker_symbol = settings.get("ict3_broker_symbols", {}).get(symbol, symbol)
+        info = checked(mt5.symbol_info(broker_symbol), f"símbolo {symbol}")
         rates = {
-            tf: checked(mt5.copy_rates_from_pos(symbol, FRAMES[tf], 0, BAR_COUNT + 1), f"velas {symbol} {tf}")
+            tf: checked(mt5.copy_rates_from_pos(broker_symbol, FRAMES[tf], 0, BAR_COUNT + 1), f"velas {symbol} {tf}")
             for tf in timeframes
         }
     bars = {
