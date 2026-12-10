@@ -124,3 +124,10 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - Runtime checkout limpio coincide con main; engine/profile 33 símbolos y rutas externas de cuenta `MetaQuotes-Demo` + archivo histórico Dukascopy fueron preflight read-only.
 - Cuatro tareas de captura/lectura Londres 08:15 y Nueva York 08:15 habilitadas para iniciar el 11-12. Londres 08:30 y publishers legacy siguen deshabilitados; la consulta no encontró publicadores de sesión duplicados.
 - La recurrencia 10/10 está en curso, sin canario live contabilizado aún. El primer push real a main y lectura canónica deben confirmarse en las ventanas.
+
+### Módulo 2 — revalidación previa de recurrencia (2026-12-10)
+
+- `M2-TASKS-20261210` → cuatro tareas Windows Londres/NY 08:15: `Enabled=true`, dispatcher en runtime `e5b7ff43`, `HAS_NOT_RUN`; los latest remotos siguen en 2026-12-09 Londres y 2026-12-01 NY.
+- `M2-TASKS-20261210` → `docs/ict3/OPERACION_LONDRES.md`: corrige el estado obsoleto que describía las seis tareas de sesión como deshabilitadas; mantiene `PARTIAL / NO-GO` hasta capturas LIVE, publicación/lectura positivas, recuperación y 10/10.
+- `M2-TASKS-20261210` → `docs/ict3/BITACORA_IA.md`: evidencia read-only, horarios de invierno y siguiente verificación previa al corte del 11-12.
+- `M2-TASKS-20261210` → `tools/london/tests`: 13 offline tests pass for provider failure, stale feed, no-pointer replacement, failed push with retry, idempotency, non-promotion of recovery, and exact-bundle retry; not live outage evidence.

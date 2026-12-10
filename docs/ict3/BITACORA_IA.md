@@ -300,3 +300,14 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Disponibilidad observada:** sesión Windows de `v_jac` activa en consola. El plan de energía reporta suspensión AC/DC deshabilitada (timeout cero); no se cambió política de energía. Los triggers duplicados de DST pasan por el gate IANA y el disparo fuera de la ventana debe ser no-op.
 - **Pruebas:** en PR #4, 109 pytest pass; compileall y diff check pass. El run 17 de CI sobre el merge commit terminó success.
 - **Siguiente paso:** observar los logs del 11-12 para ambos cortes; exigir `LIVE_CURRENT_SESSION`, 33/33, 132/132, frescura, velas cerradas, hashes, promoción y lectura remota antes de contar sesiones. Si una falla, registrar su estado y recuperación sin mover latest.
+
+## 2026-12-10 11:23 Ecuador — Revalidación previa de tareas y punteros M2
+
+- **Estado:** `PARTIAL / NO-GO`; no hay ejecución de sesión contabilizable. Esta comprobación read-only no ejecutó capturas, publicación ni lectura del runtime.
+- **Tareas:** las cuatro tareas 08:15 de captura/lectura Londres y Nueva York están `Enabled=true`; Scheduler informa `HAS_NOT_RUN` (`LastTaskResult=267011`). Los cuatro comandos apuntan a `tools/london/session_dispatch.py` del runtime sincronizado con `origin/main` `e5b7ff43`; cuenta y archivo Dukascopy son externos. Los logs de fase no contienen resultados live.
+- **Ventanas válidas de invierno, viernes 11-12 (Ecuador):** Londres captura/lectura 03:20/03:40; Nueva York 08:16/08:30. Cada tarea conserva los dos disparadores estacionales; el despachador filtra la ocurrencia que no coincida con su zona IANA.
+- **GitHub main:** Londres latest `2026-12-09`, `VALIDATED`, 190 archivos; Nueva York latest `2026-12-01`, `VALIDATED`, 202 archivos. Sin punteros nuevos ni lectura positiva.
+- **Corrección documental:** `OPERACION_LONDRES.md` ya no afirma que las cuatro tareas sigan deshabilitadas; separa el diagnóstico histórico del 8-12 del estado comprobado el 10-12.
+- **Limitaciones:** esta consulta no vuelve a comprobar disponibilidad de Windows/MT5 en las ventanas y no demuestra recuperación ante fallos. No inferir certificación por tareas habilitadas.
+- **Prueba offline de recuperación/idempotencia:** suite focalizada de modos de fallo, idempotencia, fallo Dukascopy, push fallido con HEAD/index preservados y reintento, rechazo de runner parcial/de recuperación y promoción exacta en reintento: `13 passed`. Estos casos usan mocks/temporales; no simulan una caída real de MT5, Dukascopy o GitHub durante la ventana.
+- **Siguiente paso:** antes del primer corte, revalidar sesión interactiva, energía y feed; luego exigir `LIVE_CURRENT_SESSION`, 33/33 y 132/132, frescura, velas cerradas, hashes, publicación remota y lectura positiva para contar cada sesión.

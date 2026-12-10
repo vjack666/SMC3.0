@@ -4,9 +4,11 @@
 
 ## Estado operativo verificado
 
-La revisión del 8 de diciembre de 2026 dejó Londres y Nueva York en `PARTIAL / NO-GO`. El terminal observado era `MetaQuotes-Demo`; el catálogo tenía 33 instrumentos, pero UKOUSD y USOUSD no estaban presentes. No se habilitó publicación canónica.
+La revisión del 8 de diciembre de 2026 dejó Londres y Nueva York en `PARTIAL / NO-GO`. El terminal observado era `MetaQuotes-Demo`; el catálogo tenía 33 instrumentos, pero UKOUSD y USOUSD no estaban presentes. Ese estado es histórico; no acredita las capturas actuales.
 
-En la máquina, las seis tareas `ICT3_Session_*` de Londres/Nueva York se registraron deshabilitadas el 10 de diciembre desde el worktree aislado de integración M2. Las tareas antiguas de sesión también están deshabilitadas. Ninguna ejecuta capturas actualmente; esas rutas no se consideran producción hasta integrar el checkout y completar la transición autorizada.
+**Comprobación local 2026-12-10 11:23 Ecuador:** el runtime aislado ya está integrado en `main` y coincide con `origin/main` (`e5b7ff43`). De las seis tareas `ICT3_Session_*` para Londres/Nueva York 08:15, están habilitadas las cuatro fases de captura y lectura; Londres 08:30 y las tareas legacy siguen deshabilitadas. Las cuatro tareas apuntan al runtime y al despachador común, con configuración de cuenta y archivo Dukascopy externos. No hay ejecuciones todavía (`LastRun=1999-11-30`, `LastTaskResult=267011`, `HAS_NOT_RUN`). El viernes 11-12, los disparos válidos de invierno son Londres 03:20/03:40 y Nueva York 08:16/08:30, hora Ecuador; los disparos alternativos de verano son filtrados por el gate IANA. La sesión Windows estaba activa y suspensión AC/DC tenía timeout cero en la precomprobación previa; se debe revalidar antes de atribuirles la disponibilidad de mañana.
+
+Los punteros canónicos leídos en GitHub todavía son Londres `2026-12-09` (`VALIDATED`, 190 archivos) y Nueva York `2026-12-01` (`VALIDATED`, 202 archivos). No se ha demostrado captura LIVE, nueva publicación, lectura positiva, recuperación operacional ni recurrencia. M2 permanece `PARTIAL / NO-GO`; estas rutas no se consideran certificadas hasta completar los gates del plan.
 
 ## Diagnóstico histórico P0 (23-11-2026)
 
@@ -24,7 +26,7 @@ Windows dispone de disparadores para las horas UTC posibles; el despachador comp
 
 ## Plan local de Windows y salida para GPT
 
-Desde el checkout, `tools\london\registrar_sesiones.ps1` muestra el plan sin registrar tareas. `-Register` prepara las seis tareas deshabilitadas y conserva los nombres anteriores; `-Activate` es un corte separado. En el estado actual, las tareas siguen deshabilitadas y apuntan al worktree M2 aislado.
+Desde el checkout, `tools\london\registrar_sesiones.ps1` muestra el plan sin registrar tareas. `-Register` prepara las seis tareas deshabilitadas y conserva los nombres anteriores; `-Activate` es un corte separado. En la comprobación del 10-12, cuatro fases de las sesiones 08:15 están activas y apuntan al worktree runtime sincronizado con `main`; las fases Londres 08:30 están deshabilitadas. Esta activación inicia canarios observacionales, no certifica producción.
 
 Las fases llaman a `tools/london/session_dispatch.py` y dejan un registro JSONL en `data/ict3_schedule/`. El lector solo habilita `advance_gpt=true` para `CANONICAL_CERTIFIED` de la fecha y sesión solicitadas, después de releer el puntero y los artefactos por SHA. La entrega automática a GPT no se ha demostrado.
 
