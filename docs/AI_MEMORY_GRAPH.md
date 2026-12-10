@@ -73,3 +73,16 @@ bitácora entre los documentos del proyecto; no incluye `data/`, `datasets/`,
 `logs/`, runtime ni auditorías históricas. El índice resultante debe
 regenerarse y verificarse después de cada cambio de esos cuatro documentos.
 Los conteos de otras ramas o chats no se tratan como estado actual.
+
+### Módulo 2 — integración de Dukascopy (2026-12-10)
+
+- `SESSION-PIPELINE` (`tools/london/run_daily.py`) captura Londres y Nueva York y delega los símbolos en `PROVIDER-ROUTING`.
+- `DUKASCOPY-SESSION` (`tools/london/dukascopy_session.py`) consume el dataset existente y las capturas UTC recientes, valida hashes, conteos y coherencia, y pasa velas al motor ICT fijado.
+- `SESSION-CERTIFICATION` exige hashes/archivos/pruebas de proveedor y el exportador usa offsets por proveedor.
+- Estado de esta rama: `IMPLEMENTED_PARTIAL`; faltaban medir el rendimiento del motor, ventanas operativas, publicación remota y recurrencia 10/10.
+
+- Evidencia nueva 2026-12-10: `DUKASCOPY-SESSION` consulta el feed vivo para ambos petroleros y cuatro marcos; el motor ICT real completó 8/8 análisis offline sobre la misma ventana nativa de 551 filas por marco. D1 actual vacío queda indicado por un marcador UTC cuyo OHLC el propio motor descarta. Revisión reciente de histórico/actual se resuelve a favor de bytes actuales y queda auditada por hashes. Diagnóstico real 8/8 series + motor tomó 31,4 s fuera de ventana canónica. Suites focalizadas 49/49. Capturas nuevas usan UUID por intento y un retry con bundle canónico existente no recaptura.
+- Este resultado no demuestra cobertura completa de los 33 símbolos en una sesión, lectura/publicación remota ni recurrencia 10/10. Estado de M2 permanece `IMPLEMENTED_PARTIAL`; no habilitar publicación/Actions hasta retirar el bloqueo.
+
+- Evidencia de integración NY en el worktree M2 (2026-12-10): `tools/ny/run_daily.py` delega `newyork_0815` al runner compartido; `provider_routing.py` y `capture_evidence` seleccionan el proveedor por símbolo, incluyendo los dos petroleros Dukascopy para cualquier ventana configurada. Las pruebas NY cubren el contrato de la fachada/schedule y fail-closed, pero no representan una captura MT5+feed en vivo.
+- Límite de integración: el worktree aislado no contiene `data/cuenta.json`; no se copiaron credenciales ni se creó bundle integral. PR #3 remoto permanece en HEAD histórico; el merge `ed9f4a3` solo existe en el checkout local hermano. Ambos bloques se mantienen `IMPLEMENTED_PARTIAL` hasta capturas, lectura/publicación remotas y recurrencia 10/10.

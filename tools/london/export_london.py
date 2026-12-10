@@ -636,7 +636,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
 
         files[folder + "/analysis.json"] = json_bytes(analysis)
         files[folder + "/analysis.md"] = (
-            md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset, session)
+            md_instrument(symbol, primary, poi, liquidity, events, chart, symbol_offset, session)
         ).encode("utf-8")
         files[folder + "/poi.json"] = json_bytes(poi)
         files[folder + "/liquidity.json"] = json_bytes(liquidity)
@@ -769,8 +769,11 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         except Exception:
             continue
         if isinstance(doc, dict) and "asof" in doc:
-            doc["broker_clock_offset_seconds"] = broker_offset
-            doc["asof_real_utc"] = iso_utc(real_utc(doc.get("asof"), broker_offset))
+            symbol = doc.get("symbol") or doc.get("instrument")
+            symbol_offset = int(provider_routes.get(symbol, {}).get(
+                "clock_offset_seconds", broker_offset))
+            doc["broker_clock_offset_seconds"] = symbol_offset
+            doc["asof_real_utc"] = iso_utc(real_utc(doc.get("asof"), symbol_offset))
             files[rel] = json_bytes(doc)
 
     hashed = {p: v for p, v in files.items() if p != "manifest.json"}
@@ -789,7 +792,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "snapshot_cutoff_guayaquil": zoned_iso(cutoff, "America/Guayaquil"),
         "broker_clock_offset_seconds": broker_offset,
         "engine_cutoff": engine_cutoff,
-        "engine_cutoff_clock": "MT5 encoded clock; real UTC = engine_cutoff - broker_clock_offset_seconds",
+        "engine_cutoff_clock": ("provider clock per instrument; real UTC = engine_cutoff - "
+                                "provider_by_symbol[symbol].clock_offset_seconds"),
         "generated_at_utc": generated_at,
         "generated_at_utc_iso": iso_utc(generated_at),
         "generated_at_basis": "SOURCE_DATE_EPOCH (defaults to cutoff)" if generated_at == cutoff

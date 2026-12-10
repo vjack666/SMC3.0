@@ -1,7 +1,8 @@
 """Evidence required to promote an ICT 3.0 session snapshot."""
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from math import isfinite
 from pathlib import Path
+import re
 import sys
 
 import export_london as exporter
@@ -16,6 +17,8 @@ ROUTES = build_routes(CATALOG_SYMBOLS)
 MT5_SYMBOLS = tuple(symbol for symbol, route in ROUTES.items() if route.provider == MT5)
 DUKASCOPY_SYMBOLS = tuple(symbol for symbol, route in ROUTES.items() if route.provider == DUKASCOPY)
 PROFILE = {"D1", "H4", "H1", "M15"}
+FRAME_SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
+SHA256 = re.compile(r"[0-9a-f]{64}")
 PERIOD = 900
 LIVE = "LIVE_CURRENT_SESSION"
 RECOVERY = "LOCAL_HISTORICAL_RECOVERY"
@@ -166,6 +169,102 @@ def _clock_sample_ok(clock, capture_at, offset):
     )
 
 
+def _dukascopy_proof_ok(provider_report, capture_at, window, day):
+    series = provider_report.get("providers", {}).get(DUKASCOPY, {}).get("series", {})
+    start = window.capture_at(day).timestamp()
+    end = window.read_at(day).timestamp()
+    for symbol in DUKASCOPY_SYMBOLS:
+        frames = series.get(symbol, {})
+        if set(frames) != PROFILE:
+            return False
+        for frame in PROFILE:
+            proof = frames[frame]
+            if not SHA256.fullmatch(str(proof.get("archive_manifest_sha256", ""))):
+                return False
+            revisions = proof.get("archive_live_revisions", [])
+            if not isinstance(revisions, list) or any(
+                    type(item.get("open_epoch")) is not int
+                    or item["open_epoch"] > int(window.cutoff(day).timestamp())
+                    or not SHA256.fullmatch(str(item.get("archive_bar_sha256", "")))
+                    or not SHA256.fullmatch(str(item.get("live_bar_sha256", "")))
+                    for item in revisions):
+                return False
+            archives = proof.get("archive_chunks", [])
+            if len(archives) < 24 or any(
+                    not SHA256.fullmatch(str(item.get("sha256", "")))
+                    or type(item.get("bytes")) is not int or item["bytes"] <= 0
+                    or type(item.get("rows")) is not int or item["rows"] <= 0
+                    or Path(str(item.get("path", ""))).is_absolute()
+                    or ".." in Path(str(item.get("path", ""))).parts
+                    for item in archives):
+                return False
+            live_files = proof.get("live_files", [])
+            if not live_files:
+                return False
+            empty_current_d1 = False
+            for item in live_files:
+                if (not SHA256.fullmatch(str(item.get("sha256", "")))
+                        or type(item.get("bytes")) is not int or item["bytes"] < 0
+                        or type(item.get("opened_bars")) is not int
+                        or item["opened_bars"] < 0):
+                    return False
+                utc_date = item.get("utc_date")
+                if utc_date not in {day.isoformat(), (day - timedelta(days=1)).isoformat()}:
+                    return False
+                if item["opened_bars"] == 0:
+                    if frame != "D1" or utc_date != day.isoformat():
+                        return False
+                    if item.get("latest_open_epoch") is not None:
+                        return False
+                    empty_current_d1 = True
+                else:
+                    latest_open = item.get("latest_open_epoch")
+                    if (item["bytes"] <= 0 or type(latest_open) is not int
+                            or latest_open > int(window.cutoff(day).timestamp())
+                            or latest_open % FRAME_SECONDS[frame]
+                            or datetime.fromtimestamp(latest_open, timezone.utc).date().isoformat()
+                            != utc_date):
+                        return False
+                path = Path(str(item.get("path", "")))
+                if path.is_absolute() or ".." in path.parts or path.suffix.casefold() != ".csv":
+                    return False
+                observed = item.get("fetched_at_utc")
+                try:
+                    observed_at = datetime.fromisoformat(str(observed).replace("Z", "+00:00"))
+                except ValueError:
+                    return False
+                if (observed_at.tzinfo is None or not start <= observed_at.timestamp() < end
+                        or observed_at.timestamp() > capture_at):
+                    return False
+            live_dates = {item["utc_date"] for item in live_files}
+            if any(item["open_epoch"] % FRAME_SECONDS[frame]
+                   or datetime.fromtimestamp(item["open_epoch"], timezone.utc).date().isoformat()
+                   not in live_dates for item in revisions):
+                return False
+            marker = proof.get("engine_tail_marker")
+            current_file = next((item for item in live_files
+                                 if item["utc_date"] == day.isoformat()), None)
+            current_open = int(window.cutoff(day).timestamp()) // FRAME_SECONDS[frame] \
+                * FRAME_SECONDS[frame]
+            if empty_current_d1:
+                if marker is None:
+                    return False
+            if marker is not None:
+                if (not isinstance(marker, dict)
+                        or marker != {"open_epoch": current_open,
+                               "prior_closed_open_epoch": marker.get("prior_closed_open_epoch"),
+                               "source": "Dukascopy timeframe boundary",
+                               "ohlc_consumed": False}
+                        or type(marker.get("prior_closed_open_epoch")) is not int
+                        or marker["prior_closed_open_epoch"] + FRAME_SECONDS[frame] != current_open
+                        or current_file is None
+                        or current_file.get("latest_open_epoch") == current_open):
+                    return False
+            elif current_file is None or current_file.get("latest_open_epoch") != current_open:
+                return False
+    return True
+
+
 def _live_clock_ok(report, followup, capture_at, offset):
     primary = report.get("broker_clock", {})
     return (_clock_sample_ok(primary, capture_at, offset)
@@ -225,6 +324,7 @@ def assess(window, session_date, manifest, evidence):
         "live_capture": (
             kind == LIVE and type(capture_at) is int
             and window.capture_at(day).timestamp() <= capture_at < window.read_at(day).timestamp()
+            and _dukascopy_proof_ok(provider_report, capture_at, window, day)
         ),
         "broker_clock": (
             type(capture_at) is int

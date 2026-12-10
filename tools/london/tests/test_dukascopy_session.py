@@ -1,5 +1,7 @@
 import csv
 from datetime import date, datetime, timezone
+import hashlib
+import json
 from pathlib import Path
 import sys
 
@@ -78,3 +80,94 @@ def test_successful_fetch_uses_only_simulated_csv_and_discards_future_rows():
     bars = duka.fetch_day("UKOUSD", "M15", day, runner=simulated, npx="fake")
     assert [x[0] for x in bars.closed] == [cutoff - 900]
     assert [x[0] for x in bars.opened] == [cutoff - 900, cutoff]
+
+
+def archive_file(root, rows):
+    path = root / "2026" / "12" / "Dukascopy" / "UKOUSD_M15.csv"
+    path.parent.mkdir(parents=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=("time_epoch", "timestamp_ms", "time_utc",
+                                                     "open", "high", "low", "close"))
+        writer.writeheader()
+        for opened, price in rows:
+            stamp = datetime.fromtimestamp(opened, timezone.utc).isoformat().replace("+00:00", "Z")
+            writer.writerow({"time_epoch": opened, "timestamp_ms": opened * 1000,
+                             "time_utc": stamp, "open": f"{price:.2f}",
+                             "high": f"{price + 1:.2f}", "low": f"{price - 1:.2f}",
+                             "close": f"{price + .5:.2f}"})
+    raw = path.read_bytes()
+    manifest = {"coverage": [{
+        "source": "Dukascopy", "symbol": "UKOUSD", "timeframe": "M15",
+        "path": path.relative_to(root).as_posix(), "rows": len(rows),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+    }]}
+    (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return path
+
+
+def test_archive_loader_verifies_manifest_hash_and_merges_live_rows(tmp_path):
+    cutoff = int(datetime(2026, 12, 10, 8, 15, tzinfo=timezone.utc).timestamp())
+    root = tmp_path / "archive"
+    archive_file(root, [(cutoff - 2700, 100), (cutoff - 1800, 101)])
+    history, chunks, digits, manifest_sha = duka.load_archive_history(
+        root, "UKOUSD", "M15", cutoff)
+    assert len(history) == 2 and len(chunks) == 1 and digits == 2
+    assert len(manifest_sha) == 64
+
+    def fetched(symbol, frame, utc_day, *, cutoff_epoch, capture_dir):
+        start = int(datetime.combine(utc_day, datetime.min.time(), timezone.utc).timestamp())
+        rows = ([(cutoff_epoch - 900, 102), (cutoff_epoch, 103)] if utc_day.day == 10
+                else [(start + 23 * 3600 + 45 * 60, 101.5)])
+        opened = tuple((ts, price, price + 1, price - 1, price + .5, ts + 900 <= cutoff_epoch)
+                       for ts, price in rows)
+        closed = tuple(row[:5] for row in opened if row[-1])
+        return duka.SessionBars(frame, closed, opened, "data/raw.csv", "a" * 64, 100, 2,
+                                "2026-12-10T13:16:00+00:00")
+
+    merged, proof = duka.capture_series(root, "UKOUSD", "M15", date(2026, 12, 10),
+                                        cutoff, capture_dir=tmp_path, fetcher=fetched)
+    assert merged.opening_bar(cutoff - 900)["finalized"] is True
+    assert proof["archive_manifest_sha256"] == manifest_sha
+    assert [item["utc_date"] for item in proof["live_files"]] == ["2026-12-09", "2026-12-10"]
+
+
+def test_archive_tamper_and_conflicting_live_candle_fail_closed(tmp_path):
+    cutoff = int(datetime(2026, 12, 10, 8, 15, tzinfo=timezone.utc).timestamp())
+    root = tmp_path / "archive"
+    path = archive_file(root, [(cutoff - 900, 100)])
+    path.write_text(path.read_text(encoding="utf-8") + "", encoding="utf-8")
+    history, _, _, _ = duka.load_archive_history(root, "UKOUSD", "M15", cutoff)
+    conflicting = [(cutoff - 900, 101, 102, 100, 101.5)]
+    with pytest.raises(ValueError, match="conflict"):
+        duka.merge_history_and_live(history, conflicting, "M15", cutoff)
+    path.write_text(path.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        duka.load_archive_history(root, "UKOUSD", "M15", cutoff)
+
+
+def test_future_archive_rows_do_not_change_current_price_precision(tmp_path):
+    cutoff = int(datetime(2026, 12, 10, 8, 15, tzinfo=timezone.utc).timestamp())
+    root = tmp_path / "archive"
+    path = archive_file(root, [(cutoff - 2700, 100), (cutoff + 900, 100)])
+    lines = path.read_text(encoding="utf-8").splitlines()
+    lines[2] = lines[2].replace("101.00", "101.12345")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    manifest_path = root / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["coverage"][0]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    history, _, digits, _ = duka.load_archive_history(root, "UKOUSD", "M15", cutoff)
+    assert len(history) == 1
+    assert digits == 2
+
+
+def test_live_feed_may_supersede_a_stale_archive_bar_only_when_explicit():
+    opened = int(datetime(2026, 12, 9, 12, tzinfo=timezone.utc).timestamp())
+    history = [(opened, 100, 102, 99, 101)]
+    live = [(opened, 100, 103, 98, 100.5)]
+    with pytest.raises(ValueError, match="conflict"):
+        duka.merge_history_and_live(history, live, "H4", opened + 4 * 3600)
+    merged = duka.merge_history_and_live(
+        history, live, "H4", opened + 4 * 3600, prefer_live=True)
+    assert merged.opened[0][:5] == live[0]
