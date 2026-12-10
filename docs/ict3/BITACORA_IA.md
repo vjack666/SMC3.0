@@ -3,6 +3,13 @@
 Registrar cada cierre documental o técnico con estado, evidencia, límites y
 siguiente paso. Fechas y horas en America/Guayaquil.
 
+## 2026-12-09 — Consolidación documental y plan único
+
+- **Estado:** PARTIAL_GRAPHIFY_PENDING. Revisión base `28d16fdadca5ad363ef2070cb3b24c319982c49c`; reorganización exclusivamente documental, sin modificar motor, runtime, datos, snapshots, tareas programadas ni órdenes.
+- **Cambios:** carpeta canónica `docs/ict3/`, plan único de 12 objetivos; seis especificaciones centralizadas, rutas anteriores redirigidas. Planes Hermes y registros de fase anteriores retirados de la cola activa, evidencia original enlazada por commit. README, AGENTS y grafo fuente alineados.
+- **Evidencia:** PR #2 fusionado 07-12 22:49:53Z, HEAD 9d34da4e4a629da7ae53d2ea76bde83fa18ed9d0; [CI success](https://github.com/vjack666/SMC3.0/actions/runs/47937511753). Londres 09-12 PASS técnico, 31/33 y 190 archivos declarados verificados; NY latest 01-12. No reejecución de tests, acceso a 8766 ni rehash integral.
+- **Siguiente paso:** certificar 8766 y catálogo MT5, UKOUSD/USOUSD, snapshot NY nuevo, política de cobertura, OHLC/gráficos, macro y restricción OOS M5/M1. Regenerar Graphify local y comprobar handoff Engram antes de cierre integral.
+
 ## 2026-12-08 — Revalidación operativa MT5 DEMO en el checkout de certificación
 
 - **Estado:** `PARTIAL / NO-GO`; no se habilita publicación canónica.
@@ -231,3 +238,11 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Política útil conservada:** un informe semanal cita evidencia existente,
   no ejecuta pruebas ni MT5 por sí solo, no altera código/configuración y
   distingue una automatización programada de una ejecución realmente operada.
+
+## 2026-12-10 — Reconciliación local del PR #3 con main
+
+- **Estado:** merge local resuelto y suites de Londres verificadas; sin publicación ni activación.
+- **Integración:** se incorporó `main` remoto `5b2a882` en el checkout del PR #3 (`75c1d992`). Los dos conflictos documentales (`BITACORA_IA.md` y `OPERACION_LONDRES.md`) se resolvieron preservando el registro histórico de ambos lados y diferenciando la evidencia del 9 de diciembre de la observación operativa actual. El snapshot Londres importado permanece como evidencia histórica, no como nueva validación.
+- **Verificación:** `python -m pytest -q tools/london` — 77 passed; `git diff --cached --check` limpio; sin marcadores de conflicto restantes.
+- **Límites:** este resultado está solo en el checkout local del PR. No se empujó ni fusionó en GitHub. El merge de `main` incorpora un cambio documental amplio y el snapshot histórico de Londres; no convierte Nueva York, cobertura 33/33 y 132/132, hashes/frescura, recuperación/idempotencia, rechazo GPT, publicación/lectura remota ni recurrencia 10/10 en criterios certificados. Las seis tareas programadas siguen deshabilitadas; no se activó GitHub Actions.
+- **Siguiente paso:** revisar el diff local del PR y obtener aprobación técnica para publicar el merge. Después completar certificación y ventana de recurrencia antes de marcar Módulo 2 como completo.

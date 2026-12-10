@@ -1,22 +1,7 @@
-# Fase 8 — Integración y operación del servidor
+# Registro histórico — FASE_08_INTEGRACION_OPERACION
 
-## Orden de trabajo para los agentes
+**HISTORICAL — integración histórica parcial, no certificación operativa.**
 
-**Mandato.** Demuestra que la versión integrada funciona en la ruta habitual de SMC 3.0 y deja una reversión practicable.
+Este archivo es una referencia de compatibilidad, no una cola de trabajo. La evidencia íntegra del documento se conserva en la [versión Git fijada a la revisión anterior](https://github.com/vjack666/SMC3.0/blob/28d16fdadca5ad363ef2070cb3b24c319982c49c/docs/ict3/FASE_08_INTEGRACION_OPERACION.md).
 
-1. **Agente de preparación.** Registra revisión actual, cómo se inicia y qué cambios se activarán. Guarda resultados previos de los endpoints de lectura. Documenta la forma de restaurar la versión anterior preservando cambios ajenos.
-2. **Agente de verificación.** Ejecuta la suite completa. Tras el arranque autorizado mediante `abrir-smc.cmd`, compara código HTTP, versión, modo y respuesta de `/api/market`, `/api/market-universe` y `/api/ict`. Revisa la interfaz y registra cobertura real por activo. Si MT5 está inaccesible, conserva las pruebas locales y deja la comprobación en vivo pendiente.
-3. **Entregable de Hermes.** Registro de release con revisión, hora, comandos, pruebas, cobertura y pasos de reversión. Aceptación: servicio e interfaz responden en la versión prevista, el contrato permanece compatible y las comprobaciones confirman el modo de solo lectura.
-
-## Objetivo
-Confirmar funcionamiento vivo en modo estrictamente observacional.
-
-## Trabajo
-- Ejecutar suite y prueba temporal con MT5 accesible.
-- Verificar 26 pares, cuatro índices y DXY solo como referencia manual.
-- Comprobar `/api/market`, `/api/market-universe`, `/api/ict` e interfaz.
-- Reiniciar únicamente mediante `abrir-smc.cmd`.
-- Documentar reversión segura y confirmar cero operaciones enviadas o modificadas.
-
-## Delegación y aceptación
-Delegar smoke tests, cobertura de instrumentos, despliegue/reversión y auditoría final. Contrato compatible, suite aprobada, servidor confirmado e interfaz cargando sin operar cuentas.
+Consultar [plan maestro](00_PLAN_TRABAJO_ICT3.md), [estado](IMPLEMENTATION_STATUS.md) y [contrato vigente](CONTRATO_ICT3_DICCIONARIO.md). No ejecutar instrucciones históricas, no reactivar Hermes ni considerar la aceptación de una fase anterior prueba de operación actual.

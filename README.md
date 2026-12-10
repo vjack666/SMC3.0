@@ -42,13 +42,13 @@ Copia tus datos privados desde la PC anterior o crea **data/cuenta.json** a part
 
 ## Autoridad ICT y trazabilidad
 
-La línea base documental consolidada está en
-[`docs/specs/ict3_master/MASTER_SPEC.md`](docs/specs/ict3_master/MASTER_SPEC.md).
-Su [arquitectura](docs/specs/ict3_master/ARCHITECTURE.md),
-[estado](docs/specs/ict3_master/IMPLEMENTATION_STATUS.md),
-[auditoría de datos](docs/specs/ict3_master/DATA_AUDIT.md),
-[mapa de dependencias](docs/specs/ict3_master/DEPENDENCY_MAP.md) y
-[auditoría de detectores](docs/specs/ict3_master/DETECTOR_AUDIT.md) separan
+La carpeta canónica es [`docs/ict3/`](docs/ict3/). La única cola vigente es el [plan maestro](docs/ict3/00_PLAN_TRABAJO_ICT3.md); las rutas previas de `docs/specs/ict3_master/` son redirecciones. Los planes Hermes y fases históricas no son encargos activos. La línea base técnica está en
+[`docs/ict3/MASTER_SPEC.md`](docs/ict3/MASTER_SPEC.md).
+Su [arquitectura](docs/ict3/ARCHITECTURE.md),
+[estado](docs/ict3/IMPLEMENTATION_STATUS.md),
+[auditoría de datos](docs/ict3/DATA_AUDIT.md),
+[mapa de dependencias](docs/ict3/DEPENDENCY_MAP.md) y
+[auditoría de detectores](docs/ict3/DETECTOR_AUDIT.md) separan
 implementación, verificación y operación. La memoria compartida y el cierre
 de trabajo se rigen por [`docs/CONTRATO_MEMORIA_IA.md`](docs/CONTRATO_MEMORIA_IA.md),
 con trazabilidad en [`docs/AI_MEMORY_GRAPH.md`](docs/AI_MEMORY_GRAPH.md) y

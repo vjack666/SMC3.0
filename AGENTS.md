@@ -10,6 +10,10 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying source or project documentation, run `.venv/Scripts/graphify.exe update .` for a local refresh. Keep graph output local and retain the source allowlist in `.graphifyignore`.
 
+## Autoridad documental ICT 3.0
+
+Lee `docs/ict3/00_PLAN_TRABAJO_ICT3.md` como única cola vigente, `docs/ict3/MASTER_SPEC.md` como autoridad técnica, `IMPLEMENTATION_STATUS.md` y la bitácora del mismo directorio. No ejecutar documentos HISTORICAL/SUPERSEDED, no duplicar tareas ni reactivar Hermes. ChatGPT coordina y audita; Codex/agentes locales ejecutan tareas autorizadas. D1/H4/H1/M15, MT5, OBSERVE_ONLY_NO_ORDER y entry_authorized=false. Solo marcar completado el alcance que tenga evidencia de revisión y prueba.
+
 ## Contrato obligatorio de memoria para agentes
 
 Antes de trabajar, lee `docs/CONTRATO_MEMORIA_IA.md` y
