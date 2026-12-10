@@ -96,3 +96,6 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - `provider_routing.py` mantiene MT5 para 31 símbolos y Dukascopy para UKOUSD/USOUSD. Las pruebas ejercitan corte IANA, selección de proveedor, feed/hash, certificación, idempotencia, gate remoto y fachada NY.
 - Candidato local en checkout PR: merge de `ed9f4a3` y `cb07ef3`; suites `tools/london/tests` + `tools/ny/test_export_newyork.py` y `compileall` terminaron con código 0. Estos son resultados offline, no certificación live.
 - Faltan captura MT5 integral en checkout operativo, promoción/lectura remota de ambos mercados y 10/10 ciclos. Las tareas siguen deshabilitadas y no se publicó el candidato.
+
+- Diagnósticos read-only end-to-end en MetaQuotes-Demo el 2026-12-10: NY 08:15 y Londres 08:15 alcanzaron 33/33 instrumentos y 132/132 marcos, con estructura y reloj PASS; `live_capture=false`/GPT bloqueado por ser ejecuciones `LOCAL_DIAGNOSTIC` fuera de ventana. No se modificaron punteros ni se publicaron.
+- Hallazgos corregidos localmente: extracción incorrecta de `symbol_resolution.json`, rechazo de los tres aliases exactos account-scoped y requisito de progreso del último tick demasiado estricto para muestras con misma resolución temporal. Tests verifican la clave del artefacto, la allowlist de aliases y muestreo de reloj distinto.

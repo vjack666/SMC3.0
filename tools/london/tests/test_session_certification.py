@@ -21,6 +21,55 @@ MAIN = "a" * 40
 SNAPSHOT = "b" * 40
 
 
+def test_resolved_broker_aliases_are_allowed_only_for_their_canonical_symbol():
+    for canonical, broker in (("GER30", "DE40"), ("NDX100", "USTEC"), ("SPX500", "US500")):
+        row = {"status": "RESOLVED", "canonical_symbol": canonical,
+               "provider": cert.MT5, "provider_instrument": canonical,
+               "broker_symbol": broker}
+        assert cert._broker_mapping_valid(canonical, row)
+        assert not cert._broker_mapping_valid(canonical, {**row, "broker_symbol": "OTHER"})
+    assert not cert._broker_mapping_valid("EURUSD", {
+        "status": "RESOLVED", "canonical_symbol": "EURUSD", "provider": cert.MT5,
+        "provider_instrument": "EURUSD", "broker_symbol": "EURUSD.a",
+    })
+
+
+def test_broker_symbol_overrides_read_the_exact_resolution_artifact_key():
+    evidence = {"symbol_resolution.json": {"symbols": {
+        "GER30": {"status": "RESOLVED", "canonical_symbol": "GER30",
+                  "provider": cert.MT5, "broker_symbol": "DE40"},
+        "UKOUSD": {"status": "ROUTED", "canonical_symbol": "UKOUSD",
+                   "provider": cert.DUKASCOPY, "broker_symbol": None},
+        "EURUSD": {"status": "UNAVAILABLE", "canonical_symbol": "EURUSD",
+                   "provider": cert.MT5, "broker_symbol": None},
+    }}}
+    assert run_daily.broker_symbol_overrides(evidence) == {"GER30": "DE40"}
+
+
+def test_followup_clock_waits_for_a_distinct_system_second(monkeypatch):
+    wall = iter((100.1, 100.7, 101.0))
+    ticks = []
+    monkeypatch.setattr(run_daily.time, "time", lambda: next(wall))
+    monkeypatch.setattr(run_daily.time, "monotonic", lambda: 0.0)
+    monkeypatch.setattr(run_daily.time, "sleep", lambda delay: ticks.append(delay))
+    monkeypatch.setattr(run_daily.freshness, "measure_broker_clock",
+                        lambda mt5, symbols: {"system_utc_epoch": 101, "symbols": symbols})
+    assert run_daily._measure_followup_clock(object(), ["EURUSD"],
+                                               {"system_utc_epoch": 100}) == {
+        "system_utc_epoch": 101, "symbols": ["EURUSD"]}
+    assert ticks
+
+
+def test_clock_certificate_accepts_same_broker_tick_epoch_after_new_sample_second():
+    first = {"system_utc_epoch": 100, "offset_seconds_raw": 7199,
+             "offset_seconds": 7200, "broker_clock_epoch": 7299,
+             "source": "max_last_tick_time", "override_applied": False,
+             "symbols_used": 3}
+    followup = {**first, "system_utc_epoch": 101, "offset_seconds_raw": 7198}
+    assert cert._live_clock_ok({"broker_clock": first}, followup, 101, 7200)
+    assert not cert._live_clock_ok({"broker_clock": first}, first, 101, 7200)
+
+
 def test_dukascopy_engine_input_matches_native_bar_count(monkeypatch, tmp_path):
     captured = {}
     window = SESSIONS["newyork_0815"]

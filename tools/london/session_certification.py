@@ -8,7 +8,7 @@ import sys
 import export_london as exporter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from motor_smc.instrumentos import MT5_SYMBOLS  # noqa: E402
+from motor_smc.instrumentos import MT5_SYMBOLS, SESSION_INDEX_ALIASES  # noqa: E402
 from provider_routing import DUKASCOPY, MT5, routes as build_routes  # noqa: E402
 
 CATALOG_SIZE = 33
@@ -106,6 +106,19 @@ def _opening_valid(proof, window, cutoff):
             and all(bar.get("finalized") is True and bar.get("open_utc_epoch") == opened
                     and bar.get("close_utc_epoch") == opened + PERIOD and _valid_prices(bar)
                     for bar, opened in zip(bars, expected)))
+
+
+def _broker_mapping_valid(symbol, row):
+    if (row.get("status") != "RESOLVED"
+            or row.get("canonical_symbol") != symbol
+            or row.get("provider") != MT5
+            or row.get("provider_instrument") != symbol):
+        return False
+    allowed = {symbol}
+    alias = SESSION_INDEX_ALIASES.get(symbol)
+    if alias:
+        allowed.add(alias[0])
+    return row.get("broker_symbol") in allowed
 
 
 def _frames_ok(rows):
@@ -269,8 +282,8 @@ def _live_clock_ok(report, followup, capture_at, offset):
     primary = report.get("broker_clock", {})
     return (_clock_sample_ok(primary, capture_at, offset)
             and _clock_sample_ok(followup, capture_at, offset)
-            and followup["system_utc_epoch"] >= primary["system_utc_epoch"]
-            and followup["broker_clock_epoch"] > primary["broker_clock_epoch"])
+            and followup["system_utc_epoch"] > primary["system_utc_epoch"]
+            and followup["broker_clock_epoch"] >= primary["broker_clock_epoch"])
 
 
 def assess(window, session_date, manifest, evidence):
@@ -391,8 +404,7 @@ def assess(window, session_date, manifest, evidence):
     for symbol in MT5_SYMBOLS:
         problems = []
         row = resolved.get(symbol, {})
-        if (row.get("status") != "RESOLVED" or row.get("canonical_symbol") != symbol
-                or row.get("broker_symbol") != symbol):
+        if not _broker_mapping_valid(symbol, row):
             problems.append("BROKER_SYMBOL_UNRESOLVED")
         if not _opening_valid(opening_rows.get(symbol, {}), window, cutoff):
             problems.append("OPENING_M15_NOT_VERIFIED")

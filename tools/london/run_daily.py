@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from uuid import uuid4
 
 import export_london as exporter
@@ -181,8 +182,9 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
         report["timeframes"] = list(exporter.PROFILE)
         first_clock = (freshness.measure_broker_clock(mt5, list(broker_symbols.values()))
                        if offset_override is None else {})
-        second_clock = (freshness.measure_broker_clock(mt5, list(broker_symbols.values()))
-                        if offset_override is None else {})
+        second_clock = (_measure_followup_clock(
+            mt5, list(broker_symbols.values()), first_clock)
+            if offset_override is None else {})
         followup = second_clock
         if offset_override is None:
             if first_clock.get("offset_seconds") != offset or second_clock.get("offset_seconds") != offset:
@@ -263,6 +265,33 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
     }
 
 
+def broker_symbol_overrides(evidence):
+    """Return only verified, account-scoped canonical-to-broker mappings."""
+    resolution = evidence.get("symbol_resolution.json", {}).get("symbols", {})
+    return {
+        symbol: row["broker_symbol"]
+        for symbol, row in resolution.items()
+        if row.get("status") == "RESOLVED"
+        and row.get("provider") == MT5
+        and row.get("canonical_symbol") == symbol
+        and isinstance(row.get("broker_symbol"), str)
+        and row["broker_symbol"]
+    }
+
+
+def _measure_followup_clock(mt5, broker_symbols, first_sample, *, timeout_seconds=2.0):
+    """Take a distinct second sample even when both reads start in one second."""
+    first_epoch = first_sample.get("system_utc_epoch")
+    if type(first_epoch) is not int:
+        raise RuntimeError("MT5 initial broker-clock sample is incomplete")
+    deadline = time.monotonic() + timeout_seconds
+    while int(time.time()) <= first_epoch:
+        if time.monotonic() >= deadline:
+            raise RuntimeError("MT5 broker-clock follow-up sample did not advance")
+        time.sleep(0.05)
+    return freshness.measure_broker_clock(mt5, broker_symbols)
+
+
 def run_session(repo, window, *, requested_day=None, recovery=False, no_publish=False,
                 requested_symbols=None, offset_override=None, now_override=None):
     now = now_override or utc_now()
@@ -308,12 +337,7 @@ def run_session(repo, window, *, requested_day=None, recovery=False, no_publish=
         offset_override=offset_override, repo_root=repo, capture_id=capture_id,
     )
     external_results = evidence.pop("_external_results", {})
-    resolution = evidence.get("symbol_resolution", {}).get("symbols", {})
-    settings["ict3_broker_symbols"] = {
-        symbol: row["broker_symbol"]
-        for symbol, row in resolution.items()
-        if row.get("status") == "RESOLVED" and row.get("provider") == MT5
-    }
+    settings["ict3_broker_symbols"] = broker_symbol_overrides(evidence)
     provider_routes = {
         symbol: {
             "provider": route.provider,
