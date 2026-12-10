@@ -319,3 +319,11 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Preflight read-only reproducible:** `export_london.load_engine(runtime)` importó revisión del motor `f453bf2a9d35997cec774048a7ead25237399ac9`, perfil D1/H4/H1/M15, catálogo 33; rutas 31 MT5 y 2 Dukascopy; la configuración externa identifica `MetaQuotes-Demo`; el archivo Dukascopy existe con 3284 CSV. `mt5_initialized=false`, `published=false`.
 - **Evidencia restante:** Scheduler `HAS_NOT_RUN`, latest remotos aún Londres 2026-12-09 (190 archivos) y NY 2026-12-01 (202); la nueva revisión habilita la condición de sincronía previa, pero no cuenta sesiones hasta que capture, publique y lea artefactos canónicos frescos.
 - **Siguiente paso:** observar las ventanas válidas del 11-12 y comprobar artefactos y lectura positiva de ambas sesiones; si PRs de documentación vuelven a avanzar `main`, alinear el runtime antes de la captura.
+
+## 2026-12-10 11:40 Ecuador — Revisión read-only de feed MT5
+
+- **Estado:** `PARTIAL / NO-GO`; el primer disparo sigue pendiente para el 11-12. Tareas `HAS_NOT_RUN`; no hubo snapshot ni publicación.
+- **Comprobación del terminal:** conexión Python de solo lectura `connected=true`, terminal conectado a `MetaQuotes-Demo`. Usando `resolve_session_mt5_symbol` sin llamar `symbol_select`, se resolvieron 31/31 instrumentos asignados a MT5 y `symbol_info_tick` devolvió tick para 31/31. UKOUSD/USOUSD permanecen en la ruta Dukascopy explícita.
+- **Límites:** comprobación puntual del 10-12 fuera de los cortes, sin recoger OHLC ni clasificar la frescura según el cutoff de sesión. No sustituye el snapshot `LIVE_CURRENT_SESSION`, ni certifica barras cerradas, 132 series o continuidad de conexión mañana. MT5 se cerró con `shutdown`; sin captura, publicación u órdenes.
+- **Runtime:** worktree limpio, detached y alineado con `origin/main` en `a720a92`; las cuatro acciones habilitadas siguen apuntando a esa ruta. Londres latest 9-dic y NY latest 1-dic; el gate remoto para fecha 10-dic bloquea ambos (`advance_gpt=false`).
+- **Siguiente paso:** comprobar conectividad y estado de Scheduler dentro de cada ventana; contar solo si manifest/hash/frescura/cierre de vela/cobertura, latest remoto y lectura positiva concuerdan para la fecha actual.
