@@ -304,10 +304,18 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 ## 2026-12-10 11:23 Ecuador — Revalidación previa de tareas y punteros M2
 
 - **Estado:** `PARTIAL / NO-GO`; no hay ejecución de sesión contabilizable. Esta comprobación read-only no ejecutó capturas, publicación ni lectura del runtime.
-- **Tareas:** las cuatro tareas 08:15 de captura/lectura Londres y Nueva York están `Enabled=true`; Scheduler informa `HAS_NOT_RUN` (`LastTaskResult=267011`). Los cuatro comandos apuntan a `tools/london/session_dispatch.py` del runtime sincronizado con `origin/main` `e5b7ff43`; cuenta y archivo Dukascopy son externos. Los logs de fase no contienen resultados live.
+- **Tareas:** las cuatro tareas 08:15 de captura/lectura Londres y Nueva York están `Enabled=true`; Scheduler informa `HAS_NOT_RUN` (`LastTaskResult=267011`). Los cuatro comandos apuntan a `tools/london/session_dispatch.py` del runtime, con configuración de cuenta y archivo Dukascopy externos. Los logs de fase no contienen resultados live.
 - **Ventanas válidas de invierno, viernes 11-12 (Ecuador):** Londres captura/lectura 03:20/03:40; Nueva York 08:16/08:30. Cada tarea conserva los dos disparadores estacionales; el despachador filtra la ocurrencia que no coincida con su zona IANA.
 - **GitHub main:** Londres latest `2026-12-09`, `VALIDATED`, 190 archivos; Nueva York latest `2026-12-01`, `VALIDATED`, 202 archivos. Sin punteros nuevos ni lectura positiva.
 - **Corrección documental:** `OPERACION_LONDRES.md` ya no afirma que las cuatro tareas sigan deshabilitadas; separa el diagnóstico histórico del 8-12 del estado comprobado el 10-12.
 - **Limitaciones:** esta consulta no vuelve a comprobar disponibilidad de Windows/MT5 en las ventanas y no demuestra recuperación ante fallos. No inferir certificación por tareas habilitadas.
 - **Prueba offline de recuperación/idempotencia:** suite focalizada de modos de fallo, idempotencia, fallo Dukascopy, push fallido con HEAD/index preservados y reintento, rechazo de runner parcial/de recuperación y promoción exacta en reintento: `13 passed`. Estos casos usan mocks/temporales; no simulan una caída real de MT5, Dukascopy o GitHub durante la ventana.
 - **Siguiente paso:** antes del primer corte, revalidar sesión interactiva, energía y feed; luego exigir `LIVE_CURRENT_SESSION`, 33/33 y 132/132, frescura, velas cerradas, hashes, publicación remota y lectura positiva para contar cada sesión.
+
+## 2026-12-10 11:31 Ecuador — Alineación final del runtime para el canario
+
+- **Estado:** `PARTIAL / NO-GO`; no se observó ninguna ejecución live. PR #6 ya se integró como `03f2cce33cf010f49871bf6d008da33c543872a0`; el worktree runtime que usan las cuatro tareas estaba aún en `e5b7ff43` y no coincidiría con la revisión remota exigida para publicar.
+- **Acción correctiva:** se hizo `fetch` de `origin/main` y se dejó el worktree runtime limpio, detached y exactamente en `03f2cce33cf010f49871bf6d008da33c543872a0`. Se verificó que las cuatro acciones de Scheduler contienen la ruta del mismo worktree y que siguen habilitadas.
+- **Preflight read-only reproducible:** `export_london.load_engine(runtime)` importó revisión del motor `f453bf2a9d35997cec774048a7ead25237399ac9`, perfil D1/H4/H1/M15, catálogo 33; rutas 31 MT5 y 2 Dukascopy; la configuración externa identifica `MetaQuotes-Demo`; el archivo Dukascopy existe con 3284 CSV. `mt5_initialized=false`, `published=false`.
+- **Evidencia restante:** Scheduler `HAS_NOT_RUN`, latest remotos aún Londres 2026-12-09 (190 archivos) y NY 2026-12-01 (202); la nueva revisión habilita la condición de sincronía previa, pero no cuenta sesiones hasta que capture, publique y lea artefactos canónicos frescos.
+- **Siguiente paso:** observar las ventanas válidas del 11-12 y comprobar artefactos y lectura positiva de ambas sesiones; si PRs de documentación vuelven a avanzar `main`, alinear el runtime antes de la captura.
