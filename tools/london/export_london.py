@@ -481,7 +481,8 @@ def reading_index(symbols):
 
 
 def build_validation(*, london_date, cutoff, expected, symbols, exported, stale, unavailable,
-                     files, records, coverage, freshness, session="london_0815"):
+                     files, records, coverage, freshness, session="london_0815",
+                     engine_cutoffs_by_symbol=None):
     checks = []
 
     def check(name, passed, detail=""):
@@ -503,28 +504,34 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
     check("mode_observe_only", bool(records) and all(r["modes"] == [EXPECTED_MODE] for r in records)
           and all(e.get("mode") == EXPECTED_MODE for r in records for e in r.get("events", [])),
           f"modes={modes}")
+    engine_cutoffs_by_symbol = engine_cutoffs_by_symbol or {}
     check("engine_cutoff_preserved",
-          all(type(r["asof"]) is int and r["asof"] <= freshness["engine_cutoff"] for r in records))
+          all(type(r["asof"]) is int
+              and r["asof"] <= engine_cutoffs_by_symbol.get(r["symbol"], freshness["engine_cutoff"])
+              for r in records))
 
     event_time_keys = ("observed_at", "state_time", "accept_time", "retest_at")
     event_times = [
-        value for record in records for event in record["events"]
+        (record["symbol"], value) for record in records for event in record["events"]
         for value in ([event.get(key) for key in event_time_keys]
                       + [item.get("at") for item in event.get("transition_history", [])])
         if value is not None
     ]
     check("causal_event_times",
-          all(type(value) is int and value <= freshness["engine_cutoff"] for value in event_times))
+          all(type(value) is int and value <= engine_cutoffs_by_symbol.get(symbol, freshness["engine_cutoff"])
+              for symbol, value in event_times))
 
-    poi_docs = [json.loads(files[k].decode("utf-8")) for k in files if k.endswith("/poi.json")]
-    lifecycle = [key for doc in poi_docs for row in doc.get("pois", [])
+    poi_docs = [(k.split("/")[1], json.loads(files[k].decode("utf-8")))
+                for k in files if k.endswith("/poi.json")]
+    lifecycle = [key for _, doc in poi_docs for row in doc.get("pois", [])
                  for key in row if "lifecycle" in str(key).lower()]
     check("no_lifecycle_invented", not lifecycle, f"unexpected lifecycle keys: {sorted(set(lifecycle))}")
     poi_time_keys = ("opened_at", "open", "confirmed_at", "confirmed", "first_touch_at", "touch", "created_at")
-    poi_times = [row[key] for doc in poi_docs for row in doc.get("pois", [])
+    poi_times = [(symbol, row[key]) for symbol, doc in poi_docs for row in doc.get("pois", [])
                  for key in poi_time_keys if row.get(key) is not None]
     check("causal_poi_times",
-          all(type(value) is int and value <= freshness["engine_cutoff"] for value in poi_times))
+          all(type(value) is int and value <= engine_cutoffs_by_symbol.get(symbol, freshness["engine_cutoff"])
+              for symbol, value in poi_times))
 
     checks.append(compact_size_check(files))
 
@@ -551,7 +558,8 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
 # --------------------------------------------------------------------------
 def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                  generated_at=None, source_repository=SOURCE_REPOSITORY, provider=PROVIDER,
-                 broker_offset=0, extra_files=None, window=None, settings=None):
+                 broker_offset=0, extra_files=None, window=None, settings=None,
+                 provider_routes=None, external_results=None):
     cutoff = int(cutoff)
     broker_offset = int(broker_offset or 0)
     engine_cutoff = cutoff + broker_offset    # cutoff in MT5 encoded-clock space
@@ -570,6 +578,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             seen.add(s)
             ordered.append(s)
     wanted = ordered
+    provider_routes = provider_routes or {}
+    external_results = external_results or {}
 
     try:
         settings = engine.config() if settings is None else settings
@@ -578,15 +588,35 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
 
     files = dict(extra_files or {})   # e.g. freshness_report.json, hashed with the bundle
     records = []
+    engine_cutoffs_by_symbol = {}
     coverage_tf = {}
     freshness_tf = {}
     exported, stale, unavailable = [], [], []
 
     for symbol in wanted:
+        route = provider_routes.get(symbol, {})
+        source_provider = route.get("provider", provider)
+        symbol_offset = int(route.get("clock_offset_seconds", broker_offset))
+        symbol_engine_cutoff = cutoff + symbol_offset
+        engine_cutoffs_by_symbol[symbol] = symbol_engine_cutoff
+        provided = external_results.get(symbol)
+        if source_provider != provider and provided is None:
+            unavailable.append({
+                "symbol": symbol,
+                "provider": source_provider,
+                "provider_instrument": route.get("provider_instrument"),
+                "reason": route.get("reason", "PROVIDER_ADAPTER_NOT_CONFIGURED"),
+            })
+            continue
         results = {}
         try:
-            for frame in PROFILE:
-                results[frame] = jsonable(engine.ict_chart(settings, symbol, frame, engine_cutoff))
+            if provided is not None:
+                if not isinstance(provided, dict) or set(provided) != set(PROFILE):
+                    raise ValueError("EXTERNAL_PROVIDER_PROFILE_INVALID")
+                results = {frame: jsonable(provided[frame]) for frame in PROFILE}
+            else:
+                for frame in PROFILE:
+                    results[frame] = jsonable(engine.ict_chart(settings, symbol, frame, symbol_engine_cutoff))
             primary = results[DEFAULT_FRAME]
             if not primary.get("enabled", True):
                 unavailable.append({"symbol": symbol, "reason": primary.get("reason") or "ENGINE_DISABLED"})
@@ -595,18 +625,18 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             unavailable.append({"symbol": symbol, "reason": sanitize_reason(exc)})
             continue
 
-        status = symbol_freshness(primary, engine_cutoff)
+        status = symbol_freshness(primary, symbol_engine_cutoff)
         folder = "instruments/" + safe_symbol(symbol)
 
         poi = build_poi(symbol, results, primary)
         liquidity = build_liquidity(primary)
         events = build_events(primary)
         chart = build_chart_objects(results, primary)
-        analysis = build_analysis(primary, results, cutoff, broker_offset)
+        analysis = build_analysis(primary, results, cutoff, symbol_offset)
 
         files[folder + "/analysis.json"] = json_bytes(analysis)
         files[folder + "/analysis.md"] = (
-            md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset, session)
+            md_instrument(symbol, primary, poi, liquidity, events, chart, symbol_offset, session)
         ).encode("utf-8")
         files[folder + "/poi.json"] = json_bytes(poi)
         files[folder + "/liquidity.json"] = json_bytes(liquidity)
@@ -615,15 +645,21 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
 
         last_by_tf = primary.get("last_closed_by_tf", {}) or {}
         coverage_tf[symbol] = {
-            tf: {"last_closed": last_by_tf.get(tf),
-                 "last_closed_utc": iso_utc(real_utc(last_by_tf.get(tf), broker_offset)),
+            tf: {"provider": source_provider,
+                 "clock_offset_seconds": symbol_offset,
+                 "engine_cutoff": symbol_engine_cutoff,
+                 "last_closed": last_by_tf.get(tf),
+                 "last_closed_utc": iso_utc(real_utc(last_by_tf.get(tf), symbol_offset)),
                  "last_closed_engine_utc": iso_utc(last_by_tf.get(tf)),
                  "present": tf in last_by_tf and last_by_tf.get(tf) is not None}
             for tf in PROFILE
         }
         freshness_tf[symbol] = {
-            tf: {"last_closed": last_by_tf.get(tf),
-                 "freshness_status": tf_freshness(tf, last_by_tf.get(tf), engine_cutoff)}
+            tf: {"provider": source_provider,
+                 "clock_offset_seconds": symbol_offset,
+                 "engine_cutoff": symbol_engine_cutoff,
+                 "last_closed": last_by_tf.get(tf),
+                 "freshness_status": tf_freshness(tf, last_by_tf.get(tf), symbol_engine_cutoff)}
             for tf in PROFILE
         }
 
@@ -631,10 +667,11 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         if isinstance((primary.get("ict3", {}) or {}).get("mode"), str):
             modes.add(primary["ict3"]["mode"])
         records.append({
-            "symbol": symbol, "status": status, "asof": primary.get("asof"),
-            "asof_real_utc": iso_utc(real_utc(primary.get("asof"), broker_offset)),
+            "symbol": symbol, "provider": source_provider, "clock_offset_seconds": symbol_offset,
+            "engine_cutoff": symbol_engine_cutoff, "status": status, "asof": primary.get("asof"),
+            "asof_real_utc": iso_utc(real_utc(primary.get("asof"), symbol_offset)),
             "latest_closed": primary.get("latest_closed"),
-            "latest_closed_real_utc": iso_utc(real_utc(primary.get("latest_closed"), broker_offset)),
+            "latest_closed_real_utc": iso_utc(real_utc(primary.get("latest_closed"), symbol_offset)),
             "last_closed_by_tf": last_by_tf,
             "engine_source": primary.get("source"), "load": (primary.get("ict3", {}) or {}).get("load"),
             "events": events["events"], "modes": sorted(modes),
@@ -662,6 +699,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     freshness = {
         "snapshot_id": None, "freshness_by_symbol_tf": freshness_tf,
         "cutoff": cutoff, "engine_cutoff": engine_cutoff,
+        "engine_cutoffs_by_symbol": engine_cutoffs_by_symbol,
         "broker_clock_offset_seconds": broker_offset,
         "tolerance_seconds": STALE_TOLERANCE_SECONDS,
         "rule": ("M15 freshness compares the engine latest_closed to the engine cutoff "
@@ -683,7 +721,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     validation = build_validation(
         london_date=london_date, cutoff=cutoff, expected=expected, symbols=wanted,
         exported=exported, stale=stale, unavailable=unavailable, files=files,
-        records=records, coverage=coverage, freshness=freshness, session=session)
+        records=records, coverage=coverage, freshness=freshness, session=session,
+        engine_cutoffs_by_symbol=engine_cutoffs_by_symbol)
 
     schema_versions = sorted({str((json.loads(files[k + "/events.json"].decode("utf-8"))).get("schema_version"))
                               for k in ["instruments/" + safe_symbol(s) for s in exported]
@@ -701,6 +740,9 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "profile": list(PROFILE), "stale_tolerance_seconds": STALE_TOLERANCE_SECONDS,
         "per_symbol": {
             r["symbol"]: {
+                "provider": provider_routes.get(r["symbol"], {}).get("provider", provider),
+                "clock_offset_seconds": r["clock_offset_seconds"],
+                "engine_cutoff": r["engine_cutoff"],
                 "status": r["status"], "asof": r["asof"],
                 "asof_utc": r.get("asof_real_utc") or iso_utc(r["asof"]),
                 "asof_engine_utc": iso_utc(r["asof"]),
@@ -727,8 +769,11 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         except Exception:
             continue
         if isinstance(doc, dict) and "asof" in doc:
-            doc["broker_clock_offset_seconds"] = broker_offset
-            doc["asof_real_utc"] = iso_utc(real_utc(doc.get("asof"), broker_offset))
+            symbol = doc.get("symbol") or doc.get("instrument")
+            symbol_offset = int(provider_routes.get(symbol, {}).get(
+                "clock_offset_seconds", broker_offset))
+            doc["broker_clock_offset_seconds"] = symbol_offset
+            doc["asof_real_utc"] = iso_utc(real_utc(doc.get("asof"), symbol_offset))
             files[rel] = json_bytes(doc)
 
     hashed = {p: v for p, v in files.items() if p != "manifest.json"}
@@ -747,7 +792,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "snapshot_cutoff_guayaquil": zoned_iso(cutoff, "America/Guayaquil"),
         "broker_clock_offset_seconds": broker_offset,
         "engine_cutoff": engine_cutoff,
-        "engine_cutoff_clock": "MT5 encoded clock; real UTC = engine_cutoff - broker_clock_offset_seconds",
+        "engine_cutoff_clock": ("provider clock per instrument; real UTC = engine_cutoff - "
+                                "provider_by_symbol[symbol].clock_offset_seconds"),
         "generated_at_utc": generated_at,
         "generated_at_utc_iso": iso_utc(generated_at),
         "generated_at_basis": "SOURCE_DATE_EPOCH (defaults to cutoff)" if generated_at == cutoff
@@ -757,7 +803,18 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "engine_revision": str(engine.REVISION),
         "engine_mode": modes_all[0] if len(modes_all) == 1 else modes_all,
         "source_repository": source_repository,
-        "provider": provider,
+        "provider": (provider if len({row.get("provider", provider)
+                                        for row in provider_routes.values()}) <= 1
+                      else "MULTI_PROVIDER"),
+        "provider_by_symbol": {
+            symbol: {"provider": row.get("provider", provider),
+                     "provider_instrument": row.get("provider_instrument", symbol),
+                     "clock_offset_seconds": int(row.get("clock_offset_seconds", broker_offset)),
+                     "engine_cutoff": cutoff + int(row.get("clock_offset_seconds", broker_offset)),
+                     "status": ("ROUTED" if row.get("provider", provider) == provider
+                               else row.get("status", "UNAVAILABLE"))}
+            for symbol, row in sorted(provider_routes.items())
+        },
         "profile": list(PROFILE),
         "bar_count": getattr(engine, "BAR_COUNT", None),
         "symbols_requested": wanted,

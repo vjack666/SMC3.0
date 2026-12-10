@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -20,17 +21,61 @@ MAIN = "a" * 40
 SNAPSHOT = "b" * 40
 
 
+def test_dukascopy_engine_input_matches_native_bar_count(monkeypatch, tmp_path):
+    captured = {}
+    window = SESSIONS["newyork_0815"]
+    cutoff = int(window.cutoff(DAY).timestamp())
+    day_start = int(datetime.combine(DAY, datetime.min.time(), timezone.utc).timestamp())
+    opened_by_frame = {}
+
+    def capture_series(*args, **kwargs):
+        frame = args[2]
+        period = run_daily.duka.FRAMES[frame][1]
+        latest_open = day_start - period if frame == "D1" else cutoff // period * period
+        opened = tuple((latest_open - (99 - index) * period, 1.0, 2.0, 0.5, 1.5,
+                        latest_open - (99 - index) * period + period <= cutoff)
+                       for index in range(100))
+        opened_by_frame[frame] = opened
+        empty_d1 = frame == "D1"
+        proof = {
+            "price_digits": 2,
+            "live_files": [{"utc_date": DAY.isoformat(),
+                            "opened_bars": 0 if empty_d1 else 1,
+                            "latest_open_epoch": None if empty_d1 else latest_open}],
+        }
+        return SimpleNamespace(opened=opened), proof
+
+    def analyze_bars(symbol, frame, source, at):
+        captured[frame] = source[2][frame]
+        return {"latest_closed": at, "last_closed_by_tf": {frame: at}}
+
+    monkeypatch.setattr(run_daily.duka, "capture_series", capture_series)
+    engine = SimpleNamespace(BAR_COUNT=40, module=SimpleNamespace(analyze_bars=analyze_bars))
+    _, evidence, merged = run_daily._dukascope_snapshot(
+        engine, "UKOUSD", window, DAY, cutoff, tmp_path, tmp_path)
+
+    assert set(captured) == set(exporter.PROFILE)
+    assert all(len(rows) == 41 and rows[0][0] == opened_by_frame[frame][
+               -40 if frame == "D1" else -41][0]
+               and rows[-1][0] == (day_start if frame == "D1"
+                                   else opened_by_frame[frame][-1][0])
+               for frame, rows in captured.items())
+    assert all(frame in evidence and frame in merged for frame in exporter.PROFILE)
+
+
 def _clock(now):
     return {
         "source": "max_last_tick_time", "offset_seconds": OFFSET, "override_applied": False,
         "system_utc_epoch": now, "broker_clock_epoch": now + OFFSET - 1,
-        "offset_seconds_raw": OFFSET - 1, "symbols_used": 33,
+        "offset_seconds_raw": OFFSET - 1, "symbols_used": len(cert.MT5_SYMBOLS),
     }
 
 
 def _bundle(window, tmp_path, symbols=None, kind=cert.LIVE):
-    all_symbols = tuple(cert.MT5_SYMBOLS)
+    # Unit fixtures simulate both provider routes with explicit traceable inputs.
+    all_symbols = tuple(cert.CATALOG_SYMBOLS)
     symbols = all_symbols if symbols is None else symbols
+    allocation = cert.ROUTES
     cutoff = int(window.cutoff(DAY).timestamp())
     captured = int(window.capture_at(DAY).timestamp())
     stop = cutoff + OFFSET
@@ -51,8 +96,40 @@ def _bundle(window, tmp_path, symbols=None, kind=cert.LIVE):
             "broker_clock_followup": _clock(captured + 2),
         },
         "symbol_resolution.json": {
-            "symbols": {symbol: {"status": "RESOLVED", "canonical_symbol": symbol,
-                                 "broker_symbol": symbol} for symbol in symbols},
+            "symbols": {symbol: {
+                "status": "RESOLVED" if allocation[symbol].provider == cert.MT5 else "VERIFIED",
+                "canonical_symbol": symbol,
+                "provider": allocation[symbol].provider,
+                "provider_instrument": allocation[symbol].provider_instrument,
+                "broker_symbol": symbol if allocation[symbol].provider == cert.MT5 else None,
+            } for symbol in symbols},
+        },
+        "provider_report.json": {
+            "providers": {
+                cert.MT5: {"status": "MEASURED", "clock": {"source": "max_last_tick_time"}},
+                cert.DUKASCOPY: {"status": "VERIFIED", "clock_offset_seconds": 0,
+                                 "timestamp_semantics": "UTC",
+                                 "series": {symbol: {frame: {
+                                     "archive_manifest_sha256": "d" * 64,
+                                     "archive_chunks": [{"path": f"2025/{month:02d}/Dukascopy/oil.csv",
+                                                         "sha256": "e" * 64, "bytes": 100, "rows": 10}
+                                                        for month in range(1, 25)],
+                                     "live_files": [{"utc_date": str(DAY),
+                                                     "path": f"data/ict3_provider_captures/{symbol}_{frame}.csv",
+                                                     "sha256": "f" * 64, "bytes": 100,
+                                                     "fetched_at_utc": window.capture_at(DAY).isoformat(),
+                                                     "opened_bars": 100, "closed_bars": 99,
+                                                     "latest_open_epoch": (
+                                                         int(window.cutoff(DAY).timestamp())
+                                                         // cert.FRAME_SECONDS[frame]
+                                                         * cert.FRAME_SECONDS[frame])}],
+                                 } for frame in cert.PROFILE} for symbol in cert.DUKASCOPY_SYMBOLS}},
+            },
+            "symbols": {symbol: {
+                "provider": allocation[symbol].provider,
+                "provider_instrument": allocation[symbol].provider_instrument,
+            "status": "MEASURED" if allocation[symbol].provider == cert.MT5 else "VERIFIED",
+            } for symbol in symbols},
         },
         "opening_m15.json": {
             "session": window.name, "session_date": str(DAY), "cutoff_epoch": cutoff,
@@ -79,6 +156,16 @@ def _bundle(window, tmp_path, symbols=None, kind=cert.LIVE):
     bundle = exporter.build_bundle(
         synthetic, cutoff=cutoff, london_date=str(DAY), out_dir=tmp_path,
         symbols=symbols, broker_offset=OFFSET, window=window,
+        provider_routes={symbol: {
+            "provider": allocation[symbol].provider,
+            "provider_instrument": allocation[symbol].provider_instrument,
+            "clock_offset_seconds": OFFSET if allocation[symbol].provider == cert.MT5 else 0,
+            "status": "ROUTED" if allocation[symbol].provider == cert.MT5 else "VERIFIED",
+        } for symbol in symbols},
+        external_results={symbol: {
+            frame: synthetic.ict_chart({}, symbol, frame, cutoff)
+            for frame in exporter.PROFILE
+        } for symbol in symbols if allocation[symbol].provider == cert.DUKASCOPY},
         extra_files={path: exporter.json_bytes(doc) for path, doc in evidence.items()},
     )
     evidence.update({path: json.loads(bundle["files"][path])
@@ -115,6 +202,50 @@ def test_exact_session_is_certified_only_with_verified_remote_artifacts(window, 
     assert result["advance_gpt"] is True, result
     files[latest["manifest"], MAIN] += b" "
     assert publisher.certify_latest(window, DAY, main_sha=MAIN)["advance_gpt"] is False
+
+
+def test_empty_current_dukascopy_d1_uses_only_masked_utc_boundary(tmp_path):
+    window = SESSIONS["newyork_0815"]
+    bundle, evidence, _ = _bundle(window, tmp_path)
+    marker_epoch = int(datetime.combine(DAY, datetime.min.time(), timezone.utc).timestamp())
+    for symbol in cert.DUKASCOPY_SYMBOLS:
+        proof = evidence["provider_report.json"]["providers"][cert.DUKASCOPY]["series"][symbol]["D1"]
+        proof["live_files"] = [{
+            "utc_date": DAY.isoformat(),
+            "path": f"data/ict3_provider_captures/{symbol}_D1_empty.csv",
+            "sha256": hashlib.sha256(b"").hexdigest(), "bytes": 0,
+            "fetched_at_utc": window.capture_at(DAY).isoformat(),
+            "opened_bars": 0, "closed_bars": 0, "latest_open_epoch": None,
+        }]
+        proof["engine_tail_marker"] = {
+            "open_epoch": marker_epoch,
+            "prior_closed_open_epoch": marker_epoch - cert.FRAME_SECONDS["D1"],
+            "source": "Dukascopy timeframe boundary",
+            "ohlc_consumed": False,
+        }
+    assert cert.assess(window, DAY, bundle["manifest"], evidence)["eligible"]
+
+    proof = evidence["provider_report.json"]["providers"][cert.DUKASCOPY]["series"][
+        cert.DUKASCOPY_SYMBOLS[0]]["D1"]
+    proof["live_files"][0]["utc_date"] = "2026-12-09"
+    assert not cert.assess(window, DAY, bundle["manifest"], evidence)["eligible"]
+
+
+def test_certifier_checks_hashes_for_recent_archive_revisions(tmp_path):
+    window = SESSIONS["newyork_0815"]
+    bundle, evidence, _ = _bundle(window, tmp_path)
+    opened = int(datetime.combine(DAY, datetime.min.time(), timezone.utc).timestamp()) + 4 * 3600
+    for symbol in cert.DUKASCOPY_SYMBOLS:
+        proof = evidence["provider_report.json"]["providers"][cert.DUKASCOPY]["series"][symbol]["H4"]
+        proof["archive_live_revisions"] = [{
+            "open_epoch": opened,
+            "archive_bar_sha256": "a" * 64,
+            "live_bar_sha256": "b" * 64,
+        }]
+    assert cert.assess(window, DAY, bundle["manifest"], evidence)["eligible"]
+    evidence["provider_report.json"]["providers"][cert.DUKASCOPY]["series"][
+        cert.DUKASCOPY_SYMBOLS[0]]["H4"]["archive_live_revisions"][0]["live_bar_sha256"] = "invalid"
+    assert not cert.assess(window, DAY, bundle["manifest"], evidence)["eligible"]
 
 
 @pytest.mark.parametrize("change", ("stale_date", "old_status", "wrong_session", "recovery_path",
@@ -185,7 +316,21 @@ def test_partial_or_recovery_runner_never_promotes(tmp_path, monkeypatch, recove
     result = run_daily.run_session(tmp_path, window, recovery=recovery)
     assert result["advance_gpt"] is False
     assert result["structural_validation"] == "PASS"
-    assert result["symbols_verified"] == 32
+    # 31 MT5 routes less the injected missing opening = 30.
+    assert result["symbols_verified"] == 30
     assert not (tmp_path / cert.folder_for(window, DAY)).exists()
     assert not (tmp_path / window.latest_path).exists()
     assert (tmp_path / result["snapshot_path"] / "local_certification.json").is_file()
+
+
+def test_existing_canonical_retry_promotes_exact_bundle_without_recapture(tmp_path, monkeypatch):
+    window = SESSIONS["newyork_0815"]
+    canonical = tmp_path / cert.folder_for(window, DAY)
+    canonical.mkdir(parents=True)
+    monkeypatch.setattr(exporter, "load_engine", lambda *_: pytest.fail("recaptured existing session"))
+    monkeypatch.setattr(publisher, "promote", lambda repo, selected, day: {
+        "advance_gpt": False, "path": cert.folder_for(selected, day),
+    })
+    result = run_daily.run_session(
+        tmp_path, window, requested_day=DAY, now_override=window.capture_at(DAY))
+    assert result == {"advance_gpt": False, "path": cert.folder_for(window, DAY)}

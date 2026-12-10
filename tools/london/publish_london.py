@@ -141,6 +141,8 @@ def verify_bundle(folder, sha, *, manifest_digest=None, expected_paths=None):
         raise ValueError("el hash remoto de manifest.json no coincide")
     manifest = _json(manifest_raw)
     entries = _inventory(manifest)
+    if expected_paths is None:
+        expected_paths = certification.artifact_paths(manifest)
     if expected_paths is not None and {entry["path"] for entry in entries} != expected_paths:
         raise ValueError("el manifest remoto no incluye los artefactos requeridos")
 
@@ -151,7 +153,7 @@ def verify_bundle(folder, sha, *, manifest_digest=None, expected_paths=None):
             return entry["path"], None, rel
         if expected_paths is not None and _is_instrument_evidence(entry["path"]):
             if not certification.instrument_artifact_valid(
-                    entry["path"], _json(raw), manifest["engine_cutoff"]):
+                    entry["path"], _json(raw), _instrument_cutoff(manifest, entry["path"])):
                 return entry["path"], None, rel
         evidence = _json(raw) if entry["path"] in certification.EVIDENCE_FILES else None
         return entry["path"], evidence, None
@@ -173,16 +175,67 @@ def verify(repo_root, folder, sha):
     return verify_bundle(folder, sha, manifest_digest=expected)
 
 
+def _assert_promotable(window, day, manifest, evidence):
+    result = certification.assess(window, day, manifest, evidence)
+    if not result.get("promotable"):
+        failed = sorted(name for name, ok in result["checks"].items() if not ok)
+        raise ValueError(
+            f"publicación bloqueada ({result.get('technical_status')}, "
+            f"{result.get('coverage_status')}, {result['symbols_verified']}/33), controles={failed}"
+        )
+    return result
+
+
 def _assert_eligible(window, day, manifest, evidence):
     result = certification.assess(window, day, manifest, evidence)
-    if not result["eligible"]:
-        failed = sorted(name for name, ok in result["checks"].items() if not ok)
-        raise ValueError(f"certificación bloqueada, {result['symbols_verified']}/33, controles={failed}")
+    if not result.get("eligible"):
+        raise ValueError(
+            f"lectura canónica bloqueada ({result.get('technical_status')}, "
+            f"{result.get('coverage_status')}, {result.get('symbols_verified')}/33)"
+        )
     return result
+
+
+def _partial_latest_result(window, session_date, main_sha):
+    """Verify a current, technically sound partial package without GPT approval."""
+    day = date.fromisoformat(str(session_date))
+    folder = certification.folder_for(window, day)
+    latest = _json(remote_bytes(window.latest_path, main_sha))
+    cutoff = int(window.cutoff(day).timestamp())
+    sha = latest.get("verified_commit", "")
+    digest = latest.get("manifest_sha256", "")
+    if (latest.get("status") != "CANONICAL_PARTIAL" or latest.get("advance_gpt") is not False
+            or latest.get("coverage_status") != "PARTIAL" or latest.get("technical_status") != "PASS"
+            or latest.get("validation_status") != "PASS" or latest.get("session") != window.name
+            or latest.get("session_date") != str(day) or latest.get("snapshot_cutoff_utc") != cutoff
+            or latest.get("path") != folder or latest.get("manifest") != folder + "/manifest.json"
+            or not isinstance(sha, str) or not SHA.fullmatch(sha)
+            or not isinstance(digest, str) or not SHA256.fullmatch(digest)):
+        raise ValueError("latest remoto no identifica el paquete parcial actual")
+    remote = verify_bundle(folder, sha, manifest_digest=digest)
+    if not remote["ok"]:
+        raise ValueError("falló la verificación remota del paquete parcial")
+    assessment = certification.assess(window, day, remote["manifest"], remote["evidence"])
+    if (not assessment.get("promotable") or assessment.get("technical_status") != "PASS"
+            or assessment.get("coverage_status") != "PARTIAL"
+            or latest.get("snapshot_id") != remote["manifest"].get("snapshot_id")
+            or latest.get("symbols_verified") != assessment.get("symbols_verified")
+            or latest.get("files_verified") != remote["files_checked"]):
+        raise ValueError("latest parcial no concuerda con la evidencia remota")
+    return {"advance_gpt": False, "status": "CANONICAL_PARTIAL", "errors": [],
+            "latest": latest, "main_sha": main_sha, "coverage_status": "PARTIAL",
+            "technical_status": "PASS", "assessment": assessment,
+            "raw_manifest": remote["raw_manifest"], "raw_readme": remote["raw_readme"]}
 
 
 def _is_instrument_evidence(path):
     return path.startswith("instruments/") and path.endswith(("/analysis.json", "/events.json"))
+
+
+def _instrument_cutoff(manifest, path):
+    symbol = path.split("/")[1]
+    return manifest.get("provider_by_symbol", {}).get(symbol, {}).get(
+        "engine_cutoff", manifest.get("engine_cutoff"))
 
 
 def _certified_result(window, session_date, main_sha):
@@ -206,7 +259,7 @@ def _certified_result(window, session_date, main_sha):
     pinned_main_manifest = remote_bytes(folder + "/manifest.json", main_sha)
     if hashlib.sha256(pinned_main_manifest).hexdigest() != digest:
         raise ValueError("el manifest fijado en main no coincide con latest")
-    remote = verify_bundle(folder, sha, manifest_digest=digest, expected_paths=certification.artifact_paths())
+    remote = verify_bundle(folder, sha, manifest_digest=digest)
     if not remote["ok"]:
         raise ValueError("falló la verificación de artefactos remotos")
     _assert_eligible(window, day, remote["manifest"], remote["evidence"])
@@ -242,9 +295,9 @@ def promote(repo_root, window, session_date):
     manifest = _json(manifest_raw)
     entries = _inventory(manifest)
     evidence = {path: _json((snapshot / path).read_bytes()) for path in certification.EVIDENCE_FILES}
-    _assert_eligible(window, day, manifest, evidence)
+    assessment = _assert_promotable(window, day, manifest, evidence)
     if {path.relative_to(snapshot).as_posix() for path in snapshot.rglob("*") if path.is_file()} != (
-            certification.artifact_paths() | {"manifest.json"}):
+            certification.artifact_paths(manifest) | {"manifest.json"}):
         raise ValueError("la carpeta canónica contiene archivos fuera del inventario")
     for entry in entries:
         raw = exporter.lf_normalize((snapshot / entry["path"]).read_bytes())
@@ -252,7 +305,7 @@ def promote(repo_root, window, session_date):
             raise ValueError(f"hash local inválido: {entry['path']}")
         if (_is_instrument_evidence(entry["path"])
                 and not certification.instrument_artifact_valid(
-                    entry["path"], _json(raw), manifest["engine_cutoff"])):
+                    entry["path"], _json(raw), _instrument_cutoff(manifest, entry["path"]))):
             raise ValueError(f"evidencia local de motor inválida: {entry['path']}")
 
     main_sha = remote_head(repo)
@@ -267,6 +320,8 @@ def promote(repo_root, window, session_date):
         raise ValueError("latest remoto ya apunta a una fecha posterior")
     if prior_date == str(day) and old.get("status") == certification.CERTIFIED:
         return _certified_result(window, day, main_sha)
+    if prior_date == str(day) and old.get("status") == "CANONICAL_PARTIAL":
+        return _partial_latest_result(window, day, main_sha)
     if datetime.now(timezone.utc) >= window.read_at(day):
         raise ValueError("ventana de publicación canónica vencida")
 
@@ -282,15 +337,17 @@ def promote(repo_root, window, session_date):
         if hashlib.sha256(found).hexdigest() != digest:
             raise ValueError("ya existe un snapshot remoto diferente en la carpeta de la sesión")
         sha = main_sha
-    remote = verify_bundle(folder, sha, manifest_digest=digest, expected_paths=certification.artifact_paths())
+    remote = verify_bundle(folder, sha, manifest_digest=digest)
     if not remote["ok"]:
         raise ValueError("falló la verificación remota; se conserva latest")
-    _assert_eligible(window, day, remote["manifest"], remote["evidence"])
+    assessment = _assert_promotable(window, day, remote["manifest"], remote["evidence"])
     verified_at = datetime.now(timezone.utc)
     if verified_at >= window.read_at(day):
         raise ValueError("verificación completada fuera de plazo; se conserva latest")
+    full = assessment.get("coverage_status") == "FULL"
     latest = {
-        "status": certification.CERTIFIED, "advance_gpt": True, "session": window.name,
+        "status": certification.CERTIFIED if full else "CANONICAL_PARTIAL",
+        "advance_gpt": full, "session": window.name,
         "session_date": str(day), "snapshot_id": manifest["snapshot_id"], "entry_authorized": False,
         "snapshot_cutoff_utc": manifest["snapshot_cutoff_utc"], "engine_mode": manifest["engine_mode"],
         "snapshot_cutoff_utc_iso": manifest["snapshot_cutoff_utc_iso"],
@@ -302,7 +359,9 @@ def promote(repo_root, window, session_date):
         "broker_clock_offset_seconds": manifest["broker_clock_offset_seconds"],
         "path": folder, "manifest": folder + "/manifest.json", "manifest_sha256": digest,
         "verified_commit": sha, "files_verified": remote["files_checked"],
-        "symbols_verified": certification.CATALOG_SIZE, "validation_status": "PASS",
+        "symbols_verified": assessment["symbols_verified"], "validation_status": "PASS",
+        "technical_status": assessment["technical_status"],
+        "coverage_status": assessment["coverage_status"],
         "verified_at_utc": verified_at.isoformat(),
     }
     pointer = repo / window.latest_path
@@ -319,9 +378,11 @@ def promote(repo_root, window, session_date):
         raise
     if _json(remote_bytes(window.latest_path, pointer_sha)) != latest:
         raise ValueError("latest publicado no coincide con la certificación")
-    return {"advance_gpt": True, "status": certification.CERTIFIED, "errors": [],
+    return {"advance_gpt": full,
+            "status": certification.CERTIFIED if full else "CANONICAL_PARTIAL", "errors": [],
             "latest": latest, "main_sha": pointer_sha, "raw_manifest": remote["raw_manifest"],
-            "raw_readme": remote["raw_readme"]}
+            "raw_readme": remote["raw_readme"], "technical_status": assessment["technical_status"],
+            "coverage_status": assessment["coverage_status"]}
 
 
 def main(argv=None):

@@ -246,3 +246,12 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Verificación:** `python -m pytest -q tools/london` — 77 passed; `git diff --cached --check` limpio; sin marcadores de conflicto restantes.
 - **Límites:** este resultado está solo en el checkout local del PR. No se empujó ni fusionó en GitHub. El merge de `main` incorpora un cambio documental amplio y el snapshot histórico de Londres; no convierte Nueva York, cobertura 33/33 y 132/132, hashes/frescura, recuperación/idempotencia, rechazo GPT, publicación/lectura remota ni recurrencia 10/10 en criterios certificados. Las seis tareas programadas siguen deshabilitadas; no se activó GitHub Actions.
 - **Siguiente paso:** revisar el diff local del PR y obtener aprobación técnica para publicar el merge. Después completar certificación y ventana de recurrencia antes de marcar Módulo 2 como completo.
+
+## 2026-12-10 09:52 Ecuador — Merge local PR #3 con integración Dukascopy
+
+- **Estado:** candidato local integrado y verificado por suites focalizadas; Módulo 2 permanece `PARTIAL / NO-GO` operativo.
+- **Integración:** se combinaron el merge local de PR #3 (`ed9f4a3`, incluye main `5b2a882`) y la implementación M2 Dukascopy (`cb07ef3`) en este checkout. Se resolvieron conflictos de `export_london.py`, `publish_london.py`, `registrar_sesiones.ps1`, `run_daily.py`, `session_certification.py` y sus tests, tomando la versión del pipeline compartido con routing por proveedor y preservando la documentación consolidada del PR.
+- **Verificación del árbol combinado:** `pytest -q tools/london/tests tools/ny/test_export_newyork.py` finalizó con código 0; `compileall -q tools/london tools/ny` finalizó con código 0; `git diff --cached --check` limpio; no quedan marcadores de conflicto.
+- **Límite:** el candidato está solo en el worktree local del PR. No hubo push, Actions, publicación remota, activación de tareas ni órdenes. Este worktree aislado no contiene `data/cuenta.json`, por lo que no se pudo capturar el catálogo integral desde MT5.
+- **Criterios aún pendientes:** 33/33 instrumentos y 132/132 series de una sesión operativa, evidencia nueva de Nueva York, publicación y lectura remota, tolerancia live ante caída de MT5/Dukascopy/GitHub, no duplicación de tareas activas y recurrencia 10/10.
+- **Siguiente paso:** revisar el diff combinado candidato y hacer una captura DEMO de cada sesión en sus ventanas desde el checkout operativo con configuración ya presente; no activar publicación remota hasta superar esas comprobaciones.

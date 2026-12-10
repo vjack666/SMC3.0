@@ -89,3 +89,10 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 ## Consolidación 09-12-2026
 
 `docs/ict3/00_PLAN_TRABAJO_ICT3.md` es la única cola activa. Las seis especificaciones se centralizan en `docs/ict3/`; rutas previas redirigen. Hermes y los encargos M5/M1 son históricos; ChatGPT coordina y los agentes locales implementan. El grafo generado local no se ha regenerado en esta revisión remota.
+
+### Módulo 2 — integración local del PR #3 y Dukascopy (2026-12-10)
+
+- `tools/london/run_daily.py` es el pipeline compartido por las tres ventanas de sesión; `tools/ny/run_daily.py` delega `newyork_0815` al mismo `run_session`.
+- `provider_routing.py` mantiene MT5 para 31 símbolos y Dukascopy para UKOUSD/USOUSD. Las pruebas ejercitan corte IANA, selección de proveedor, feed/hash, certificación, idempotencia, gate remoto y fachada NY.
+- Candidato local en checkout PR: merge de `ed9f4a3` y `cb07ef3`; suites `tools/london/tests` + `tools/ny/test_export_newyork.py` y `compileall` terminaron con código 0. Estos son resultados offline, no certificación live.
+- Faltan captura MT5 integral en checkout operativo, promoción/lectura remota de ambos mercados y 10/10 ciclos. Las tareas siguen deshabilitadas y no se publicó el candidato.

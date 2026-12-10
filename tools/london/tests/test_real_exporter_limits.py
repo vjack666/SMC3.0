@@ -1,6 +1,8 @@
 """Regression tests against the actual London exporter and publisher."""
 import sys
+import json
 from pathlib import Path
+from datetime import date
 
 import pytest
 
@@ -21,6 +23,37 @@ def test_index_links_to_existing_analysis_document():
     result = export_london.reading_index(["XAUUSD", "EURUSD"])
     assert "[EURUSD](instruments/EURUSD/analysis.md)" in result
     assert result.index("EURUSD") < result.index("XAUUSD")
+
+
+def test_mixed_provider_export_uses_each_source_clock_for_utc_annotations(tmp_path):
+    from session_schedule import SESSIONS
+
+    engine = export_london.synthetic_engine()
+    window = SESSIONS["newyork_0815"]
+    day = date(2026, 12, 10)
+    cutoff = int(window.cutoff(day).timestamp())
+    symbols = ("EURUSD", "UKOUSD")
+    external = {"UKOUSD": {
+        frame: engine.ict_chart({}, "UKOUSD", frame, cutoff)
+        for frame in export_london.PROFILE
+    }}
+    routes = {
+        "EURUSD": {"provider": "MetaTrader5", "provider_instrument": "EURUSD",
+                   "clock_offset_seconds": 7200, "status": "ROUTED"},
+        "UKOUSD": {"provider": "Dukascopy", "provider_instrument": "Brent",
+                   "clock_offset_seconds": 0, "status": "VERIFIED"},
+    }
+    bundle = export_london.build_bundle(
+        engine, cutoff=cutoff, out_dir=tmp_path, symbols=symbols,
+        broker_offset=7200, window=window, provider_routes=routes,
+        external_results=external,
+    )
+    mt5 = json.loads(bundle["files"]["instruments/EURUSD/analysis.json"])
+    oil = json.loads(bundle["files"]["instruments/UKOUSD/analysis.json"])
+    assert mt5["broker_clock_offset_seconds"] == 7200
+    assert mt5["asof_real_utc"] == export_london.iso_utc(mt5["asof"] - 7200)
+    assert oil["broker_clock_offset_seconds"] == 0
+    assert oil["asof_real_utc"] == export_london.iso_utc(oil["asof"])
 
 
 def test_publisher_refuses_unrelated_preexisting_staging(monkeypatch, tmp_path):
