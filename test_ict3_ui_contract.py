@@ -166,10 +166,11 @@ class UiWiringContractTests(unittest.TestCase):
         self.assertNotIn("3r/5r", legend_text)
 
     def test_no_new_polling_mechanism(self):
-        # El panel conserva su mecanismo existente: cuatro intervalos Known.
+        # Cuatro tareas conocidas más el refresco periódico del radar.
         intervals = re.findall(r"setInterval\(\s*(\w+)", self.js)
-        self.assertEqual(len(intervals), 4, intervals)
+        self.assertEqual(len(intervals), 5, intervals)
         self.assertIn("loadChart", intervals)
+        self.assertIn("loadRadar", intervals)
         self.assertIn("refreshJournal", intervals)
         self.assertIn("refreshOpenings", intervals)
         self.assertIn("refreshUniverseMonitor", intervals)
