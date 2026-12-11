@@ -13,6 +13,7 @@ import export_london as exporter
 import publish_london as publisher
 import run_daily
 import session_certification as cert
+import freshness
 from session_schedule import SESSIONS
 
 DAY = date(2026, 12, 8)
@@ -58,6 +59,53 @@ def test_followup_clock_waits_for_a_distinct_system_second(monkeypatch):
                                                {"system_utc_epoch": 100}) == {
         "system_utc_epoch": 101, "symbols": ["EURUSD"]}
     assert ticks
+
+
+def test_collect_opening_uses_raw_utc_rates_even_when_diagnostic_offset_is_nonzero():
+    window = SESSIONS["newyork_0815"]
+    cutoff = int(window.cutoff(DAY).timestamp())
+    expected = list(cert.opening_seconds(window, cutoff))
+
+    class Rates:
+        TIMEFRAME_M15 = 15
+
+        def copy_rates_from_pos(self, symbol, timeframe, start, count):
+            assert (symbol, timeframe, start) == ("EURUSD.pro", 15, 1)
+            return [{"time": opened, "open": 1.1, "high": 1.2,
+                     "low": 1.0, "close": 1.15} for opened in reversed(expected)]
+
+    proof = cert.collect_opening(Rates(), "EURUSD.pro", window, cutoff,
+                                 diagnostic_offset=7200, observed_at=cutoff + 2)
+    assert proof["status"] == "VERIFIED"
+    assert [row["open_utc_epoch"] for row in proof["bars"]] == expected
+
+
+def test_utc_capture_identity_requires_matching_provider_api_and_revision(tmp_path):
+    _, evidence, _ = _bundle(SESSIONS["london_0815"], tmp_path)
+    capture = evidence["capture.json"]
+    report = evidence["freshness_report.json"]
+    provider_report = evidence["provider_report.json"]
+    cutoff = report["cutoff_epoch"]
+    assert cert._utc_capture_ok(capture, report, provider_report, cutoff, cutoff)
+
+    mutations = (
+        lambda: provider_report["providers"][cert.MT5].pop("api"),
+        lambda: provider_report["providers"][cert.MT5].update(source_revision="different"),
+        lambda: capture["source_identity"]["providers"][cert.MT5].update(
+            timestamp_semantics="local broker time"),
+        lambda: provider_report["providers"][cert.DUKASCOPY].pop("source_revision"),
+        lambda: capture["source_identity"]["providers"][cert.DUKASCOPY].update(
+            clock_offset_seconds=3600),
+        lambda: provider_report["providers"][cert.DUKASCOPY].update(series=None),
+        lambda: capture["source_identity"].pop("providers"),
+    )
+    for index, mutate in enumerate(mutations):
+        snapshot = json.loads(json.dumps((capture, report, provider_report)))
+        mutate()
+        assert not cert._utc_capture_ok(capture, report, provider_report, cutoff, cutoff), index
+        capture.clear(); capture.update(snapshot[0])
+        report.clear(); report.update(snapshot[1])
+        provider_report.clear(); provider_report.update(snapshot[2])
 
 
 def test_clock_certificate_accepts_same_broker_tick_epoch_after_new_sample_second():
@@ -114,7 +162,8 @@ def test_dukascopy_engine_input_matches_native_bar_count(monkeypatch, tmp_path):
 
 def _clock(now):
     return {
-        "source": "max_last_tick_time", "offset_seconds": OFFSET, "override_applied": False,
+        "source": "max_last_tick_time", "offset_seconds": OFFSET, "snap_seconds": 3600,
+        "override_applied": False,
         "system_utc_epoch": now, "broker_clock_epoch": now + OFFSET - 1,
         "offset_seconds_raw": OFFSET - 1, "symbols_used": len(cert.MT5_SYMBOLS),
     }
@@ -127,7 +176,7 @@ def _bundle(window, tmp_path, symbols=None, kind=cert.LIVE):
     allocation = cert.ROUTES
     cutoff = int(window.cutoff(DAY).timestamp())
     captured = int(window.capture_at(DAY).timestamp())
-    stop = cutoff + OFFSET
+    stop = cutoff
     synthetic = exporter.synthetic_engine()
     base = synthetic.ict_chart
     synthetic.MT5_SYMBOLS = all_symbols
@@ -143,6 +192,8 @@ def _bundle(window, tmp_path, symbols=None, kind=cert.LIVE):
             "kind": kind, "captured_at_epoch": captured, "session": window.name,
             "session_date": str(DAY), "account_mode": "DEMO", "entry_authorized": False,
             "broker_clock_followup": _clock(captured + 2),
+            "timestamp_semantics": freshness.UTC_TIMESTAMP_SEMANTICS,
+            "source_identity": {"providers": {}},
         },
         "symbol_resolution.json": {
             "symbols": {symbol: {
@@ -155,8 +206,20 @@ def _bundle(window, tmp_path, symbols=None, kind=cert.LIVE):
         },
         "provider_report.json": {
             "providers": {
-                cert.MT5: {"status": "MEASURED", "clock": {"source": "max_last_tick_time"}},
-                cert.DUKASCOPY: {"status": "VERIFIED", "clock_offset_seconds": 0,
+                cert.MT5: {"provider": cert.MT5, "api": cert.MT5_RATES_API,
+                           "source_revision": cert.MT5_RATES_SOURCE_REVISION,
+                           "server": "MetaQuotes-Demo", "symbols": sorted(
+                               symbol for symbol in symbols if allocation[symbol].provider == cert.MT5),
+                           "status": "MEASURED", "clock": _clock(captured),
+                           "clock_followup": _clock(captured + 2),
+                           "bar_time_basis": "UTC_VERIFIED",
+                           "timestamp_semantics": freshness.UTC_TIMESTAMP_SEMANTICS,
+                           "clock_offset_applied_to_bars_seconds": 0},
+                cert.DUKASCOPY: {"provider": cert.DUKASCOPY,
+                                 "api": cert.DUKASCOPY_SESSION_API,
+                                 "status": "VERIFIED", "time_basis": "UTC_VERIFIED",
+                                 "symbols": sorted(cert.DUKASCOPY_SYMBOLS),
+                                 "clock_offset_seconds": 0,
                                  "timestamp_semantics": "UTC",
                                  "series": {symbol: {frame: {
                                      "archive_manifest_sha256": "d" * 64,
@@ -191,24 +254,51 @@ def _bundle(window, tmp_path, symbols=None, kind=cert.LIVE):
             },
         },
         "freshness_report.json": {
-            "cutoff_epoch": cutoff, "engine_cutoff_epoch": stop, "clock_interpretation": "compensate",
-            "broker_clock": _clock(captured), "broker_clock_offset_seconds": OFFSET,
+            "cutoff_epoch": cutoff, "engine_cutoff_epoch": stop, "clock_interpretation": "raw",
+            "time_basis": "UTC_VERIFIED", "timestamp_semantics": freshness.UTC_TIMESTAMP_SEMANTICS,
+            "broker_clock": _clock(captured), "broker_clock_offset_seconds": 0,
             "timeframes": list(exporter.PROFILE), "results": {
-                symbol: {
-                    **{frame: {} for frame in exporter.PROFILE if frame != "M15"},
-                    "M15": {"freshness_status": "FRESH", "last_bar_open_epoch": cutoff - 900,
-                            "last_bar_close_epoch": cutoff},
-                } for symbol in symbols
+                symbol: {frame: {
+                    "freshness_status": "FRESH",
+                    "last_bar_open_epoch": (cutoff - 900 if frame == "M15"
+                                             else cutoff - cert.FRAME_SECONDS[frame] * 3 // 2),
+                    "last_bar_close_epoch": (cutoff if frame == "M15"
+                                              else cutoff - cert.FRAME_SECONDS[frame] // 2),
+                    "cutoff_epoch": cutoff, "reasons": [],
+                } for frame in exporter.PROFILE} for symbol in symbols
             },
         },
     }
+    duka_series = evidence["provider_report.json"]["providers"][cert.DUKASCOPY]["series"]
+    duka_revision = {
+        symbol: {frame: {"archive_manifest_sha256": proof["archive_manifest_sha256"],
+                         "raw_sha256": sorted(item["sha256"] for item in proof["live_files"])}
+                 for frame, proof in frames.items()}
+        for symbol, frames in duka_series.items()
+    }
+    evidence["provider_report.json"]["providers"][cert.DUKASCOPY]["source_revision"] = duka_revision
+    evidence["capture.json"]["source_identity"]["providers"] = {
+        cert.MT5: {"provider": cert.MT5, "api": cert.MT5_RATES_API,
+                   "source_revision": cert.MT5_RATES_SOURCE_REVISION,
+                   "server": "MetaQuotes-Demo", "time_basis": "UTC_VERIFIED",
+                   "timestamp_semantics": freshness.UTC_TIMESTAMP_SEMANTICS,
+                   "clock_offset_applied_to_bars_seconds": 0,
+                   "symbols": sorted(symbol for symbol in symbols
+                                     if allocation[symbol].provider == cert.MT5)},
+        cert.DUKASCOPY: {"provider": cert.DUKASCOPY,
+                         "api": cert.DUKASCOPY_SESSION_API,
+                         "source_revision": duka_revision,
+                         "time_basis": "UTC_VERIFIED", "timestamp_semantics": "UTC",
+                         "clock_offset_seconds": 0,
+                         "symbols": sorted(cert.DUKASCOPY_SYMBOLS)},
+    }
     bundle = exporter.build_bundle(
         synthetic, cutoff=cutoff, london_date=str(DAY), out_dir=tmp_path,
-        symbols=symbols, broker_offset=OFFSET, window=window,
+        symbols=symbols, broker_offset=0, window=window,
         provider_routes={symbol: {
             "provider": allocation[symbol].provider,
             "provider_instrument": allocation[symbol].provider_instrument,
-            "clock_offset_seconds": OFFSET if allocation[symbol].provider == cert.MT5 else 0,
+            "clock_offset_seconds": 0,
             "status": "ROUTED" if allocation[symbol].provider == cert.MT5 else "VERIFIED",
         } for symbol in symbols},
         external_results={symbol: {
@@ -253,6 +343,92 @@ def test_exact_session_is_certified_only_with_verified_remote_artifacts(window, 
     assert publisher.certify_latest(window, DAY, main_sha=MAIN)["advance_gpt"] is False
 
 
+def test_live_runner_certifies_and_verifies_exact_ohlc_artifact_bytes(tmp_path, monkeypatch):
+    window = SESSIONS["london_0815"]
+    _, evidence, engine = _bundle(window, tmp_path)
+    chart = engine.ict_chart
+
+    def capture_profile(settings, symbol, cutoff):
+        route = cert.ROUTES[symbol]
+        analyses = {frame: chart(settings, symbol, frame, cutoff) for frame in exporter.PROFILE}
+        candles = {}
+        for frame, analysis in analyses.items():
+            last = analysis["last_closed_by_tf"][frame]
+            analysis["latest_closed"] = last
+            interval = cert.FRAME_SECONDS[frame]
+            candles[frame] = [
+                {"opened": last - interval * (4 - index), "closed": last - interval * (3 - index),
+                 "open": 1.234, "high": 1.235, "low": 1.23, "close": 1.2345}
+                for index in range(4)
+            ]
+        return {
+            "capture_id": hashlib.sha256(symbol.encode()).hexdigest()[:32],
+            "canonical_instrument": symbol, "provider": route.provider,
+            "provider_instrument": route.provider_instrument, "source_revision": "fixture-source",
+            "engine_revision": engine.REVISION, "engine_cutoff": cutoff, "time_basis": "UTC_VERIFIED",
+            "clock_evidence": {"verified": True, "timestamp_semantics": "UTC"},
+            "digits": 5, "tick_size": 0.00001, "candles": candles, "analyses": analyses,
+        }
+
+    engine.capture_profile = capture_profile
+    cutoff = int(window.cutoff(DAY).timestamp())
+    evidence["_external_results"] = {}
+    for symbol in cert.DUKASCOPY_SYMBOLS:
+        capture = capture_profile({}, symbol, cutoff)
+        evidence["_external_results"][symbol] = {"capture": capture, "analyses": capture["analyses"]}
+    for path in ("validation.json", "data_quality.json"):
+        evidence.pop(path)
+
+    monkeypatch.setattr(exporter, "load_engine", lambda root: engine)
+    monkeypatch.setattr(run_daily, "capture_evidence", lambda *args, **kwargs: (0, evidence))
+
+    def verify_staged_snapshot(repo, session, day):
+        folder = cert.folder_for(session, day)
+        manifest = json.loads((repo / folder / "manifest.json").read_bytes())
+        assert manifest["schema_version"] == exporter.SESSION_CAPTURE_SCHEMA_VERSION
+        entries = {entry["path"]: entry for entry in manifest["files"]}
+        assert "coverage.json" in entries
+        assert len(entries) == 8 + len(cert.CATALOG_SYMBOLS) * 17 + 1
+        expected_artifacts = ("instruments/EURUSD/charts/M15.png", "instruments/UKOUSD/ohlc/M15.json.gz")
+        for path in expected_artifacts:
+            raw_bytes = (repo / folder / path).read_bytes()
+            assert entries[path]["bytes"] == len(raw_bytes)
+            assert entries[path]["sha256"] == hashlib.sha256(raw_bytes).hexdigest()
+
+        def remote_bytes(path, sha):
+            assert sha == SNAPSHOT
+            return (repo / path).read_bytes()
+
+        monkeypatch.setattr(publisher, "remote_bytes", remote_bytes)
+        verified = publisher.verify_bundle(folder, SNAPSHOT)
+        assert verified["ok"], verified
+        result = cert.assess(session, day, verified["manifest"], verified["evidence"])
+        assert result["eligible"], result
+
+        capture_bytes = sum(entry["bytes"] for entry in entries.values()
+                            if exporter.capture_artifact_path(entry["path"]))
+        with monkeypatch.context() as low_limit:
+            low_limit.setattr(exporter, "MAX_CAPTURE_ARTIFACT_BYTES", capture_bytes)
+            blocked = cert.assess(session, day, verified["manifest"], verified["evidence"])
+            assert not blocked["checks"]["complete_artifact_inventory"]
+            with pytest.raises(ValueError, match="límite de bytes"):
+                publisher.verify_bundle(folder, SNAPSHOT)
+
+        png = expected_artifacts[0]
+
+        def normalized_png(path, sha):
+            data = remote_bytes(path, sha)
+            return exporter.lf_normalize(data) if path == f"{folder}/{png}" else data
+
+        monkeypatch.setattr(publisher, "remote_bytes", normalized_png)
+        assert publisher.verify_bundle(folder, SNAPSHOT)["errors"] == [f"{folder}/{png}"]
+        return {"ok": True}
+
+    monkeypatch.setattr(publisher, "promote", verify_staged_snapshot)
+    result = run_daily.run_session(tmp_path, window, now_override=window.capture_at(DAY))
+    assert result["ok"], result
+
+
 def test_empty_current_dukascopy_d1_uses_only_masked_utc_boundary(tmp_path):
     window = SESSIONS["newyork_0815"]
     bundle, evidence, _ = _bundle(window, tmp_path)
@@ -272,6 +448,13 @@ def test_empty_current_dukascopy_d1_uses_only_masked_utc_boundary(tmp_path):
             "source": "Dukascopy timeframe boundary",
             "ohlc_consumed": False,
         }
+    duka = evidence["provider_report.json"]["providers"][cert.DUKASCOPY]
+    for symbol in cert.DUKASCOPY_SYMBOLS:
+        proof = duka["series"][symbol]["D1"]
+        duka["source_revision"][symbol]["D1"]["raw_sha256"] = sorted(
+            item["sha256"] for item in proof["live_files"] if item.get("sha256"))
+    evidence["capture.json"]["source_identity"]["providers"][cert.DUKASCOPY][
+        "source_revision"] = json.loads(json.dumps(duka["source_revision"]))
     assert cert.assess(window, DAY, bundle["manifest"], evidence)["eligible"]
 
     proof = evidence["provider_report.json"]["providers"][cert.DUKASCOPY]["series"][
@@ -343,14 +526,27 @@ def test_structural_pass_does_not_allow_canonical_promotion(change, tmp_path):
     elif change == "recovery":
         evidence["capture.json"]["kind"] = cert.RECOVERY
     elif change == "bad_clock":
-        evidence["freshness_report.json"]["broker_clock"]["broker_clock_epoch"] += 3600
+        evidence["provider_report.json"]["providers"][cert.MT5]["clock"]["system_utc_epoch"] -= 3600
     elif change == "static_clock":
-        evidence["capture.json"]["broker_clock_followup"] = evidence["freshness_report.json"]["broker_clock"]
+        evidence["provider_report.json"]["providers"][cert.MT5]["clock_followup"] = (
+            evidence["provider_report.json"]["providers"][cert.MT5]["clock"])
     elif change == "before_capture":
         evidence["capture.json"]["captured_at_epoch"] -= 1
     result = cert.assess(window, DAY, manifest, evidence)
     assert result["checks"]["structural_validation"] is True
     assert result["eligible"] is False
+
+
+def test_live_utc_rates_do_not_require_broker_ticks(tmp_path):
+    window = SESSIONS["london_0815"]
+    bundle, evidence, _ = _bundle(window, tmp_path)
+    for key in ("clock", "clock_followup"):
+        clock = evidence["provider_report.json"]["providers"][cert.MT5][key]
+        clock.update(source="unavailable", broker_clock_epoch=None,
+                     offset_seconds_raw=0, offset_seconds=0, symbols_used=0)
+    result = cert.assess(window, DAY, bundle["manifest"], evidence)
+    assert result["checks"]["capture_clock_utc"] is True
+    assert result["eligible"] is True
 
 
 @pytest.mark.parametrize("recovery", (False, True))
@@ -362,7 +558,7 @@ def test_partial_or_recovery_runner_never_promotes(tmp_path, monkeypatch, recove
     loaded_roots = []
     monkeypatch.setattr(exporter, "load_engine",
                         lambda root: loaded_roots.append(Path(root).resolve()) or engine)
-    monkeypatch.setattr(run_daily, "capture_evidence", lambda *args, **kwargs: (OFFSET, evidence))
+    monkeypatch.setattr(run_daily, "capture_evidence", lambda *args, **kwargs: (0, evidence))
     monkeypatch.setattr(publisher, "promote", lambda *args: pytest.fail("partial/recovery promoted"))
     selected_engine_root = tmp_path / "reviewed-engine"
     result = run_daily.run_session(tmp_path, window, engine_root=selected_engine_root,

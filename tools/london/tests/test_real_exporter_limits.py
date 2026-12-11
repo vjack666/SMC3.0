@@ -19,6 +19,23 @@ def test_tuesday_sized_payload_preserves_budget_and_cap():
     assert not check({"candidate": b"x" * maximum})["passed"]
 
 
+def test_tuesday_sized_reader_and_capture_have_independent_bounded_budgets():
+    sizes = [
+        ("instruments/EURUSD/analysis.json", 26_891_167),
+        ("instruments/EURUSD/charts/M15.png", 7_240_355),
+    ]
+    assert sum(size for _, size in sizes) > export_london.MAX_COMPACT_BUNDLE_BYTES
+    assert export_london.payload_budget_check(sizes)["passed"]
+
+    compact_at_limit = ("instruments/EURUSD/analysis.json", export_london.MAX_COMPACT_BUNDLE_BYTES)
+    assert not export_london.payload_budget_check([compact_at_limit, sizes[1]])["passed"]
+    capture_at_limit = ("instruments/EURUSD/ohlc/H4.json.gz", export_london.MAX_CAPTURE_ARTIFACT_BYTES)
+    assert not export_london.payload_budget_check([sizes[0], capture_at_limit])["passed"]
+
+    unrelated_png = ("other/charts/M15.png", sizes[1][1])
+    assert not export_london.payload_budget_check([sizes[0], unrelated_png])["passed"]
+
+
 def test_index_links_to_existing_analysis_document():
     result = export_london.reading_index(["XAUUSD", "EURUSD"])
     assert "[EURUSD](instruments/EURUSD/analysis.md)" in result

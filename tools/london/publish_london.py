@@ -128,6 +128,8 @@ def _inventory(manifest):
         paths.add(rel.lower())
     if sum(entry["bytes"] for entry in entries) != manifest.get("total_bytes"):
         raise ValueError("total de bytes del inventario inconsistente")
+    if not exporter.manifest_payload_budget_ok(manifest):
+        raise ValueError("el inventario excede el límite de bytes del paquete")
     return entries
 
 
@@ -148,7 +150,7 @@ def verify_bundle(folder, sha, *, manifest_digest=None, expected_paths=None):
 
     def verify_entry(entry):
         rel = folder + "/" + entry["path"]
-        raw = exporter.lf_normalize(remote_bytes(rel, sha))
+        raw = exporter.artifact_hash_bytes(entry["path"], remote_bytes(rel, sha))
         if hashlib.sha256(raw).hexdigest() != entry["sha256"] or len(raw) != entry["bytes"]:
             return entry["path"], None, rel
         if expected_paths is not None and _is_instrument_evidence(entry["path"]):
@@ -300,7 +302,7 @@ def promote(repo_root, window, session_date):
             certification.artifact_paths(manifest) | {"manifest.json"}):
         raise ValueError("la carpeta canónica contiene archivos fuera del inventario")
     for entry in entries:
-        raw = exporter.lf_normalize((snapshot / entry["path"]).read_bytes())
+        raw = exporter.artifact_hash_bytes(entry["path"], (snapshot / entry["path"]).read_bytes())
         if len(raw) != entry["bytes"] or hashlib.sha256(raw).hexdigest() != entry["sha256"]:
             raise ValueError(f"hash local inválido: {entry['path']}")
         if (_is_instrument_evidence(entry["path"])

@@ -161,6 +161,60 @@ const scanGroups = new Map();
 const scanNames = new Map();
 const mt5Catalog = JSON.parse($('mt5Catalog').textContent);
 let scanHistoryAvailable = false;
+const SOURCE_STATE_KEY = 'ict3.marketSource.v1';
+let chartSourceId = null;
+
+function readSourceState() {
+  try { return JSON.parse(localStorage.getItem(SOURCE_STATE_KEY) || 'null'); }
+  catch { return null; }
+}
+
+function sourceLabel(source) {
+  if (!source) return 'fuente anterior';
+  return [source.provider, source.server, source.broker_symbol && source.canonical_symbol !== source.broker_symbol
+    ? source.canonical_symbol + ' ↔ ' + source.broker_symbol : null].filter(Boolean).join(' · ');
+}
+
+function sourceRangeLabel(source) {
+  const range = source?.range;
+  if (range?.first_open == null || range?.last_open == null) return 'rango histórico no disponible';
+  const format = new Intl.DateTimeFormat('es-EC', {timeZone: 'America/Guayaquil', dateStyle: 'short'});
+  return format.format(new Date(range.first_open * 1000)) + '–' +
+    format.format(new Date(range.last_open * 1000)) + ' ' + range.timeframe;
+}
+
+function observeMarketSource(source) {
+  if (!source?.source_id || !source.server) return;
+  const saved = readSourceState();
+  const current = {...source};
+  if (!saved) {
+    localStorage.setItem(SOURCE_STATE_KEY, JSON.stringify({current}));
+    return;
+  }
+  const previous = saved.current;
+  const serverChanged = previous?.provider !== current.provider || previous?.server !== current.server;
+  const sameCanonical = previous?.canonical_symbol === current.canonical_symbol;
+  const contractChanged = sameCanonical && previous?.source_id !== current.source_id;
+  if (previous?.source_id && previous.source_id !== current.source_id
+      && (serverChanged || contractChanged)) {
+    const transitionId = previous.source_id + '->' + current.source_id;
+    if (saved.last_notice !== transitionId) {
+      const historical = Boolean(chartData && chartSourceId !== current.source_id);
+      const displayed = sourceLabel(previous) + (historical ? ' · histórico · ' : ' · ') + sourceRangeLabel(previous);
+      const instrument = current.broker_symbol && current.canonical_symbol !== current.broker_symbol
+        ? current.canonical_symbol + ' (' + current.broker_symbol + ')' : current.canonical_symbol;
+      message('sourceTransitionNotice', 'Bróker: ' + previous.server + ' → ' + current.server +
+        '. Estás viendo: ' + displayed + '. A partir de ahora, recogemos: MT5 ' + current.server +
+        ', ' + instrument + ', ' + current.timeframes.join('/') +
+        (current.status === 'CURRENT' ? ' · ' + sourceRangeLabel(current) : ' · calentando fuente nueva'));
+      $('sourceTransitionNotice').hidden = false;
+      saved.last_notice = transitionId;
+      saved.previous = previous;
+    }
+  }
+  if (!current.range && previous?.range) current.range = previous.range;
+  localStorage.setItem(SOURCE_STATE_KEY, JSON.stringify({...saved, current}));
+}
 
 function symbolGroups(catalog) {
   return [
@@ -606,8 +660,12 @@ async function loadChart(changeScope = false) {
     const market = cutoff ? null : await readMarket(scope, request);
     if (request !== chartRequest) return;
     if (market && !market.chart) {
-      message('chartStatus', market.state === 'loading' ? 'Esperando datos de ' + scopeKey(scope)
-        : 'Sin velas disponibles para ' + scopeKey(scope), market.state !== 'loading');
+      const previous = readSourceState()?.previous;
+      message('chartStatus', market.source?.status === 'WARMING' && chartData
+        ? 'Histórico · ' + sourceLabel(previous) + ' · ' + sourceRangeLabel(previous)
+          + ' · recogiendo velas de MT5 ' + market.source.server
+        : market.state === 'loading' ? 'Esperando datos de ' + scopeKey(scope)
+          : 'Sin velas disponibles para ' + scopeKey(scope), market.state !== 'loading');
       return;
     }
     if (cutoff) message('marketStatus', 'Revisión histórica · las velas del gráfico se limitan al corte elegido.');
@@ -622,6 +680,7 @@ async function loadChart(changeScope = false) {
     }
     const scopeChanged = !chartScope || scopeKey(chartScope) !== scopeKey(scope);
     chartScope = scope;
+    if (market?.source?.status === 'CURRENT') chartSourceId = market.source.source_id;
     drawReferenceControls();
     if (changeScope || scopeChanged) drawNotes();
     $('markScope').textContent = scope.symbol + ' · ' + scope.tf;
@@ -632,7 +691,7 @@ async function loadChart(changeScope = false) {
     }
     message('chartStatus', cutoff
       ? 'Revisión · ' + dateFormat.format(new Date(cutoff * 1000)) + ' · hora MT5'
-      : data.rows.length + ' velas de MT5');
+      : data.rows.length + ' velas de MT5' + (market?.source?.server ? ' · ' + market.source.server : ''));
     render();
     if (market) {
       if (market.analysis && market.analysis_at !== shownAnalysis) {
@@ -662,6 +721,7 @@ async function readMarket(scope, request) {
     const result = await api('/api/market?' + new URLSearchParams(scope));
     if (request !== chartRequest) return null;
     marketAvailable = true;
+    observeMarketSource(result.source);
     const state = {loading: 'Preparando', current: 'Motor al día', stale: 'Datos en revisión',
       unavailable: 'MT5 no disponible'}[result.state];
     const last = result.last_success && 'Última lectura ' + timeFormat.format(new Date(result.last_success));
@@ -670,7 +730,9 @@ async function readMarket(scope, request) {
     const quote = result.quote_age > 180 ? 'sin cotización reciente'
       : result.last_tick_mt5 && 'Última cotización ' + chartTime(result.last_tick_mt5);
     const errors = Object.values(result.errors ?? {});
-    message('marketStatus', [state, checked, last, analysis, quote, ...errors].filter(Boolean).join(' · '),
+    const source = result.source ? sourceLabel(result.source) + ' · ' +
+      (result.source.status === 'CURRENT' ? sourceRangeLabel(result.source) : 'calentando fuente nueva') : '';
+    message('marketStatus', [source, state, checked, last, analysis, quote, ...errors].filter(Boolean).join(' · '),
       result.state === 'stale' || result.state === 'unavailable');
     return result;
   } catch (error) {

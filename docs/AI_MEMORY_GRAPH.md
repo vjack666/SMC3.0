@@ -134,3 +134,14 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - `M2-TASKS-20261210` → `docs/ict3/BITACORA_IA.md`: records runtime re-alignment to main commit `03f2cce` and preflight counts (33 symbols, 31 MT5/2 Dukascopy, 3284 archive CSV); no MT5 initialization, publication, or live run.
 - `M2-FEED-PREFLIGHT-20261210` → MT5 DEMO: read-only connection succeeded; 31/31 assigned symbols resolved and had a tick without `symbol_select`; no OHLC capture, freshness certificate, or publication.
 - `M2-FEED-PREFLIGHT-20261210` → `docs/ict3/BITACORA_IA.md`: records live feed readiness at 11:40 Ecuador while retaining session-window freshness and closure checks as pending.
+
+### Consolidación aislada ICT 3.0 — 2026-12-11
+
+- `origin/main@6dd8c7f` → base de `integration/ict3-unified` → `docs/ict3/CONSOLIDACION_INTEGRAL_20261211.md`.
+- Inventario de 18 worktrees y fuentes scratch → recuperación selectiva M1–M7 → pruebas offline y bitácora.
+- `codex/ict3-06-07-20261211` → M2 UTC, M3 captura/gráficos de corte, M5 replay y M6 cambio de fuente.
+- `codex/ict3-provider-portability-20261211` → herramientas M7 de inventario, binding y preflight.
+- M2 inventario de sidecars/PNG/GZIP → reparación pendiente → gate de publicación. M4 B4 → 0/1.032 aceptados hasta recibo del exportador y calendario versionado.
+- Eva ciclo semanal 2026-12-11 15:00 → cierre registrado con worker ya ausente → arranque del lunes pendiente de observación.
+- Candidato integrado → suite completa con ICT2 `f453bf2` → 462 PASS / 7 SKIP / 1 Pandas4; M2 binarios y límites → 154 PASS; M1 ciclo de vida → 101 PASS / 7 SKIP.
+- Pendientes M3 radar/UI, M4 B4 y M7 runtime → release parcial sin promoción.

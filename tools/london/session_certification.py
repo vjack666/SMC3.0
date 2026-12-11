@@ -6,6 +6,7 @@ import re
 import sys
 
 import export_london as exporter
+import freshness as freshness_tools
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from motor_smc.instrumentos import MT5_SYMBOLS, SESSION_INDEX_ALIASES  # noqa: E402
@@ -17,6 +18,9 @@ ROUTES = build_routes(CATALOG_SYMBOLS)
 MT5_SYMBOLS = tuple(symbol for symbol, route in ROUTES.items() if route.provider == MT5)
 DUKASCOPY_SYMBOLS = tuple(symbol for symbol, route in ROUTES.items() if route.provider == DUKASCOPY)
 PROFILE = {"D1", "H4", "H1", "M15"}
+MT5_RATES_API = "MetaTrader5.copy_rates_from_pos"
+MT5_RATES_SOURCE_REVISION = "MT5_PYTHON_RATES_UTC_OPEN_V1"
+DUKASCOPY_SESSION_API = "dukascopy_session.capture_series"
 FRAME_SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PERIOD = 900
@@ -50,14 +54,18 @@ def exact_catalog(values):
 
 
 def artifact_paths(manifest=None):
+    root_files = EVIDENCE_FILES | {"snapshot_global.md"}
+    instrument_files = INSTRUMENT_FILES
     if manifest is None:
         instrument_symbols = CATALOG_SYMBOLS
     else:
-        instrument_symbols = tuple(manifest.get("coverage", {}).get(
-            "coverage_by_symbol_tf", {}).keys())
-    return EVIDENCE_FILES | {"snapshot_global.md"} | {
+        instrument_symbols = manifest.get("coverage", {}).get("coverage_by_symbol_tf", {})
+        if manifest.get("schema_version") == exporter.SESSION_CAPTURE_SCHEMA_VERSION:
+            root_files.add("coverage.json")
+            instrument_files += exporter.CAPTURE_INSTRUMENT_FILES
+    return root_files | {
         f"instruments/{exporter.safe_symbol(symbol)}/{source}"
-        for symbol in instrument_symbols for source in INSTRUMENT_FILES
+        for symbol in instrument_symbols for source in instrument_files
     }
 
 
@@ -74,8 +82,8 @@ def opening_seconds(window, cutoff):
     return range(cutoff - periods * PERIOD, cutoff, PERIOD)
 
 
-def collect_opening(mt5, broker_symbol, window, cutoff, offset, observed_at):
-    """Observe finalized M15 only. An open at MT5 index zero cannot be evidence."""
+def collect_opening(mt5, broker_symbol, window, cutoff, diagnostic_offset, observed_at):
+    """Observe finalized UTC M15 only; diagnostic tick offsets never shift rates."""
     if not broker_symbol or observed_at < cutoff:
         return {"status": "MISSING", "bars": [], "reason": "UNRESOLVED_OR_BEFORE_CUTOFF"}
     matches = {opened: [] for opened in opening_seconds(window, cutoff)}
@@ -84,7 +92,7 @@ def collect_opening(mt5, broker_symbol, window, cutoff, offset, observed_at):
         if rows is None:
             raise ValueError("MT5 returned no rates")
         for row in rows:
-            opened = int(row["time"]) - offset
+            opened = int(row["time"])
             if opened in matches:
                 matches[opened].append({
                     "open_utc_epoch": opened,
@@ -286,6 +294,144 @@ def _live_clock_ok(report, followup, capture_at, offset):
             and followup["broker_clock_epoch"] >= primary["broker_clock_epoch"])
 
 
+def _tick_sample_ok(clock, capture_at):
+    """Corroborate server tick progression without applying it to UTC OHLC."""
+    system_epoch = clock.get("system_utc_epoch")
+    raw = clock.get("offset_seconds_raw")
+    snap = clock.get("snap_seconds")
+    if type(snap) is not int or snap <= 0 or type(raw) is not int:
+        return False
+    snapped = int(round(raw / snap) * snap)
+    return (
+        clock.get("source") == "max_last_tick_time"
+        and clock.get("override_applied") is False
+        and clock.get("offset_seconds") == snapped
+        and -43200 <= raw <= 50400
+        and type(system_epoch) is int and abs(system_epoch - capture_at) <= 120
+        and clock.get("broker_clock_epoch") == system_epoch + raw
+        and type(clock.get("symbols_used")) is int and clock["symbols_used"] > 0
+    )
+
+
+def _tick_corroboration_ok(initial, followup, capture_at):
+    return (
+        _tick_sample_ok(initial, capture_at) and _tick_sample_ok(followup, capture_at)
+        and followup["system_utc_epoch"] > initial["system_utc_epoch"]
+        and followup["broker_clock_epoch"] >= initial["broker_clock_epoch"]
+    )
+
+
+def _system_utc_capture_ok(initial, followup, capture_at):
+    """Validate capture timing from local UTC samples, independent of broker ticks."""
+    first_epoch = initial.get("system_utc_epoch")
+    followup_epoch = followup.get("system_utc_epoch")
+    return (
+        type(capture_at) is int and type(first_epoch) is int and type(followup_epoch) is int
+        and 0 < first_epoch < followup_epoch
+        and abs(first_epoch - capture_at) <= 120
+        and abs(followup_epoch - capture_at) <= 120
+    )
+
+
+def _utc_capture_ok(capture, report, provider_report, cutoff, engine_cutoff):
+    if not all(isinstance(value, dict) for value in (capture, report, provider_report)):
+        return False
+    providers = provider_report.get("providers")
+    if not isinstance(providers, dict):
+        return False
+    mt5 = providers.get(MT5, {})
+    duka = providers.get(DUKASCOPY, {})
+    if not isinstance(mt5, dict) or not isinstance(duka, dict):
+        return False
+    semantics = "UTC (MetaTrader5 Python rates API)"
+    source_identity = capture.get("source_identity")
+    if not isinstance(source_identity, dict):
+        return False
+    source_identities = source_identity.get("providers")
+    if not isinstance(source_identities, dict):
+        return False
+    mt5_identity = source_identities.get(MT5, {})
+    duka_identity = source_identities.get(DUKASCOPY, {})
+    if not isinstance(mt5_identity, dict) or not isinstance(duka_identity, dict):
+        return False
+    mt5_symbols = mt5.get("symbols")
+    duka_symbols = duka.get("symbols")
+    duka_series = duka.get("series", {})
+    if not isinstance(duka_series, dict) or any(not isinstance(frames, dict)
+                                                for frames in duka_series.values()):
+        return False
+    duka_revision = {
+        symbol: {
+            frame: {
+                "archive_manifest_sha256": proof.get("archive_manifest_sha256"),
+                "raw_sha256": sorted(str(item.get("sha256"))
+                                      for item in proof.get("live_files", [])
+                                      if item.get("sha256")),
+            }
+            for frame, proof in frames.items()
+        }
+        for symbol, frames in duka_series.items()
+    }
+    duka_revision_valid = bool(duka_revision) and all(
+        set(frames) == PROFILE
+        and all(SHA256.fullmatch(str(source.get("archive_manifest_sha256", "")))
+                and isinstance(source.get("raw_sha256"), list)
+                and source["raw_sha256"]
+                and all(SHA256.fullmatch(str(digest)) for digest in source["raw_sha256"])
+                for source in frames.values())
+        for frames in duka_revision.values()
+    )
+    mt5_contract = {
+        "provider": MT5,
+        "api": MT5_RATES_API,
+        "source_revision": MT5_RATES_SOURCE_REVISION,
+        "server": mt5.get("server"),
+        "time_basis": "UTC_VERIFIED",
+        "timestamp_semantics": semantics,
+        "clock_offset_applied_to_bars_seconds": 0,
+        "symbols": mt5_symbols,
+    }
+    duka_contract = {
+        "provider": DUKASCOPY,
+        "api": DUKASCOPY_SESSION_API,
+        "source_revision": duka_revision,
+        "time_basis": "UTC_VERIFIED",
+        "timestamp_semantics": "UTC",
+        "clock_offset_seconds": 0,
+        "symbols": duka_symbols,
+    }
+    return (
+        capture.get("timestamp_semantics") == semantics
+        and report.get("time_basis") == "UTC_VERIFIED"
+        and report.get("timestamp_semantics") == semantics
+        and report.get("clock_interpretation") == "raw"
+        and report.get("broker_clock_offset_seconds") == 0
+        and report.get("cutoff_epoch") == int(cutoff)
+        and report.get("engine_cutoff_epoch") == int(engine_cutoff) == int(cutoff)
+        and mt5.get("bar_time_basis") == "UTC_VERIFIED"
+        and mt5.get("timestamp_semantics") == semantics
+        and mt5.get("clock_offset_applied_to_bars_seconds") == 0
+        and mt5.get("provider") == MT5
+        and mt5.get("api") == MT5_RATES_API
+        and mt5.get("source_revision") == MT5_RATES_SOURCE_REVISION
+        and isinstance(mt5_symbols, list) and mt5_symbols
+        and all(isinstance(symbol, str) and symbol for symbol in mt5_symbols)
+        and len(mt5_symbols) == len(set(mt5_symbols))
+        and isinstance(mt5.get("server"), str) and mt5["server"].strip()
+        and mt5_identity == mt5_contract
+        and duka.get("provider") == DUKASCOPY
+        and duka.get("api") == DUKASCOPY_SESSION_API
+        and duka.get("time_basis") == "UTC_VERIFIED"
+        and duka.get("timestamp_semantics") == "UTC"
+        and duka.get("clock_offset_seconds") == 0
+        and duka.get("source_revision") == duka_revision
+        and duka_revision_valid
+        and isinstance(duka_symbols, list) and duka_symbols
+        and duka_symbols == sorted(duka_series)
+        and duka_identity == duka_contract
+    )
+
+
 def assess(window, session_date, manifest, evidence):
     """Recompute local eligibility from both local and downloaded bundle bytes."""
     day = date.fromisoformat(str(session_date))
@@ -339,14 +485,16 @@ def assess(window, session_date, manifest, evidence):
             and window.capture_at(day).timestamp() <= capture_at < window.read_at(day).timestamp()
             and _dukascopy_proof_ok(provider_report, capture_at, window, day)
         ),
-        "broker_clock": (
+        "capture_clock_utc": (
             type(capture_at) is int
-            and _live_clock_ok(fresh_report, capture.get("broker_clock_followup", {}), capture_at, offset)
-            and fresh_report.get("clock_interpretation") == "compensate"
-            and fresh_report.get("cutoff_epoch") == quality.get("cutoff") == cutoff
-            and fresh_report.get("broker_clock_offset_seconds") == quality.get("broker_clock_offset_seconds") == offset
-            and fresh_report.get("engine_cutoff_epoch") == manifest.get("engine_cutoff")
-            == quality.get("engine_cutoff") == engine_cutoff
+            and offset == 0 and engine_cutoff == cutoff
+            and quality.get("broker_clock_offset_seconds") == 0
+            and quality.get("engine_cutoff") == engine_cutoff
+            and _utc_capture_ok(capture, fresh_report, provider_report, cutoff, engine_cutoff)
+            and _system_utc_capture_ok(
+                provider_report.get("providers", {}).get(MT5, {}).get("clock", {}),
+                provider_report.get("providers", {}).get(MT5, {}).get("clock_followup", {}),
+                capture_at)
         ),
         "requested_catalog": exact_catalog(manifest.get("symbols_requested")),
         "provider_routing": (
@@ -368,8 +516,10 @@ def assess(window, session_date, manifest, evidence):
         ),
         "provider_specific_provenance": (
             provider_report.get("providers", {}).get(MT5, {}).get("status") == "MEASURED"
-            and provider_report.get("providers", {}).get(MT5, {}).get("clock", {}).get("source")
-                == "max_last_tick_time"
+            and provider_report.get("providers", {}).get(MT5, {}).get("bar_time_basis") == "UTC_VERIFIED"
+            and provider_report.get("providers", {}).get(MT5, {}).get("timestamp_semantics")
+                == "UTC (MetaTrader5 Python rates API)"
+            and provider_report.get("providers", {}).get(MT5, {}).get("clock_offset_applied_to_bars_seconds") == 0
             and provider_report.get("providers", {}).get(DUKASCOPY, {}).get("clock_offset_seconds") == 0
             and provider_report.get("providers", {}).get(DUKASCOPY, {}).get("timestamp_semantics") == "UTC"
             and all(provider_report.get("symbols", {}).get(symbol, {}).get("status")
@@ -397,6 +547,7 @@ def assess(window, session_date, manifest, evidence):
         "complete_artifact_inventory": (
             manifest.get("file_count") == len(artifact_paths(manifest))
             and {entry["path"] for entry in manifest.get("files", [])} == artifact_paths(manifest)
+            and exporter.manifest_payload_budget_ok(manifest)
         ),
     }
 
@@ -412,7 +563,9 @@ def assess(window, session_date, manifest, evidence):
         # Generic historical gaps are diagnostic. Exact finalized opening OHLC
         # and corroborating feed timestamps determine freshness at the cutoff.
         if (not _frames_ok(report_rows.get(symbol, {}))
-                or candle.get("freshness_status") not in {"FRESH", "PARTIAL_FEED"}
+                or any(freshness_tools.utc_bar_freshness_issue(
+                    report_rows.get(symbol, {}).get(tf, {}), tf, cutoff) is not None
+                       for tf in PROFILE)
                 or candle.get("last_bar_open_epoch") != cutoff - PERIOD
                 or candle.get("last_bar_close_epoch") != cutoff):
             problems.append("MT5_M15_NOT_AT_CUTOFF")

@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 data/
+runtime/
 graphify-out/
 graphify-tmp/
 motor_smc/fuentes/ict2/

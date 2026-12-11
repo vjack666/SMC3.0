@@ -54,9 +54,12 @@ def checked(result, operation):
     return result
 
 
+def account_config_path(root=ROOT):
+    return Path(os.environ.get("ICT3_ACCOUNT_CONFIG", root / "data" / "cuenta.json")).expanduser()
+
+
 def config():
-    settings_path = Path(os.environ.get("ICT3_ACCOUNT_CONFIG", DATA / "cuenta.json")).expanduser()
-    settings = read_json(settings_path)
+    settings = read_json(account_config_path())
     if not settings or not settings.get("login"):
         raise RuntimeError("Falta configurar el archivo de cuenta ICT3.")
     return settings
@@ -74,6 +77,9 @@ def verify_account(settings):
     account = checked(mt5.account_info(), "cuenta")
     if (account.login, account.server) != (settings["login"], settings["server"]):
         raise RuntimeError("La cuenta activa de MT5 no coincide con la del diario.")
+    demo_mode = getattr(mt5, "ACCOUNT_TRADE_MODE_DEMO", None)
+    if demo_mode is None or getattr(account, "trade_mode", None) != demo_mode:
+        raise MT5ConnectionError("ICT 3.0 solo permite lecturas desde la cuenta DEMO autorizada.")
     return account
 
 
@@ -83,9 +89,7 @@ def connection(settings):
         if not mt5.initialize(settings["terminal"], timeout=5000):
             raise MT5ConnectionError(f"Abre MetaTrader 5 en la cuenta del diario. {mt5.last_error()}")
         try:
-            account = verify_account(settings)
-            if settings.get("ict3_demo_only") and account.trade_mode != mt5.ACCOUNT_TRADE_MODE_DEMO:
-                raise MT5ConnectionError("La captura de sesiones ICT3 requiere una cuenta demo.")
+            verify_account(settings)
             yield
         finally:
             mt5.shutdown()

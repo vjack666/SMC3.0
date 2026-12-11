@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from hashlib import sha256
 import logging
 from threading import Condition, Thread
 from time import monotonic
@@ -10,7 +11,8 @@ from diario import MT5ConnectionError, config, workspace_key
 from ict import BAR_COUNT, PROFILE, SECONDS, analyze_bars, read_bars
 from sesiones import OpeningMonitor, mt5_offset
 from motor_smc.instrumentos import ALERT_SYMBOLS, MT5_SYMBOLS, WATCH_SYMBOLS
-from motor_smc.mt5_feed import closed_signature, read_daily_close, read_market_head, read_watch_heads
+from motor_smc.mt5_feed import (closed_signature, read_daily_close, read_market_head,
+                                read_watch_heads, resolve_feed_instrument)
 
 LOG = logging.getLogger(__name__)
 POLL_SECONDS = 8
@@ -19,6 +21,15 @@ MAX_SCOPES = 6
 DAILY_STEP_SECONDS = 25
 WATCH_POLL_SECONDS = 35
 WATCH_BATCH_SIZE = 5
+ENGINE_STALL_SECONDS = 180
+
+
+def _market_source_id(provider, server, canonical_symbol, broker_symbol, digits=None, tick_size=None):
+    """Stable, non-secret identity of a provider/server and selected contract."""
+    parts = (provider, server, canonical_symbol, broker_symbol, digits,
+             format(float(tick_size), ".15g") if tick_size is not None else None)
+    identity = "|".join("" if part is None else str(part) for part in parts)
+    return provider.casefold() + ":" + sha256(identity.encode("utf-8")).hexdigest()[:16]
 
 
 @dataclass
@@ -54,6 +65,7 @@ class MarketPanel:
         self.next_daily_at = monotonic() + DAILY_STEP_SECONDS
         self.condition = Condition()
         self.stopping = False
+        self.last_engine_tick = None
         self.thread = Thread(target=self.run, name="smc-market-panel", daemon=True)
 
     def __enter__(self):
@@ -61,10 +73,28 @@ class MarketPanel:
         return self
 
     def __exit__(self, *exc):
+        self.begin_shutdown()
+        self.thread.join()
+
+    def begin_shutdown(self):
         with self.condition:
             self.stopping = True
             self.condition.notify()
-        self.thread.join(timeout=2)
+
+    def engine_status(self):
+        with self.condition:
+            tick = self.last_engine_tick
+            elapsed = max(0, monotonic() - tick) if tick is not None else None
+            if self.stopping:
+                state = "STOPPING"
+            elif tick is None:
+                state = "STARTING"
+            elif not self.thread.is_alive() or elapsed > ENGINE_STALL_SECONDS:
+                state = "STALLED"
+            else:
+                state = "LIVE"
+        return {"state": state,
+                "heartbeat_age_seconds": round(elapsed, 2) if elapsed is not None else None}
 
     def read(self, symbol, frame):
         workspace_key(symbol, frame)
@@ -118,6 +148,7 @@ class MarketPanel:
                 if self.stopping:
                     return
                 now = monotonic()
+                self.last_engine_tick = now
                 self.scopes = {key: scope for key, scope in self.scopes.items()
                                if key in self.watch_scopes or now - scope.used_at < LEASE_SECONDS}
                 queue = sorted(self.scopes.items(), key=lambda item: item[1].due_at)
@@ -190,16 +221,46 @@ class MarketPanel:
         try:
             settings = self.settings() if settings is None else settings
             identity = (settings["terminal"], settings["server"], settings["login"])
+            server = str(settings.get("server") or "")
+            broker_symbol = settings.get("ict3_broker_symbols", {}).get(symbol, symbol)
+            contract = None
             if identity != scope.account:
                 scope.account = identity
                 scope.signature = scope.opening_signature = ()
                 scope.broker_clock = ()
                 scope.calendar_date = None
                 result = {"checked_at": now.isoformat()}
+            result["source"] = {
+                "provider": "MT5", "server": server,
+                "source_id": _market_source_id("MT5", server, symbol, broker_symbol),
+                "canonical_symbol": symbol, "broker_symbol": broker_symbol,
+                "digits": contract.get("digits") if contract else None,
+                "tick_size": contract.get("tick_size") if contract else None,
+                "timeframes": list(PROFILE), "status": "WARMING",
+                "observed_at": now.isoformat(), "range": None,
+                "mode": "OBSERVE_ONLY_NO_ORDER", "entry_authorized": False,
+            }
+            contract = None
+            if self.head is read_market_head and (probe is None or self.watch_heads is read_watch_heads):
+                contract = resolve_feed_instrument(settings, symbol)
+                broker_symbol = contract["broker_symbol"]
+                overrides = dict(settings.get("ict3_broker_symbols", {}))
+                overrides[symbol] = broker_symbol
+                settings = {**settings, "ict3_broker_symbols": overrides}
+                result["source"].update(broker_symbol=broker_symbol,
+                                        digits=contract["digits"], tick_size=contract["tick_size"])
+            result["source"]["source_id"] = _market_source_id(
+                "MT5", server, symbol, broker_symbol,
+                contract.get("digits") if contract else None,
+                contract.get("tick_size") if contract else None)
             if isinstance(probe, Exception):
                 raise probe
             heads, last_tick, clock_tick = self.head(settings, symbol, frame) if probe is None else probe
         except Exception as exc:
+            if result.get("source"):
+                result["source"]["reason"] = str(exc)
+                if str(exc).startswith("MT5_SYMBOL_"):
+                    result["source"]["status"] = "UNAVAILABLE"
             if isinstance(exc, MT5ConnectionError) and connection_probe and scope.account:
                 self.notices.observe_connection(scope.account, False, now)
             if not isinstance(exc, (RuntimeError, OSError, ValueError)):
@@ -241,6 +302,13 @@ class MarketPanel:
             chart = result["chart"]
             # The closed signature matches, so only the forming candle changed.
             result["chart"] = {"digits": chart["digits"], "rows": (*chart["rows"][:-1], heads[frame][-1])}
+
+        if result.get("chart", {}).get("rows"):
+            rows = result["chart"]["rows"]
+            result["source"].update(
+                status="CURRENT", range={"first_open": int(rows[0][0]),
+                                          "last_open": int(rows[-1][0]),
+                                          "timeframe": frame})
 
         opening_key = (now.date(), heads["M15"][0], heads["M15"][1][0])
         if (probe is None or symbol in ALERT_SYMBOLS) and opening_key != scope.opening_signature:

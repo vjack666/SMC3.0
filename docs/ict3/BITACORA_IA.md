@@ -327,3 +327,12 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Límites:** comprobación puntual del 10-12 fuera de los cortes, sin recoger OHLC ni clasificar la frescura según el cutoff de sesión. No sustituye el snapshot `LIVE_CURRENT_SESSION`, ni certifica barras cerradas, 132 series o continuidad de conexión mañana. MT5 se cerró con `shutdown`; sin captura, publicación u órdenes.
 - **Runtime:** worktree limpio, detached y alineado con `origin/main` en `a720a92`; las cuatro acciones habilitadas siguen apuntando a esa ruta. Londres latest 9-dic y NY latest 1-dic; el gate remoto para fecha 10-dic bloquea ambos (`advance_gpt=false`).
 - **Siguiente paso:** comprobar conectividad y estado de Scheduler dentro de cada ventana; contar solo si manifest/hash/frescura/cierre de vela/cobertura, latest remoto y lectura positiva concuerdan para la fecha actual.
+
+## 2026-12-11 15:15 Ecuador — Consolidación aislada ICT 3.0
+
+- Estado `PARTIAL`. Base `origin/main` verificada `6dd8c7f`; candidato `integration/ict3-unified` en worktree independiente. Inventario y decisiones en `docs/ict3/CONSOLIDACION_INTEGRAL_20261211.md`.
+- Código M2–M6 y herramientas M7 recuperados de los candidatos locales. M5/M6 focal: 44 PASS; M7: 31 PASS con ruta de importación completa. Pin ICT2 `f453bf2` verificado. M2 mostró un fallo de inventario/hashes binarios y está en reparación aislada.
+- M1 de Eva a las 15:11: cierre semanal registrado, worker ausente, puerto 8766 sin escucha, marcador OPEN con tres fallos; pendiente prueba del arranque del lunes. B4 permanece 0/1.032 en archivo principal; recibo exacto y calendario MetaQuotes-Demo pendientes.
+- Siguiente paso: terminar correcciones M1/M2, suite offline conjunta y comparación final. Sin promoción, publicación ni órdenes.
+- **Validación conjunta 15:24 Ecuador:** `pytest -q -p no:cacheprovider` con `PYTHONPATH` de raíz, `tools` y pin ICT2 exacto terminó **462 PASS, 7 SKIP, 1 advertencia Pandas4** en 63,11 s. `node --check` para `app.js` y E2E JS y `node test_m6_source_transition.js` pasaron. M2 focal 154 PASS. La primera suite reveló contaminación de módulos por el fixture M5; tras corregir el fixture y la resolución del pin se repitió completa y pasó.
+- **Pendiente:** M3 radar/FVG/UI de cuatro gráficos con fuente común, elegibilidad B4 0/1.032, portabilidad M7 en runtime, canarios y recurrencia M2, reapertura semanal M1. `PARTIAL`; siguiente paso es reconciliar M3/M4/M7 y observar ventanas operativas sin promover este candidato aún.
