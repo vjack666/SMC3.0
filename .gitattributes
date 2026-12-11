@@ -1,0 +1,4 @@
+datasets/** -text
+reports/ict3_history_certification/** -text
+reports/provider_inventories/** -text
+reports/provider_preflights/** -text

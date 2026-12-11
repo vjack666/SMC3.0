@@ -1,0 +1,488 @@
+{
+  "adapter": "mt5_inventory_adapter.py",
+  "configured_server": "MetaQuotes-Demo",
+  "configured_server_match": true,
+  "counts": {
+    "instruments": 31,
+    "resolved": 31,
+    "review_required": 0
+  },
+  "download_allowed": true,
+  "inventory_report": "reports/provider_preflights/ict3_history_2y_2024-12-11_2026-12-11_portable_v1.inventory.json",
+  "inventory_report_sha256": "70f1cc82663596bc0c9960cb9523d06deaede537623b72b2e08ed01e05d8d977",
+  "inventory_sha256": "70f1cc82663596bc0c9960cb9523d06deaede537623b72b2e08ed01e05d8d977",
+  "observed_at_utc": "2026-12-11T14:26:06.580493Z",
+  "provider": "MT5",
+  "registry_sha256": "0ec3ae7b29fdf94ff9212a6e1bbbe8ff64c11aa4e1f44f5b0b5715eb0a601ce4",
+  "registry_version": "metaquotes-demo-build-6389-2026-12-12",
+  "resolutions": {
+    "AUDCAD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "Australian Dollar vs Canadian Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "AUDCAD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "AUDCAD"
+    },
+    "AUDCHF": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Australian Dollar vs Swiss Franc"
+      },
+      "download_allowed": true,
+      "instrument_id": "AUDCHF",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "AUDCHF"
+    },
+    "AUDJPY": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Australian Dollar vs Yen"
+      },
+      "download_allowed": true,
+      "instrument_id": "AUDJPY",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "AUDJPY"
+    },
+    "AUDUSD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Australian Dollar vs US Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "AUDUSD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "AUDUSD"
+    },
+    "CADCHF": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Canadian Dollar vs Swiss Franc"
+      },
+      "download_allowed": true,
+      "instrument_id": "CADCHF",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "CADCHF"
+    },
+    "CADJPY": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Canadian Dollar vs Yen"
+      },
+      "download_allowed": true,
+      "instrument_id": "CADJPY",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "CADJPY"
+    },
+    "DE40": {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "EUR",
+        "underlying": "Germany 40 Index"
+      },
+      "download_allowed": true,
+      "instrument_id": "DE40",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "DE40"
+    },
+    "EURAUD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "AUD",
+        "underlying": "Euro vs Australian Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "EURAUD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "EURAUD"
+    },
+    "EURCAD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "Euro vs Canadian Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "EURCAD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "EURCAD"
+    },
+    "EURCHF": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Euro vs Swiss Franc"
+      },
+      "download_allowed": true,
+      "instrument_id": "EURCHF",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "EURCHF"
+    },
+    "EURGBP": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "GBP",
+        "underlying": "Euro vs Pound Sterling"
+      },
+      "download_allowed": true,
+      "instrument_id": "EURGBP",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "EURGBP"
+    },
+    "EURJPY": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Euro vs Yen"
+      },
+      "download_allowed": true,
+      "instrument_id": "EURJPY",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "EURJPY"
+    },
+    "EURNZD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "NZD",
+        "underlying": "Euro vs New Zealand Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "EURNZD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "EURNZD"
+    },
+    "EURUSD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Euro vs US Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "EURUSD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "EURUSD"
+    },
+    "GBPAUD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "AUD",
+        "underlying": "Pound Sterling vs Australian Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "GBPAUD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "GBPAUD"
+    },
+    "GBPCAD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "Pound Sterling vs Canadian Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "GBPCAD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "GBPCAD"
+    },
+    "GBPCHF": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Pound Sterling vs Swiss Franc"
+      },
+      "download_allowed": true,
+      "instrument_id": "GBPCHF",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "GBPCHF"
+    },
+    "GBPJPY": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Pound Sterling vs Yen"
+      },
+      "download_allowed": true,
+      "instrument_id": "GBPJPY",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "GBPJPY"
+    },
+    "GBPNZD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "NZD",
+        "underlying": "Pound Sterling vs New Zealand Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "GBPNZD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "GBPNZD"
+    },
+    "GBPUSD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Pound Sterling vs US Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "GBPUSD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "GBPUSD"
+    },
+    "NZDCAD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "New Zealand Dollar vs Canadian Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "NZDCAD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "NZDCAD"
+    },
+    "NZDCHF": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "New Zealand Dollar vs Swiss Franc"
+      },
+      "download_allowed": true,
+      "instrument_id": "NZDCHF",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "NZDCHF"
+    },
+    "NZDJPY": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "New Zealand Dollar vs Yen"
+      },
+      "download_allowed": true,
+      "instrument_id": "NZDJPY",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "NZDJPY"
+    },
+    "NZDUSD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "New Zealand Dollar vs US Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "NZDUSD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "NZDUSD"
+    },
+    "US30": {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "US Wall Street 30 Index"
+      },
+      "download_allowed": true,
+      "instrument_id": "US30",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "US30"
+    },
+    "US500": {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "US SPX 500 Index"
+      },
+      "download_allowed": true,
+      "instrument_id": "US500",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "US500"
+    },
+    "USDCAD": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "US Dollar vs Canadian Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "USDCAD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "USDCAD"
+    },
+    "USDCHF": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "US Dollar vs Swiss Franc"
+      },
+      "download_allowed": true,
+      "instrument_id": "USDCHF",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "USDCHF"
+    },
+    "USDJPY": {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "US Dollar vs Yen"
+      },
+      "download_allowed": true,
+      "instrument_id": "USDJPY",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "USDJPY"
+    },
+    "USTEC": {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "US Tech 100 Index"
+      },
+      "download_allowed": true,
+      "instrument_id": "USTEC",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "USTEC"
+    },
+    "XAUUSD": {
+      "contract": {
+        "contract_size": 100.0,
+        "instrument_type": "CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Gold vs US Dollar"
+      },
+      "download_allowed": true,
+      "instrument_id": "XAUUSD",
+      "provider": "MT5",
+      "server": "MetaQuotes-Demo",
+      "status": "RESOLVED",
+      "symbol": "XAUUSD"
+    }
+  },
+  "schema": "ict3-provider-preflight/1",
+  "server": "MetaQuotes-Demo",
+  "status": "READY_FOR_DOWNLOAD"
+}

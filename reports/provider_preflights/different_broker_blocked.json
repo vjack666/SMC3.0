@@ -1,0 +1,635 @@
+{
+  "adapter": "mt5_inventory_adapter.py",
+  "counts": {
+    "instruments": 31,
+    "resolved": 0,
+    "review_required": 31
+  },
+  "download_allowed": false,
+  "inventory_sha256": "39ab73caec5ea1f8c5c3fa77f44241e69784f6d2929598fd49e8bdd68be37e9e",
+  "observed_at_utc": "2026-12-11T14:13:11.057614Z",
+  "provider": "MT5",
+  "registry_sha256": "0ec3ae7b29fdf94ff9212a6e1bbbe8ff64c11aa4e1f44f5b0b5715eb0a601ce4",
+  "registry_version": "metaquotes-demo-build-6389-2026-12-12",
+  "resolutions": {
+    "AUDCAD": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs Canadian Dollar",
+          "name": "AUDCAD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+CANADIAN+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "AUDCHF": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs Swiss Franc",
+          "name": "AUDCHF",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+SWISS+FRANC",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "AUDJPY": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs Yen",
+          "name": "AUDJPY",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+YEN",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "AUDUSD": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs Canadian Dollar",
+          "name": "AUDCAD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Swiss Franc",
+          "name": "AUDCHF",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Danish Krona",
+          "name": "AUDDKK",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Hong Kong Dollar",
+          "name": "AUDHKD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Hungarian Florint",
+          "name": "AUDHUF",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Yen",
+          "name": "AUDJPY",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Norwegian Krona",
+          "name": "AUDNOK",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs New Zealand Dollar",
+          "name": "AUDNZD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Zloty",
+          "name": "AUDPLN",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Sweden Krona",
+          "name": "AUDSEK",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Singapore Dollar",
+          "name": "AUDSGD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs Thai Baht",
+          "name": "AUDTHB",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs US Dollar",
+          "name": "AUDUSD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR",
+            "exact_alias_text"
+          ]
+        },
+        {
+          "description": "Australian Dollar vs South African Rand",
+          "name": "AUDZAR",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Euro vs Australian Dollar",
+          "name": "EURAUD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Pound Sterling vs Australian Dollar",
+          "name": "GBPAUD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Silver vs Australian Dollar",
+          "name": "XAGAUD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Gold vs Australian Dollar",
+          "name": "XAUAUD",
+          "reasons": [
+            "description_terms:AUSTRALIAN+DOLLAR+VS+US+DOLLAR"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "CADCHF": {
+      "candidates": [
+        {
+          "description": "Canadian Dollar vs Swiss Franc",
+          "name": "CADCHF",
+          "reasons": [
+            "description_terms:CANADIAN+DOLLAR+VS+SWISS+FRANC",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "CADJPY": {
+      "candidates": [
+        {
+          "description": "Canadian Dollar vs Yen",
+          "name": "CADJPY",
+          "reasons": [
+            "description_terms:CANADIAN+DOLLAR+VS+YEN",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "DE40": {
+      "candidates": [
+        {
+          "description": "Germany 40 Index",
+          "name": "DE40",
+          "reasons": [
+            "description_terms:GERMANY+40+INDEX",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "EURAUD": {
+      "candidates": [
+        {
+          "description": "Euro vs Australian Dollar",
+          "name": "EURAUD",
+          "reasons": [
+            "description_terms:EURO+VS+AUSTRALIAN+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "EURCAD": {
+      "candidates": [
+        {
+          "description": "Euro vs Canadian Dollar",
+          "name": "EURCAD",
+          "reasons": [
+            "description_terms:EURO+VS+CANADIAN+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "EURCHF": {
+      "candidates": [
+        {
+          "description": "Euro vs Swiss Franc",
+          "name": "EURCHF",
+          "reasons": [
+            "description_terms:EURO+VS+SWISS+FRANC",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "EURGBP": {
+      "candidates": [
+        {
+          "description": "Euro vs Pound Sterling",
+          "name": "EURGBP",
+          "reasons": [
+            "description_terms:EURO+VS+POUND+STERLING",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "EURJPY": {
+      "candidates": [
+        {
+          "description": "Euro vs Yen",
+          "name": "EURJPY",
+          "reasons": [
+            "description_terms:EURO+VS+YEN",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "EURNZD": {
+      "candidates": [
+        {
+          "description": "Euro vs New Zealand Dollar",
+          "name": "EURNZD",
+          "reasons": [
+            "description_terms:EURO+VS+NEW+ZEALAND+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "EURUSD": {
+      "candidates": [
+        {
+          "description": "Euro vs Australian Dollar",
+          "name": "EURAUD",
+          "reasons": [
+            "description_terms:EURO+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Euro vs US Dollar",
+          "name": "EURUSD",
+          "reasons": [
+            "description_terms:EURO+VS+US+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "GBPAUD": {
+      "candidates": [
+        {
+          "description": "Pound Sterling vs Australian Dollar",
+          "name": "GBPAUD",
+          "reasons": [
+            "description_terms:POUND+STERLING+VS+AUSTRALIAN+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "GBPCAD": {
+      "candidates": [
+        {
+          "description": "Pound Sterling vs Canadian Dollar",
+          "name": "GBPCAD",
+          "reasons": [
+            "description_terms:POUND+STERLING+VS+CANADIAN+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "GBPCHF": {
+      "candidates": [
+        {
+          "description": "Pound Sterling vs Swiss Franc",
+          "name": "GBPCHF",
+          "reasons": [
+            "description_terms:POUND+STERLING+VS+SWISS+FRANC",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "GBPJPY": {
+      "candidates": [
+        {
+          "description": "Pound Sterling vs Yen",
+          "name": "GBPJPY",
+          "reasons": [
+            "description_terms:POUND+STERLING+VS+YEN",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "GBPNZD": {
+      "candidates": [
+        {
+          "description": "Pound Sterling vs New Zealand Dollar",
+          "name": "GBPNZD",
+          "reasons": [
+            "description_terms:POUND+STERLING+VS+NEW+ZEALAND+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "GBPUSD": {
+      "candidates": [
+        {
+          "description": "Pound Sterling vs Australian Dollar",
+          "name": "GBPAUD",
+          "reasons": [
+            "description_terms:POUND+STERLING+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Pound Sterling vs US Dollar",
+          "name": "GBPUSD",
+          "reasons": [
+            "description_terms:POUND+STERLING+VS+US+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "NZDCAD": {
+      "candidates": [
+        {
+          "description": "New Zealand Dollar vs Canadian Dollar",
+          "name": "NZDCAD",
+          "reasons": [
+            "description_terms:NEW+ZEALAND+DOLLAR+VS+CANADIAN+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "NZDCHF": {
+      "candidates": [
+        {
+          "description": "New Zealand Dollar vs Swiss Franc",
+          "name": "NZDCHF",
+          "reasons": [
+            "description_terms:NEW+ZEALAND+DOLLAR+VS+SWISS+FRANC",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "NZDJPY": {
+      "candidates": [
+        {
+          "description": "New Zealand Dollar vs Yen",
+          "name": "NZDJPY",
+          "reasons": [
+            "description_terms:NEW+ZEALAND+DOLLAR+VS+YEN",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "NZDUSD": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs New Zealand Dollar",
+          "name": "AUDNZD",
+          "reasons": [
+            "description_terms:NEW+ZEALAND+DOLLAR+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "New Zealand Dollar vs US Dollar",
+          "name": "NZDUSD",
+          "reasons": [
+            "description_terms:NEW+ZEALAND+DOLLAR+VS+US+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "US30": {
+      "candidates": [
+        {
+          "description": "US Wall Street 30 Index",
+          "name": "US30",
+          "reasons": [
+            "description_terms:US+WALL+STREET+30+INDEX",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "US500": {
+      "candidates": [
+        {
+          "description": "US SPX 500 Index",
+          "name": "US500",
+          "reasons": [
+            "description_terms:US+SPX+500+INDEX",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "USDCAD": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs Canadian Dollar",
+          "name": "AUDCAD",
+          "reasons": [
+            "description_terms:US+DOLLAR+VS+CANADIAN+DOLLAR"
+          ]
+        },
+        {
+          "description": "US Dollar vs Canadian Dollar",
+          "name": "USDCAD",
+          "reasons": [
+            "description_terms:US+DOLLAR+VS+CANADIAN+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "USDCHF": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs Swiss Franc",
+          "name": "AUDCHF",
+          "reasons": [
+            "description_terms:US+DOLLAR+VS+SWISS+FRANC"
+          ]
+        },
+        {
+          "description": "US Dollar vs Swiss Franc",
+          "name": "USDCHF",
+          "reasons": [
+            "description_terms:US+DOLLAR+VS+SWISS+FRANC",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "USDJPY": {
+      "candidates": [
+        {
+          "description": "Australian Dollar vs Yen",
+          "name": "AUDJPY",
+          "reasons": [
+            "description_terms:US+DOLLAR+VS+YEN"
+          ]
+        },
+        {
+          "description": "US Dollar vs Yen",
+          "name": "USDJPY",
+          "reasons": [
+            "description_terms:US+DOLLAR+VS+YEN",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "USTEC": {
+      "candidates": [
+        {
+          "description": "First Trust NASDAQ-100 Ex-Technology Sector Index Fund",
+          "name": "QQXT",
+          "reasons": [
+            "description_terms:US+TECH+100+INDEX"
+          ]
+        },
+        {
+          "description": "First Trust NASDAQ-100-Technology Sector Index Fund",
+          "name": "QTEC",
+          "reasons": [
+            "description_terms:US+TECH+100+INDEX"
+          ]
+        },
+        {
+          "description": "US Tech 100 Index",
+          "name": "USTEC",
+          "reasons": [
+            "description_terms:US+TECH+100+INDEX",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    "XAUUSD": {
+      "candidates": [
+        {
+          "description": "Gold vs Australian Dollar",
+          "name": "XAUAUD",
+          "reasons": [
+            "description_terms:GOLD+VS+US+DOLLAR"
+          ]
+        },
+        {
+          "description": "Gold vs US Dollar",
+          "name": "XAUUSD",
+          "reasons": [
+            "description_terms:GOLD+VS+US+DOLLAR",
+            "exact_alias_text"
+          ]
+        }
+      ],
+      "download_allowed": false,
+      "status": "CANDIDATES_REQUIRE_REVIEW"
+    }
+  },
+  "schema": "ict3-provider-preflight/1",
+  "server": "DifferentBroker-Demo",
+  "status": "BLOCKED_REVIEW"
+}
