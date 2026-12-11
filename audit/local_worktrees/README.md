@@ -1,0 +1,3 @@
+# Local scratch code retained for audit
+
+These files were found in neighboring SMC3.0 scratch folders that had no Git history. They are copied here unchanged so another reviewer can inspect the M5 replay harness and the manifest-total correction helper. Their tests were not rerun in this publication task. The refresh-stage Asia snapshot itself is already present in `reports/ict3_backfill_20261210_11/snapshots/ict3_asia/2026-12-10/asia_close/`.
