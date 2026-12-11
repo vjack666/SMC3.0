@@ -1,5 +1,8 @@
 """Orquestador diario del snapshot ICT 3.0 de Londres +15m.
 
+La captura y publicación están deshabilitadas hasta verificar la cuenta
+aprobada y la procedencia del reloj del broker para la fecha del corte.
+
 Secuencia estricta:
   1. resolve_cutoff (Europe/London, IANA, DST-safe)
   2. freshness real de MT5 + reloj del broker
@@ -18,14 +21,19 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-
-import freshness           # noqa: E402
-import london_window       # noqa: E402
-import publish_london      # noqa: E402
-import export_london       # noqa: E402
+if __package__:
+    from . import export_london, freshness, london_window, publish_london
+    from .publication_guard import require_verified_publication
+else:
+    sys.path.insert(0, str(HERE))
+    import freshness
+    import london_window
+    import publish_london
+    import export_london
+    from publication_guard import require_verified_publication
 
 BASE = "reports/ict3_london"
 
@@ -42,6 +50,30 @@ def write_json(path, data):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def verified_same_date_clock_evidence(fresh, requested_date, explicit_offset):
+    clock = fresh.get("broker_clock") or {}
+    system_epoch = clock.get("system_utc_epoch")
+    if (clock.get("source") != "max_last_tick_time"
+            or not isinstance(clock.get("symbols_used"), int)
+            or clock["symbols_used"] < 1
+            or clock.get("reference_symbol") not in fresh.get("results", {})
+            or int(clock.get("offset_seconds", -1)) != int(explicit_offset)
+            or not isinstance(system_epoch, int)):
+        raise SystemExit("recuperación requiere evidencia de reloj por tick igual al offset explícito")
+    system_date = datetime.fromtimestamp(system_epoch, timezone.utc).date().isoformat()
+    if system_date != requested_date:
+        raise SystemExit("el reloj vivo debe corresponder a la fecha UTC solicitada")
+    return {
+        "source": clock["source"],
+        "offset_seconds_raw": int(clock["offset_seconds_raw"]),
+        "offset_seconds": int(clock["offset_seconds"]),
+        "symbols_used": int(clock["symbols_used"]),
+        "reference_symbol": clock["reference_symbol"],
+        "system_utc_epoch": system_epoch,
+        "provenance": "LIVE_TICK_VERIFIED_SAME_DATE",
+    }
 
 
 def run_pytest_invariants():
@@ -63,16 +95,88 @@ def build_arg_parser():
                    help="offset del reloj MT5 en segundos (default: medirlo en vivo)")
     p.add_argument("--symbols", default=None, help="lista separada por comas (default: catálogo)")
     p.add_argument("--no-publish", action="store_true", help="generar y validar sin push")
-    p.add_argument("--force", action="store_true", help="permitir regenerar un snapshot existente")
+    p.add_argument("--force", action="store_true",
+                   help="no permite reemplazar un snapshot existente")
+    p.add_argument("--historical-recovery", action="store_true",
+                   help="crear un intento histórico exclusivamente local")
     return p
+
+
+def local_historical_recovery(args):
+    if not args.no_publish or not args.date or args.offset is None:
+        raise SystemExit("recuperación requiere --no-publish, --date y --offset histórico explícito")
+    if not args.repo:
+        raise SystemExit("--repo o ICT3_ROOT es obligatorio")
+    repo = Path(args.repo).resolve()
+    if not (repo / ".git").is_dir() and not (repo / ".git").is_file():
+        raise SystemExit("la ruta no es un repositorio git: " + str(repo))
+    cutoff_info = london_window.resolve_cutoff(args.date)
+    cutoff = int(cutoff_info["cutoff_utc_epoch"])
+    generated_at = int(datetime.now(timezone.utc).timestamp())
+    if not cutoff_info["is_london_open_day"] or generated_at <= cutoff:
+        raise SystemExit("el corte histórico debe ser hábil y haber transcurrido")
+    if not 0 <= args.offset <= 21600:
+        raise SystemExit("offset del broker fuera de rango plausible")
+
+    attempt = "local_recovery_" + uuid4().hex
+    snapshot_dir = repo / BASE / "snapshots" / args.date / attempt
+    engine = export_london.load_local_recovery_engine(str(repo))
+    settings = engine.config()
+    symbols = ([s.strip() for s in args.symbols.split(",") if s.strip()]
+               if args.symbols else list(engine.MT5_SYMBOLS))
+    if not symbols:
+        raise SystemExit("se requiere al menos un símbolo")
+    with engine.connection(settings):
+        fresh = freshness.build_report(
+            engine.mt5, cutoff, symbols, max_bars=5000, interpretation="compensate",
+            clock_source="ticks")
+    cutoff_date = datetime.fromtimestamp(cutoff, timezone.utc).date().isoformat()
+    clock_evidence = verified_same_date_clock_evidence(fresh, cutoff_date, args.offset)
+    if datetime.fromtimestamp(generated_at, timezone.utc).date().isoformat() != cutoff_date:
+        raise SystemExit("la generación y la evidencia de reloj deben compartir fecha UTC")
+    metadata = {
+        "kind": "LOCAL_HISTORICAL_RECOVERY",
+        "publication": "DISABLED",
+        "broker_clock_provenance": "LIVE_TICK_VERIFIED_SAME_DATE",
+        "broker_clock_offset_seconds": args.offset,
+        "broker_clock_evidence": clock_evidence,
+        "generated_at_utc": generated_at,
+        "snapshot_cutoff_utc": cutoff,
+        "attempt": attempt,
+    }
+    invariants = run_pytest_invariants()
+    if not invariants["ok"]:
+        raise SystemExit("tests de invariantes fallidos; no se guarda")
+    run_log = export_london.json_bytes({
+        "started_at": export_london.iso_utc(generated_at),
+        "recovery": metadata,
+        "invariants": invariants,
+    })
+    bundle = export_london.build_bundle(
+        engine, cutoff=cutoff, london_date=args.date, out_dir=str(snapshot_dir),
+        symbols=symbols, generated_at=generated_at, broker_offset=args.offset,
+        extra_files={"freshness_report.json": export_london.json_bytes(fresh),
+                     "recovery_metadata.json": export_london.json_bytes(metadata),
+                     "run_log.json": run_log},
+        fail_on_account_error=True)
+    if not bundle["manifest"]["symbols_exported"] and not bundle["manifest"]["symbols_stale"]:
+        raise SystemExit("ningún símbolo contiene datos; no se guarda")
+    if not bundle["validation"]["ok"]:
+        raise SystemExit("validación del bundle fallida; no se guarda")
+    export_london.write_bundle(bundle)
+    print("LOCAL_HISTORICAL_RECOVERY", str(snapshot_dir), flush=True)
+    return 0
 
 
 def main(argv=None):
     args = build_arg_parser().parse_args(argv)
+    if args.historical_recovery:
+        return local_historical_recovery(args)
+    require_verified_publication()
     if not args.repo:
         raise SystemExit("--repo o ICT3_ROOT es obligatorio")
     repo = Path(args.repo).resolve()
-    if not (repo / ".git").is_dir():
+    if not (repo / ".git").is_dir() and not (repo / ".git").is_file():
         raise SystemExit("la ruta no es un repositorio git: " + str(repo))
 
     london_date = args.date or datetime.now(london_window._zone("Europe/London")).strftime("%Y-%m-%d")
@@ -90,8 +194,8 @@ def main(argv=None):
         return 3
 
     snapshot_dir = repo / BASE / "snapshots" / london_date / "london_0815"
-    if snapshot_dir.exists() and not args.force:
-        raise SystemExit("el snapshot ya existe; usa --force para regenerar: " + str(snapshot_dir))
+    if os.path.lexists(snapshot_dir):
+        raise SystemExit("el snapshot ya existe y no se reemplaza: " + str(snapshot_dir))
 
     log = {"started_at": now_iso(), "date": london_date, "cutoff": cutoff,
            "cutoff_london": cutoff_info["cutoff_london_iso"],
@@ -138,10 +242,19 @@ def main(argv=None):
     if offset < 0 or offset > 21600:
         raise SystemExit("offset del broker fuera de rango plausible: " + str(offset))
 
+    inv = run_pytest_invariants()
+    step("invariants", "ok" if inv["ok"] else "FAIL", inv.get("tail"))
+    if not inv["ok"]:
+        raise SystemExit("tests de invariantes fallidos; no se publica")
+    run_log = export_london.json_bytes(log)
+
     # --- P2/P3: exportación ---
     engine = export_london.load_engine(str(repo))
-    extra = {"freshness_report.json": export_london.json_bytes(fresh)}
-    _, bundle = export_london.export_snapshot(
+    extra = {
+        "freshness_report.json": export_london.json_bytes(fresh),
+        "run_log.json": run_log,
+    }
+    bundle = export_london.build_bundle(
         engine, cutoff=cutoff, london_date=london_date, out_dir=str(snapshot_dir),
         symbols=symbols, broker_offset=offset, extra_files=extra)
     manifest = bundle["manifest"]
@@ -151,19 +264,7 @@ def main(argv=None):
           "validation": validation["status"]})
     if not validation["ok"]:
         raise SystemExit("validación del bundle fallida; no se publica")
-
-    # --- P5: invariantes ---
-    inv = run_pytest_invariants()
-    step("invariants", "ok" if inv["ok"] else "FAIL", inv.get("tail"))
-    if not inv["ok"]:
-        raise SystemExit("tests de invariantes fallidos; no se publica")
-
-    write_json(snapshot_dir / "run_log.json", log)
-    # run_log.json se escribe después del manifest: se documenta como externo al hash.
-    manifest["run_log_note"] = "run_log.json se genera tras el hash y no está incluido en files[]."
-    (snapshot_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8", newline="\n")
+    export_london.write_bundle(bundle)
 
     if args.no_publish:
         step("publish", "SKIPPED", {"reason": "--no-publish"})

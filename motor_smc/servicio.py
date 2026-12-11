@@ -6,7 +6,7 @@ import logging
 from threading import Condition, Thread
 from time import monotonic
 
-from diario import MT5ConnectionError, config, workspace_key
+from diario import MT5ConnectionError, config, validate_active_frame, workspace_key
 from ict import BAR_COUNT, PROFILE, SECONDS, analyze_bars, read_bars
 from sesiones import OpeningMonitor, mt5_offset
 from motor_smc.instrumentos import ALERT_SYMBOLS, MT5_SYMBOLS, WATCH_SYMBOLS
@@ -86,6 +86,7 @@ class MarketPanel:
                 "heartbeat_age_seconds": round(elapsed, 2) if elapsed is not None else None}
 
     def read(self, symbol, frame):
+        validate_active_frame(frame)
         workspace_key(symbol, frame)
         if symbol not in MT5_SYMBOLS:
             raise ValueError("El motor admite únicamente los activos confirmados de MT5.")

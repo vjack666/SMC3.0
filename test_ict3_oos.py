@@ -11,6 +11,50 @@ import ict3_oos as oos
 START = int(datetime(2026, 11, 1, tzinfo=timezone.utc).timestamp())
 
 
+class ActiveFrameTests(unittest.TestCase):
+    def test_allowed_frames_work_through_oos(self):
+        for frame in ("D1", "H4", "H1", "M15"):
+            with self.subTest(frame=frame):
+                candles = oos.synthetic_candles("EURUSD", frame, 2, start_epoch=START)
+                report = oos.build_report({"EURUSD": {frame: candles}})
+                self.assertEqual(report["prefix_invariance"]["frame"], frame)
+                self.assertEqual(report["mode"], "OBSERVE_ONLY_NO_ORDER")
+                self.assertTrue(oos.assert_no_execution_metrics(report))
+
+    def test_pending_default_uses_active_profile(self):
+        rows = oos.pending_inventory(symbols=("EURUSD",))
+        self.assertEqual([row["frame"] for row in rows], ["D1", "H4", "H1", "M15"])
+
+    def test_rejects_non_profile_frames_at_each_request_boundary(self):
+        for frame in ("M1", "M5", "H2"):
+            with self.subTest(frame=frame):
+                dataset = {"EURUSD": {frame: []}}
+                reducer_calls = []
+                calls = (
+                    lambda: oos.synthetic_candles("EURUSD", frame, 0, start_epoch=START),
+                    lambda: oos.inventory_entry("EURUSD", frame, []),
+                    lambda: oos.build_inventory(dataset),
+                    lambda: oos.build_report(dataset),
+                    lambda: oos.pending_inventory(symbols=(), frames=(frame,)),
+                    lambda: oos.common_coverage([], frames=(frame,)),
+                    lambda: oos.prefix_of([], frame, START),
+                    lambda: oos.causal_break_states([], frame, START, 1.0),
+                    lambda: oos.verify_prefix_invariance(
+                        [], frame, [START], reducer=lambda *_: reducer_calls.append(True)),
+                    lambda: oos.verify_prefix_invariance([], frame, []),
+                )
+                for call in calls:
+                    with self.assertRaises(ValueError):
+                        call()
+                self.assertEqual(reducer_calls, [])
+
+    def test_legacy_inventory_can_still_be_inspected(self):
+        historical = [{"symbol": "EURUSD", "frame": "M5", "candles": 2},
+                      {"symbol": "EURUSD", "frame": "M15", "candles": 1}]
+        self.assertEqual(oos.common_coverage(historical)["included"], ["EURUSD"])
+        self.assertEqual(historical[0]["frame"], "M5")
+
+
 class InventoryTests(unittest.TestCase):
     def test_inventory_fields_and_declared_gaps(self):
         candles = oos.synthetic_candles(

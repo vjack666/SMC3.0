@@ -23,6 +23,19 @@ def test_index_links_to_existing_analysis_document():
     assert result.index("EURUSD") < result.index("XAUUSD")
 
 
+def test_publisher_is_blocked_before_any_git_operation(monkeypatch, tmp_path):
+    commands = []
+
+    def run(cmd, **kwargs):
+        commands.append(cmd)
+        raise AssertionError("publication attempted a Git operation")
+
+    monkeypatch.setattr(publish_london, "run", run)
+    with pytest.raises(RuntimeError, match="approved account identity"):
+        publish_london.push_paths(tmp_path, ["example.py"], "synthetic")
+    assert commands == []
+
+
 def test_publisher_refuses_unrelated_preexisting_staging(monkeypatch, tmp_path):
     commands = []
 
@@ -30,6 +43,7 @@ def test_publisher_refuses_unrelated_preexisting_staging(monkeypatch, tmp_path):
         commands.append(cmd)
         return "example.py.backup\0" if "diff" in cmd else ""
 
+    monkeypatch.setattr(publish_london, "require_verified_publication", lambda: None)
     monkeypatch.setattr(publish_london, "run", run)
     with pytest.raises(RuntimeError, match="fuera"):
         publish_london.push_paths(tmp_path, ["example.py"], "synthetic")
@@ -47,6 +61,7 @@ def test_publisher_refuses_unrelated_local_commits(monkeypatch, tmp_path):
             return "222\trefs/heads/main\n"
         return ""
 
+    monkeypatch.setattr(publish_london, "require_verified_publication", lambda: None)
     monkeypatch.setattr(publish_london, "run", run)
     with pytest.raises(RuntimeError, match="commits ajenos"):
         publish_london.push_paths(tmp_path, ["example.py"], "synthetic")

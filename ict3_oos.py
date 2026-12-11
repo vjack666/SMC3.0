@@ -32,9 +32,8 @@ import random
 # --------------------------------------------------------------------------- #
 MODE = "OBSERVE_ONLY_NO_ORDER"
 
-# Coincide con ict.SECONDS; se replica para no importar ict.py (que importa MT5).
-SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600,
-           "M15": 900, "M5": 300, "M1": 60}
+# Perfil activo, replicado para no importar ict.py (que importa MT5).
+SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
 
 # Claves que nunca pueden aparecer en un bloque observacional (Fase 5/7).
 FORBIDDEN_KEYS = frozenset({
@@ -84,6 +83,11 @@ FROZEN_PARAMETERS = FrozenParameters()
 
 class ExecutionMetricsForbidden(RuntimeError):
     """Se lanza cuando se pide calcular una metrica de ejecucion prohibida."""
+
+
+def _validate_frame(frame):
+    if frame not in SECONDS:
+        raise ValueError("marco no permitido: %r" % frame)
 
 
 # --------------------------------------------------------------------------- #
@@ -164,8 +168,7 @@ def synthetic_candles(symbol, frame, count, *, start_epoch, seed=0, gap_every=0)
     el inventario.  Solo se usa para demostrar el protocolo: no representan
     ningun feed real.
     """
-    if frame not in SECONDS:
-        raise ValueError("marco desconocido: %r" % frame)
+    _validate_frame(frame)
     rnd = random.Random("oos|candles|%s|%s|%s" % (symbol, frame, seed))
     step = SECONDS[frame]
     opened = int(start_epoch)
@@ -225,8 +228,7 @@ def _gap_count(candles, frame):
 def inventory_entry(symbol, frame, candles, *, alias=None, source=SYNTHETIC_SOURCE,
                     declared_synthetic=True):
     """Fila de inventario: alias, fuente, primer/ultimo cierre, velas y huecos."""
-    if frame not in SECONDS:
-        raise ValueError("marco desconocido: %r" % frame)
+    _validate_frame(frame)
     step = SECONDS[frame]
     first_close = candles[0][0] + step if candles else None
     last_close = candles[-1][0] + step if candles else None
@@ -264,8 +266,11 @@ def build_inventory(dataset, *, source=SYNTHETIC_SOURCE, aliases=None):
 
 
 def pending_inventory(symbols=("EURUSD", "GBPJPY", "US30"),
-                      frames=("D1", "M15", "M5", "M1")):
+                      frames=("D1", "H4", "H1", "M15")):
     """Inventario de cobertura real PENDIENTE: sin fuente, sin velas inventadas."""
+    frames = tuple(frames)
+    for frame in frames:
+        _validate_frame(frame)
     return [{
         "symbol": symbol, "alias": alias_for(symbol), "frame": frame,
         "source": REAL_PENDING, "declared_synthetic": False,
@@ -280,6 +285,9 @@ def common_coverage(inventory, *, frames=("M15",)):
 
     Toda exclusion queda registrada con su motivo para que no se silencie.
     """
+    frames = tuple(frames)
+    for frame in frames:
+        _validate_frame(frame)
     by_symbol = defaultdict(dict)
     for row in inventory:
         by_symbol[row["symbol"]][row["frame"]] = row
@@ -385,6 +393,7 @@ def group_observed_states(observations):
 # --------------------------------------------------------------------------- #
 def prefix_of(candles, frame, cutoff):
     """Velas cerradas a mas tardar en ``cutoff`` (sin fuga al futuro)."""
+    _validate_frame(frame)
     step = SECONDS[frame]
     return [row for row in candles if row[0] + step <= int(cutoff)]
 
@@ -426,6 +435,7 @@ def verify_prefix_invariance(candles, frame, cutoffs, *, reducer=None, level=1.0
     usa ``causal_break_states``.  Devuelve un informe con los cortes revisados y
     las divergencias (vacia si la invariancia se cumple).
     """
+    _validate_frame(frame)
     reducer = reducer or causal_break_states
     checks, mismatches = [], []
     for cutoff in cutoffs:

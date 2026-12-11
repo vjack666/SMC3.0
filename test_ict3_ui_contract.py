@@ -136,6 +136,15 @@ class UiWiringContractTests(unittest.TestCase):
             "La ficha no referencia el activo analizado",
         )
 
+    def test_active_frame_selectors_exclude_lower_timeframes(self):
+        for select_id in ("tf", "referenceFrame"):
+            with self.subTest(select=select_id):
+                select = re.search(
+                    rf'<select id="{select_id}">(.*?)</select>', self.html, re.S)
+                self.assertIsNotNone(select)
+                frames = re.findall(r"<option(?:\s+[^>]*)?>([^<]+)</option>", select.group(1))
+                self.assertEqual(frames, ["D1", "H4", "H1", "M15"])
+
     def test_analysis_live_region_present(self):
         self.assertEqual(self.dom.by_id["ict3Final"][0], "div")
         self.assertEqual(self.dom.by_id["ict3Final"][1].get("aria-live"), "polite")

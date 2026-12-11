@@ -26,10 +26,9 @@
 `pending_inventory(symbols, frames)` produce el inventario de cobertura real
 pendiente sin velas inventadas. `common_coverage(inventory, frames)` computa la
 intersección de activos y **registra cada exclusión** con motivo
-`MISSING_FRAMES`. La documentación de la línea base limita `frames` a
-D1/H4/H1/M15. El código actual todavía reconoce M5/M1 como unidades temporales;
-por tanto no debe afirmarse rechazo automático hasta implementar y verificar
-esa restricción.
+`MISSING_FRAMES`. Las solicitudes OOS aceptan únicamente D1/H4/H1/M15;
+los marcos inferiores se rechazan sin consultar MT5. La evidencia histórica
+puede conservar referencias a esos marcos.
 
 Ejemplo reproducible con velas sintéticas (`gap_every=5` declara huecos):
 
@@ -125,7 +124,7 @@ No hay fuente real conectada en este entorno, por lo que:
 Archivos nuevos de esta fase (sin modificar producción ni `data/`):
 
 - `ict3_oos.py` — protocolo y utilidades de simulación/cobertura.
-- `test_ict3_oos.py` — 18 pruebas sin MT5, servidor ni escrituras.
+- `test_ict3_oos.py` — pruebas sin MT5, servidor ni escrituras.
 - `docs/ict3/FASE_07_PROTOCOLO_OOS.md` — este documento.
 
 Aceptación: otra persona reproduce los conteos con las mismas fuentes declaradas; los resultados no se convierten en ventaja estadística ni en métrica de rentabilidad.

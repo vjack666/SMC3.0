@@ -19,11 +19,10 @@ Every written byte is a pure function of (cutoff, London date, requested
 symbols, engine output).  ``generated_at_utc`` defaults to ``cutoff``
 (reproducible-builds ``SOURCE_DATE_EPOCH`` style) and can be overridden with
 ``--generated-at`` / ``ICT3_GENERATED_AT`` when a real export stamp is wanted.
-Re-running with the same cutoff and data overwrites the same bytes.
+An existing output directory is never overwritten.
 
-``write_latest_json`` is deliberately a standalone function; it is NEVER
-called by ``main()``.  It updates ``latest.json`` only after an explicit
-validation result with ``ok is True`` is handed to it.
+Live engine loading and latest-pointer updates are disabled pending approved
+account and date-specific broker-clock provenance.
 """
 from __future__ import annotations
 
@@ -32,10 +31,17 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
 from datetime import date as date_cls, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
+
+if __package__:
+    from .publication_guard import require_verified_publication
+else:
+    from publication_guard import require_verified_publication
 
 # --------------------------------------------------------------------------
 # Deterministic constants (no local filesystem paths)
@@ -43,7 +49,7 @@ from types import SimpleNamespace
 BUNDLE_SCHEMA_VERSION = "ict3-london-snapshot/1.0"
 DEFAULT_FRAME = "M15"
 PROFILE = ("M15", "H4", "H1", "D1")
-TF_SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900, "M5": 300, "M1": 60}
+TF_SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
 STALE_TOLERANCE_SECONDS = 900          # one M15 bar of grace
 CUTOFF_LOCAL_TIME = (8, 15)            # 08:15 Europe/London
 SOURCE_REPOSITORY = "https://github.com/vjack666/SMC3.0"
@@ -178,16 +184,63 @@ def sanitize_reason(exc):
 # --------------------------------------------------------------------------
 # Engine loading (real) -- no hard-coded local path
 # --------------------------------------------------------------------------
+def _check_project_module_origins(root_path):
+    root_modules = {path.stem for path in root_path.glob("*.py")}
+    for name, module in tuple(sys.modules.items()):
+        if (name not in root_modules and not name.startswith("ict3_")
+                and name != "motor_smc" and not name.startswith("motor_smc.")):
+            continue
+        if module is None:
+            raise RuntimeError(f"Cannot bind engine module {name} to the requested root")
+        base = root_path.joinpath(*name.split("."))
+        expected = [base.with_suffix(".py"), base / "__init__.py"]
+        origin = getattr(module, "__file__", None)
+        spec = getattr(module, "__spec__", None)
+        spec_origin = getattr(spec, "origin", None)
+        if origin is None and spec_origin is None and base.is_dir():
+            paths = list(getattr(module, "__path__", ()))
+            if len(paths) == 1 and Path(paths[0]).resolve() == base.resolve():
+                continue
+        try:
+            actual = Path(origin).resolve()
+            spec_actual = Path(spec_origin).resolve()
+        except (TypeError, ValueError, OSError):
+            raise RuntimeError(f"Cannot bind engine module {name} to the requested root") from None
+        if actual != spec_actual or not any(path.is_file() and actual == path.resolve() for path in expected):
+            raise RuntimeError(f"Cannot bind engine module {name} to the requested root")
+
+
 def load_engine(root):
     """Import ``ict.ict_chart`` from ``root`` and return a uniform adapter."""
+    require_verified_publication()
+    return load_local_recovery_engine(root)
+
+
+def load_local_recovery_engine(root):
+    """Load the engine for local recovery; publication remains separately blocked."""
     root_path = Path(root).expanduser().resolve()
     if not root_path.is_dir():
         raise RuntimeError("ICT3 root is not a directory: %s" % root_path)
-    sys.path.insert(0, str(root_path))
+    if not all(path.is_file() for path in (
+        root_path / "ict.py", root_path / "diario.py",
+        root_path / "motor_smc" / "__init__.py", root_path / "motor_smc" / "instrumentos.py",
+    )):
+        raise RuntimeError("ICT3 root does not contain the required engine modules")
     import importlib
-    ict = importlib.import_module("ict")
-    instrumentos = importlib.import_module("motor_smc.instrumentos")
-    diario = importlib.import_module("diario")
+    for name in tuple(sys.modules):
+        if (name in {"ict", "diario", "motor_smc"} or name.startswith("ict3_")
+                or name.startswith("motor_smc.")):
+            raise RuntimeError(f"Cannot bind preloaded engine module {name} to the requested root")
+    _check_project_module_origins(root_path)
+    sys.path.insert(0, str(root_path))
+    try:
+        ict = importlib.import_module("ict")
+        _check_project_module_origins(root_path)
+        instrumentos = importlib.import_module("motor_smc.instrumentos")
+        diario = importlib.import_module("diario")
+        _check_project_module_origins(root_path)
+    finally:
+        sys.path.remove(str(root_path))
     return SimpleNamespace(
         ict_chart=ict.ict_chart,
         REVISION=getattr(ict, "REVISION", "unknown"),
@@ -196,6 +249,12 @@ def load_engine(root):
         MT5_SYMBOLS=tuple(instrumentos.MT5_SYMBOLS),
         CATALOG=jsonable(getattr(instrumentos, "CATALOG", {})),
         config=getattr(diario, "config", lambda: {}),
+        connection=getattr(diario, "connection", None),
+        mt5=getattr(diario, "mt5", None),
+        account_guard_errors=tuple(error for error in (
+            getattr(diario, "MT5AccountIdentityError", None),
+            getattr(diario, "MT5ConnectionError", None),
+        ) if isinstance(error, type)),
         module=ict,
     )
 
@@ -479,7 +538,7 @@ def reading_index(symbols):
 
 
 def build_validation(*, london_date, cutoff, expected, symbols, exported, stale, unavailable,
-                     files, records, coverage, freshness):
+                     files, records, coverage, freshness, invalid_cutoff):
     checks = []
 
     def check(name, passed, detail=""):
@@ -490,6 +549,8 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
     check("all_requested_symbols_accounted", len(exported) + len(stale) + len(unavailable) == len(symbols),
           f"requested={len(symbols)} exported={len(exported)} stale={len(stale)} "
           f"unavailable={len(unavailable)}")
+    check("engine_cutoff_confirmed", not invalid_cutoff,
+          f"symbols with unconfirmed engine cutoff: {len(invalid_cutoff)}")
     check("no_raw_dump_paths", not any("/raw/" in p or p.endswith(".csv") for p in files),
           "compact bundle must not carry raw OHLC dumps")
 
@@ -527,9 +588,22 @@ def build_validation(*, london_date, cutoff, expected, symbols, exported, stale,
 # --------------------------------------------------------------------------
 # Core export: pure function of inputs -> relpath/bytes map
 # --------------------------------------------------------------------------
+def engine_cutoff_confirmed(result, cutoff):
+    if not isinstance(result, dict) or result.get("asof") != cutoff:
+        return False
+    values = [result.get("latest_closed")]
+    by_frame = result.get("last_closed_by_tf") or {}
+    if not isinstance(by_frame, dict):
+        return False
+    values.extend(by_frame.get(frame) for frame in PROFILE)
+    return all(value is None or
+               (isinstance(value, int) and not isinstance(value, bool) and value <= cutoff)
+               for value in values)
+
+
 def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                  generated_at=None, source_repository=SOURCE_REPOSITORY, provider=PROVIDER,
-                 broker_offset=0, extra_files=None):
+                 broker_offset=0, extra_files=None, fail_on_account_error=False):
     cutoff = int(cutoff)                      # real UTC cutoff (London 08:15)
     broker_offset = int(broker_offset or 0)
     engine_cutoff = cutoff + broker_offset    # cutoff in MT5 encoded-clock space
@@ -555,7 +629,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     records = []
     coverage_tf = {}
     freshness_tf = {}
-    exported, stale, unavailable = [], [], []
+    exported, stale, unavailable, invalid_cutoff = [], [], [], []
 
     for symbol in wanted:
         results = {}
@@ -566,7 +640,15 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             if not primary.get("enabled", True):
                 unavailable.append({"symbol": symbol, "reason": primary.get("reason") or "ENGINE_DISABLED"})
                 continue
+            if not all(engine_cutoff_confirmed(result, engine_cutoff)
+                       for result in results.values()):
+                invalid_cutoff.append(symbol)
+                unavailable.append({"symbol": symbol, "reason": "ENGINE_CUTOFF_NOT_CONFIRMED"})
+                continue
         except Exception as exc:
+            account_guard_errors = getattr(engine, "account_guard_errors", ())
+            if fail_on_account_error and isinstance(exc, account_guard_errors):
+                raise RuntimeError("local recovery account verification failed") from exc
             unavailable.append({"symbol": symbol, "reason": sanitize_reason(exc)})
             continue
 
@@ -656,7 +738,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     validation = build_validation(
         london_date=london_date, cutoff=cutoff, expected=expected, symbols=wanted,
         exported=exported, stale=stale, unavailable=unavailable, files=files,
-        records=records, coverage=coverage, freshness=freshness)
+        records=records, coverage=coverage, freshness=freshness,
+        invalid_cutoff=invalid_cutoff)
 
     schema_versions = sorted({str((json.loads(files[k + "/events.json"].decode("utf-8"))).get("schema_version"))
                               for k in ["instruments/" + safe_symbol(s) for s in exported_syms]
@@ -744,6 +827,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                   for p in sorted(hashed)],
     }
 
+    report_file_count = manifest["file_count"]
+    report_total_bytes = manifest["total_bytes"]
     files["snapshot_global.md"] = (
         "# ICT 3.0 London 08:15 snapshot\n\n"
         f"- snapshot_id: `{snapshot_id}`\n"
@@ -759,8 +844,10 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         f"- symbols: requested={len(wanted)}, exported={len(exported)}, "
         f"stale={len(stale)}, unavailable={len(unavailable)}\n"
         f"- validation: **{validation['status']}**\n"
-        f"- hashes: SHA-256 over LF-normalized bytes; {manifest['file_count']} files, "
-        f"{manifest['total_bytes']} bytes (see `manifest.json`).\n\n"
+        f"- hashes: SHA-256 over LF-normalized bytes; report totals exclude "
+        f"`snapshot_global.md` itself: {report_file_count} files, {report_total_bytes} bytes. "
+        f"Full `manifest.json` entry count: {report_file_count + 1} files, including "
+        f"`snapshot_global.md` (see `manifest.json`).\n\n"
         "Read `manifest.json` for `coverage_by_symbol_tf` and `freshness_by_symbol_tf`; "
         "per-symbol detail is under `instruments/<SYM>/`. `entry_authorized` and `mode` "
         "are engine values copied verbatim. No lifecycle flags are invented.\n"
@@ -777,15 +864,74 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             "validation": validation, "snapshot_id": snapshot_id}
 
 
-def write_bundle(bundle):
-    """Materialize the bundle; manifest is written last from exact file bytes."""
+def _promote_no_replace(staging, destination):
+    """Atomically rename without replacing a pre-existing directory."""
+    if os.name == "nt":
+        os.rename(staging, destination)
+        return
+    if sys.platform.startswith("linux"):
+        import ctypes
+        import errno
+        libc = ctypes.CDLL(None, use_errno=True)
+        renameat2 = getattr(libc, "renameat2", None)
+        if renameat2 is None:
+            raise RuntimeError("Atomic no-replace snapshot promotion is unavailable")
+        renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int,
+                              ctypes.c_char_p, ctypes.c_uint]
+        renameat2.restype = ctypes.c_int
+        result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
+        if result:
+            error = ctypes.get_errno()
+            if error in (errno.EEXIST, errno.ENOTEMPTY):
+                raise FileExistsError(error, os.strerror(error), str(destination))
+            raise OSError(error, os.strerror(error), str(destination))
+        return
+    raise RuntimeError("Atomic no-replace snapshot promotion is unavailable")
+
+
+def write_bundle(bundle, allowed_statuses=("PASS",)):
+    """Write a validated attempt beside the destination, then atomically promote."""
     out_dir = bundle["out_dir"]
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for rel, data in bundle["files"].items():
-        dest = out_dir / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-    (out_dir / "manifest.json").write_bytes(json_bytes(bundle["manifest"]))
+    validation = bundle.get("validation") or {}
+    manifest = bundle.get("manifest") or {}
+    allowed_statuses = tuple(allowed_statuses)
+    failure_message = ("refusing to write a snapshot without successful validation"
+                       if allowed_statuses == ("PASS",)
+                       else "refusing to write a snapshot without an allowed validation status")
+    if (validation.get("status") not in allowed_statuses
+            or manifest.get("validation_status") != validation.get("status")
+            or (validation.get("status") == "PASS"
+                and (validation.get("ok") is not True
+                     or manifest.get("validation_ok") is not True))
+            or (validation.get("status") != "PASS"
+                and (validation.get("ok") is not False
+                     or manifest.get("validation_ok") is not False))):
+        raise ValueError(failure_message)
+    if os.path.lexists(out_dir):
+        raise FileExistsError(f"snapshot already exists: {out_dir}")
+    for rel in bundle["files"]:
+        path = Path(rel)
+        if (path.is_absolute() or path.drive or not path.parts or ".." in path.parts
+                or path == Path("manifest.json")):
+            raise ValueError("invalid snapshot file path")
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=".attempt-", dir=out_dir.parent))
+    try:
+        for rel, data in bundle["files"].items():
+            dest = staging / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        manifest_bytes = json_bytes(manifest)
+        (staging / "manifest.json").write_bytes(manifest_bytes)
+        for rel, data in bundle["files"].items():
+            if (staging / rel).read_bytes() != data:
+                raise OSError("staged snapshot file does not match bundle: " + str(rel))
+        if (staging / "manifest.json").read_bytes() != manifest_bytes:
+            raise OSError("staged snapshot manifest does not match bundle")
+        _promote_no_replace(staging, out_dir)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
     return out_dir
 
 
@@ -808,6 +954,7 @@ def write_latest_json(latest_path, snapshot_rel_path, validation, *, snapshot_id
 
     This function is intentionally NOT invoked by ``main()`` or ``export_snapshot``.
     """
+    require_verified_publication()
     if not isinstance(validation, dict) or validation.get("ok") is not True:
         raise ValueError("refusing to update latest.json: explicit validation success required")
     latest_path = Path(latest_path)
@@ -859,9 +1006,10 @@ def synthetic_engine():
             "daily_liquidity": {"pdh": 1.23500, "pdl": 1.23000, "source_open": by_tf["D1"],
                                 "session_open": by_tf["D1"], "events": []},
             "ict3_breaks": [],
-            "ict3": {"schema_version": "0.2-research", "mode": EXPECTED_MODE, "events": [event],
-                     "load": {"load_reason": "NOT_REQUESTED_NO_M15_RETEST",
-                              "coverage": {"m5_bars_closed": 0, "m1_bars_closed": 0}}},
+            "ict3": {"schema_version": "0.3-m15", "mode": EXPECTED_MODE, "events": [event],
+                     "authority_timeframes": list(PROFILE),
+                     "load": {"load_reason": "SUPPORTED_PROFILE_LOADED",
+                              "frames": list(PROFILE)}},
             "book22": [], "friday_reference": None,
         }
 
@@ -897,15 +1045,12 @@ def self_test(verbose=True):
         assert [s["symbol"] for s in m["symbols_stale"]] == ["USDJPY"]
         assert [s["symbol"] for s in m["symbols_unavailable"]] == ["US30"]
         assert set(m["symbols_exported"]) == {"EURUSD", "GBPJPY"}
-        # latest.json gating
         try:
-            write_latest_json(Path(tmp) / "latest.json", "a", {"ok": False})
-        except ValueError:
+            write_latest_json(Path(tmp) / "latest.json", "a", {"ok": True})
+        except RuntimeError:
             pass
         else:
-            raise AssertionError("write_latest_json accepted failed validation")
-        write_latest_json(Path(tmp) / "latest.json", "snapshots/x", bundle_a["validation"],
-                          snapshot_id=m["snapshot_id"])
+            raise AssertionError("write_latest_json bypassed provenance guard")
         if verbose:
             print(f"SELF-TEST PASS: {len(names_a)} files byte-identical across two runs; "
                   f"snapshot_id={m['snapshot_id']}")

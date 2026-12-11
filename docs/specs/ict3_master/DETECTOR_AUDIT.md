@@ -46,8 +46,8 @@ Los módulos históricos todavía conocen M5/M1. En el flujo activo:
 - el bloque de carga los marca no usados;
 - no se convierten en confirmación ni fallback.
 
-Las utilidades OOS, sin embargo, todavía admiten segundos M5/M1. Es una deuda de
-restricción documental/código, no evidencia de que el productor los solicite.
+Las utilidades OOS rechazan solicitudes de marcos fuera de D1/H4/H1/M15;
+esto no modifica la evidencia histórica ni certifica los demás flujos.
 
 ## Gaps confirmados
 
@@ -58,14 +58,12 @@ restricción documental/código, no evidencia de que el productor los solicite.
 | Confirmación final, stop y target | NOT_STARTED | permanecen observacionales o ausentes |
 | Expiración del retest | NOT_STARTED | 32 velas es ventana comparativa, no regla |
 | Cobertura real M15 | INSUFFICIENT_EVIDENCE | sin estudio estadístico |
-| Invariancia integral en el worktree | BLOCKED_BY_ENVIRONMENT | motor ICT2 fijado ausente |
-| Exclusión OOS de M5/M1 | NOT_STARTED | no afirmar rechazo automático todavía |
+| Invariancia integral del sistema | IN_PROGRESS | las pruebas causales pasan; falta certificación operacional y de todos los flujos |
+| Exclusión OOS de M5/M1 | VALIDATED | pruebas focalizadas del inventario y replay OOS |
 
 ## Evidencia reproducible actual
 
-- 18 pruebas OOS pasaron en esta copia el 2026-12-07.
-- El corte combinado ejecutó 236 pruebas relevantes con resultado PASS:
-  27 causal/replay, 26 seguridad/HTTP/UI y 183 regresiones ejecutables. La
-  suite completa sigue bloqueada por la ausencia del checkout
-  `motor_smc/fuentes/ict2` con la identidad Git exigida.
+- El 2026-12-07, con el checkout ICT2 fijado, pytest obtuvo 333 pruebas
+  aprobadas y siete omitidas; las siete pruebas Windows omitidas se ejecutaron
+  aparte antes de la última corrección aislada del cargador ICT2.
 - No se ejecutó MT5 ni se certificó una transición live.

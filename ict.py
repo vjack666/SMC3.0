@@ -2,10 +2,19 @@
 from bisect import bisect_right
 from datetime import datetime, timezone
 from functools import lru_cache
+import importlib
+import importlib.abc
+import importlib.machinery
+import importlib.util
 import math
 import hashlib
+import json
+import os
+import subprocess
 import sys
+import threading
 import time
+from pathlib import Path, PurePosixPath
 
 import MetaTrader5 as mt5
 import pandas as pd
@@ -13,10 +22,14 @@ import pandas as pd
 from diario import ROOT, FRAMES, checked, connection, mt5_time, workspace_key
 from ict22 import book22_setups
 from ict3_link import link_breaks
-from motor_smc.instrumentos import MT5_SYMBOLS
+from motor_smc.instrumentos import MT5_SYMBOLS, resolve_mt5_symbol
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
 SOURCE = ROOT / "motor_smc" / "fuentes" / "ict2"
+ENGINE_MANIFEST_SHA256 = "5123c53da6452a04939d25d818f7cab00bee0b0266fc9100fa1dffe5683b9a2a"
+# Keep identity metadata in the parent repository, outside the ignored ICT2 checkout.
+ENGINE_METADATA = SOURCE.parent / "ict2_integrity"
+ENGINE_IDENTITY_MODE_ENV = "ICT2_ENGINE_IDENTITY_MODE"
 SYMBOL = "EURUSD"
 EURUSD_DIGITS = 5
 PROFILE = ("D1", "H4", "H1", "M15")
@@ -24,33 +37,446 @@ SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900, "M5": 300, "M1": 60
 # Fixed warm-up for comparisons at the same market cutoff.
 BAR_COUNT = 550
 MIN_HISTORY = 40
+_ENGINE_IMPORT_LOCK = threading.RLock()
+_ICT2_IMPORT_ROOTS = ("detectors", "engine", "tools")
+
+
+class _VerifiedICT2SourceLoader(importlib.abc.Loader):
+    def __init__(self, source, path, expected_size, expected_sha256):
+        self.source = source
+        self.path = path
+        self.expected_size = expected_size
+        self.expected_sha256 = expected_sha256
+
+    def exec_module(self, module):
+        if _path_has_symlink(self.path, self.source) or not _path_is_within(
+            self.path, self.source
+        ):
+            raise RuntimeError("ICT 2.0 module path escaped its pinned source.")
+        try:
+            source_bytes = _normalize_lf_bytes(self.path.read_bytes())
+        except OSError as exc:
+            raise RuntimeError(f"ICT 2.0 module source is unavailable: {self.path.name}") from exc
+        if (len(source_bytes) != self.expected_size
+                or hashlib.sha256(source_bytes).hexdigest() != self.expected_sha256):
+            raise RuntimeError(f"ICT 2.0 module changed after integrity verification: {self.path.name}")
+        code = compile(source_bytes, str(self.path), "exec", dont_inherit=True)
+        module.__file__ = str(self.path)
+        module.__cached__ = None
+        exec(code, module.__dict__)
+
+
+class _VerifiedICT2Finder(importlib.abc.MetaPathFinder):
+    def __init__(self, source, expected_files):
+        self.source = source
+        self.expected_files = dict(expected_files)
+
+    def find_spec(self, fullname, path=None, target=None):
+        parts = fullname.split(".")
+        package = parts[0]
+        if package not in _ICT2_IMPORT_ROOTS:
+            return None
+        if fullname == "tools":
+            return None
+        if not all(part.isidentifier() for part in parts):
+            raise ModuleNotFoundError(f"Invalid ICT 2.0 module name: {fullname}")
+
+        base = self.source.joinpath(*parts)
+        package_init = base / "__init__.py"
+        module_file = base.with_suffix(".py")
+        if package_init.is_file():
+            path = package_init
+            is_package = True
+        elif module_file.is_file():
+            path = module_file
+            is_package = False
+        elif base.is_dir():
+            if _path_has_symlink(base, self.source):
+                raise RuntimeError(f"ICT 2.0 package path contains a symbolic link: {fullname}")
+            if not _path_is_within(base, self.source):
+                raise RuntimeError(f"ICT 2.0 package path escaped its pinned source: {fullname}")
+            if _has_unverified_import_artifact(base, self.source):
+                raise RuntimeError(f"ICT 2.0 package has an unverified import artifact: {fullname}")
+            spec = importlib.machinery.ModuleSpec(fullname, loader=None, is_package=True)
+            spec.submodule_search_locations = [str(base)]
+            return spec
+        elif _has_unverified_import_artifact(base, self.source):
+            raise RuntimeError(f"ICT 2.0 module has an unverified import artifact: {fullname}")
+        else:
+            return None
+
+        if _path_has_symlink(path, self.source) or not _path_is_within(path, self.source):
+            raise RuntimeError(f"ICT 2.0 module path escaped its pinned source: {fullname}")
+        relative = path.relative_to(self.source).as_posix()
+        expected = self.expected_files.get(relative)
+        if expected is None:
+            raise RuntimeError(f"ICT 2.0 module is not covered by its integrity manifest: {relative}")
+        loader = _VerifiedICT2SourceLoader(self.source, path, *expected)
+        spec = importlib.util.spec_from_loader(fullname, loader, origin=str(path), is_package=is_package)
+        if is_package:
+            spec.submodule_search_locations = [str(path.parent)]
+        return spec
 
 
 @lru_cache(maxsize=1)
 def engine():
-    head = SOURCE / ".git" / "HEAD"
-    if not head.is_file() or head.read_text().strip() != REVISION:
-        raise RuntimeError("Falta la revisión de ICT 2.0 indicada en el README.")
-    source_tools = str(SOURCE / "tools").casefold()
-    for name, module in tuple(sys.modules.items()):
-        location = str(getattr(module, "__file__", "") or "").casefold()
-        if (name == "tools" or name.startswith("tools.")) and source_tools not in location:
-            sys.modules.pop(name, None)
-    sys.path.insert(0, str(SOURCE))
-    from engine.bos import detect_market_structure
-    from engine.daily_motor import build_daily_motor_snapshot
-    from engine.ltf_canonical_feed import build_ltf_canonical_feed
-    from engine.plan import dealing_range_pd
-    from tools.displacement import detect_displacement
+    with _ENGINE_IMPORT_LOCK:
+        expected_files = _verify_engine_identity(SOURCE, include_manifest=True)
+        source = SOURCE.resolve()
+        tools_source = source / "tools"
+        _ensure_project_tools_bridge(source)
+        _install_verified_importer(source, expected_files)
+        _clear_ict2_modules(source, expected_files)
+
+        modules = {
+            name: _import_verified_module(name, root)
+            for name, root in (
+                ("engine.bos", source),
+                ("engine.daily_motor", source),
+                ("engine.ltf_canonical_feed", source),
+                ("engine.plan", source),
+                ("tools.displacement", tools_source),
+            )
+        }
+        detect_market_structure = modules["engine.bos"].detect_market_structure
+        build_daily_motor_snapshot = modules["engine.daily_motor"].build_daily_motor_snapshot
+        build_ltf_canonical_feed = modules["engine.ltf_canonical_feed"].build_ltf_canonical_feed
+        dealing_range_pd = modules["engine.plan"].dealing_range_pd
+        detect_displacement = modules["tools.displacement"].detect_displacement
     return (detect_market_structure, build_daily_motor_snapshot, build_ltf_canonical_feed,
             dealing_range_pd, detect_displacement)
 
 
+def _path_is_within(path, root):
+    try:
+        candidate = os.path.normcase(str(Path(path).resolve()))
+        resolved_root = os.path.normcase(str(Path(root).resolve()))
+        return os.path.commonpath((candidate, resolved_root)) == resolved_root
+    except (OSError, ValueError):
+        return False
+
+
+def _path_has_symlink(path, root):
+    try:
+        relative = Path(path).relative_to(Path(root))
+    except ValueError:
+        return True
+    candidate = Path(root)
+    for part in relative.parts:
+        candidate = candidate / part
+        if candidate.is_symlink():
+            return True
+    return False
+
+
+def _has_unverified_import_artifact(base, source):
+    base = Path(base)
+    if not _path_is_within(base, source):
+        return False
+    if not base.parent.is_dir():
+        return False
+    executable_suffixes = {".pyc", ".pyd", ".so", ".dll"}
+    try:
+        for candidate in base.parent.iterdir():
+            stem = candidate.name.rsplit(".", 1)[0]
+            if (candidate.is_file()
+                    and candidate.suffix.casefold() in executable_suffixes
+                    and (stem == base.name or stem.startswith(base.name + "."))):
+                return True
+    except OSError as exc:
+        raise RuntimeError("Could not inspect ICT 2.0 module cache artifacts.") from exc
+    module_cache = base.parent / "__pycache__"
+    if module_cache.is_dir() and any(module_cache.glob(base.name + ".*.pyc")):
+        return True
+    if base.is_dir():
+        if (base / "__init__.pyc").is_file():
+            return True
+        package_cache = base / "__pycache__"
+        if package_cache.is_dir() and any(package_cache.glob("__init__.*.pyc")):
+            return True
+    return False
+
+
+def _same_path(path, expected):
+    try:
+        return os.path.normcase(str(Path(path).resolve())) == os.path.normcase(
+            str(Path(expected).resolve())
+        )
+    except (OSError, ValueError):
+        return False
+
+
+def _module_is_within_root(module, root):
+    locations = []
+    module_file = getattr(module, "__file__", None)
+    if module_file:
+        locations.append(module_file)
+    spec = getattr(module, "__spec__", None)
+    spec_origin = getattr(spec, "origin", None)
+    if spec_origin and spec_origin not in ("built-in", "frozen"):
+        locations.append(spec_origin)
+    module_path = getattr(module, "__path__", None)
+    if module_path is not None:
+        locations.extend(module_path)
+    return bool(locations) and all(_path_is_within(location, root) for location in locations)
+
+
+def _module_is_from_verified_loader(module, root):
+    if not _module_is_within_root(module, root):
+        return False
+    if getattr(module, "__file__", None) is None and getattr(module, "__path__", None) is not None:
+        return True
+    return isinstance(getattr(module, "__loader__", None), _VerifiedICT2SourceLoader)
+
+
+def _is_project_tools_bridge(module, source):
+    project_tools = source.parents[2] / "tools"
+    expected_init = project_tools / "__init__.py"
+    module_file = getattr(module, "__file__", None)
+    if not module_file or not _same_path(module_file, expected_init):
+        return False
+    spec = getattr(module, "__spec__", None)
+    spec_origin = getattr(spec, "origin", None)
+    if spec_origin and not _same_path(spec_origin, expected_init):
+        return False
+    paths = tuple(getattr(module, "__path__", ()))
+    allowed_paths = (project_tools, source / "tools")
+    return (
+        any(_same_path(path, source / "tools") for path in paths)
+        and all(any(_same_path(path, allowed) for allowed in allowed_paths) for path in paths)
+    )
+
+
+def _ensure_project_tools_bridge(source):
+    project_tools = source.parents[2] / "tools"
+    expected_init = project_tools / "__init__.py"
+    existing = sys.modules.get("tools")
+    if existing is not None and _is_project_tools_bridge(existing, source):
+        return existing
+    if not expected_init.is_file() or expected_init.is_symlink():
+        raise RuntimeError("The local project tools bridge is unavailable.")
+
+    for name in tuple(sys.modules):
+        if name == "tools" or name.startswith("tools."):
+            sys.modules.pop(name, None)
+
+    spec = importlib.util.spec_from_file_location(
+        "tools",
+        expected_init,
+        submodule_search_locations=[str(project_tools)],
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("The local project tools bridge could not be loaded.")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["tools"] = module
+    try:
+        spec.loader.exec_module(module)
+    except Exception:
+        if sys.modules.get("tools") is module:
+            sys.modules.pop("tools", None)
+        raise
+    if not _is_project_tools_bridge(module, source):
+        sys.modules.pop("tools", None)
+        raise RuntimeError("The local project tools bridge has an unexpected origin.")
+    return module
+
+
+def _install_verified_importer(source, expected_files):
+    for index, finder in enumerate(sys.meta_path):
+        if isinstance(finder, _VerifiedICT2Finder):
+            if finder.source != source or finder.expected_files != expected_files:
+                raise RuntimeError("A different ICT 2.0 verified importer is already active.")
+            if index != 0:
+                raise RuntimeError("The ICT 2.0 verified importer was shadowed in sys.meta_path.")
+            return
+    # Keep this narrow namespace finder installed so lazy ICT2 imports bypass pyc too.
+    sys.meta_path.insert(0, _VerifiedICT2Finder(source, expected_files))
+
+
+def _is_project_tools_module(module, name, source, expected_files):
+    if not name.startswith("tools."):
+        return False
+    project_tools = source.parents[2] / "tools"
+    if not _module_is_within_root(module, project_tools):
+        return False
+
+    relative_name = name.split(".", 1)[1].replace(".", "/")
+    base = source / "tools" / relative_name
+    if (f"tools/{relative_name}.py" in expected_files
+            or f"tools/{relative_name}/__init__.py" in expected_files
+            or base.is_dir()
+            or base.with_suffix(".py").is_file()
+            or (base / "__init__.py").is_file()
+            or _has_unverified_import_artifact(base, source)):
+        return False
+    return True
+
+
+def _clear_ict2_modules(source, expected_files):
+    for package in ("detectors", "engine"):
+        for name in tuple(sys.modules):
+            if name == package or name.startswith(package + "."):
+                sys.modules.pop(name, None)
+
+    tools_module = sys.modules.get("tools")
+    keep_project_bridge = tools_module is not None and _is_project_tools_bridge(
+        tools_module, source
+    )
+    for name in tuple(sys.modules):
+        if name == "tools":
+            if not keep_project_bridge:
+                sys.modules.pop(name, None)
+        elif name.startswith("tools."):
+            if not _is_project_tools_module(sys.modules[name], name, source, expected_files):
+                sys.modules.pop(name, None)
+
+
+def _import_verified_module(name, root):
+    module = importlib.import_module(name)
+    package_names = [".".join(name.split(".")[:index]) for index in range(1, name.count(".") + 1)]
+    if not _module_is_from_verified_loader(module, root) or any(
+        parent not in sys.modules
+        or (
+            not _module_is_from_verified_loader(sys.modules[parent], root)
+            and not (
+                parent == "tools"
+                and _is_project_tools_bridge(sys.modules[parent], root.parent)
+            )
+        )
+        for parent in package_names
+    ):
+        raise RuntimeError(f"ICT 2.0 module {name!r} is not loaded from the pinned source.")
+    return module
+
+
+def _normalize_lf_bytes(content):
+    return content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _verify_engine_checkout_revision(source):
+    """Verify Git HEAD by default; allow manifest-only packages only by explicit opt-in."""
+    mode = os.environ.get(ENGINE_IDENTITY_MODE_ENV, "git-checkout")
+    git_metadata = source / ".git"
+    has_git_metadata = git_metadata.exists() or git_metadata.is_symlink()
+
+    if mode == "manifest-only-package":
+        if has_git_metadata:
+            raise RuntimeError("ICT 2.0 package mode is invalid when Git metadata is present.")
+        return
+    if mode != "git-checkout":
+        raise RuntimeError("ICT 2.0 engine identity mode is invalid.")
+    if not has_git_metadata or git_metadata.is_symlink():
+        raise RuntimeError(
+            "ICT 2.0 Git checkout metadata is missing; set "
+            f"{ENGINE_IDENTITY_MODE_ENV}=manifest-only-package only for packaged deployments."
+        )
+
+    git_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    try:
+        git_root = subprocess.run(
+            ["git", "-C", str(source), "rev-parse", "--show-toplevel"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            timeout=5, env=git_env,
+        ).stdout.strip()
+        revision = subprocess.run(
+            ["git", "-C", str(source), "rev-parse", "--verify", "HEAD"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            timeout=5, env=git_env,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError("ICT 2.0 Git checkout revision could not be verified.") from exc
+
+    if Path(git_root).resolve() != source:
+        raise RuntimeError("ICT 2.0 Git checkout root does not match the pinned source.")
+    if revision != REVISION:
+        raise RuntimeError("ICT 2.0 Git HEAD does not match the pinned revision.")
+
+
+def _verify_engine_identity(source, *, include_manifest=False):
+    source = source.resolve()
+    _verify_engine_checkout_revision(source)
+    marker = ENGINE_METADATA / "REVISION"
+    manifest_path = ENGINE_METADATA / "integrity_manifest.json"
+    try:
+        if ENGINE_METADATA.is_symlink() or marker.is_symlink() or manifest_path.is_symlink():
+            raise RuntimeError("ICT 2.0 integrity metadata must not contain symbolic links.")
+        revision_marker = _normalize_lf_bytes(marker.read_bytes())
+        manifest_bytes = _normalize_lf_bytes(manifest_path.read_bytes())
+    except OSError as exc:
+        raise RuntimeError("ICT 2.0 packaged identity files are missing.") from exc
+
+    if revision_marker != f"{REVISION}\n".encode("ascii"):
+        raise RuntimeError("ICT 2.0 revision marker does not match the pinned revision.")
+    if hashlib.sha256(manifest_bytes).hexdigest() != ENGINE_MANIFEST_SHA256:
+        raise RuntimeError("ICT 2.0 integrity manifest does not match its pinned SHA-256.")
+
+    try:
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError("ICT 2.0 integrity manifest is invalid.") from exc
+    if (manifest.get("schema_version") != 1
+            or manifest.get("revision") != REVISION
+            or manifest.get("hash_normalization") != "CRLF/CR to LF"):
+        raise RuntimeError("ICT 2.0 integrity manifest identity is invalid.")
+
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        raise RuntimeError("ICT 2.0 integrity manifest has no file inventory.")
+
+    expected_paths = set()
+    for entry in entries:
+        relative = entry.get("path") if isinstance(entry, dict) else None
+        path = PurePosixPath(relative) if isinstance(relative, str) else None
+        if (path is None or path.is_absolute() or ".." in path.parts
+                or "\\" in relative or relative in ("", "integrity_manifest.json")):
+            raise RuntimeError("ICT 2.0 integrity manifest contains an invalid path.")
+        if relative in expected_paths:
+            raise RuntimeError("ICT 2.0 integrity manifest contains duplicate paths.")
+        expected_paths.add(relative)
+    if "REVISION" not in expected_paths:
+        raise RuntimeError("ICT 2.0 integrity manifest does not cover its revision marker.")
+
+    # REVISION is tracked in the parent repository beside the external checkout.
+    actual_paths = set()
+    for path in source.rglob("*"):
+        relative = path.relative_to(source)
+        if "__pycache__" in relative.parts or relative.suffix == ".pyc":
+            continue
+        if ".git" in relative.parts:
+            continue
+        if path.is_symlink():
+            raise RuntimeError("ICT 2.0 package must not contain symbolic links.")
+        if path.is_file():
+            actual_paths.add(relative.as_posix())
+    if actual_paths != expected_paths - {"REVISION"}:
+        raise RuntimeError("ICT 2.0 package file inventory does not match its integrity manifest.")
+
+    for entry in entries:
+        relative = entry["path"]
+        if relative == "REVISION":
+            content = revision_marker
+        else:
+            path = source.joinpath(*PurePosixPath(relative).parts)
+            content = _normalize_lf_bytes(path.read_bytes())
+        if (len(content) != entry.get("size_bytes")
+                or hashlib.sha256(content).hexdigest() != entry.get("sha256")):
+            raise RuntimeError(f"ICT 2.0 packaged file failed integrity validation: {relative}")
+    if include_manifest:
+        return {
+            entry["path"]: (entry["size_bytes"], entry["sha256"])
+            for entry in entries
+        }
+    return REVISION
+
+
 def read_bars(settings, symbol, timeframes):
     with connection(settings):
-        info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")
+        broker_symbol = resolve_mt5_symbol(mt5, symbol)
+        info = checked(mt5.symbol_info(broker_symbol) if broker_symbol else None,
+                       f"símbolo {symbol}")
         rates = {
-            tf: checked(mt5.copy_rates_from_pos(symbol, FRAMES[tf], 0, BAR_COUNT + 1), f"velas {symbol} {tf}")
+            tf: checked(mt5.copy_rates_from_pos(
+                broker_symbol, FRAMES[tf], 0, BAR_COUNT + 1), f"velas {symbol} {tf}")
             for tf in timeframes
         }
     bars = {

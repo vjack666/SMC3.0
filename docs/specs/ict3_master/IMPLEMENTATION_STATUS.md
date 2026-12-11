@@ -25,15 +25,15 @@ Fecha de corte: 2026-12-07.
 | Stop/target/entry/expiry ejecutables | NOT_STARTED | no pertenecen al contrato activo |
 | OOS sintético | VERIFIED | `test_ict3_oos.py`: 18 passed en 2026-12-07 |
 | Sintaxis del consumidor JS | VERIFIED | `node --check app.js` terminó sin error en 2026-12-07 |
-| Suite ICT3 completa | BLOCKED_BY_ENVIRONMENT | suite combinada: 236 pruebas PASS; el total requiere restaurar la revisión fijada de ICT2 |
-| Dataset M15 MT5 reproducible | INSUFFICIENT_EVIDENCE | no existe inventario raw verificado |
+| Regresión disponible | VALIDATED | pytest: 333 passed, 7 skipped; los siete casos Windows se ejecutaron aparte antes de la última corrección aislada de ICT2 |
+| Dataset M15 MT5 reproducible | INSUFFICIENT_EVIDENCE | CSV históricos coinciden con sus hashes, pero su cuenta de origen no está demostrada |
 | Frescura live M15 | INSUFFICIENT_EVIDENCE | no se abrió MT5 ni se capturó una nueva vela en esta tarea |
-| Rechazo OOS de M5/M1 | NOT_STARTED | `ict3_oos.SECONDS` todavía reconoce M5/M1; el uso permitido debe quedar en D1/H4/H1/M15 |
+| Rechazo OOS de M5/M1 | VALIDATED | `test_ict3_oos.py` verifica el rechazo en las entradas OOS; no certifica otros flujos |
 
 ## Qué no afirmar
 
-- Las 236 pruebas ejecutables que pasaron no certifican los casos bloqueados
-  por la dependencia ICT2 ausente.
+- Las suites aprobadas no certifican la operación live ni componentes todavía
+  pendientes de integración.
 - Una prueba OOS sintética no acredita rentabilidad ni cobertura MT5.
 - Campos informativos de stop u objetivo no autorizan órdenes.
 - La presencia del código no demuestra que el servidor esté ejecutándose.

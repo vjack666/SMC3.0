@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from diario import (DATA, ROOT, MT5ConnectionError, chart, config, connection,
-                    journal_path, read_json, save_json, sync, workspace_key)
+                    journal_path, read_json, save_json, sync, validate_active_frame, workspace_key)
 from ict import SYMBOL, ict_chart
 from ict3_weekend import weekend_period
 from poi_history import date_cutoff, scan_poi_history
@@ -222,6 +222,7 @@ class Handler(BaseHTTPRequestHandler):
                 query = parse_qs(url.query)
                 symbol = query.get("symbol", [""])[0]
                 frame = query.get("tf", [""])[0]
+                validate_active_frame(frame)
                 return self.reply(200, self.server.market.read(symbol, frame))
             if url.path == "/api/market-universe":
                 return self.reply(200, self.server.market.universe())
@@ -232,6 +233,7 @@ class Handler(BaseHTTPRequestHandler):
                 symbol = query.get("symbol", [""])[0]
                 frame = query.get("tf", [""])[0]
                 if url.path == "/api/chart":
+                    validate_active_frame(frame)
                     return self.reply(200, chart(config(), symbol, frame))
                 cutoff = int(query["at"][0]) if "at" in query else None
                 if cutoff is not None and not 0 < cutoff < 4102444800:

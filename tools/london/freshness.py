@@ -13,7 +13,14 @@ import math
 import sys
 import time as _time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Mapping, Optional, Sequence
+
+if __package__:
+    from .publication_guard import require_verified_publication
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from publication_guard import require_verified_publication
 
 UTC = dt.timezone.utc
 
@@ -25,10 +32,8 @@ TIMEFRAME_SECONDS = {
     "H4": 14400,
     "H1": 3600,
     "M15": 900,
-    "M5": 300,
-    "M1": 60,
 }
-TIMEFRAME_ORDER = ("D1", "H4", "H1", "M15", "M5", "M1")
+TIMEFRAME_ORDER = ("D1", "H4", "H1", "M15")
 
 STATUSES = (
     "FRESH",
@@ -363,14 +368,16 @@ def classify_series(
 # MT5 adapter
 # ---------------------------------------------------------------------------
 def connect_mt5():
-    import MetaTrader5 as mt5
-    if not mt5.initialize():
-        raise RuntimeError("mt5.initialize failed: %r" % (mt5.last_error(),))
-    return mt5
+    require_verified_publication()
 
 
 def mt5_timeframe(mt5, name: str):
     return getattr(mt5, "TIMEFRAME_" + name)
+
+
+def resolve_broker_symbol(mt5, symbol):
+    from motor_smc.instrumentos import resolve_mt5_symbol
+    return resolve_mt5_symbol(mt5, symbol)
 
 
 def measure_broker_clock(mt5, symbols: Sequence[str],
@@ -390,7 +397,8 @@ def measure_broker_clock(mt5, symbols: Sequence[str],
     usable = 0
     for symbol in symbols:
         try:
-            tick = mt5.symbol_info_tick(symbol)
+            broker_symbol = resolve_broker_symbol(mt5, symbol)
+            tick = mt5.symbol_info_tick(broker_symbol) if broker_symbol else None
         except Exception:
             tick = None
         if tick is None or not getattr(tick, "time", 0):
@@ -466,10 +474,13 @@ def build_report(mt5, cutoff_epoch: int, symbols: Sequence[str], *,
 
     results: dict[str, dict] = {}
     for symbol in symbols:
-        info = mt5.symbol_info(symbol)
-        present = info is not None
+        try:
+            broker_symbol = resolve_broker_symbol(mt5, symbol)
+        except RuntimeError:
+            broker_symbol = None
+        present = broker_symbol is not None
         if present:
-            mt5.symbol_select(symbol, True)
+            mt5.symbol_select(broker_symbol, True)
         cells: dict[str, dict] = {}
         for timeframe in TIMEFRAME_ORDER:
             if not present:
@@ -480,7 +491,7 @@ def build_report(mt5, cutoff_epoch: int, symbols: Sequence[str], *,
                     offset_seconds=offset, interpretation=interpretation)
                 continue
             try:
-                raw = mt5.copy_rates_from_pos(symbol, mt5_timeframe(mt5, timeframe),
+                raw = mt5.copy_rates_from_pos(broker_symbol, mt5_timeframe(mt5, timeframe),
                                               0, int(max_bars))
                 if raw is None:
                     cell = _empty_cell(

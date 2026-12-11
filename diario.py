@@ -10,6 +10,8 @@ from threading import Lock
 
 import MetaTrader5 as mt5
 
+from ict3_contract import AUTHORITY_TIMEFRAMES
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FRAMES = {name: getattr(mt5, "TIMEFRAME_" + name)
@@ -24,6 +26,10 @@ MT5_LOCK = Lock()
 
 class MT5ConnectionError(RuntimeError):
     """Explicitly unavailable terminal, distinct from missing market history."""
+
+
+class MT5AccountIdentityError(RuntimeError):
+    """Active account identity or mode could not be verified."""
 
 
 def read_json(path, default=None):
@@ -53,11 +59,26 @@ def checked(result, operation):
     return result
 
 
+def monitor_profile_path(root=ROOT):
+    profile_root = root if root.name == "SMC3.0" else root.parent.parent / "SMC3.0"
+    return profile_root / "data" / "cuenta-monitor.json"
+
+
 def config():
-    settings = read_json(DATA / "cuenta.json")
-    if not settings or not settings.get("login"):
-        raise RuntimeError("Falta configurar data/cuenta.json.")
+    settings = read_json(monitor_profile_path())
+    if not isinstance(settings, dict):
+        raise RuntimeError("Falta configurar el perfil privado del monitor.")
+    validate_account_profile(settings)
     return settings
+
+
+def validate_account_profile(settings):
+    if (not isinstance(settings, dict)
+            or type(settings.get("login")) is not int or settings["login"] <= 0
+            or not isinstance(settings.get("server"), str) or not settings["server"].strip()
+            or not isinstance(settings.get("terminal"), str) or not settings["terminal"].strip()
+            or settings.get("trade_mode") != "DEMO"):
+        raise RuntimeError("Perfil privado de cuenta DEMO inválido.")
 
 
 def journal_path(settings):
@@ -66,17 +87,24 @@ def journal_path(settings):
 
 
 def verify_account(settings):
+    validate_account_profile(settings)
     terminal = mt5.terminal_info()
     if terminal is None or not terminal.connected:
         raise MT5ConnectionError("MT5 está desconectado.")
-    account = checked(mt5.account_info(), "cuenta")
-    if (account.login, account.server) != (settings["login"], settings["server"]):
-        raise RuntimeError("La cuenta activa de MT5 no coincide con la del diario.")
+    account = mt5.account_info()
+    if account is None:
+        raise MT5AccountIdentityError("No se pudo verificar la identidad de la cuenta MT5.")
+    if (getattr(account, "login", None), getattr(account, "server", None)) != (
+            settings["login"], settings["server"]):
+        raise MT5AccountIdentityError("La cuenta activa de MT5 no coincide con la del diario.")
+    if getattr(account, "trade_mode", None) != getattr(mt5, "ACCOUNT_TRADE_MODE_DEMO", object()):
+        raise MT5AccountIdentityError("La cuenta activa de MT5 no es DEMO.")
     return account
 
 
 @contextmanager
 def connection(settings):
+    validate_account_profile(settings)
     with MT5_LOCK:
         if not mt5.initialize(settings["terminal"], timeout=5000):
             raise MT5ConnectionError(f"Abre MetaTrader 5 en la cuenta del diario. {mt5.last_error()}")
@@ -229,7 +257,13 @@ def workspace_key(symbol, frame):
     return f"{symbol}/{frame}"
 
 
+def validate_active_frame(frame):
+    if frame not in AUTHORITY_TIMEFRAMES:
+        raise ValueError("Temporalidad no admitida; usa D1, H4, H1 o M15.")
+
+
 def chart(settings, symbol, frame):
+    validate_active_frame(frame)
     workspace_key(symbol, frame)
     with connection(settings):
         info = checked(mt5.symbol_info(symbol), f"símbolo {symbol}")

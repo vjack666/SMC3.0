@@ -437,13 +437,16 @@ function saveReferences(next) {
 function drawReferenceControls() {
   const ref = selectedReference();
   const symbol = ref && referenceInstrument(ref.symbol);
+  const activeFrame = ref && ['D1', 'H4', 'H1', 'M15'].includes(ref.tf);
   $('referenceSaved').hidden = !ref;
   $('referenceActions').hidden = !symbol;
+  $('referenceOpen').disabled = !activeFrame;
   $('referenceDxy').hidden = ref?.symbol.split(':').at(-1) !== 'DXY';
   $('referenceMeasure').disabled = !referenceMatches(ref, chartScope);
   if (!ref) return;
   message('referenceSource', ref.symbol + ' · ' + ref.tf + ' · TradingView manual' +
-    (symbol ? (referenceMatches(ref, chartScope) ? ' · Gráfico MT5: ' : ' · Buscar en MT5: ') + symbol
+    (!activeFrame ? ' · Referencia histórica: marco no disponible en el gráfico activo.'
+      : symbol ? (referenceMatches(ref, chartScope) ? ' · Gráfico MT5: ' : ' · Buscar en MT5: ') + symbol
       : ' · Sin equivalente MT5 en esta cuenta.'));
   const data = ref.measurement;
   if (!data || !referenceMatches(ref, data)) {
@@ -1947,7 +1950,7 @@ $('referenceSelect').addEventListener('change', () => {
 $('referenceOpen').addEventListener('click', () => {
   const ref = selectedReference();
   const symbol = ref && referenceInstrument(ref.symbol);
-  if (!symbol) return;
+  if (!symbol || !['D1', 'H4', 'H1', 'M15'].includes(ref.tf)) return;
   reviewAt = null;
   $('symbol').value = symbol;
   $('tf').value = ref.tf;

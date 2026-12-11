@@ -1,5 +1,7 @@
 """Publicación y verificación remota de snapshots ICT 3.0 Londres.
 
+La publicación está deshabilitada hasta verificar la procedencia del feed.
+
 Uso:
   python publish_london.py --repo <root> --folder reports/ict3_london --message "..."
   python publish_london.py --verify-only --sha <commit> --folder reports/ict3_london
@@ -16,6 +18,11 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+if __package__:
+    from .publication_guard import require_verified_publication
+else:
+    from publication_guard import require_verified_publication
 
 REPO_SLUG = "vjack666/SMC3.0"
 BRANCH = "main"
@@ -40,6 +47,7 @@ def push_folder(repo_root, folder, message):
 
 
 def push_paths(repo_root, paths, message):
+    require_verified_publication()
     repo_root = Path(repo_root).resolve()
     target = f"https://github.com/{REPO_SLUG}.git"
     allowed = tuple(p.rstrip("/") for p in paths)
@@ -119,6 +127,8 @@ def main(argv=None):
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--sha", default=None, help="commit SHA to verify")
     args = parser.parse_args(argv)
+    if not args.verify_only:
+        require_verified_publication()
     sha = args.sha or run(["git", "rev-parse", "HEAD"], cwd=args.repo).strip()
     if not args.verify_only:
         sha = push_folder(args.repo, args.folder, args.message)

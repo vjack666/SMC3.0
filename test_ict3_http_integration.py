@@ -9,10 +9,12 @@ import threading
 import unittest
 from unittest.mock import patch
 
+import diario
 import ict
 import smc
 from ict3_confirm import MODE
 from motor_smc.instrumentos import ALERT_SYMBOLS
+from motor_smc.servicio import MarketPanel
 from smc import LOCAL, Handler, LocalServer
 from test_ict3_confirm import RETEST, make_event
 from test_ict3_causality import forbidden_keys
@@ -197,6 +199,55 @@ class Ict3HttpIntegrationTests(unittest.TestCase):
         self.assertEqual(payload, {"error": "MT5 sin historial M15"})
         self.assertEqual(reads, [EXPECTED_PROFILE])
         self.assertNotIn("ict3", payload)
+
+    def test_chart_and_market_reject_unsupported_frames_before_mt5(self):
+        panel = MarketPanel()
+        previous_market = self.server.market
+        self.server.market = panel
+        try:
+            with patch.object(diario, "connection") as connection, \
+                 patch.object(diario.mt5, "symbol_info") as symbol_info, \
+                 patch.object(diario.mt5, "copy_rates_from_pos") as rates:
+                for frame in ("M1", "M5", "H2"):
+                    for endpoint in ("chart", "market"):
+                        with self.subTest(frame=frame, endpoint=endpoint):
+                            status, _, body = self.get(
+                                f"/api/{endpoint}?symbol=EURUSD&tf={frame}")
+                            self.assertEqual(status, 400)
+                            self.assertIn("D1, H4, H1 o M15", json.loads(body)["error"])
+                    with self.assertRaises(ValueError):
+                        diario.chart({}, "EURUSD", frame)
+                    with self.assertRaises(ValueError):
+                        panel.read("EURUSD", frame)
+                connection.assert_not_called()
+                symbol_info.assert_not_called()
+                rates.assert_not_called()
+                self.assertEqual(panel.scopes, {})
+        finally:
+            self.server.market = previous_market
+
+    def test_chart_and_market_accept_each_active_frame(self):
+        panel = MarketPanel()
+        previous_market = self.server.market
+        self.server.market = panel
+        try:
+            with patch.object(smc, "chart", return_value={"digits": 5, "rows": []}) as chart:
+                for frame in EXPECTED_PROFILE:
+                    with self.subTest(frame=frame):
+                        status, _, body = self.get(f"/api/chart?symbol=EURUSD&tf={frame}")
+                        self.assertEqual(status, 200)
+                        self.assertEqual(json.loads(body)["rows"], [])
+                        chart.assert_called_with({}, "EURUSD", frame)
+                        status, _, body = self.get(f"/api/market?symbol=EURUSD&tf={frame}")
+                        self.assertEqual(status, 200)
+                        self.assertEqual(json.loads(body)["state"], "loading")
+                        self.assertIn(("EURUSD", frame), panel.scopes)
+        finally:
+            self.server.market = previous_market
+
+    def test_historical_workspace_keys_remain_readable(self):
+        for frame in ("M1", "M5"):
+            self.assertEqual(diario.workspace_key("EURUSD", frame), f"EURUSD/{frame}")
 
 
 if __name__ == "__main__":
