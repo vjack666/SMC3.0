@@ -1,0 +1,156 @@
+{
+  "schema": "ict3-reference-dataset/1",
+  "purpose": "REFERENCE_ONLY_NOT_MT5_GAP_FILL",
+  "provider": "Dukascopy",
+  "retrieval_tool": "dukascopy-node",
+  "retrieval_tool_version": "1.52.0",
+  "npm_dist_integrity": "sha512-VPViDrl0JSoZLtZfm59C1fOx8Tz5p1PAola91Vjck/BUeXUW8JOnf7ZFnTCKRfVqKxWwzEvpFp3kWIeWBhtcRg==",
+  "price_type": "bid",
+  "timestamp_basis": "Unix epoch milliseconds UTC",
+  "range_from_utc_inclusive": "2025-07-15T00:00:00Z",
+  "range_to_utc_exclusive": "2025-09-10T00:00:00Z",
+  "instrument_mapping": {
+    "DE40": "deuidxeur",
+    "US30": "usa30idxusd",
+    "US500": "usa500idxusd",
+    "USTEC": "usatechidxusd"
+  },
+  "timeframes": [
+    "D1",
+    "H4",
+    "H1",
+    "M15"
+  ],
+  "source_archive_mutated": false,
+  "approved_for_strategy_replay": false,
+  "files": [
+    {
+      "file": "deuidxeur-d1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "bd410d9f6f47be30844d38218ce390f23922bf4203c1ada2e0b29b1ab378f2a7",
+      "bytes": 3108,
+      "rows": 57,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757376000000
+    },
+    {
+      "file": "deuidxeur-h1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "7bda786a314ba90f37ef08a3f50996d927a95717a03dc0298e9981e762935290",
+      "bytes": 73898,
+      "rows": 1368,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757458800000
+    },
+    {
+      "file": "deuidxeur-h4-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "e30f2f620d5ad5a4b6f99d51a0c3577f42b90b0a853b3c3c73bcdf505d191f35",
+      "bytes": 18494,
+      "rows": 342,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757448000000
+    },
+    {
+      "file": "deuidxeur-m15-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "3299bce7e6034814e9bede75a328501f0ea72a7c3d32f44661841611df8d42f6",
+      "bytes": 247126,
+      "rows": 4576,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757461500000
+    },
+    {
+      "file": "usa30idxusd-d1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "26491f8521636be4c07e780af1e175b555828ec91120b7ac097ec75ee8ffe950",
+      "bytes": 3108,
+      "rows": 57,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757376000000
+    },
+    {
+      "file": "usa30idxusd-h1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "dcb85f6acd49ce42920b513b49390fa0eda58a5f570ca104e32f9990d2e92a87",
+      "bytes": 73902,
+      "rows": 1368,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757458800000
+    },
+    {
+      "file": "usa30idxusd-h4-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "89dee26c174f89e14bd0f99647a8cf5c4e17ec0d1ae812acd9a0440cff59c635",
+      "bytes": 18498,
+      "rows": 342,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757448000000
+    },
+    {
+      "file": "usa30idxusd-m15-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "d08978f52bb325948c750443352ed2159437000ce7bf7e12d11a6c7a7d7110bc",
+      "bytes": 247566,
+      "rows": 4584,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757461500000
+    },
+    {
+      "file": "usa500idxusd-d1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "d7935752deea8dcd4700cf9793753acacdda59d5e0f7cc75cbcafcfd4e2f536f",
+      "bytes": 2880,
+      "rows": 57,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757376000000
+    },
+    {
+      "file": "usa500idxusd-h1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "c37f85373d625d5e22baaccc048ff4205b30ec8a5aa09fde71635a10d0fb04c6",
+      "bytes": 68430,
+      "rows": 1368,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757458800000
+    },
+    {
+      "file": "usa500idxusd-h4-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "b8c15b1d05c98f91a682cc0a8a201730a60b500a50e28aace7849a4bd313eb3e",
+      "bytes": 17130,
+      "rows": 342,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757448000000
+    },
+    {
+      "file": "usa500idxusd-m15-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "7affe44603e2755a0bfd68cbeba541e0116233f2f53fc550ff8129493ed3a975",
+      "bytes": 229230,
+      "rows": 4584,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757461500000
+    },
+    {
+      "file": "usatechidxusd-d1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "d5dbbac92481d68915f524b58b143d282af0b9dbb2fcdf0d5a2aec8f19cd3951",
+      "bytes": 3093,
+      "rows": 57,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757376000000
+    },
+    {
+      "file": "usatechidxusd-h1-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "7170a2da198ba6f3f64824ad1e9c2a7957b84405675655f8d5237e9a7a1ea75d",
+      "bytes": 73503,
+      "rows": 1368,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757458800000
+    },
+    {
+      "file": "usatechidxusd-h4-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "d0e7712d20fb670d19ff896b599496c4f608af8c7f0dd8056c308ff30cc528c1",
+      "bytes": 18403,
+      "rows": 342,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757448000000
+    },
+    {
+      "file": "usatechidxusd-m15-bid-2025-07-15-2025-09-10.csv",
+      "sha256": "57ae13f69dd20426a07d5b0c3783b6fe7d6a2def11448762550385e86b352e6d",
+      "bytes": 245600,
+      "rows": 4584,
+      "first_timestamp_ms": 1752537600000,
+      "last_timestamp_ms": 1757461500000
+    }
+  ]
+}

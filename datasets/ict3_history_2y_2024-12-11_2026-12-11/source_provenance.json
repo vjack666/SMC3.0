@@ -1,0 +1,117 @@
+{
+  "acquired_at_utc": "2026-12-11T13:07:05Z",
+  "data_hashes": {
+    "csv_files": 3284,
+    "csv_hashes_in_manifest": true,
+    "dukascopy_cache_bytes": 32379913,
+    "dukascopy_cache_files": 1512,
+    "dukascopy_cache_manifest_sha256": "cc51ec1e61d967e0769b24fffa80956dbf387a68dcf3e8959387ebec1a667d06",
+    "manifest_after_gap_summary_correction_and_time_semantics_sha256": "69c8019b8c3474f9546cea97ef7273487067ed53862cda344ac818e232f4b0dc",
+    "original_manifest_sha256": "a264020d5437092daa5147ccf02176513b2282f18c94ece1dc5d35afec4f837e"
+  },
+  "data_quality_status": "REVIEW_REQUIRED",
+  "dataset_id": "ict3_history_2y_2024-12-11_2026-12-11",
+  "download_errors": 0,
+  "download_status": "COMPLETE",
+  "integrity_verification": {
+    "bytes": 160005276,
+    "files": 3284,
+    "raw_intervals_over_one_nominal_bar": 18319,
+    "rows": 2141039,
+    "status": "PASS",
+    "verification_scope": "raw hash, schema, ordered timestamps, OHLC and manifest consistency; not calendar-based replay certification",
+    "verifier": "tools/verify_ict3_history.py at worktree module3-historical-certification-20261209 commit 4e88fb4"
+  },
+  "post_acquisition_corrections": [
+    "Fixed only TOTAL largest_gap_seconds for Dukascopy UKOUSD/D1 and USOUSD/D1 from 0 to 86400 based on their 730 rows each. Original generated manifest preserved as manifest_acquisition_original.json.",
+    "Added vendor-documented UTC semantics for the new MT5 API acquisition; no CSV bytes changed."
+  ],
+  "preservation": {
+    "mt5_and_dukascopy_kept_separate": true,
+    "new_data_written_to_versioned_directory": true,
+    "no_interpolation_or_provider_fallback": true,
+    "old_archive_read_or_modified": false,
+    "only_timeframes": [
+      "D1",
+      "H4",
+      "H1",
+      "M15"
+    ],
+    "orders_placed": false
+  },
+  "provider_sessions": [
+    {
+      "mode": "DEMO",
+      "old_offset_imported": false,
+      "provider": "MT5",
+      "python_package": "5.0.6231",
+      "rows": 1993807,
+      "series": 124,
+      "server": "MetaQuotes-Demo",
+      "symbols": 31,
+      "terminal_build": 6380,
+      "terminal_version": [
+        500,
+        6380,
+        "5 Dec 2026"
+      ],
+      "time_basis": "UTC per https://www.mql5.com/en/docs/python_metatrader5/mt5copyratesrange_py",
+      "timeframes": [
+        "D1",
+        "H4",
+        "H1",
+        "M15"
+      ]
+    },
+    {
+      "instrument_mapping": {
+        "UKOUSD": "brentcmdusd",
+        "USOUSD": "lightcmdusd"
+      },
+      "npm_integrity": "sha512-VPViDrl0JSoZLtZfm59C1fOx8Tz5p1PAola91Vjck/BUeXUW8JOnf7ZFnTCKRfVqKxWwzEvpFp3kWIeWBhtcRg==",
+      "npm_tarball": "https://registry.npmjs.org/dukascopy-node/-/dukascopy-node-1.52.0.tgz",
+      "package": "dukascopy-node@1.52.0",
+      "price_type": "bid",
+      "provider": "Dukascopy",
+      "rows": 147232,
+      "series": 8,
+      "time_basis": "UTC epoch milliseconds per https://www.dukascopy-node.app/output-formats",
+      "timeframes": [
+        "D1",
+        "H4",
+        "H1",
+        "M15"
+      ]
+    }
+  ],
+  "remaining_review": {
+    "B4_archive_status": "PARTIAL; no replay certification",
+    "MT5_unexpected_gaps_over_7d": 16,
+    "affected_period": "July–September 2025, roughly 48–55 days",
+    "affected_symbols": [
+      "DE40",
+      "USTEC",
+      "US500",
+      "US30"
+    ],
+    "versioned_historical_session_calendar": "missing"
+  },
+  "requested_range_utc": {
+    "from_inclusive": "2024-12-11T00:00:00Z",
+    "to_exclusive": "2026-12-11T00:00:00Z"
+  },
+  "schema": "ict3-acquisition-receipt/1",
+  "source_tree": {
+    "collector_path": "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\tools\\london\\archive_two_years.py",
+    "collector_sha256": "0ff364831cce02b3513d274fff7b680339d13dd8589340bac8f81058c7c7c3ea",
+    "git_head": "28d16fdadca5ad363ef2070cb3b24c319982c49c",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.12.16",
+    "supporting_hashes": {
+      "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\motor_smc\\instrumentos.py": "b9db0c6940f6260f5e9e1dae6d6434e590b40d8e5f6d9774c5d051ba9239d5f7",
+      "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\tools\\london\\freshness.py": "6e849d520f54258069a7eb0b648dac8b2da84254a2042586bd66dc2baa05790b"
+    },
+    "working_tree_was_dirty": true
+  },
+  "status": "PARTIAL"
+}

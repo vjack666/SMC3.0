@@ -1,0 +1,5 @@
+datasets/** -text
+reports/ict3_gap_recovery_2026-12-11/** -text
+reports/ict3_history_2y_2024-12-11_2026-12-11/** -text
+reports/ict3_london/reconstructed/** -text
+reports/ict3_london/snapshots/** -text

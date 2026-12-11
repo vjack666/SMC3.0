@@ -1,0 +1,69 @@
+{
+  "calendar_policy": "Store a separately versioned provider/symbol/timeframe calendar per effective date. Current MT5 weekly sessions alone do not certify historical closures.",
+  "policy": "append-only: each provider/server/contract change creates a new dataset version; never merge provider bars or silently substitute symbols",
+  "providers": [
+    {
+      "adapter": "MetaTrader5 Python API copy_rates_range",
+      "adapter_version": "5.0.6231",
+      "contract_mapping_source": "motor_smc/instrumentos.py at recorded source hash",
+      "fallbacks_allowed": false,
+      "provider_id": "MT5",
+      "server_id": "MetaQuotes-Demo",
+      "symbols": [
+        "EURUSD",
+        "EURAUD",
+        "EURCAD",
+        "EURCHF",
+        "EURGBP",
+        "EURJPY",
+        "EURNZD",
+        "AUDCAD",
+        "AUDCHF",
+        "AUDJPY",
+        "AUDUSD",
+        "GBPUSD",
+        "GBPAUD",
+        "GBPCAD",
+        "GBPCHF",
+        "GBPJPY",
+        "GBPNZD",
+        "NZDCAD",
+        "NZDCHF",
+        "NZDJPY",
+        "NZDUSD",
+        "USDCAD",
+        "USDCHF",
+        "USDJPY",
+        "CADCHF",
+        "CADJPY",
+        "DE40",
+        "USTEC",
+        "US500",
+        "US30",
+        "XAUUSD"
+      ],
+      "terminal_build": 6380,
+      "timestamp_basis": "UTC Unix epoch per vendor documentation"
+    },
+    {
+      "adapter": "dukascopy-node CLI",
+      "adapter_version": "1.52.0",
+      "fallbacks_allowed": false,
+      "instruments": {
+        "UKOUSD": "brentcmdusd",
+        "USOUSD": "lightcmdusd"
+      },
+      "npm_dist_integrity": "sha512-VPViDrl0JSoZLtZfm59C1fOx8Tz5p1PAola91Vjck/BUeXUW8JOnf7ZFnTCKRfVqKxWwzEvpFp3kWIeWBhtcRg==",
+      "price_type": "bid",
+      "provider_id": "Dukascopy",
+      "timestamp_basis": "UTC Unix epoch milliseconds per dukascopy-node docs"
+    }
+  ],
+  "schema": "ict3-provider-registry/1",
+  "timeframes": [
+    "D1",
+    "H4",
+    "H1",
+    "M15"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "RECONSTRUCTED_NOT_ORIGINAL_CAPTURE",
+  "london_date": "2026-12-07",
+  "cutoff_utc": "2026-12-07T08:15:00Z",
+  "cutoff_london": "2026-12-07T08:15:00+00:00",
+  "source": "MetaQuotes-Demo MT5 historical bars retained on 2026-12-09",
+  "profile": ["D1", "H4", "H1", "M15"],
+  "broker_clock_offset_seconds": 7200,
+  "offset_evidence": "Measured in the validated 2026-12-09 London snapshot; not measured on 2026-12-07.",
+  "validation": "PASS",
+  "exported_mt5_symbols": 31,
+  "unavailable_symbols": ["UKOUSD", "USOUSD"],
+  "entry_authorized": false,
+  "latest_pointer_updated": false,
+  "published": false,
+  "limitations": [
+    "This is a replay from present-day historical bars, not an original point-in-time capture.",
+    "Historical broker-clock offsets and later broker corrections cannot be verified from the missing original snapshot.",
+    "Brent and WTI are absent from the MT5 feed and are not inserted into this MT5 analysis."
+  ]
+}

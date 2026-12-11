@@ -1,0 +1,70 @@
+{
+  "checked_at_utc": "2026-12-11T13:01:01.254298+00:00",
+  "server": "MetaQuotes-Demo",
+  "trade_mode": "DEMO",
+  "terminal_version": [
+    500,
+    6380,
+    "5 Dec 2026"
+  ],
+  "terminal_build": 6380,
+  "terminal_connected": true,
+  "mt5_python_version": "5.0.6231",
+  "mt5_symbols_available": [
+    "EURUSD",
+    "EURAUD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURNZD",
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDUSD",
+    "GBPUSD",
+    "GBPAUD",
+    "GBPCAD",
+    "GBPCHF",
+    "GBPJPY",
+    "GBPNZD",
+    "NZDCAD",
+    "NZDCHF",
+    "NZDJPY",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY",
+    "CADCHF",
+    "CADJPY",
+    "DE40",
+    "USTEC",
+    "US500",
+    "US30",
+    "XAUUSD"
+  ],
+  "expected_dukascopy_only_symbols": [
+    "UKOUSD",
+    "USOUSD"
+  ],
+  "approved_timeframes": [
+    "D1",
+    "H4",
+    "H1",
+    "M15"
+  ],
+  "requested_range_utc": {
+    "from_inclusive": "2024-12-11T00:00:00Z",
+    "to_exclusive": "2026-12-11T00:00:00Z"
+  },
+  "acquisition_script": "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\tools\\london\\archive_two_years.py",
+  "acquisition_script_sha256": "0ff364831cce02b3513d274fff7b680339d13dd8589340bac8f81058c7c7c3ea",
+  "supporting_hashes": {
+    "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\tools\\london\\freshness.py": "6e849d520f54258069a7eb0b648dac8b2da84254a2042586bd66dc2baa05790b",
+    "C:\\Users\\v_jac\\Desktop\\MT5-POI-Compartido\\SMC3.0\\motor_smc\\instrumentos.py": "b9db0c6940f6260f5e9e1dae6d6434e590b40d8e5f6d9774c5d051ba9239d5f7"
+  },
+  "project_head": "28d16fdadca5ad363ef2070cb3b24c319982c49c",
+  "active_archive_read_or_modified": false,
+  "old_broker_offset_imported": false,
+  "orders_placed": false
+}

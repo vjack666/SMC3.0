@@ -1,0 +1,63 @@
+{
+  "active_dataset_id": "ict3_history_2y_2024-12-11_2026-12-11",
+  "datasets": [
+    {
+      "b4_status": "PARTIAL",
+      "dataset_id": "ict3_history_2y_2024-12-11_2026-12-11",
+      "independent_integrity": "PASS",
+      "manifest_sha256": "69c8019b8c3474f9546cea97ef7273487067ed53862cda344ac818e232f4b0dc",
+      "path": "SMC3.0/datasets/ict3_history_2y_2024-12-11_2026-12-11",
+      "provider_registry": "SMC3.0/datasets/ict3_history_2y_2024-12-11_2026-12-11/provider_registry.json",
+      "range_utc": {
+        "from_inclusive": "2024-12-11T00:00:00Z",
+        "to_exclusive": "2026-12-11T00:00:00Z"
+      },
+      "rows_by_provider": {
+        "Dukascopy": 147232,
+        "MT5": 1993807
+      },
+      "source_provenance_sha256": "9e0a6c2230b33b098dcf9364ae0e056ef9e59243ed52a54d6ed71032f51f6495",
+      "status": "ACTIVE_FOR_WORK_B4_PARTIAL",
+      "use_for_strategy_replay": false,
+      "verification_report": "SMC3.0/reports/ict3_history_2y_2024-12-11_2026-12-11/verify_ict3_history.json",
+      "verification_report_sha256": "200f2cb1b2a11c71ca4a1f76a4529cea1bb616d6bfbbc30235cfafd034bd35aa",
+      "verified_rows": 2141039,
+      "verified_bytes": 160005276,
+      "raw_gaps_over_nominal": 18319,
+      "gaps_over_seven_days": 16,
+      "calendar_status": "UNVERIFIED_NO_VERSIONED_PROVIDER_CALENDAR",
+      "replay_utc_eligibility": "UNVERIFIED"
+    },
+    {
+      "acquisition_log": "missing",
+      "dataset_id": "ict3_history_2y_2024-12-09_2026-12-09",
+      "manifest_sha256": "caaf8ea7cc9af4aa42524d0c25d79311c260b2dd846c56147e8611b2f105f601",
+      "path": "SMC3.0/datasets/legacy_unverified/ict3_history_2y_2024-12-09_2026-12-09",
+      "status": "LEGACY_UNVERIFIED_PRESERVED",
+      "use_for_strategy_replay": false
+    },
+    {
+      "dataset_id": "reference_dukascopy_indices_2025-07-15_2025-09-10",
+      "path": "SMC3.0/datasets/legacy_reference/dukascopy_indices_probe_2025-07-15_2025-09-10",
+      "status": "LEGACY_REFERENCE_REPLACED",
+      "provider": "Dukascopy",
+      "symbols": [
+        "DE40",
+        "US30",
+        "US500",
+        "USTEC"
+      ],
+      "timeframes": [
+        "D1",
+        "H4",
+        "H1",
+        "M15"
+      ],
+      "manifest_sha256": "03b54954ee6ae8d6b2f29952340e178fd5eff20043f9aef12609c3b5d267044b",
+      "use_for_strategy_replay": false,
+      "approved_ict3_provider": false
+    }
+  ],
+  "policy": "Append-only dataset versions. Never overwrite or merge providers. Preserve rejected or uncertain source files. A provider/server change creates a new dataset version and registry entry.",
+  "schema": "ict3-history-catalog/1"
+}

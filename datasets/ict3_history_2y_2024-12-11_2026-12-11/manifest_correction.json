@@ -1,0 +1,29 @@
+{
+  "additional_annotation": "Added vendor-documented UTC time basis for this new MT5 API acquisition; raw CSVs unchanged.",
+  "changes": [
+    {
+      "after": 86400,
+      "before": 0,
+      "provider": "Dukascopy",
+      "rows": 730,
+      "symbol": "UKOUSD",
+      "timeframe": "D1"
+    },
+    {
+      "after": 86400,
+      "before": 0,
+      "provider": "Dukascopy",
+      "rows": 730,
+      "symbol": "USOUSD",
+      "timeframe": "D1"
+    }
+  ],
+  "corrected_manifest_sha256": "0189077a43d4e094a08fa0550f2d4e7ac65f846fc6f475640850f31b338f7418",
+  "created_at_utc": "2026-12-11T13:10:38.114808+00:00",
+  "final_manifest_sha256": "69c8019b8c3474f9546cea97ef7273487067ed53862cda344ac818e232f4b0dc",
+  "original_manifest_file": "manifest_acquisition_original.json",
+  "original_manifest_sha256": "a264020d5437092daa5147ccf02176513b2282f18c94ece1dc5d35afec4f837e",
+  "reason": "TOTAL largest_gap_seconds used a different definition than monthly entries/verifier",
+  "schema": "ict3-manifest-correction/1",
+  "source_csvs_changed": false
+}
