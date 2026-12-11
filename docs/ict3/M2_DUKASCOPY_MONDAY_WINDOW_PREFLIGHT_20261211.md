@@ -2,7 +2,7 @@
 
 ## Scope and current state
 
-This is an isolated candidate based on runtime commit `6dd8c7f578047171454886a149c88bf89b539202`. It addresses only how the Dukascopy session reader handles the Sunday-to-Monday boundary for Brent (`UKOUSD`) and WTI (`USOUSD`). It is not installed in the scheduled runtime, does not change tasks or account settings, and has not produced a live snapshot.
+This candidate was prepared on runtime commit `6dd8c7f578047171454886a149c88bf89b539202`. It addresses only how the Dukascopy session reader handles the Sunday-to-Monday boundary for Brent (`UKOUSD`) and WTI (`USOUSD`). The one-file change was promoted to the scheduled runtime at 2026-12-11 17:46 UTC as recorded below. No task or account setting changed, and no live snapshot has been produced.
 
 The Friday 2026-12-11 London and New York capture/read jobs remain failed because ICT2 was missing when they ran. They remain excluded from the M2 count (0/10). That blocker is separate from this oil-feed risk.
 
@@ -29,4 +29,13 @@ This result is a candidate preflight, not credit for any London or New York sess
 
 ## Promotion and rollback
 
-No runtime write has been made. Promotion requires M2/M3–6 coordination, no active session worker, the normal safe window, a clean pre-promotion backup/hash of `dukascopy_session.py`, and a no-MT5/no-publish preflight in the scheduler environment. If promoted and any check regresses, restore only the file from pre-promotion runtime commit `6dd8c7f578047171454886a149c88bf89b539202`, verify its hash and repeat the no-MT5 preflight. Keep the ICT2 pin provisioning and its rollback separate; do not alter the scheduled tasks, account, clock, feeds, or GitHub publication workflow.
+The M2/M3–6 coordination confirmed no concurrent runtime write and no M3–6 promotion of `dukascopy_session.py`. Before the write, all four scheduled session tasks were `Ready`, no session dispatcher/capture/publisher process was active, and the code path was outside the scheduled service windows. The actual scheduler Python executable and runtime cwd were used for a no-MT5/no-publish preflight.
+
+At 2026-12-11 17:46:25 UTC, candidate commit `c029d42b4e85ffeb22d07d58a962d8a627d57f94` was copied to `C:\Users\v_jac\.codex\worktrees\ict3-session-runtime\SMC3.0\tools\london\dukascopy_session.py`.
+
+- Previous runtime file SHA-256: `d0215801d7096af67f89f740f15da983c3b7b25b323fca9da74195f373b313b1`.
+- Pre-write backup: `C:\Users\v_jac\.codex\worktrees\ict3-m2-duka-sunday-20261211\rollback\dukascopy_session.py.6dd8c7f.before`, SHA-256 identical to the previous file.
+- Promoted runtime file SHA-256: `d9f91facc58797d5db688695f0ccd2d8b7382c03b5f7c6dfc37acdd1f2cf853f`, identical to the tested candidate.
+- Post-write verification in the exact scheduled interpreter/cwd: `ict.engine()` loaded five components at ICT2 revision `f453bf2a9d35997cec774048a7ead25237399ac9`; `MetaTrader5.initialize` was guarded and never called. The schedule helper returned Brent Monday 01:00 UTC, WTI Sunday 23:00 UTC, and no Brent Sunday open. `git diff --check` passed.
+
+If any check regresses, restore only the saved `dukascopy_session.py` backup to the runtime path and verify its SHA-256 returns to `d0215801d7096af67f89f740f15da983c3b7b25b323fca9da74195f373b313b1`; then repeat the no-MT5 preflight. Keep the ICT2 pin provisioning and its rollback separate. No task, account, clock, feed, or GitHub publication workflow was altered. The actual scheduled Dec 13/14 oil feed and final Monday candle still require evidence; the implementation has not earned live-session credit.
