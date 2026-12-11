@@ -493,3 +493,9 @@ M2WaitingAudit20261211 -->|recorded in| Log["docs/ict3/BITACORA_IA.md"]
 - La propuesta de ordenar por cercanía y mostrar el estocástico como contexto es una ampliación propuesta para M3, no una funcionalidad certificada.
 - La certificación de datos corresponde a M4, la evaluación fuera de muestra a M5 y la integración y release a M6. Conservar D1/H4/H1/M15 y observación sin órdenes.
 - Evidencia: `docs/ict3/00_PLAN_TRABAJO_ICT3.md`, secciones Módulos 3–6; nueve pruebas del monitor pasaron previamente con datos simulados. No se verificó operación MT5 en vivo.
+
+## 2026-12-11 - Plan de automatización del seguimiento
+
+- `docs/ict3/PLAN_AUTOMATIZACION.md` propone un agente de seguimiento continuo con contexto persistente por instrumento, eventos causales y noticias entregadas por el sistema.
+- El plan maestro enlaza la propuesta desde M3; M1 y M4–M7 proporcionan supervisión, calidad de datos, evaluación, integración y adaptación.
+- Mantener observe-only, D1/H4/H1/M15 y el descanso semanal vigente hasta definir y verificar su convivencia con la supervisión continua. No hay agente desplegado ni operación 24 horas certificada.

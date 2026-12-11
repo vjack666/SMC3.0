@@ -816,3 +816,10 @@ Estado del objetivo: PARTIAL, no completo. Cierre requiere cinco días hábiles 
 - Resultado: M3 reúne descubrimiento, radar e interfaz; proximidad porcentual y estocástico informativo son ampliaciones propuestas. M4, M5 y M6 cubren datos, evaluación y release, respectivamente.
 - Evidencia: `00_PLAN_TRABAJO_ICT3.md`, secciones M3–M6. Las nueve pruebas del monitor citadas en la conversación usaron datos simulados; no se comprobó MT5 en vivo.
 - Siguiente paso: precisar los criterios de proximidad sin convertir la watchlist en filtro previo ni alterar las guardas observe-only y M15 mínimo.
+
+## 2026-12-11 18:34 Ecuador — Plan de automatización del seguimiento
+
+- Objetivo: publicar el plan de un agente que siga escenarios vela a vela con contexto persistente de temporalidades y noticias del sistema.
+- Resultado: propuesta `PLAN_AUTOMATIZACION.md`, enlazada desde el Módulo 3 del plan maestro; no se implementó ni activó el agente.
+- Restricciones: D1/H4/H1/M15, solo observación, continuidad verificable y datos faltantes explícitos. El descanso semanal existente no se modificó.
+- Siguiente paso: definir la convivencia del servicio 24 horas con el descanso semanal y verificar las fuentes reales de noticias antes de diseñar su integración.

@@ -85,6 +85,8 @@ Recuperar `fix/ict3-session-certification-20261208`, PR #3 y `ict3-ny-read-test-
 
 Recuperar `watchlist.py`, `fvg_context.py`, correcciones causales M15 y restricciones OOS compatibles. Mantener el descubrimiento dinámico sin selección de oportunidades codificada; la watchlist es salida, no filtro de descubrimiento. Validar BOS, CHOCH, FVG, OB, PDH/PDL, liquidez, retest e invalidación con datos cerrados y sin mirar el futuro. Integrar radar e interfaz y generar cuatro gráficos genuinos por instrumento seleccionado. Cero oportunidades es un resultado válido.
 
+Propuesta de seguimiento continuo, contexto persistente y estocástico informativo: [Plan de automatización](PLAN_AUTOMATIZACION.md). Su implementación y operación permanecen pendientes.
+
 ## Módulo 4 — Certificación de datos
 
 No sobrescribir ni volver a descargar una versión existente. Para obtener datos nuevos, crear una versión con rango y ruta propios, recibo de adquisición y hashes; mantener separadas las procedencias MetaTrader 5 y Dukascopy y preservar los datos crudos. Resolver calendario, huecos inesperados, atribución de proveedor, elegibilidad de vela cerrada y restauración offline determinista. Entregar inventario aceptado, rechazado y no verificado; no fabricar velas.
