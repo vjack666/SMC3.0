@@ -33,7 +33,7 @@ def lifecycle_case():
 def test_lifecycle_operations_are_a_fixed_allowlist():
     assert lifecycle.ALLOWED == {
         "START", "STOP", "RESTART", "STATUS", "HEALTH", "RELOAD",
-        "OPEN-APP", "RECONCILE-WEEKEND",
+        "OPEN-APP", "RECONCILE-WEEKEND", "RECOVER-ONCE",
     }
     with pytest.raises(ValueError):
         lifecycle.signed_request("EXEC", b"x" * 32)
@@ -624,12 +624,13 @@ from threading import Thread
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
+        stalled = Path(os.environ['ICT3_TEST_STALL_FILE']).exists()
         body = json.dumps({
             'pid': os.getpid(), 'instance_id': os.environ['ICT3_INSTANCE_ID'],
             'repository': str(Path.cwd()), 'source_revision': os.environ['ICT3_TEST_REVISION'],
-            'status': 'HEALTHY', 'mt5_connected': True,
+            'status': 'DEGRADED' if stalled else 'HEALTHY', 'mt5_connected': not stalled,
             'mode': 'OBSERVE_ONLY_NO_ORDER', 'entry_authorized': False,
-            'frontend_ready': True, 'engine': {'state': 'LIVE'},
+            'frontend_ready': True, 'engine': {'state': 'STALLED' if stalled else 'LIVE'},
         }).encode()
         self.send_response(200)
         self.end_headers()
@@ -649,12 +650,30 @@ with http.server.HTTPServer(('127.0.0.1', int(os.environ['ICT3_TEST_PORT'])), Ha
     supervisor.python = Path(sys.executable)
     monkeypatch.setenv("ICT3_TEST_REVISION", supervisor.revision)
     monkeypatch.setenv("ICT3_TEST_PORT", str(port))
+    stall_file = lifecycle_case / "stall-worker"
+    monkeypatch.setenv("ICT3_TEST_STALL_FILE", str(stall_file))
     try:
         started = supervisor._handle("OPEN-APP")
         opened = supervisor._handle("OPEN-APP")
         assert started["ok"] and opened["ok"] and opened["already_running"]
         assert started["health"]["instance_id"] == opened["health"]["instance_id"]
         assert opened["health"]["pid"] == listener_pid(port=port)
+        first_instance_id = opened["health"]["instance_id"]
+        stall_file.touch()
+        first = supervisor._poll_worker_health(100)
+        assert first == {"state": "WAITING", "issue": "HEALTH_IDENTITY_MISMATCH"}
+        persistent = supervisor._poll_worker_health(
+            100 + lifecycle.HEALTH_POLL_SECONDS + lifecycle.HEALTH_FAILURE_GRACE_SECONDS)
+        assert persistent == {"state": "PERSISTENT", "issue": "HEALTH_IDENTITY_MISMATCH"}
+        stall_file.unlink()
+        recovered = supervisor._recover_unhealthy_worker(
+            persistent["issue"], 100 + lifecycle.HEALTH_POLL_SECONDS
+            + lifecycle.HEALTH_FAILURE_GRACE_SECONDS)
+        assert recovered["state"] == "RECOVERED"
+        assert recovered["health"]["status"] == "HEALTHY"
+        assert recovered["health"]["instance_id"] != first_instance_id
+        assert recovered["health"]["pid"] == listener_pid(port=port)
+        assert supervisor.restart_count == 1
         period = "2026-12-04"
         result = supervisor._handle("RECONCILE-WEEKEND")
         assert result["ok"] and result["reason"] == lifecycle.WEEKEND_SHUTDOWN

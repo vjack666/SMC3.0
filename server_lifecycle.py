@@ -70,7 +70,7 @@ HEALTH_RESTART_REASON = "WORKER_HEALTH_UNRECOVERABLE"
 WEEKEND_SHUTDOWN = "WEEKEND_SCHEDULED_SHUTDOWN"
 WEEKEND_OVERRIDE = "WEEKEND_MANUAL_OVERRIDE"
 ALLOWED = frozenset({"START", "STOP", "RESTART", "STATUS", "HEALTH", "RELOAD",
-                     "OPEN-APP", "RECONCILE-WEEKEND"})
+                     "OPEN-APP", "RECONCILE-WEEKEND", "RECOVER-ONCE"})
 RELOAD_TESTS = (
     "test_server_lifecycle.py",
     "test_server_health.py",
@@ -855,6 +855,9 @@ class LifecycleSupervisor:
         self.known_good = None
         self.restart_count = 0
         self.crash_times: list[float] = []
+        self.circuit_path = self.private / "circuit-state.json"
+        self.circuit_recovery_attempted = False
+        self._restore_circuit_state()
         self.worker_started_monotonic: float | None = None
         self.last_health_check_monotonic: float | None = None
         self.unhealthy_since_monotonic: float | None = None
@@ -862,6 +865,94 @@ class LifecycleSupervisor:
         self.requests = queue.Queue()
         self.used_nonces: set[str] = set()
         self.mutex = None
+
+    def _restore_circuit_state(self) -> None:
+        try:
+            if self.circuit_path.is_file():
+                data = json.loads(self.circuit_path.read_text(encoding="utf-8"))
+                if data.get("state") == "RELEASED": return
+                if data.get("state") != "OPEN": raise ValueError("invalid circuit state")
+                self.state = "CIRCUIT_OPEN"
+                self.error = str(data.get("reason") or "Circuit open; local review required.")
+                self.restart_count = int(data.get("restart_count", MAX_RESTARTS))
+                self.circuit_recovery_attempted = bool(data.get("recovery_attempted", False))
+                return
+            previous = json.loads(self.status_file.read_text(encoding="utf-8"))
+            if str(previous.get("state", "")).startswith("CIRCUIT_OPEN"):
+                self.state = str(previous["state"])
+                self.error = str(previous.get("last_error") or "Circuit open; local review required.")
+                self.restart_count = int(previous.get("restart_count", MAX_RESTARTS))
+                self.circuit_recovery_attempted = bool(previous.get("circuit_recovery_attempted", False))
+                self._persist_circuit_state("OPEN", reason=self.error)
+        except FileNotFoundError:
+            return
+        except (OSError, ValueError, TypeError):
+            self.state = "CIRCUIT_OPEN_STATE_INVALID"
+            self.error = "Persistent circuit state invalid; local review required."
+            self.circuit_recovery_attempted = True
+
+    def _persist_circuit_state(self, state: str, *, reason: str, health: dict | None = None) -> None:
+        payload = {"schema_version": "ict3.circuit/1", "state": state,
+                   "reason": reason, "recovery_attempted": self.circuit_recovery_attempted,
+                   "restart_count": self.restart_count, "updated_at_utc": utc_now(),
+                   "source_revision": self.revision}
+        if health:
+            payload["recovery_health"] = {
+                "status": health.get("status"), "mode": health.get("mode"),
+                "entry_authorized": health.get("entry_authorized"),
+                "mt5_connected": (health.get("mt5") or {}).get("connected"),
+                "engine": (health.get("engine") or {}).get("state"),
+                "frontend_ready": health.get("frontend_ready"),
+                "catalog_count": (health.get("catalog") or {}).get("supported_count"),
+                "source_revision": health.get("source_revision"),
+            }
+        _atomic_json(self.circuit_path, payload)
+
+    def _recover_circuit_once(self) -> dict:
+        if not self.state.startswith("CIRCUIT_OPEN"):
+            return {"ok": False, "state": self.state, "error": "RECOVER-ONCE requires CIRCUIT_OPEN."}
+        if self.circuit_recovery_attempted:
+            return {"ok": False, "state": self.state, "error": "The one recovery attempt was consumed; local review required."}
+        if self._weekly_state() == WEEKEND_SHUTDOWN or self.shutdown_pending:
+            return {"ok": False, "state": self.state, "weekly_state": self._weekly_state(), "error": "Weekly shutdown blocks recovery."}
+        if self.worker and self.worker.poll() is None:
+            return {"ok": False, "state": self.state, "error": "Worker already exists; no duplicate will start."}
+        if _port_open():
+            return {"ok": False, "state": self.state, "error": "Port 8766 occupied; no process will be adopted or stopped."}
+        self.circuit_recovery_attempted = True
+        self._persist_circuit_state("OPEN", reason=self.error or "Local review before one-shot recovery.")
+        self._write_status()
+        try:
+            health = self._start_worker()
+            self._validate_recovery_health(health)
+        except Exception as exc:
+            if self.worker and self.worker.poll() is None and not self._stop_worker():
+                self.state = "CIRCUIT_OPEN_STOP_BLOCKED"
+                self.error = "Health failed; controlled shutdown unconfirmed; no force stop used."
+            else:
+                self.state = "CIRCUIT_OPEN"
+                self.error = f"One-shot recovery rejected; circuit retained: {type(exc).__name__}."
+            self._persist_circuit_state("OPEN", reason=self.error)
+            self._write_status()
+            _append_log(self.log_file, "circuit_recovery_once_failed", error_type=type(exc).__name__)
+            return {"ok": False, "state": self.state, "error": self.error}
+        self.state = "RUNNING"
+        self.error = None
+        self.circuit_recovery_attempted = False
+        self._persist_circuit_state("RELEASED", reason="Full health and read-only guards passed.", health=health)
+        self._write_status()
+        _append_log(self.log_file, "circuit_recovery_once_succeeded", instance_id=self.worker_instance_id,
+                    revision=self.revision, mode=health.get("mode"), entry_authorized=health.get("entry_authorized"))
+        return {"ok": True, "state": self.state, "health": health, "circuit": "RELEASED"}
+
+    @staticmethod
+    def _validate_recovery_health(health: dict) -> None:
+        mt5 = health.get("mt5") or {}; engine = health.get("engine") or {}; catalog = health.get("catalog") or {}
+        valid = (health.get("status") == "HEALTHY" and health.get("mode") == "OBSERVE_ONLY_NO_ORDER"
+                 and health.get("entry_authorized") is False and mt5.get("connected") is True
+                 and engine.get("state") == "LIVE" and health.get("frontend_ready") is True
+                 and catalog.get("state") == "CURRENT" and catalog.get("supported_count") == 33)
+        if not valid: raise RuntimeError("Health did not confirm feed, engine, catalog and read-only guards.")
 
     def _weekly_state(self) -> str:
         period = weekend_period()
@@ -886,6 +977,7 @@ class LifecycleSupervisor:
                    "state": self.state, "started_at_utc": self.started_at,
                    "worker_started_at_utc": self.worker_started_at,
                    "restart_count": self.restart_count, "last_error": self.error,
+                   "circuit_recovery_attempted": self.circuit_recovery_attempted,
                    "weekly_state": self._weekly_state(),
                    "shutdown_reason_pending": self.shutdown_reason if self.shutdown_pending else None,
                    "last_shutdown_reason": self.last_shutdown_reason,
@@ -1145,6 +1237,7 @@ class LifecycleSupervisor:
                 self.error = ("La salud del worker falló 3 veces en 10 minutos; el circuito quedó "
                               "abierto y requiere revisión local.")
             self._write_status()
+            self._persist_circuit_state("OPEN", reason=self.error or "Circuit open.")
             return {"state": "CIRCUIT_OPEN", "stopped": stopped, "issue": issue}
         self.state = "RECOVERING_UNHEALTHY_WORKER"
         self.error = f"Reinicio controlado por salud persistente: {issue}"
@@ -1181,6 +1274,12 @@ class LifecycleSupervisor:
         return payload
 
     def _handle(self, action: str) -> dict:
+        if self.state.startswith("CIRCUIT_OPEN"):
+            if action == "START":
+                return self._recover_circuit_once()
+            if action in {"OPEN-APP", "RESTART", "RELOAD"}:
+                return {"ok": False, "state": self.state, "error": "Circuit is open; local review required before start."}
+        if action == "RECOVER-ONCE": return self._recover_circuit_once()
         if action == "STATUS":
             return {"ok": True, "status": self._status()}
         if action == "HEALTH":
@@ -1299,8 +1398,8 @@ class LifecycleSupervisor:
         self.supervisor_process_created_at = _process_creation_utc(
             ctypes.windll.kernel32.GetCurrentProcess())
         self._write_status()
-        failures = 0
-        retry_at = time.monotonic()
+        failures = self.restart_count
+        retry_at = float("inf") if self.state.startswith("CIRCUIT_OPEN") else time.monotonic()
         try:
             if self._weekly_state() != WEEKEND_SHUTDOWN and self.override_period:
                 _append_log(self.log_file, "weekend_exception_requested", period=self.override_period,
@@ -1334,6 +1433,7 @@ class LifecycleSupervisor:
                         self.state = "CIRCUIT_OPEN"
                         self.error = ("Se produjeron 3 caídas en 10 minutos; el circuito quedó abierto "
                                       "y requiere revisión local.")
+                        self._persist_circuit_state("OPEN", reason=self.error or "Circuit open.")
                         self._write_status()
                         retry_at = float("inf")
                     else:
@@ -1360,6 +1460,7 @@ class LifecycleSupervisor:
                         self.error = str(exc)
                         if failures >= MAX_RESTARTS:
                             self.state = "CIRCUIT_OPEN"
+                            self._persist_circuit_state("OPEN", reason=self.error or "Circuit open.")
                             retry_at = float("inf")
                         else:
                             self.state = "RECOVERY_WAIT"
@@ -1381,7 +1482,8 @@ class LifecycleSupervisor:
                     job["delivered"].wait(1.0)
             if self.state == "STOP_VERIFICATION_FAILED":
                 return 2
-            self.state = "STOPPED"
+            if not self.state.startswith("CIRCUIT_OPEN"):
+                self.state = "STOPPED"
             self._write_status()
             return 0
         finally:
@@ -1501,6 +1603,8 @@ def _reconcile_weekend() -> dict:
 def _do(action: str) -> dict:
     if action == "RECONCILE-WEEKEND":
         return _reconcile_weekend()
+    if action == "RECOVER-ONCE":
+        return request(action, ROOT, response_timeout=HEALTH_TIMEOUT + STOP_TIMEOUT + 5)
     if action in {"START", "OPEN-APP"}:
         if action == "START" and weekend_period() is not None:
             return {"ok": False, "weekly_state": WEEKEND_SHUTDOWN, "error": WEEKEND_SHUTDOWN}
@@ -1524,7 +1628,7 @@ def main(argv=None, *, startup_diagnostic=None) -> int:
     parser = argparse.ArgumentParser(description="Ciclo de vida local y autenticado de ICT 3.0.")
     parser.add_argument("operation", choices=("start", "stop", "restart", "status",
                                               "health", "reload", "supervisor",
-                                              "open-app", "reconcile-weekend"))
+                                              "open-app", "reconcile-weekend", "recover-once"))
     parser.add_argument("--manual-open", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.manual_open and args.operation != "supervisor":
