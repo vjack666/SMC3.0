@@ -1,0 +1,885 @@
+{
+  "bindings": [
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "Australian Dollar vs Canadian Dollar"
+      },
+      "instrument_id": "AUDCAD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "AUDCAD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Australian Dollar vs Swiss Franc"
+      },
+      "instrument_id": "AUDCHF",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "AUDCHF",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Australian Dollar vs Yen"
+      },
+      "instrument_id": "AUDJPY",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "AUDJPY",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Australian Dollar vs US Dollar"
+      },
+      "instrument_id": "AUDUSD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "AUDUSD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Canadian Dollar vs Swiss Franc"
+      },
+      "instrument_id": "CADCHF",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "CADCHF",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Canadian Dollar vs Yen"
+      },
+      "instrument_id": "CADJPY",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "CADJPY",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "EUR",
+        "underlying": "Germany 40 Index"
+      },
+      "instrument_id": "DE40",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "DE40",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "AUD",
+        "underlying": "Euro vs Australian Dollar"
+      },
+      "instrument_id": "EURAUD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "EURAUD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "Euro vs Canadian Dollar"
+      },
+      "instrument_id": "EURCAD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "EURCAD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Euro vs Swiss Franc"
+      },
+      "instrument_id": "EURCHF",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "EURCHF",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "GBP",
+        "underlying": "Euro vs Pound Sterling"
+      },
+      "instrument_id": "EURGBP",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "EURGBP",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Euro vs Yen"
+      },
+      "instrument_id": "EURJPY",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "EURJPY",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "NZD",
+        "underlying": "Euro vs New Zealand Dollar"
+      },
+      "instrument_id": "EURNZD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "EURNZD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Euro vs US Dollar"
+      },
+      "instrument_id": "EURUSD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "EURUSD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "AUD",
+        "underlying": "Pound Sterling vs Australian Dollar"
+      },
+      "instrument_id": "GBPAUD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "GBPAUD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "Pound Sterling vs Canadian Dollar"
+      },
+      "instrument_id": "GBPCAD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "GBPCAD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "Pound Sterling vs Swiss Franc"
+      },
+      "instrument_id": "GBPCHF",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "GBPCHF",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "Pound Sterling vs Yen"
+      },
+      "instrument_id": "GBPJPY",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "GBPJPY",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "NZD",
+        "underlying": "Pound Sterling vs New Zealand Dollar"
+      },
+      "instrument_id": "GBPNZD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "GBPNZD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Pound Sterling vs US Dollar"
+      },
+      "instrument_id": "GBPUSD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "GBPUSD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "New Zealand Dollar vs Canadian Dollar"
+      },
+      "instrument_id": "NZDCAD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "NZDCAD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "New Zealand Dollar vs Swiss Franc"
+      },
+      "instrument_id": "NZDCHF",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "NZDCHF",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "New Zealand Dollar vs Yen"
+      },
+      "instrument_id": "NZDJPY",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "NZDJPY",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "New Zealand Dollar vs US Dollar"
+      },
+      "instrument_id": "NZDUSD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "NZDUSD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "US Wall Street 30 Index"
+      },
+      "instrument_id": "US30",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "US30",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "US SPX 500 Index"
+      },
+      "instrument_id": "US500",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "US500",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CAD",
+        "underlying": "US Dollar vs Canadian Dollar"
+      },
+      "instrument_id": "USDCAD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "USDCAD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "CHF",
+        "underlying": "US Dollar vs Swiss Franc"
+      },
+      "instrument_id": "USDCHF",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "USDCHF",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100000.0,
+        "instrument_type": "FX_SPOT",
+        "price_basis": "bid",
+        "quote_currency": "JPY",
+        "underlying": "US Dollar vs Yen"
+      },
+      "instrument_id": "USDJPY",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "USDJPY",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 1.0,
+        "instrument_type": "INDEX_CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "US Tech 100 Index"
+      },
+      "instrument_id": "USTEC",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "USTEC",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    },
+    {
+      "contract": {
+        "contract_size": 100.0,
+        "instrument_type": "CFD",
+        "price_basis": "bid",
+        "quote_currency": "USD",
+        "underlying": "Gold vs US Dollar"
+      },
+      "instrument_id": "XAUUSD",
+      "provider": "MT5",
+      "review_basis": "Existing ICT3 provider selection and exact current MetaQuotes-Demo symbol; pinned observed MT5 specification. No binding carries to another server.",
+      "review_status": "APPROVED",
+      "server": "MetaQuotes-Demo",
+      "symbol": "XAUUSD",
+      "verified_fields": [
+        "instrument_type",
+        "underlying",
+        "quote_currency",
+        "contract_size",
+        "price_basis"
+      ]
+    }
+  ],
+  "instruments": {
+    "AUDCAD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Australian Dollar vs Canadian Dollar"
+      ]
+    },
+    "AUDCHF": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Australian Dollar vs Swiss Franc"
+      ]
+    },
+    "AUDJPY": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Australian Dollar vs Yen"
+      ]
+    },
+    "AUDUSD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Australian Dollar vs US Dollar"
+      ]
+    },
+    "CADCHF": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Canadian Dollar vs Swiss Franc"
+      ]
+    },
+    "CADJPY": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Canadian Dollar vs Yen"
+      ]
+    },
+    "DE40": {
+      "known_aliases": [
+        "GER40"
+      ],
+      "search_phrases": [
+        "Germany 40 Index"
+      ]
+    },
+    "EURAUD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Euro vs Australian Dollar"
+      ]
+    },
+    "EURCAD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Euro vs Canadian Dollar"
+      ]
+    },
+    "EURCHF": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Euro vs Swiss Franc"
+      ]
+    },
+    "EURGBP": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Euro vs Pound Sterling"
+      ]
+    },
+    "EURJPY": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Euro vs Yen"
+      ]
+    },
+    "EURNZD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Euro vs New Zealand Dollar"
+      ]
+    },
+    "EURUSD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Euro vs US Dollar"
+      ]
+    },
+    "GBPAUD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Pound Sterling vs Australian Dollar"
+      ]
+    },
+    "GBPCAD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Pound Sterling vs Canadian Dollar"
+      ]
+    },
+    "GBPCHF": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Pound Sterling vs Swiss Franc"
+      ]
+    },
+    "GBPJPY": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Pound Sterling vs Yen"
+      ]
+    },
+    "GBPNZD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Pound Sterling vs New Zealand Dollar"
+      ]
+    },
+    "GBPUSD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Pound Sterling vs US Dollar"
+      ]
+    },
+    "NZDCAD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "New Zealand Dollar vs Canadian Dollar"
+      ]
+    },
+    "NZDCHF": {
+      "known_aliases": [],
+      "search_phrases": [
+        "New Zealand Dollar vs Swiss Franc"
+      ]
+    },
+    "NZDJPY": {
+      "known_aliases": [],
+      "search_phrases": [
+        "New Zealand Dollar vs Yen"
+      ]
+    },
+    "NZDUSD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "New Zealand Dollar vs US Dollar"
+      ]
+    },
+    "US30": {
+      "known_aliases": [],
+      "search_phrases": [
+        "US Wall Street 30 Index"
+      ]
+    },
+    "US500": {
+      "known_aliases": [
+        "SPX"
+      ],
+      "search_phrases": [
+        "US SPX 500 Index"
+      ]
+    },
+    "USDCAD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "US Dollar vs Canadian Dollar"
+      ]
+    },
+    "USDCHF": {
+      "known_aliases": [],
+      "search_phrases": [
+        "US Dollar vs Swiss Franc"
+      ]
+    },
+    "USDJPY": {
+      "known_aliases": [],
+      "search_phrases": [
+        "US Dollar vs Yen"
+      ]
+    },
+    "USTEC": {
+      "known_aliases": [
+        "NAS100"
+      ],
+      "search_phrases": [
+        "US Tech 100 Index"
+      ]
+    },
+    "XAUUSD": {
+      "known_aliases": [],
+      "search_phrases": [
+        "Gold vs US Dollar"
+      ]
+    }
+  },
+  "provider": "MT5",
+  "registry_version": "metaquotes-demo-build-6389-2026-12-12",
+  "schema": "ict3-provider-symbol-registry/1",
+  "server": "MetaQuotes-Demo",
+  "source_inventory_sha256": "6206beaa5d621f1ac5b8ab41c4431f1ce12aa7d676e6c0dace0fa8b6fa57fdbe"
+}

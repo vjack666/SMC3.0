@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ict3-provider-inventory/1",
+  "type": "object",
+  "required": ["schema", "provider", "server", "adapter", "observed_at_utc", "symbols"],
+  "properties": {
+    "schema": {"const": "ict3-provider-inventory/1"},
+    "provider": {"type": "string", "minLength": 1},
+    "server": {"type": "string", "minLength": 1},
+    "adapter": {"type": "string", "minLength": 1},
+    "observed_at_utc": {"type": "string", "format": "date-time"},
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "contract"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "contract": {
+            "type": "object",
+            "properties": {
+              "instrument_type": {"type": ["string", "null"]},
+              "underlying": {"type": ["string", "null"]},
+              "quote_currency": {"type": ["string", "null"]},
+              "contract_size": {"type": ["number", "null"]},
+              "price_basis": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

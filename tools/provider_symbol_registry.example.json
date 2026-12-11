@@ -1,0 +1,23 @@
+{
+  "schema": "ict3-provider-symbol-registry/1",
+  "registry_version": "2026-12-11.1",
+  "instruments": {
+    "DE40": {
+      "known_aliases": ["GER40"],
+      "search_phrases": ["Germany 40", "DAX 40"]
+    },
+    "US30": {
+      "known_aliases": ["DJ30", "Wall Street 30"],
+      "search_phrases": ["US 30", "Wall Street 30", "Dow Jones 30"]
+    },
+    "US500": {
+      "known_aliases": ["SPX", "SPX500"],
+      "search_phrases": ["US 500", "S&P 500"]
+    },
+    "USTEC": {
+      "known_aliases": ["NAS100", "NASDAQ100"],
+      "search_phrases": ["US Tech 100", "Nasdaq 100"]
+    }
+  },
+  "bindings": []
+}

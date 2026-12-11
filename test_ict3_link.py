@@ -5,13 +5,18 @@ en paralelo. Las zonas se obtienen del motor ICT 2.0 fijado (f453bf2) mediante
 ``build_ltf_canonical_feed`` o construyendo sus propios ``MarketObject``.
 """
 import re
+import os
 import sys
 import unittest
 from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str((Path(__file__).resolve().parent / "motor_smc" / "fuentes" / "ict2")))
+ICT2_SOURCE = Path(os.environ.get(
+    "ICT3_ICT2_SOURCE",
+    Path(__file__).resolve().parent / "motor_smc" / "fuentes" / "ict2",
+)).expanduser().resolve()
+sys.path.insert(0, str(ICT2_SOURCE))
 from engine.ltf_canonical_feed import build_ltf_canonical_feed  # noqa: E402
 from engine.market_object import MarketObject, ObjectState, ObjectType, Role  # noqa: E402
 

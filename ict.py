@@ -4,8 +4,10 @@ from datetime import datetime, timezone
 from functools import lru_cache
 import math
 import hashlib
+import os
 import sys
 import time
+from pathlib import Path
 
 import MetaTrader5 as mt5
 import pandas as pd
@@ -16,7 +18,7 @@ from ict3_link import link_breaks
 from motor_smc.instrumentos import MT5_SYMBOLS
 
 REVISION = "f453bf2a9d35997cec774048a7ead25237399ac9"
-SOURCE = ROOT / "motor_smc" / "fuentes" / "ict2"
+SOURCE = Path(os.environ.get("ICT3_ICT2_SOURCE", ROOT / "motor_smc" / "fuentes" / "ict2")).expanduser().resolve()
 SYMBOL = "EURUSD"
 EURUSD_DIGITS = 5
 PROFILE = ("D1", "H4", "H1", "M15")

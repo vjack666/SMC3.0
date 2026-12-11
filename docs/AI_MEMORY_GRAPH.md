@@ -73,3 +73,27 @@ bitácora entre los documentos del proyecto; no incluye `data/`, `datasets/`,
 `logs/`, runtime ni auditorías históricas. El índice resultante debe
 regenerarse y verificarse después de cada cambio de esos cuatro documentos.
 Los conteos de otras ramas o chats no se tratan como estado actual.
+
+
+## Portabilidad ICT3 — 2026-12-11
+- `ICT3-PROVIDER-PORTABILITY` → `tools/provider_symbol_resolver.py`: solo binding explícito y fingerprint contractual exacto habilitan descarga; sugerencias no autorizan uso.
+- `ICT3-PROVIDER-PORTABILITY` → `docs/ict3/PORTABILIDAD_PROVEEDORES_Y_SIMBOLOS.md`: onboarding portable y bloqueo ante campos ausentes/ambiguos.
+- `ICT3-PROVIDER-PORTABILITY` ⟂ checkout principal/runtime: prototipo aislado; MT5 tiene descubrimiento conectado al colector, mientras nuevos proveedores requieren adaptador y bindings revisados.
+
+- `ICT3-PROVIDER-PORTABILITY` → `tools/provider_symbol_registry.example.json`: alias y frases solo sugieren; no hay binding aprobado por defecto.
+
+- `ICT3-PROVIDER-PORTABILITY` → `tools/provider_preflight.py` + `tools/provider_inventory.schema.json`: adaptadores de cualquier fuente normalizan inventario; solo fingerprints contractuales aprobados autorizan bajar.
+
+- `ICT3-PROVIDER-PORTABILITY` → `tools/provider_archive_two_years.py`: no llega a `copy_rates_range` si el inventario del proveedor/servidor no coincide con los bindings contractuales revisados; informe preflight fuera del archivo inmutable.
+- `ICT3-PROVIDER-PORTABILITY` → `tools/provider_symbol_registry_metaquotes_demo.json`: 31 bindings observados MetaQuotes-Demo; no se aplican a otros servidores.
+- `ICT3-PROVIDER-PORTABILITY` → `tools/provider_archive_two_years.py`: servidor inesperado genera recibo y `BLOCKED_REVIEW` antes de descarga; `--resume` bloquea si cambian el rango, la configuración del proveedor o el registro de símbolos.
+- `ICT3-PROVIDER-PORTABILITY` → `docs/ict3/BITACORA_IA.md`: API simulada verificó servidor distinto (cero llamadas a `copy_rates_range`) y bloqueo de reanudación por cambio de fuente; sin consulta real ni descarga.
+- `ICT3-PROVIDER-PORTABILITY` → `tools/tests/test_provider_symbol_resolver.py`: cambios de sufijo/prefijo y de proveedor/servidor se sugieren para revisión, sin autorizar descarga; contrato incompleto, ambiguo o distinto falla cerrado.
+- `ICT3-PROVIDER-PORTABILITY` → `tools/provider_symbol_resolver.py`: prefijo/sufijo es una pista heurística; solo binding revisado, servidor exacto y fingerprint completo habilitan captura.
+- `ICT3-PROVIDER-PORTABILITY` ⟂ adaptadores arbitrarios: el preflight es neutral al proveedor, pero cada API o formato requiere su adaptador de inventario y barras; solo MT5 está integrado en el colector actual y Dukascopy conserva su ruta Brent/WTI.
+- `ICT3-M3-CAUSAL-VERIFY` → `ict.py` + `test_ict3_link.py`: `ICT3_ICT2_SOURCE` permite ubicar el motor fijado en otra instalación; el loader comprueba la revisión completa `f453bf2a9d35997cec774048a7ead25237399ac9`.
+- `ICT3-M3-CAUSAL-VERIFY` → `test_ict3_causality.py`, `test_ict3_cutoff_asof.py`, `test_ict3_replay_causal.py`: suite aislada 158 PASS; prueba causalidad/cutoff sintético, no operación viva ni radar/cuatro gráficas integrados.
+- `ICT3-NEW-HISTORY-PORTABLE-V1` → `datasets/ict3_history_2y_2024-12-11_2026-12-11_portable_v1/manifest.json`: nueva adquisición aislada con 31/31 MetaQuotes-Demo y Dukascopy solo Brent/WTI; 3.284 CSV, 2.141.039 filas y caché bruto Dukascopy inventariado (1.512 ficheros); 16 huecos MT5 mantienen calidad `REVIEW_REQUIRED`.
+- `ICT3-NEW-HISTORY-PORTABLE-V1` → `reports/provider_preflights/ict3_history_2y_2024-12-11_2026-12-11_portable_v1.json` + `.inventory.json`: identidad del proveedor, catálogo descubierto, hashes y binding de símbolos antes de descargar.
+- `ICT3-NEW-HISTORY-PORTABLE-V1` → `tools/verify_ict3_history.py` + `reports/ict3_history_certification/portable_v1_verification.json`: verificador B4 reutilizado y ampliado para la extensión de columnas MT5; 23 fixtures PASS, archivo real 3.284/3.284 y caché 1.512/1.512 PASS; cobertura `PARTIAL`, replay UTC `UNVERIFIED`, 0 segmentos B4 aceptados.
+- `ICT3-NEW-HISTORY-PORTABLE-V1` → MetaQuotes Python `copy_rates_range` UTC timestamp documentation; `SymbolInfoSessionTrade` only exposes weekly symbol/day-of-week sessions, not a dated historical calendar. UTC epoch basis supported; historical gap/session calendar still unresolved.
