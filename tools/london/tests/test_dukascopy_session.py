@@ -1,5 +1,5 @@
 import csv
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -82,8 +82,8 @@ def test_successful_fetch_uses_only_simulated_csv_and_discards_future_rows():
     assert [x[0] for x in bars.opened] == [cutoff - 900, cutoff]
 
 
-def archive_file(root, rows):
-    path = root / "2026" / "12" / "Dukascopy" / "UKOUSD_M15.csv"
+def archive_file(root, rows, symbol="UKOUSD"):
+    path = root / "2026" / "12" / "Dukascopy" / f"{symbol}_M15.csv"
     path.parent.mkdir(parents=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=("time_epoch", "timestamp_ms", "time_utc",
@@ -97,12 +97,73 @@ def archive_file(root, rows):
                              "close": f"{price + .5:.2f}"})
     raw = path.read_bytes()
     manifest = {"coverage": [{
-        "source": "Dukascopy", "symbol": "UKOUSD", "timeframe": "M15",
+        "source": "Dukascopy", "symbol": symbol, "timeframe": "M15",
         "path": path.relative_to(root).as_posix(), "rows": len(rows),
         "sha256": hashlib.sha256(raw).hexdigest(),
     }]}
     (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     return path
+
+
+def test_monday_capture_skips_only_scheduled_brent_sunday_and_keeps_final_bar(tmp_path):
+    cutoff = int(datetime(2026, 12, 14, 8, 15, tzinfo=timezone.utc).timestamp())
+    root = tmp_path / "archive"
+    archive_file(root, [(cutoff - 2700, 90), (cutoff - 1800, 91)])
+    calls = []
+
+    def fetched(symbol, frame, utc_day, *, cutoff_epoch, capture_dir):
+        calls.append((symbol, utc_day))
+        assert utc_day == date(2026, 12, 14)
+        starts = (int(datetime(2026, 12, 14, 1, 0, tzinfo=timezone.utc).timestamp()),
+                  cutoff_epoch - 900)
+        opened = tuple((start, 92, 93, 91, 92.5, True) for start in starts)
+        return duka.SessionBars(frame, tuple(row[:5] for row in opened), opened,
+                                "monday.csv", "a" * 64, 100, 2,
+                                "2026-12-14T08:16:00+00:00")
+
+    merged, proof = duka.capture_series(root, "UKOUSD", "M15", date(2026, 12, 14),
+                                        cutoff, capture_dir=tmp_path, fetcher=fetched)
+
+    assert calls == [("UKOUSD", date(2026, 12, 14))]
+    assert proof["scheduled_closed_days"] == [{
+        "utc_date": "2026-12-13", "provider": "Dukascopy",
+        "instrument": "brentcmdusd", "status": "SCHEDULED_CLOSED",
+        "basis": "published market hours; no bar-file inference",
+        "hours_source": duka.DUKASCOPY_HOURS_URL,
+    }]
+    assert merged.opening_bar(cutoff - 900)["finalized"] is True
+
+
+def test_header_only_wti_sunday_is_not_accepted_as_market_closure(tmp_path):
+    cutoff = int(datetime(2026, 12, 14, 8, 15, tzinfo=timezone.utc).timestamp())
+    root = tmp_path / "archive"
+    archive_file(root, [(cutoff - 2700, 80), (cutoff - 1800, 81)], symbol="USOUSD")
+    calls = []
+
+    def header_only(args, **kwargs):
+        output = Path(args[args.index("-dir") + 1])
+        with (output / "lightcmdusd-m15-bid-session.csv").open(
+                "w", newline="", encoding="utf-8") as handle:
+            csv.writer(handle).writerow(("timestamp", "open", "high", "low", "close"))
+        return type("Proc", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+    def empty_sunday(symbol, frame, utc_day, *, cutoff_epoch, capture_dir):
+        calls.append(utc_day)
+        return duka.fetch_day(symbol, frame, utc_day, runner=header_only, npx="fake",
+                              cutoff_epoch=cutoff_epoch, capture_dir=capture_dir)
+
+    with pytest.raises(RuntimeError, match="scheduled M15 open missing for USOUSD"):
+        duka.capture_series(root, "USOUSD", "M15", date(2026, 12, 14),
+                            cutoff, capture_dir=tmp_path, fetcher=empty_sunday)
+
+    assert calls == [date(2026, 12, 13)]
+
+
+def test_published_oil_m15_open_hours_follow_summer_and_winter_dates():
+    assert duka._scheduled_open_utc("UKOUSD", date(2026, 12, 14)) == time(1)
+    assert duka._scheduled_open_utc("USOUSD", date(2026, 12, 13)) == time(23)
+    assert duka._scheduled_open_utc("UKOUSD", date(2026, 7, 13)) == time(0)
+    assert duka._scheduled_open_utc("USOUSD", date(2026, 7, 12)) == time(22)
 
 
 def test_archive_loader_verifies_manifest_hash_and_merges_live_rows(tmp_path):
