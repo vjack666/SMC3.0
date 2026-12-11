@@ -14,7 +14,7 @@ Destino solicitado y verificado: repositorio público https://github.com/vjack66
 | Rama | Commit | Contenido |
 | --- | --- | --- |
 | report/bloqueos-gpt-20261209 | e73ac66f | Inventario y datos históricos verificados |
-| integration/ict3-unified | 9e155c32 | Consolidación aislada y artefactos para auditoría |
+| integration/ict3-unified | 3061b5d6 | Consolidación aislada y artefactos para auditoría |
 | codex/ict3-06-07-20261211 | df5e72d2 | Código y pruebas pendientes de M2/M3/M5/M6 |
 | codex/ict3-provider-portability-20261211 | 280df7c6 | Herramientas y archivo de proveedores |
 | codex/module1-server-lifecycle-20261209 | 8fe19dab | Cambios y pruebas de recuperación del ciclo de vida |
