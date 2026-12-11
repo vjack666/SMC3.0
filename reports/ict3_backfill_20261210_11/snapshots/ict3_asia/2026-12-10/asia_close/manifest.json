@@ -1,0 +1,143 @@
+{
+  "artifact_generated_at_utc": "2026-12-11T21:36:54.885094+00:00",
+  "broker_clock_offset_seconds": 0,
+  "capture_kind": "REPLAY_FROM_APPROVED_HISTORICAL_ARCHIVE",
+  "coverage": {
+    "COMPLETE": 2,
+    "ICT_CONTEXT": 2,
+    "NO_BARS": 0,
+    "PARTIAL": 0
+  },
+  "coverage_scope": {
+    "archive_symbols_expected": 33,
+    "archive_symbols_included": [
+      "UKOUSD",
+      "USOUSD"
+    ],
+    "archive_symbols_included_count": 2,
+    "cutoff": "2026-12-10T08:00:00Z",
+    "ict_analysis_performed": false,
+    "omission_reason": "MT5 historical broker offset and session calendar are unverified; no cutoff-safe UTC replay admitted",
+    "omitted_symbols": [
+      "EURUSD",
+      "EURAUD",
+      "EURCAD",
+      "EURCHF",
+      "EURGBP",
+      "EURJPY",
+      "EURNZD",
+      "AUDCAD",
+      "AUDCHF",
+      "AUDJPY",
+      "AUDUSD",
+      "GBPUSD",
+      "GBPAUD",
+      "GBPCAD",
+      "GBPCHF",
+      "GBPJPY",
+      "GBPNZD",
+      "NZDCAD",
+      "NZDCHF",
+      "NZDJPY",
+      "NZDUSD",
+      "USDCAD",
+      "USDCHF",
+      "USDJPY",
+      "CADCHF",
+      "CADJPY",
+      "DE40",
+      "USTEC",
+      "US500",
+      "US30",
+      "XAUUSD"
+    ]
+  },
+  "definition": "ICT3: desde apertura de Tokio hasta la apertura de Londres",
+  "engine_mode": "OBSERVE_ONLY_NO_ORDER",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "coverage.json",
+      "bytes": 181,
+      "sha256": "073f75b4971d49a8333dd171992c687b0ebb63c78033a1cd0f7aca2d600b813b"
+    },
+    {
+      "path": "instruments/UKOUSD/close.json",
+      "bytes": 4436,
+      "sha256": "569c1fe7397fedd4a4944f238a0ebe1fb7beb16cd5555c849764ce5d964a6b73"
+    },
+    {
+      "path": "instruments/USOUSD/close.json",
+      "bytes": 4477,
+      "sha256": "d06e4ed3e99409650d92b3a87bee17b9971cf331e5fb886e4266182b350d0d1b"
+    },
+    {
+      "path": "snapshot_global.md",
+      "bytes": 731,
+      "sha256": "4889c045f74957e7c2c501f05a15198c097642ad6e16a90b7b66972030e2c030"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 796,
+      "sha256": "5818ffac96e83ba0b3f9e377db4c3b15dc463b7f0d5087247ea914399de99a48"
+    }
+  ],
+  "hash_basis": "SHA-256 computed over UTF-8 bytes with line endings normalized to LF; byte counts are the actual file sizes; the manifest excludes itself.",
+  "open_utc": "2026-12-10T00:00:00Z",
+  "provider": "Dukascopy",
+  "reconstructed_at_utc": "2026-12-11T21:36:54.885094+00:00",
+  "recovery_status": "PARTIAL_SOURCE_COVERAGE",
+  "schema_version": "ict3-session-close-v1",
+  "session": "Asia",
+  "session_date": "2026-12-10",
+  "snapshot_cutoff_guayaquil": "2026-12-10T03:00:00-05:00",
+  "snapshot_cutoff_local": "2026-12-10T17:00:00+09:00",
+  "snapshot_cutoff_utc": 1796889600,
+  "snapshot_cutoff_utc_iso": "2026-12-10T08:00:00Z",
+  "snapshot_id": "asia_close_20261210_1796889600_20ea1109b7",
+  "source_class": "HISTORICAL_RECONSTRUCTION",
+  "source_provenance": {
+    "catalog_path": "SMC3.0/datasets/ict3_history_catalog.json",
+    "catalog_sha256": "175140f55b888b8f190c03958d72566d4450b2cffc15a6997ab9aceb83555aa4",
+    "dataset_id": "ict3_history_2y_2024-12-11_2026-12-11",
+    "dataset_manifest_path": "SMC3.0/datasets/ict3_history_2y_2024-12-11_2026-12-11/manifest.json",
+    "dataset_manifest_sha256": "69c8019b8c3474f9546cea97ef7273487067ed53862cda344ac818e232f4b0dc",
+    "eligibility_evidence": "Dukascopy closed-candle eligibility VERIFIED_AGAINST_MANIFEST_TIME",
+    "provider_registry_path": "SMC3.0/datasets/ict3_history_2y_2024-12-11_2026-12-11/provider_registry.json",
+    "provider_registry_sha256": "dd9bc47b574454725c6a6f8d42134301c494c10f614806d6e9720b29478f5b14",
+    "verification_report_path": "SMC3.0/reports/ict3_history_2y_2024-12-11_2026-12-11/verify_ict3_history.json",
+    "verification_report_sha256": "200f2cb1b2a11c71ca4a1f76a4529cea1bb616d6bfbbc30235cfafd034bd35aa",
+    "source_files": {
+      "UKOUSD": {
+        "path": "SMC3.0/datasets/ict3_history_2y_2024-12-11_2026-12-11/2026/12/Dukascopy/UKOUSD_M15.csv",
+        "sha256": "eb166852c83f78bc9dff87aeaf8b919824d026fa40c2be75abaf26f96977ddd4",
+        "window_slots": 32,
+        "first_open_utc": "2026-12-10T00:00:00Z",
+        "last_open_utc": "2026-12-10T07:45:00Z",
+        "expected_slots": 32,
+        "missing_slots": 0
+      },
+      "USOUSD": {
+        "path": "SMC3.0/datasets/ict3_history_2y_2024-12-11_2026-12-11/2026/12/Dukascopy/USOUSD_M15.csv",
+        "sha256": "32973b49f2f91c4c3696b98cbc2f147791838fa131df56d3dfa6777af594f020",
+        "window_slots": 32,
+        "first_open_utc": "2026-12-10T00:00:00Z",
+        "last_open_utc": "2026-12-10T07:45:00Z",
+        "expected_slots": 32,
+        "missing_slots": 0
+      }
+    },
+    "catalog_status": "ACTIVE_FOR_WORK_B4_PARTIAL",
+    "b4_status": "PARTIAL",
+    "mt5_closed_candle_eligibility": "UNVERIFIED_BROKER_OFFSET_AND_SESSION_CALENDAR",
+    "dukascopy_closed_candle_eligibility": "VERIFIED_AGAINST_MANIFEST_TIME",
+    "dataset_calendar_status": "UNVERIFIED_NO_VERSIONED_PROVIDER_CALENDAR"
+  },
+  "symbols_expected": [
+    "UKOUSD",
+    "USOUSD"
+  ],
+  "timestamp_basis": "UTC Unix epoch seconds from Dukascopy archive; zero clock offset applied",
+  "total_bytes": 10621,
+  "validation_status": "PARTIAL"
+}
