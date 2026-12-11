@@ -138,3 +138,24 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Política útil conservada:** un informe semanal cita evidencia existente,
   no ejecuta pruebas ni MT5 por sí solo, no altera código/configuración y
   distingue una automatización programada de una ejecución realmente operada.
+
+## 2026-12-10 — Fixture offline determinista B4 (scratch M4)
+
+- Se añadió `replay_restored_fixture` al candidato aislado: lee CSV local de
+  velas cerradas, valida orden temporal y OHLC y produce salida JSON/hash
+  deterministas. Es una prueba de plumbing con fixture sintética; no es replay
+  ICT ni evidencia de aceptación del archivo histórico real.
+- La prueba enfocada restaura dos veces dos filas fixture y comprueba inventario,
+  salida y hashes iguales, inmutabilidad byte a byte de fixture/manifiesto y
+  ausencia de llamadas a socket, URL/descarga y APIs MT5 mediante trampas.
+- `py_compile`, `git diff --check` e invocación directa de la prueba enfocada:
+  PASS. Primer intento pytest con temporales bajo el worktree recibió `WinError
+  5` enumerando `pytest-of-v_jac`; el retry con basetemp dentro del mismo
+  worktree repitió el ACL en setup y en `pytest_sessionfinish`. Esos intentos
+  fallidos quedan como antecedente de permisos, no como resultado vigente.
+- **Resultado vigente:** coordinador reejecutó sin cambios de código/tests con
+  `PYTHONPATH=tools`, `SMC3.0\.venv\Scripts\python.exe`, ambos módulos
+  (`test_ict3_history_certification.py` y `test_verify_ict3_history.py`) y un
+  basetemp nuevo en la raíz autorizada de visualizaciones: **21 passed in
+  0.52s, exit 0**. Esto verifica código y fixture sintética solamente; M4 sigue
+  PARTIAL y no acepta el archivo de dos años ni segmentos reales.

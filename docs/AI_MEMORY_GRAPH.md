@@ -19,6 +19,7 @@ flowchart LR
   Canonical["docs/specs/ict3_master/"]
   M15["Perfil D1/H4/H1/M15"]
   Weekly["Informes semanales documentales"]
+  B4Fixture["Fixture offline B4 · suite 21/21 · archive PARTIAL · 2026-12-10"]
 
   Agents -->|lee| Rules
   Agents -->|busca y guarda handoff| Engram
@@ -33,6 +34,8 @@ flowchart LR
   Source -->|update cuando esté permitido| Graphify
   Canonical -->|describe| M15
   Canonical -->|cita| Evidence
+  B4Fixture -->|restore/replay sintético verificado; no acepta segmentos reales| Evidence
+  B4Fixture -->|21/21 pytest; antecedente ACL supersedido; estado PARTIAL| Log
   Weekly -->|resume sin alterar fuentes| Log
   Weekly -.->|estado de automatización debe verificarse| Evidence
 ```
