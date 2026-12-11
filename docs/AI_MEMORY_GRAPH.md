@@ -145,3 +145,9 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - Eva ciclo semanal 2026-12-11 15:00 → cierre registrado con worker ya ausente → arranque del lunes pendiente de observación.
 - Candidato integrado → suite completa con ICT2 `f453bf2` → 462 PASS / 7 SKIP / 1 Pandas4; M2 binarios y límites → 154 PASS; M1 ciclo de vida → 101 PASS / 7 SKIP.
 - Pendientes M3 radar/UI, M4 B4 y M7 runtime → release parcial sin promoción.
+
+### Recuperación histórica y cronología 10–14 dic 2026
+
+- Eva `recovery_ict3_historical/snapshots` 10-dic → Asia 37 archivos parcial, Londres 0, NY 0, validaciones `DATA_UNAVAILABLE` → `CRONOLOGIA_SESIONES_20261210_14.md`.
+- 11-dic sin paquete local → replay aprobado solo si hay cobertura/procedencia probadas → etiquetar reconstrucción, no captura.
+- 14-dic NY programado → verificar después con evidencia de M2 → backfill posterior se etiqueta aparte.

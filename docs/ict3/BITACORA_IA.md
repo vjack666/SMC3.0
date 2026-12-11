@@ -336,3 +336,14 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - Siguiente paso: terminar correcciones M1/M2, suite offline conjunta y comparación final. Sin promoción, publicación ni órdenes.
 - **Validación conjunta 15:24 Ecuador:** `pytest -q -p no:cacheprovider` con `PYTHONPATH` de raíz, `tools` y pin ICT2 exacto terminó **462 PASS, 7 SKIP, 1 advertencia Pandas4** en 63,11 s. `node --check` para `app.js` y E2E JS y `node test_m6_source_transition.js` pasaron. M2 focal 154 PASS. La primera suite reveló contaminación de módulos por el fixture M5; tras corregir el fixture y la resolución del pin se repitió completa y pasó.
 - **Pendiente:** M3 radar/FVG/UI de cuatro gráficos con fuente común, elegibilidad B4 0/1.032, portabilidad M7 en runtime, canarios y recurrencia M2, reapertura semanal M1. `PARTIAL`; siguiente paso es reconciliar M3/M4/M7 y observar ventanas operativas sin promover este candidato aún.
+
+## 2026-12-11 Ecuador - Resumen único de trading después de Nueva York
+
+- ICT 3.0, acuerdo de Rubén del 11 de diciembre de 2026: un solo resumen de trading por día hábil a las 09:15 de Ecuador, desde el 14 de diciembre, en el destino habitual. Reúne contexto de la mañana, Londres y Nueva York, sin duplicar entradas. Las comprobaciones y registros de Londres y Nueva York conservan su propio horario y no envían resúmenes separados; siguen intactas las alertas puntuales y la revisión operativa de ICT de las 09:00. Si falta una entrega actual, se identifica como pendiente o parcial en lugar de presentar datos antiguos como actuales. Sin órdenes ni cambios en el productor.
+- Se verificó la configuración de las tres tareas. Nueva cadencia de entrega pendiente de su primera corrida; no se modificaron el servidor Eva, el productor de snapshots ni los horarios de las comprobaciones de sesión.
+
+## 2026-12-11 16:20 Ecuador — Revisión de snapshots 10–11 dic
+
+- Estado `PARTIAL`. Se verificó en `recovery_ict3_historical/snapshots` que 10-dic tiene paquetes marcados `DATA_UNAVAILABLE`: Asia conserva 37 archivos y cobertura parcial; Londres y NY reportan 0 símbolos exportados. No se encontraron carpetas del 11-dic en esa ruta.
+- El histórico local aprobado es parcial y no certifica por sí solo las sesiones faltantes. No se generaron velas ni se llamó captura live. Se añadió `docs/ict3/CRONOLOGIA_SESIONES_20261210_14.md`, separando disponibilidad real de inferencias y dejando el NY del lunes 14 como pendiente de verificar.
+- Siguiente paso: cotejar originales remotos/aislados y manifests; si no existen, ejecutar solo el replay histórico existente con rangos/cobertura explícitos, clasificación HISTORICAL_RECONSTRUCTION y artefactos de identidad/hash nuevos. No tocar runtime, tareas ni latest.
