@@ -72,6 +72,9 @@ def verify_account(settings):
     account = checked(mt5.account_info(), "cuenta")
     if (account.login, account.server) != (settings["login"], settings["server"]):
         raise RuntimeError("La cuenta activa de MT5 no coincide con la del diario.")
+    demo_mode = getattr(mt5, "ACCOUNT_TRADE_MODE_DEMO", None)
+    if demo_mode is None or getattr(account, "trade_mode", None) != demo_mode:
+        raise RuntimeError("ICT 3.0 solo permite lecturas desde la cuenta DEMO autorizada.")
     return account
 
 

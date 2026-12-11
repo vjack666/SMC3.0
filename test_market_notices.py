@@ -70,7 +70,7 @@ class MarketNoticesTest(TestCase):
     def test_forex_and_us30_are_pinned_without_using_view_slots(self):
         panel = MarketPanel(notices=Mock())
         self.assertEqual(panel.watch_scopes, tuple((symbol, "M15") for symbol in (*FOREX_SYMBOLS, "US30")))
-        for symbol in ("EURAUD", "EURCAD", "EURJPY", "AUDUSD", "USDJPY", "GER30", "SPX500"):
+        for symbol in ("EURAUD", "EURCAD", "EURJPY", "AUDUSD", "USDJPY", "DE40", "US500"):
             panel.read(symbol, "H1")
         self.assertEqual(len(panel.scopes), 33)
         self.assertTrue(set(panel.watch_scopes) <= panel.scopes.keys())

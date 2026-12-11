@@ -1,0 +1,30 @@
+{
+  "schema": "ict3-history-source-config/1",
+  "providers": {
+    "MT5": {
+      "server": "MetaQuotes-Demo",
+      "trade_mode": "DEMO",
+      "adapter": "MetaTrader5 Python copy_rates_range",
+      "timestamp_basis": "UTC Unix epoch per vendor documentation"
+    },
+    "Dukascopy": {
+      "adapter": "dukascopy-node",
+      "version": "1.52.0",
+      "npm_dist_integrity": "sha512-VPViDrl0JSoZLtZfm59C1fOx8Tz5p1PAola91Vjck/BUeXUW8JOnf7ZFnTCKRfVqKxWwzEvpFp3kWIeWBhtcRg==",
+      "price_type": "bid",
+      "symbols": {
+        "UKOUSD": {
+          "instrument": "brentcmdusd",
+          "description": "Brent / BRENT.CMD/USD"
+        },
+        "USOUSD": {
+          "instrument": "lightcmdusd",
+          "description": "WTI / LIGHT.CMD/USD"
+        }
+      },
+      "timestamp_basis": "UTC Unix epoch milliseconds"
+    }
+  },
+  "timeframes": ["D1", "H4", "H1", "M15"],
+  "provider_change_policy": "New provider/server/contract requires a new immutable dataset id and explicit adapter; never merge or substitute silently."
+}

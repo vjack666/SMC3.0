@@ -1,6 +1,6 @@
 # Operación del snapshot ICT 3.0 de Londres +15m
 
-## Estado P0 (diagnóstico real)
+## Línea base histórica P0 (2026-11-23)
 
 `READY`. El 2026-11-23 se verificó con ejecución real:
 
@@ -24,6 +24,28 @@
 El plan publicado es correcto en este punto. El disparador local usa dos horas (02:20 y 03:20
 Guayaquil) y `run_daily.py` decide cuál cumple 08:15 Londres; no hay UTC fijo.
 
+## Estado verificado (2026-12-08)
+
+- El perfil activo local es MetaQuotes-Demo y se comprobó que coincide con la
+  sesión MT5 conectada y en modo DEMO. La configuración privada de diario se
+  alineó con el perfil monitor ya aprobado; no se guardaron identificadores.
+- El catálogo usa los aliases DE40, USTEC y US500 para los índices que el feed
+  sí ofrece. El feed demo no ofrece los CFD UKOUSD y USOUSD; se conservan como
+  no disponibles y no se sustituyen por ETFs.
+- La captura del corte 08:15 Londres pasó 9/9 controles: 33 símbolos
+  contabilizados, 31 exportados, 0 obsoletos y 2 no disponibles. Manifest:
+  190 archivos con SHA-256 verificados; invariantes: 37/37.
+- Esta captura usó --no-publish. latest.json sigue apuntando al 2026-12-02;
+  la última verificación remota actual comprobó 203/203 archivos de esa fecha.
+- La rama local main coincide con main remoto y el control de base del
+  publicador pasa. El commit local del intento incompleto está preservado en
+  una rama de respaldo no publicada; no se incluyó en ningún push.
+- Las tareas ICT3_Londres_0815_BST y ICT3_Londres_0815_GMT están habilitadas.
+  Próxima ejecución prevista: 2026-12-09 a las 02:20 y 03:20 America/Guayaquil.
+  Requiere Windows iniciado, sesión del usuario abierta y MetaTrader 5 en el
+  perfil DEMO aprobado. La transferencia del snapshot de 2026-12-08 no se
+  ejecutó fuera del horario programado.
+
 ## Ejecución manual
 
 ```bash
@@ -39,6 +61,24 @@ Sin `--no-publish`: valida → commit/push del snapshot → verificación remota
 `tools\london\registrar_londres.cmd` crea las tareas `ICT3_Londres_0815_BST` (02:20) e
 `ICT3_Londres_0815_GMT` (03:20), hora America/Guayaquil. No modifica la tarea de 07:45 Ecuador.
 Cada tarea llama a `ejecutar_londres.cmd`, que escribe `data/londres_run.log` sin credenciales.
+
+## Auditoría de duplicados — 2026-12-08
+
+El Programador también tenía una tarea compuesta `ICT3_Londres_0815` con los mismos dos
+disparadores y la misma acción. Se deshabilitó esa tarea redundante; no se eliminó ni se
+crearon tareas nuevas. Permanecen habilitadas las dos tareas canónicas del instalador. La
+tarea `ICT3_Londres_0830` y el monitor Codex de las 09:00 se conservaron: generan/revisan
+salidas distintas y no duplican la publicación de las 08:15.
+
+El disparo GMT del 2026-12-08 terminó con `export FAIL` (4 archivos) y no publicó. La
+ejecución local posterior validó el bundle actual (190/190 archivos de manifiesto, 9/9
+checks y 37/37 invariantes), pero se hizo con `--no-publish`; no prueba un envío nuevo.
+`latest.json` continúa en 2026-12-02. El siguiente disparo GMT debe confirmar el flujo de
+publicación y la verificación remota. El historial detallado de Task Scheduler está
+deshabilitado, por lo que no se conservó el detalle de los checks fallidos del primer intento.
+Al revisar el 2026-12-08 15:38 GYE, el servicio Schedule estaba ejecutándose, el perfil MT5
+conectado coincidía con MetaQuotes-Demo en modo DEMO y las dos tareas tenían próxima ejecución
+el 2026-12-09. Su tipo de inicio es interactivo; Windows y la sesión MT5 deben estar disponibles.
 
 ## Fallos conocidos y recuperación
 
@@ -56,5 +96,5 @@ Cada tarea llama a `ejecutar_londres.cmd`, que escribe `data/londres_run.log` si
 ## Invariantes
 
 `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`, sin órdenes, sin P&L, sin credenciales ni datos
-de cuenta en los artefactos publicados. Los 32 tests de `tools/london/tests/` cubren no look-ahead,
+de cuenta en los artefactos publicados. Los 37 tests de `tools/london/tests/` cubren no look-ahead,
 semántica de vela, idempotencia, privacidad, hashes, DST y modos de fallo.

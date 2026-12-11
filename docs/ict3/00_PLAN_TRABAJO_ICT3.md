@@ -1,105 +1,124 @@
 # Plan de trabajo ICT 3.0
 
-> **Alcance vigente:** este plan conserva propuestas históricas para trazabilidad.
-> El flujo activo usa velas cerradas D1/H4/H1/M15 y M15 es la autoridad para
-> ruptura, POI y retest. M5/M1 no se solicitan ni condicionan el flujo, incluso
-> después del retest. Las propuestas históricas de entrada, stop, objetivo y
-> expiración que siguen tampoco son reglas activas.
+> **Plan maestro vigente: 2026-12-10.** La Fase 0 ya fue realizada y no se repite. Este archivo es la hoja de ruta única para la integración, validación y operación del sistema.
 
 ## Objetivo
 
-Extender ICT 2.0 sin romper su autoridad: mejorar la lectura de rupturas de
-PDH/PDL, conservar evidencia causal, separar contexto de setup y permitir que
-la IA explique por qué una ruptura fue aceptada, falló o continuó sin entrada.
+Consolidar ICT 3.0 como un sistema local de observación reproducible: recibir datos de sus proveedores aprobados, analizar estructura únicamente en D1/H4/H1/M15, publicar cortes verificables y medir la estrategia con replay causal. El sistema permanece en `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`.
 
-## Reglas heredadas de ICT 2.0
+## Decisiones cerradas
 
-Se mantienen como contrato:
+- Universo: 33 instrumentos. MetaTrader 5 aporta 31; Dukascopy aporta Brent y WTI.
+- La selección de proveedor para Brent/WTI está resuelta. No investigar símbolos equivalentes ni volver a comparar proveedores. La integración operativa en vivo de Dukascopy se valida por separado.
+- Por instrucción del usuario del 11-dic-2026, el archivo anterior se conserva en `datasets/legacy_unverified/` con estado `LEGACY_UNVERIFIED`; dejó de ser la fuente activa y no se borró. La versión de trabajo nueva está en `datasets/ict3_history_2y_2024-12-11_2026-12-11/`; el catálogo vigente es `datasets/ict3_history_catalog.json`. Cada nueva adquisición debe tener ruta versionada, proveedor/servidor explícitos, hash y recibo propios; no sobrescribir ni mezclar fuentes.
+- Temporalidades autorizadas para ICT 3.0: D1, H4, H1 y M15. M5/M1 no deben participar en análisis, confirmación, seguimiento ni replay.
+- Solo lecturas desde la cuenta DEMO autorizada y verificada. Cero órdenes, también en DEMO.
+- Ejecución local en Windows; sin Codex Cloud, GitHub Actions ni Hermes. No publicar cambios a GitHub sin verificar primero sus triggers.
+- **Decisión del usuario (2026-12-11):** ante un cambio de computadora, terminal, cuenta DEMO, servidor/broker o proveedor de datos, el comportamiento esperado es **adaptarse al nuevo entorno**, no detener ICT 3.0 completo por una diferencia de perfil. La adaptación debe perfilar, versionar y comprobar la nueva fuente; no puede mezclar datos incompatibles ni relajar las guardas DEMO/observe-only.
+- **Adquisición automática autorizada (2026-12-11):** cuando falten velas o cobertura requerida, el sistema debe descargarlas sin solicitar permiso en cada ocasión desde el proveedor ya aprobado para ese instrumento y entorno. Cada descarga es un paquete versionado, con recibo/hash, y se valida antes del análisis/publicación. No cambiar de proveedor, ampliar el rango más allá de la política configurada, sobrescribir históricos ni atribuir datos a otra fuente. Si la fuente aprobada no entrega el tramo, mantener esa brecha declarada y continuar con el resto de datos válidos.
 
-- D1/H4/H1 aportan contexto; M15 aporta la evidencia activa de ruptura, POI y retest.
-- Sweep: rompe el nivel y cierra de vuelta dentro en la misma vela.
-- Displacement: cuerpo dominante y desplazamiento observable.
-- BOS/CHOCH/MSS requieren estructura cerrada y confirmada.
-- El POI es FVG/OB canónico creado por el desplazamiento.
-- La entrada solo ocurre en retorno al POI, nunca persiguiendo el BOS.
-- El stop es estructural; ATR solo aporta margen a una estructura existente.
-- Sin retorno, no hay entrada.
-- Todo análisis usa `as_of(t)` y no mira velas futuras.
+## Estado de ejecución
 
-## Fases
+| Módulo | Estado | Salida requerida |
+| --- | --- | --- |
+| 1. Infraestructura del servidor | **PARCIAL** | Health, reinicio controlado, recuperación del worker, rollback operativo, arranque por la tarea de Windows, reutilización/maximización del launcher y ausencia de consola residual comprobados en Eva; pruebas aisladas aprobadas. Falta observar el ciclo semanal real. |
+| 2. Publicación de sesiones | **PARCIAL** | La captura/publicación local solo cubre Londres. NY carece de runner/tarea habilitada; Dukascopy Brent/WTI aún no está integrado al corte. Certificar ambos cortes +15, DST, proveedores aprobados, publicación y lectura remota, recurrencia 10/10. |
+| 3. Motor ICT y radar | **PENDIENTE** | Integrar radar/FVG/contexto causal, respuestas que cumplen el contrato y cuatro gráficos por instrumento. Eliminar dependencias activas M5/M1. |
+| 4. Certificación histórica | **PARCIAL** | Usar el paquete versionado del catálogo; completar calendario histórico, clasificación de huecos, elegibilidad y restore/replay determinista antes de aceptar tramos. |
+| 5. Investigación y simulación | **PENDIENTE** | Replay causal, análisis de bloqueos y perfiles, calibración temporal y evaluación fuera de muestra. Sin afirmar rentabilidad sin evidencia. |
+| 6. Integración y versión final | **PENDIENTE** | Pruebas conjuntas, reconciliación de ramas, release con rollback y bitácora de evidencias. |
+| 7. Adaptación de entorno y fuentes | **PENDIENTE — requisito aprobado, diseño e implementación faltantes** | Detectar cambios de equipo/terminal/cuenta DEMO/servidor/proveedor; perfilar y recalibrar mapeos/reloj/cobertura; descargar automáticamente datos faltantes desde la fuente aprobada, validarlos y continuar con series compatibles; aislar y marcar parcial lo que no encaje. |
 
-### Fase 0 — Baseline y trazabilidad
+## Módulo 1 — Integración y reparación del servidor local
 
-- Congelar la revisión ICT 2.0 `f453bf2`.
-- Registrar limitaciones del motor actual y del feed MT5.
-- Conservar el expediente EURAUD como caso de referencia.
+Recuperar selectivamente `fix/ict3-server-lifecycle` (`c70e65b`) y completar su integración. El código de supervisor, salud, recuperación, ciclo semanal, acceso directo y aislamiento de runtime está en el checkout local; la rama aislada `codex/module1-server-lifecycle-20261209` contiene `6642845`, `0ddf86a` y `a0a5cdc`. Se creó `codex/rollback-module1-20261209` como referencia de reversión al `main` local `28d16fd` previo a la integración. El runtime se separó de `data/` y conserva lectura de estado/clave heredados; no se borraron registros previos.
 
-### Fase 1 — Detector ICT 3.0 de ruptura diaria
+**Evidencia vigente:** el acceso directo existente apunta a `pythonw.exe` y `tools/ict3_open_app.py`; Python 3.12.16, MetaTrader5 5.0.6231, pandas 3.1.1, pytest 8.3.5 e ICT2 `f453bf2a9d35997cec774048a7ead25237399ac9` coinciden con las fijaciones. La verificación local confirmó que la configuración coincide con una cuenta DEMO. Se añadieron guardas que rechazan otras modalidades de cuenta y que no consideran listo un servidor degradado.
 
-- Detectar el primer cruce de PDH/PDL por cierre.
-- Separar `BREAK_CANDIDATE`, `SWEEP`, `FAILED_BREAK` y aceptación por dos cierres.
-- Calcular fuerza como vector explicable, no como score opaco:
-  `body_ratio`, `body_multiple`, `close_extension`, `close_location`.
-- No descartar la ruptura porque aún no exista stop.
+**Estado operativo observado (2026-12-09 18:17 Ecuador, evidencia proporcionada por Dot):** Eva respondió en `127.0.0.1:8766` con `HEALTHY`, motor `LIVE`, interfaz lista, MT5 `CONNECTED`, catálogo de 33 instrumentos y guardas `OBSERVE_ONLY_NO_ORDER` / `entry_authorized=false`. En la comprobación directa posterior, health mantuvo esos indicadores y mostró `weekly_state=NORMAL`; se observó runtime con ACL explícita para Administradores, SYSTEM y `EVA\v_jac`. Esta evidencia corrige el registro histórico de puerto cerrado y bloqueo ACL, pero no prueba recuperación ante fallo.
 
-### Fase 2 — Máquina de estados de continuación
+**Tareas observadas:** `Get-ScheduledTask` y la búsqueda de archivos XML encontraron doce tareas relacionadas en la raíz, distribuidas en `ICT3_Server_Supervisor` y `ICT3_Weekend_Reconcile` (`Ready`), más diez históricas/de prueba (`Disabled`). Las acciones activas apuntan al checkout principal. El reconciliador tiene disparadores semanales viernes 15:00 y lunes 00:00 `-05:00` (America/Guayaquil), además de sesión/inicio/reanudación. No se ejecutó el ciclo real ni se validó una ausencia global de duplicados fuera de esos nombres/rutas.
 
-Estados objetivo:
+**Evidencia de gate previa:** `windows-startup-gate.log` registra invocaciones `Supervisor` y `WeeklyCycle` los días 5–6 dic UTC que decidieron `WEEKEND_OFF: ICT 3.0 and Legacy not launched`. Esto valida la decisión de no iniciar durante el fin de semana; no demuestra cierre programado del viernes ni reapertura del lunes. No se halló evidencia de ejecución en los límites programados.
 
-```text
-INSIDE_RANGE
-→ BREAK_CANDIDATE
-→ ACCEPTED_BREAK_WAIT_RETEST
-→ RETESTING_POI
-→ OBSERVABLE_SETUP
-→ EXPANSION_NO_ENTRY / INVALIDATED
-```
+**Pruebas aisladas (2026-12-09):** en `SMC3.0.worktrees/module1-server-20261209` (`codex/module1-server-lifecycle-20261209`, HEAD `3f3655286ca493f762bfac86d6f8ca39f2b55d01` más diff local de test), `pytest -q test_server_lifecycle.py test_desktop_launcher.py test_supervisor_entry.py` pasó **48 PASS / 4 SKIP**; `pytest -q test_desktop_launcher.py` pasó **8 PASS / 2 SKIP**; GUI temporal pasó **1 PASS**; `pythonw` sin consola **1 PASS**; rollback dirigido **1 PASS**; cuatro pruebas Windows de named pipe/ACL, worker en puerto efímero, SDDL e identidad **4 PASS**. El test de worker administrado ahora induce degradación por archivo bandera, comprueba espera/gracia, recuperación real supervisada a nueva instancia y reconciliación de apagado, todo sobre puerto efímero. `git diff --check` pasó. Los tests no acceden a MT5 ni sustituyen recovery/rollback de Eva o ejecución semanal real. Los parches locales preexistentes del worktree se preservaron.
 
-- Correlacionar con FVG/OB canónico.
-- Registrar los estados de ruptura, asociación causal del POI y retest con evidencia M15 cerrada; no inferir reglas de entrada, stop ni objetivo.
-- Registrar el motivo exacto de cada espera o descarte.
+**Limitaciones de pruebas históricas:** tras mover el runtime, la batería focal reportó **50 PASS, 5 SKIP**; compilación Python y `git diff --check` pasaron. La batería amplia anterior reportó 55 PASS, 7 SKIP y 2 FAIL por `WinError 5`; la suite integral no terminó por temporales inaccesibles y una aserción previa del catálogo que espera `GER30`. Estos resultados se conservan como antecedentes y no describen el estado operativo actual. El bloqueo ACL/puerto cerrado de los registros anteriores quedó superado por las comprobaciones directas y operaciones controladas del 10-dic descritas abajo.
 
-### Fase 3 — Simulación causal de observación
+**Operación controlada (2026-12-10 UTC):** antes de intervenir, se confirmó cuenta DEMO, terminal conectado, cero posiciones y cero órdenes pendientes. El worker activo fue reiniciado por `server_lifecycle.py restart`; se verificó respaldo de estado de 6 archivos y release de la revisión activa. El reinicio controlado regresó `HEALTHY` en ~4,5 s. Después se terminó de forma intencional únicamente el PID del worker supervisado; el supervisor registró `worker_crashed` con exit `4294967295` y recuperó un PID/instancia nuevos en ~3,1 s. Validación posterior: supervisor `RUNNING`, `worker_ready=true`, revisión coincidente, health `HEALTHY`, motor `LIVE`, MT5 `CONNECTED`, catálogo 33, `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`, cero posiciones y órdenes. No se detuvo el supervisor, MT5 ni tareas. El contador de restart del estado operativo quedó en 1.
 
-- Pedir al terminal el máximo de historial que devuelva MT5.
-- Ejecutar la lectura en los 26 pares confirmados.
-- No calcular P&L, fills, lotaje ni órdenes.
-- Comparar el etiquetado actual con ICT 3.0 propuesto.
-- Separar resultados por símbolo, sesión, PDH/PDL y alineación D1/H4/H1.
+**Rollback operativo (2026-12-10 UTC):** se guardó `smc.py` exacto y se introdujo una sonda temporal que hacía salir con código 97 solo al ejecutar `smc.py serve --managed` mientras existía un marcador en runtime. Con el marcador presente, la batería exacta de predespliegue pasó 59/4. La operación `server_lifecycle.py reload` archivó backup de 6 archivos, detuvo el worker con cierre controlado, rechazó el candidato tras health timeout, restauró la release known-good `c2269758…`, reinició un worker nuevo y devolvió `rolled_back=true`, `RUNNING_ROLLED_BACK`, health `HEALTHY`. El hash fuente activo volvió a coincidir con la release; se quitaron el marcador y el respaldo temporal. Regresión posterior sin sonda: 59 PASS / 4 SKIP y `git diff --check` limpio. Cero órdenes; Demo con 0 posiciones y 0 pendientes antes/después.
 
-### Fase 4 — Auditoría de mediocridades
+**Launcher productivo (2026-12-10 00:34–00:51 UTC):** dos aperturas de `abrir-smc.cmd` desde el Explorador devolvieron la misma ventana Edge (handle `87295816`) con título `SMC 3.0 · Mesa de análisis`; tras la segunda, el árbol de accesibilidad mostró `Restaurar`, que confirma estado maximizado. El log privado del launcher registró ambos eventos `APP_OPENED`. Health tras la segunda apertura conservó PID `18300`/instancia `28e308672ccf489b924f21a5cd357a50`, `HEALTHY`, motor `LIVE`, frontend listo, MT5 `CONNECTED`, catálogo 33 y guardas intactas. La enumeración de ventanas no encontró consola; la consulta de procesos excluyó el PowerShell de auditoría y encontró cero `pythonw.exe`/`cmd.exe` correspondientes al launcher. Esto verifica reutilización, maximización y ausencia de consola residual observada.
 
-Buscar:
+**Autenticación del panel:** la interfaz mostró `Falta el token de acceso local`. `app.js` acepta el token local en el fragmento de URL o solicita su entrada mediante un diálogo; el diálogo quedó sin una entrada válida cuando se detuvo la interacción con Escape. El token no se leyó, introdujo ni registró. La health del servidor sigue sana, pero los endpoints protegidos de diario/sincronización/marcajes no se probaron desde la UI; no inferirlos de la health.
 
-- duplicación de BOS o rupturas;
-- confusión entre mecha y cierre;
-- entradas sin retest;
-- stops inventados o no estructurales;
-- targets que usan futuro;
-- uso indebido de tick volume;
-- umbrales únicos para símbolos con microestructura distinta;
-- estados que ocultan información causal bajo `discarded`.
+**Tareas Windows (2026-12-10 00:37 UTC):** la enumeración completa de tareas filtrada por nombre/acción `ICT3`, `8766`, `SMC3.0` o `server_lifecycle` encontró 12 tareas: las dos del Módulo 1 (`ICT3_Server_Supervisor` y `ICT3_Weekend_Reconcile`) están `Ready`, apuntan al checkout principal y tienen acciones distintas; las otras diez están `Disabled` (incluidas definiciones históricas de Londres y una tarea temporal de verificación). No hay una segunda tarea habilitada que duplique esas acciones del Módulo 1. El reconciliador reporta próxima ejecución viernes 2026-12-11 15:00 `-05:00`; el inventario no prueba que el cierre y la reapertura semanales se ejecuten correctamente.
 
-### Fase 5 — Validación fuera de muestra
+**Arranque por tarea registrada (2026-12-10 01:00 UTC):** preflight MT5 en DEMO con cero posiciones y órdenes; snapshot de seis archivos de estado en `runtime/ict3-server-lifecycle/backups/20261210T005944_629597Z/` (manifest SHA-256 `21fcb9d2…`). `python server_lifecycle.py stop` confirmó `STOPPED`; `Start-ScheduledTask -TaskName ICT3_Server_Supervisor` lanzó la acción Windows configurada. `Get-ScheduledTaskInfo` pasó de resultado anterior `1` a `0`; la tarea quedó `Ready`. `server_lifecycle.py status` confirmó `port_8766_open=true`, `revision_matches=true` y `worker_ready=true`; health posterior: PID `9008`, nueva instancia `97e663e0f28c4f8a96adce96c8e33cb3`, `HEALTHY`, `LIVE`, frontend listo, MT5 conectado, catálogo 33 y guardas intactas. Postflight MT5: DEMO, 0 posiciones y 0 órdenes. El historial TaskScheduler/Operational está deshabilitado, así que la causa del resultado histórico `1` no se atribuye; la ejecución controlada actual sí terminó con resultado `0`. No se editaron tareas ni se simularon sus disparadores semanales.
 
-- Separar calibración y evaluación.
-- Verificar invariancia PIT: el resultado al corte no cambia al añadir futuro.
-- Solo después proponer cambios normativos a la tesis.
+**Lógica de calendario `CheckOnly` (2026-12-10 01:06 UTC):** `tools/ict3_windows_startup_gate.ps1 -Mode WeeklyCycle -CheckOnly -At ...` produjo `ReconcileOnly` para viernes 2026-12-11 15:00 `-05:00` con listener, `WeekendOff` el mismo viernes sin listener y `Normal` el lunes 2026-12-14 00:00 `-05:00`. Es una evaluación no disruptiva del gate; no disparó tareas ni ejecutó el cierre/reinicio semanal real.
 
-## Criterios de aceptación
+**Criterios de cierre pendientes:** observar el ciclo programado real viernes 15:00 / lunes 00:00 Ecuador. El reinicio controlado, recuperación del worker, rollback operativo, arranque por la tarea registrada y launcher idempotente/maximizado/sin consola residual sí quedaron comprobados. No confundir el ciclo sintético/aislado con ejecución semanal real.
 
-- Cero órdenes enviadas.
-- Cero datos futuros en la simulación.
-- 26/26 pares procesados o error explícito por símbolo.
-- Cada evento conserva nivel, hora, fuerza, estado y motivo.
-- El motor distingue “ruptura correcta sin entrada” de “ruptura inválida”.
-- Tests unitarios y de contrato pasan.
+**Revalidación previa al ciclo (2026-12-09 20:13 Ecuador):** el inventario global `Get-ScheduledTask` volvió a encontrar 12 tareas relacionadas; `ICT3_Server_Supervisor` e `ICT3_Weekend_Reconcile` siguen `Ready`, las otras diez están `Disabled`, y no hay una tarea habilitada con acción duplicada del Módulo 1. `ICT3_Weekend_Reconcile` conserva `LastTaskResult=0` y próximo disparo viernes 2026-12-11 15:00 `-05:00`. El gate ejecuta `reconcile-weekend` el viernes si el puerto escucha; el lunes `tools/run_ict3_supervisor.py weekly-cycle` convierte la fecha Ecuador a `start`. En la copia aislada, `python -m pytest -q test_supervisor_entry.py` pasó **5/5** (el proceso Python se tomó del entorno fijado del checkout principal). Es prueba de mapeo de la entrada, no ejecución del Programador. Health leído en Eva a 2026-12-10T01:13:57Z: `HEALTHY`, `LIVE`, interfaz lista, MT5 `CONNECTED`, catálogo 33, `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`, PID 9008 / instancia `97e663e0f28c4f8a96adce96c8e33cb3`. El ciclo real sigue pendiente; Módulo 1 permanece `PARCIAL`.
 
-## Entregables
+**Launcher revalidado (2026-12-09 20:18–20:22 Ecuador):** dos ejecuciones más de `abrir-smc.cmd` quedaron en el log privado como `APP_OPENED` a 2026-12-10T01:18:30Z y 01:19:28Z. La enumeración CUA mantuvo una sola ventana de la app con el mismo handle `87295816`; el árbol de accesibilidad expuso el botón `Restaurar`, confirmando que estaba maximizada. La consulta de procesos halló cero `pythonw.exe`/`cmd.exe` del launcher activos después de abrir. Health a 01:22:07Z conservó PID 9008 e instancia `97e663e0f28c4f8a96adce96c8e33cb3`, `HEALTHY`, `LIVE`, MT5 `CONNECTED`, catálogo 33 y las guardas. Con ello queda revalidada la idempotencia, maximización y ausencia de proceso de consola residual; los endpoints protegidos de la UI continúan fuera de esta comprobación por requerir el token local. La limitación de la tarea semanal (sesión interactiva, no despierta el equipo) no sustituye la prueba del disparo real.
 
-1. Detector y payload ICT 3.0 en `ict.py`.
-2. Simulación en `ict3_simulation.py`.
-3. Informe generado en `docs/research/ICT3_SIMULACION_26_PARES.md`.
-4. Expediente EURAUD en `docs/ict3/01_RUPTURA_FUERTE_LIQUIDEZ_DIARIA.md`.
-5. Este plan como control de alcance.
+**Condiciones del Programador (2026-12-09 20:52 Ecuador):** se verificó la definición `ICT3_Weekend_Reconcile` con principal `v_jac`, `LogonType=Interactive`, `StartWhenAvailable=true`, `MultipleInstances=IgnoreNew`, límite `PT5M`, `WakeToRun=true` y disparos viernes 15:00/lunes 00:00 `-05:00`. La lectura previa a las 20:48 Ecuador confirmó `WakeToRun=false`; la corrección se aplicó tras exportar respaldo `C:\Users\v_jac\AppData\Local\ICT3\module1-backups\ICT3_Weekend_Reconcile_pre_wake_20261209_205245.xml`; la tarea sigue `Ready`, `LastTaskResult=0`, próximo disparo viernes 2026-12-11 15:00. `powercfg /query SCHEME_CURRENT SUB_SLEEP RTCWAKE` indica plan Balanced: temporizadores de reactivación importantes permitidos en AC (índice 2), desactivados en DC (índice 0); no se cambió el plan de energía. Health volvió a consultarse a 2026-12-10T01:55:28Z y mantuvo PID `9008`, instancia `97e663e0f28c4f8a96adce96c8e33cb3`, `HEALTHY`, `LIVE`, MT5 `CONNECTED`, catálogo 33 y guardas. Para la ejecución horaria, mantener Eva conectada a corriente AC y la sesión interactiva de `v_jac` iniciada. Inicio de sesión/desbloqueo/reanudación quedan como salvaguardas, no como prueba del ciclo real. El canal `Microsoft-Windows-TaskScheduler/Operational` está deshabilitado; para certificar el ciclo se cotejarán `Get-ScheduledTaskInfo`, `runtime/ict3-server-lifecycle/supervisor-entry.log`, los logs de lifecycle y health antes/después; la última hora de ejecución sola no basta.
 
+**Energía observada (2026-12-09 20:27 Ecuador):** `powercfg /query SCHEME_CURRENT SUB_SLEEP RTCWAKE` informa plan Equilibrado, temporizadores AC en modo `Important` (solo temporizadores internos) y DC `Disabled`; junto con `WakeToRun=false`, esto no despierta Eva para el ciclo. No cambié el plan de energía ni la tarea. Mantenerla despierta y con sesión iniciada permite observar el disparo exacto bajo la configuración vigente; si se suspende, la ejecución en el límite no está garantizada.
+
+**Segunda apertura observada (2026-12-09 20:47 Ecuador):** al abrir `abrir-smc.cmd` desde el resultado del checkout principal, `launcher.log` registró `APP_OPENED` a `2026-12-10T01:47:53.866333Z`. La enumeración CUA mantuvo la única ventana SMC con handle `87295816` y su árbol expuso `Restaurar` (maximizada); la búsqueda acotada de `pythonw.exe`/`cmd.exe` de launcher no encontró procesos residuales. Health a 01:48:26Z conservó PID `9008` e instancia `97e663e0f28c4f8a96adce96c8e33cb3`, `HEALTHY`, `LIVE`, frontend listo, MT5 `CONNECTED`, catálogo 33 y ambas guardas. Revalidación adicional; no altera el pendiente del ciclo semanal real.
+**Invocación controlada de la tarea (2026-12-09 21:05 Ecuador):** `Start-ScheduledTask -TaskName ICT3_Weekend_Reconcile` actualizó `LastRunTime` a 21:05:13, `LastTaskResult=0`; la tarea regresó a `Ready` y conservó el próximo disparo viernes 2026-12-11 15:00. Como era miércoles, `tools/ict3_windows_startup_gate.ps1 -Mode WeeklyCycle` selecciona `NoWeeklyAction` y sale sin invocar el runner; por eso no agrega evento a supervisor-entry ni modifica el worker. Health antes/después mantuvo PID `9008`, la misma instancia y guardas. Es una prueba manual/no semanal; no sustituye los disparos reales del viernes y lunes.
+**Preflight de sesión y reactivación (2026-12-09 21:12 Ecuador):** `quser` muestra `v_jac` en la sesión de consola `Activo`; `Get-ScheduledTask` mantiene `LogonType=Interactive`, `WakeToRun=true`, tarea `Ready` y próximo disparo viernes 11-dic 15:00 `-05:00`. `Win32_Battery` no informó dispositivo de batería. `powercfg /query SCHEME_CURRENT SUB_SLEEP RTCWAKE` sigue con temporizadores AC `Important` (índice 2) y DC deshabilitado (índice 0). `powercfg /waketimers` no pudo leer la lista porque Windows exige consola elevada; no se elevó ni se intentó evitar esa restricción. Esto confirma sesión y política compatibles, pero la inscripción del temporizador y el ciclo real aún deben comprobarse en el horario programado.
+**Preflight de energía y tarea (2026-12-09 21:21 Ecuador):** `powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE` informa tiempo de suspensión por inactividad `0` segundos tanto en AC como DC (`Nunca`); `powercfg /lastwake` muestra historial de activación vacío, que no prueba el disparo futuro. `powercfg /requests` no pudo consultar solicitudes activas porque Windows exige consola elevada; no se elevó ni se cambió la política. En la misma comprobación `ICT3_Weekend_Reconcile` seguía `Ready`, `WakeToRun=true`, resultado previo 0, próxima ejecución viernes 2026-12-11 15:00 -05; health a 2026-12-10T02:21:00Z seguía `HEALTHY`, motor `LIVE`, frontend listo, MT5 `CONNECTED`, catálogo 33, `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`. Esto mejora la evidencia de que la política de inactividad actual no suspende Eva, pero no demuestra el disparo viernes ni el lunes real; Módulo 1 sigue **PARCIAL**.
+**Corrección del acceso local (2026-12-10 08:12 Ecuador):** se eliminó del panel y de la API local el diálogo y la exigencia de token que aparecieron en el commit `108ce21` del 7-dic. El servicio sigue enlazado solo a `127.0.0.1`; conserva la validación de `Host` para todas las solicitudes y `Origin` local para escrituras. La prueba aislada y la instancia activa aceptaron las lecturas locales sin token; `HEALTHY`, motor `LIVE`, MT5 `CONNECTED`, catálogo 33, `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false` se verificaron después de `server_lifecycle.py reload`. No se borró el archivo de token obsoleto: la revisión automática rechazó esa eliminación; el código activo ya no lo consulta. El Módulo 1 permanece **PARCIAL** hasta observar el ciclo real viernes-lunes.
+
+**Reinicio controlado (2026-12-10 08:22 Ecuador):** `server_lifecycle.py restart` completó con código 0 y respaldó seis archivos de estado. La nueva instancia quedó `HEALTHY`, motor `LIVE`, MT5 `CONNECTED`, catálogo 33, `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`, supervisor `RUNNING`, `weekly_state=NORMAL`. El reinicio no ejecutó la tarea semanal; Módulo 1 sigue **PARCIAL**.
+
+## Módulo 2 — Automatización de Londres y Nueva York
+
+Recuperar `fix/ict3-session-certification-20261208`, PR #3 y `ict3-ny-read-test-20261127`; resolver conflictos sin sobrescribir documentación nueva. Unificar publicaciones de Londres y NY a apertura +15 minutos, usando zona IANA y reportando hora Ecuador. Integrar los 31 símbolos MT5 y los dos activos aprobados de Dukascopy con frescura y procedencia específicas por proveedor. Validar vela cerrada, corte, cobertura solicitada, hashes SHA-256, idempotencia y promoción atómica. Diferenciar `PASS/FAIL` técnico de cobertura `FULL/PARTIAL`; nunca llamar actual a un `latest` viejo. Probar ambos cortes de forma controlada antes de activar recurrencias.
+
+## Módulo 3 — Motor ICT y radar
+
+Recuperar `watchlist.py`, `fvg_context.py`, correcciones causales M15 y restricciones OOS compatibles. Mantener el descubrimiento dinámico sin selección de oportunidades codificada; la watchlist es salida, no filtro de descubrimiento. Validar BOS, CHOCH, FVG, OB, PDH/PDL, liquidez, retest e invalidación con datos cerrados y sin mirar el futuro. Integrar radar e interfaz y generar cuatro gráficos genuinos por instrumento seleccionado. Cero oportunidades es un resultado válido.
+
+## Módulo 4 — Certificación de datos
+
+No sobrescribir ni volver a descargar una versión existente. Para obtener datos nuevos, crear una versión con rango y ruta propios, recibo de adquisición y hashes; mantener separadas las procedencias MetaTrader 5 y Dukascopy y preservar los datos crudos. Resolver calendario, huecos inesperados, atribución de proveedor, elegibilidad de vela cerrada y restauración offline determinista. Entregar inventario aceptado, rechazado y no verificado; no fabricar velas.
+
+Política B4 detallada y pruebas requeridas: [B4_HISTORICAL_CERTIFICATION_PROCEDURE.md](B4_HISTORICAL_CERTIFICATION_PROCEDURE.md). La política permite aceptar segmentos independientes y mantiene como revisión las ventanas sin calendario/offset probados; no autoriza sustitución de proveedor ni cambios al archivo original.
+
+## Módulo 5 — Investigación cuantitativa y replay
+
+Comenzar cuando estén satisfechas la certificación de datos y las reglas causales. Medir motivos de rechazo y estados de espera; distinguir guardas de seguridad obligatorias de criterios ajustables. Comparar un perfil conservador y uno adaptativo cambiando una variable por vez. Usar calibración cronológica, OOS y walk-forward; reportar denominadores, esperanza, acierto, profit factor, drawdown y sensibilidad solo cuando la muestra lo permita. Mantener la simulación fuera del motor de observación y no autorizar ejecución.
+
+## Módulo 6 — Integración y release
+
+Ejecutar suites pertinentes de pytest/unittest, compilación Python y sintaxis JS, contratos HTTP/UI, supervisor/IPC, scheduler, recuperación, proveedores, snapshots/manifiestos, replay causal, M15-only y pruebas negativas de órdenes. Verificar el flujo completo desde proveedor hasta informe. Conservar el contenido útil de las ramas; no borrar ni forzar ramas. Mantener `docs/ict3/` como directorio canónico del plan y registrar cada cierre en bitácora, grafo fuente y Engram.
+
+## Módulo 7 — Adaptación a cambios de entorno y fuente
+
+**Estado:** requisito decidido por el usuario; `PENDING`. La verificación actual de `diario.verify_account()` compara login/servidor configurados y levanta error ante diferencia; no constituye adaptación. Diseñar e implementar un perfil adaptativo que permita continuar ante cambios válidos de computadora, instalación/terminal, cuenta DEMO, servidor/broker o proveedor, sin convertir el bloqueo total en aceptación silenciosa.
+
+**Detección y perfil:** identificar, sin guardar credenciales, un fingerprint local de terminal/runtime y un perfil de fuente con cuenta DEMO, broker/servidor, proveedor por símbolo, catálogo y alias, especificaciones del instrumento, temporalidades, reloj/offset, zona/calendario, formato, rango y frescura. Versionar cada perfil y adquisición; guardar recibos y hashes. Evitar login, contraseña o identificadores sensibles en logs/Engram.
+
+**Adaptación:** al detectar cambio, descubrir el catálogo nuevo y regenerar mapeos explícitos; medir el reloj/offset actual; volver a comprobar cobertura, velas cerradas, frescura y esquema; comparar con la fuente anterior en su tramo solapado cuando exista. Aplicar reglas/tolerancias configurables por proveedor, contrato y temporalidad, nunca valores inferidos silenciosamente. Si el nuevo perfil pasa, seguir operando desde él y declarar el límite del segmento anterior. Si algunos símbolos no pasan, continuar con los compatibles y publicar cobertura `PARTIAL` con razones por símbolo; no detener el análisis completo por fallas localizadas.
+
+**Descarga sin aprobación repetida:** si falta el histórico/corte necesario, iniciar automáticamente la descarga desde el proveedor asignado y aprobado al símbolo (MT5 para sus 31 instrumentos; Dukascopy exclusivamente Brent/WTI), usando la configuración DEMO disponible. Cubrir solo el rango y las temporalidades requeridos por la política vigente; permitir reanudación/reintento idempotente. Escribir a una ruta nueva por proveedor/servidor/cuenta-perfil/rango y generar manifiesto, recibo de adquisición, timestamps, conteos y SHA-256. Validar formato, duplicados, orden, huecos, frescura, reloj y velas cerradas antes de incorporar el segmento. El usuario autorizó esta adquisición automática; no pedir confirmación por cada descarga. Si MT5 o el proveedor aprobado no contienen los datos, informar el faltante como `PARTIAL/UNAVAILABLE`, continuar con los símbolos cubiertos y no completar artificialmente ni hacer fallback a un proveedor no aprobado.
+
+**Separación y seguridad:** no sobrescribir históricos ni fusionar proveedores/cuentas/servidores como si fueran una única serie. Mantener segmentos y procedencia independientes; habilitar continuidad o conversión solo cuando la equivalencia contractual, temporal y de precios esté verificada. La cuenta debe continuar siendo DEMO y observe-only; un cambio a REAL nunca es una adaptación permitida. Una fuente desconocida debe poder perfilarse y diagnosticarse sin bloquear el resto del sistema, pero permanece identificada como candidata hasta superar sus validaciones.
+
+**Aceptación:** pruebas reproducibles de (1) misma DEMO en otra computadora/terminal, (2) otra cuenta DEMO del mismo servidor, (3) otro servidor/broker, (4) alias/sufijos y especificaciones distintos, (5) cambio de offset/DST, (6) proveedor aprobado de Brent/WTI y (7) tramo histórico ausente. En cada caso, demostrar detección del cambio, perfil nuevo, mapeo y reloj validados, descarga automática sin confirmación repetida, reintento idempotente, recibos/hashes, no duplicación ni mezcla del histórico, reporte de cobertura/compatibilidad y continuidad de los símbolos válidos. Si la fuente asignada carece del tramo, debe quedar `PARTIAL/UNAVAILABLE` sin bloquear otros símbolos ni inventar/fallback datos. El caso con cuenta REAL debe conservar el rechazo seguro. Comparar barras solapadas con tolerancias acordes a la fuente. La promoción canónica y el replay solo usan segmentos cuya compatibilidad haya quedado aceptada y trazable.
+
+## Protocolo de cierre
+
+Por módulo, registrar estado (`IMPLEMENTED`, `VERIFIED`, `OPERATIONAL`, `PARTIAL` o `BLOCKED`), archivos y commits, comandos y resultados de pruebas, evidencia operacional, bloqueos y siguiente módulo elegible. La existencia de código no equivale a operación certificada. Una sesión futura recurrente requiere una ejecución real observada; no se simula.
+
+**Incidente y verificación M1 (2026-12-11, 09:11 Ecuador):** comprobación local de solo lectura en Eva. `127.0.0.1:8766` no escucha; supervisor `CIRCUIT_OPEN`, sin worker, revisión activa igual a la esperada. `/api/health` no disponible; el último estado reporta MT5 `UNAVAILABLE` / `MT5ConnectionError`, guardas `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false`. El log de MetaTrader registra desconexión de MetaQuotes-Demo a las 03:56:59 Ecuador, autorización a las 04:04:53, otra pérdida a las 04:06:20 y autorización actual a las 08:46:09. Verificación privada booleana: login y servidor del terminal coinciden con la configuración local; evidencia DEMO vigente; un `terminal64.exe`, ruta configurada, sesión 1, consola activa. No se imprimieron credenciales. Esto correlaciona el error con pérdida de conectividad, pero no determina la causa de red/terminal. `ICT3_Weekend_Reconcile` está habilitada (`Ready`), próxima ejecución viernes 15:00 Ecuador; no se cambió la tarea.
+
+**Decisión segura:** no se intentó recuperar el worker. El circuito está abierto y requiere revisión local; `START`/`OPEN-APP` pueden crear un worker cuando no existe, por lo que usarlos ahora eludiría esa barrera. No hay procedimiento documentado de rearme del circuito confirmado en la revisión de solo lectura. No se reinició MT5/servicio, no se tocaron tareas, ACL, scripts ni producción, y no se enviaron órdenes. M1 permanece **PARTIAL**: falta resolución autorizada del circuito y evidencia del cierre automático real del viernes y del arranque por el trigger real del lunes con instancia nueva saludable. Un `WEEKEND_OFF` cuando el servicio ya está caído no acredita cierre.
+
+**Corrección aislada del circuito (2026-12-11, 09:22 Ecuador):** en `SMC3.0.worktrees/module1-server-20261209`, sin integrar ni desplegar, `server_lifecycle.py` ahora rechaza `START`, `OPEN-APP`, `RESTART` y `RELOAD` si el estado está `CIRCUIT_OPEN`; no inicia worker ni resetea el circuito. Nueva regresión `test_circuit_open_gate.py`: 4/4 rutas bloqueadas. `pytest -q -p no:cacheprovider test_circuit_open_gate.py test_server_lifecycle.py test_supervisor_entry.py`: **44 PASS, 2 SKIP**. Graphify local de la copia aislada regenerado (1.115 nodos, 2.877 aristas, 57 comunidades). Esto es evidencia de prueba aislada, no operación de Eva ni autorización para desplegar. El worktree conservó sus cambios preexistentes.

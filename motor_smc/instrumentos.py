@@ -1,4 +1,4 @@
-"""Universo confirmado y nombres del terminal FundedNext."""
+"""Universo ICT3 y aliases MT5 verificados para MetaQuotes Demo."""
 
 import json
 from pathlib import Path
