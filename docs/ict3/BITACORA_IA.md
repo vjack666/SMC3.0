@@ -1,5 +1,33 @@
 # Bitácora IA — SMC 3.0
 
+## 2026-12-11 — Revisión documental acotada M4/B4
+
+- **Estado:** PARTIAL; no se certifica el paquete Demo como B4. El archivo
+  principal permanece en **0/1.032** segmentos aceptados.
+- **Base:** se reutilizó el handoff M4 guardado en Engram. Checkout aislado
+  actual `6dd8c7f578047171454886a149c88bf89b539202`; el paquete separado, el
+  fixture de frontera y el archivo histórico no están presentes aquí, por lo
+  que no se repitió su verificación byte a byte ni la prueba del motor.
+- **Evidencia previa reutilizada:** paquete commit
+  `50c7d138de7acef7c162a36b755af7ae08a34b57`; hashes de manifest y cuatro CSV
+  concordantes tras normalizar LF/CRLF; API documenta timestamps UTC. La
+  diferencia del exporter persiste: manifest 10.268 bytes / SHA
+  `ad13e5b64db670ba1d03778ef02fd1f40e45a0bea9b2d86e511bbdd0dd1d3da3`, blob
+  Git 10.265 bytes / SHA
+  `4af26545e535df2e116ffb7cd3666a07c08928133f675974ec1a86b3c0151e9b`.
+  En el corte 08:15Z hubo 40 velas nominalmente cerradas por TF; M15 08:00Z,
+  cierre 1.08189 aceptado, apertura en corte excluida; gaps D1=8, H4=1,
+  H1/M15=0 sin calendario versionado.
+- **Uso permitido:** fixture aislado de frontera de reloj codificado solamente;
+  no B4, estrategia, replay, live, M2 ni gráficos certificados.
+- **Siguiente prueba exacta:** obtener un recibo autoritativo que vincule el
+  exportador exacto con la corrida/CSV y especifique el calendario versionado
+  MetaQuotes-Demo para clasificar esos gaps. Mantener 0/1.032 hasta entonces.
+- **Límites de cierre:** no se cambiaron datos ni código y no se descargó
+  histórico. Graphify no se pudo ejecutar: este checkout no tiene
+  `.venv/Scripts/graphify.exe`; el grafo fuente sí quedó actualizado. No declarar
+  certificación ni regeneración del índice.
+
 Registrar cada cierre documental o técnico con estado, evidencia, límites y
 siguiente paso. Fechas y horas en America/Guayaquil.
 
@@ -327,3 +355,31 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Límites:** comprobación puntual del 10-12 fuera de los cortes, sin recoger OHLC ni clasificar la frescura según el cutoff de sesión. No sustituye el snapshot `LIVE_CURRENT_SESSION`, ni certifica barras cerradas, 132 series o continuidad de conexión mañana. MT5 se cerró con `shutdown`; sin captura, publicación u órdenes.
 - **Runtime:** worktree limpio, detached y alineado con `origin/main` en `a720a92`; las cuatro acciones habilitadas siguen apuntando a esa ruta. Londres latest 9-dic y NY latest 1-dic; el gate remoto para fecha 10-dic bloquea ambos (`advance_gpt=false`).
 - **Siguiente paso:** comprobar conectividad y estado de Scheduler dentro de cada ventana; contar solo si manifest/hash/frescura/cierre de vela/cobertura, latest remoto y lectura positiva concuerdan para la fecha actual.
+## 2026-12-11 — Cierre de implementación candidato M3–M6 / ICT-06/07
+
+- **Worktree aislado:** `codex/ict3-06-07-20261211`, base `6dd8c7f578047171454886a149c88bf89b539202`. Sin producción/runtime, MT5, cuenta, tareas, publicaciones ni órdenes.
+- **M3:** captura única D1/H4/H1/M15, validación causal fail-closed, sidecars y cuatro charts deterministas. Identidad incluye servidor/contrato/revisiones/corte/datos y excluye credenciales. Import del pin no pierde el paquete `tools` ya cargado. PNG indica `NO CERTIFICADO` con gaps/calendario pendiente. 43 pruebas focales pass.
+- **M4/B4:** archivo principal conserva 0/1.032 segmentos aceptados. Paquete MetaQuotes-Demo separado sigue siendo solo fixture de frontera; el recibo que pruebe exportador/CSV y el calendario versionado del servidor faltan. No hay certificación B4 ni replay de estrategia aceptado.
+- **M5:** fixture sintético compara prefijos distintos más sucesor y usa entry points de captura/export/render con ICT2 fijado; 4 pruebas pass. No es dato de mercado ni evidencia live.
+- **M6:** resolución individual por contrato, aviso de cambio de fuente deduplicado, continuidad con cobertura parcial, UTC raw y gate de procedencia API/hash por proveedor. E2E local recorre servicio `/api/market`, `readMarket`/`loadChart`, calentamiento/histórico, marcadores nuevos y recarga; 48 pruebas focales pass. Harness Node, sin navegador headless/dependencias nuevas.
+- **Regresión:** `pytest -q` = 345 passed, 1 warning informativa de Pandas4 del pin ICT2, sin módulos excluidos. El pin `f453bf2a9d35997cec774048a7ead25237399ac9` se enlazó temporalmente solo dentro del worktree; el enlace se eliminó al terminar. `test_ict3_link.py` conserva ambos paths `tools` sin recargar módulos. `node --check`, E2E UI Node, transición JS, `py_compile`, compileall de M3 y `git diff --check`: pass.
+- **Estado:** IMPLEMENTADO y verificado en software offline; no LIVE/OPERATIONAL/PUBLISHED. ICT-06/07 quedan pendientes de captura/certificación en ventana real; M2 conserva su propio criterio 10/10 y no recibe crédito de fixtures. Salud 8766 anteriormente no confirmada. Reporte detallado: `docs/ict3/REPORTE_CIERRE_CANDIDATO_M3_M6_ICT06_07_20261211.md`.
+- **Siguiente paso:** reunir recibo y calendario B4; validar una captura real autorizada con concordancia motor/sidecars/manifest/charts y gates UTC/hash; después, en ventana segura, verificar rollback y health/runtime antes de cualquier despliegue autorizado.
+- **Coordinación M2 (11-dic 17:46 UTC):** M2 informó promoción aislada de `dukascopy_session.py` (SHA-256 `d9f91facc58797d5db688695f0ccd2d8b7382c03b5f7c6dfc37acdd1f2cf853f`; rollback `d0215801d7096af67f89f740f15da983c3b7b25b323fca9da74195f373b313b1`). Preflight de imports pasó con MT5 bloqueado; sin captura/publicación activa ni cambios de tareas; 0/10. M2 conserva ownership del runtime y sesiones; M3–6 sigue solo en el candidato.
+- **Gate UTC LIVE afinado por M2 en candidato:** dos muestras crecientes de UTC local prueban el horario de captura; barras MT5 requieren API/procedencia UTC, no tick del bróker. Ticks quedan diagnósticos y no desplazan rates. Pruebas focales de certificación/bar semantics: 35; suite completa combinada: 346 pass, una advertencia Pandas4. Runtime/tareas intactos.
+
+## 2026-12-11 13:32 Ecuador — Gate LIVE compatible con timestamps MT5 UTC
+
+- **Worktree:** candidato aislado `codex/ict3-06-07-20261211`; solo se ajustó el contrato de certificación UTC solicitado por M3–M6. Runtime M2, tareas, cuenta, bróker, calendario y destino remoto permanecen fuera de este cambio.
+- **Solución:** el API Python MetaTrader5 `copy_rates_from_pos` aporta timestamps UTC sin aplicar `broker_clock_offset`. El gate LIVE ahora verifica dos muestras crecientes de reloj UTC local próximas a la captura y el contrato API/proveedor; ticks del servidor quedan como diagnóstico opcional. Renombró el check `broker_clock` a `capture_clock_utc` para expresar su fuente real.
+- **Controles conservados:** ventana de captura LIVE, fecha/corte IANA, M15 finalizada exactamente al corte, frescura de todos los marcos, procedencia y hashes por proveedor, cobertura completa, observe-only, validación estructural, promoción y lectura remota. El offset de barras debe seguir en cero. Diagnósticos o fixtures no obtienen crédito live.
+- **Cambios:** `tools/london/session_certification.py`, `tools/london/run_daily.py`, `tools/london/tests/test_session_certification.py`.
+- **Verificación:** suite aislada `test_session_certification.py` + `test_bar_semantics.py`: 35 passed; `git diff --check` limpio. Incluye caso LIVE UTC elegible sin ticks y regresión de reloj local obsoleto. No hubo conexión a MT5, captura, publicación, ni despliegue.
+- **Estado:** solución implementada en candidato y verificada en software; no operativa ni publicada. M2 conserva 0/10 hasta sesiones programadas completas con manifest/hash remoto y lectura positiva.
+- **Siguiente paso:** lead M3–M6 ejecutará la regresión completa del candidato; después se requiere revisión/CI y ventana segura coordinada para cualquier promoción autorizada.
+- Integración única M2–M3/6 del fix horario Dukascopy `c029d42`: hash de `dukascopy_session.py` verificado; 43 pruebas focales y suite completa combinada 349 pass, 1 warning Pandas4. Runtime/tareas intactos.
+- Último preflight M2 reportado en lectura: cuatro tareas Ready/Enabled sin captura activa; latest remoto sin cambio; health 8766 no tiene listener y `/api/health` rechaza conexión. Se mantiene despliegue detenido; no se inició servidor. El fix Dukas del candidato conserva SHA d9f91facc58797d5db688695f0ccd2d8b7382c03b5f7c6dfc37acdd1f2cf853f.
+- Health M2 (según reporte read-only): `CIRCUIT_OPEN`, worker null, `HEALTH_IDENTITY_MISMATCH`, recovery fallida y `MT5ConnectionError`/MT5 desconectado. No reiniciar ni reconectar; 8766 sigue abajo y deployment detenido. Logs fuera de rutas del checkout; pendiente path para verificación independiente.
+- Verificación directa de status.json/supervisor.log: `CIRCUIT_OPEN`, worker null, observe-only, entry false, `MT5ConnectionError`, MT5 disconnected y 3 recovery failures. `worker_health_failed` aparece a 2026-12-11 08:57Z = 03:57 Ecuador (UTC−5). No restart/reconnect.
+- M2 reporta preflight MT5 read-only posterior: terminal existente conectado a MetaQuotes-Demo, ticks 31/31 rutas MT5 con alias resuelto; sin login/saldo/OHLC, misma cuenta, shutdown al cerrar. Health supervisor sigue CIRCUIT_OPEN/worker null; deploy sigue detenido.
+- M2 14:10 Ecuador reporta import preflight usando Python/CWD exactos de tareas: load_engine + ict.engine cargaron cinco módulos del pin real f453bf2 y D1/H4/H1/M15, sin MT5.initialize ni captura. No live credit; supervisor sigue CIRCUIT_OPEN, runtime/tareas quietos.

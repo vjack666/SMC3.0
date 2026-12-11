@@ -23,6 +23,8 @@ flowchart LR
   Sessions["Certificación Londres / Nueva York"]
   Recovery["25ec6a3 · recuperación 31/33"]
   DemoCatalog["MetaQuotes-Demo · catálogo verificado"]
+  B4["B4 · archivo aceptado 0/1.032"]
+  DemoPackage["Paquete Demo separado · fixture de frontera"]
 
   Agents -->|lee| Rules
   Agents -->|busca y guarda handoff| Engram
@@ -45,6 +47,8 @@ flowchart LR
   Sessions -->|regresión de publicación parcial| Recovery
   Recovery -->|SHA-256 cotejado con GitHub| Evidence
   Sessions -->|avance y bloqueos operativos| Log
+  B4 -->|conserva conteo y exige procedencia/calendario| Evidence
+  DemoPackage -.->|solo evidencia de frontera; no acredita B4| B4
 ```
 
 ## Nodos vigentes
@@ -134,3 +138,31 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - `M2-TASKS-20261210` → `docs/ict3/BITACORA_IA.md`: records runtime re-alignment to main commit `03f2cce` and preflight counts (33 symbols, 31 MT5/2 Dukascopy, 3284 archive CSV); no MT5 initialization, publication, or live run.
 - `M2-FEED-PREFLIGHT-20261210` → MT5 DEMO: read-only connection succeeded; 31/31 assigned symbols resolved and had a tick without `symbol_select`; no OHLC capture, freshness certificate, or publication.
 - `M2-FEED-PREFLIGHT-20261210` → `docs/ict3/BITACORA_IA.md`: records live feed readiness at 11:40 Ecuador while retaining session-window freshness and closure checks as pending.
+
+### Módulos 3–6 / ICT-06 y ICT-07 — candidato aislado (2026-12-11)
+
+- `ICT3-M3-M6-20261211` → `docs/ict3/REPORTE_CIERRE_CANDIDATO_M3_M6_ICT06_07_20261211.md`: M3 captura/export causal y charts con estado `NO CERTIFICADO` ante gaps/calendario pendiente; M5 fixture sintético y causal; M6 broker transition, API/time provenance UTC y E2E Node local.
+- `ICT3-M3-M6-20261211` → regresión completa aislada `pytest -q`: 345 pass, un warning de Pandas4 en pin ICT2, sin módulos excluidos. Pin `f453bf2` enlazado temporalmente en el candidato para probar y retirado al finalizar; `test_ict3_link.py` conserva ambos paths `tools`.
+- `ICT3-M3-M6-20261211` → M4 mantiene 0/1.032 B4 aceptados; faltan recibo autoritativo de adquisición y calendario versionado. Resultados offline no dan crédito live/M2; runtime/producción sin cambios y sin órdenes.
+- `ICT3-M3-M6-20261211` → siguiente aceptación: capturas reales autorizadas con motor/sidecars/manifest/charts concordantes; confirmar health 8766, rollback y runtime en ventana segura antes de despliegue autorizado.
+- `M2-ICT3-DUKA-PROMOTION-20261211` → M2 informó promoción de `dukascopy_session.py` a las 17:46 UTC (SHA `d9f91facc58797d5db688695f0ccd2d8b7382c03b5f7c6dfc37acdd1f2cf853f`, rollback `d0215801d7096af67f89f740f15da983c3b7b25b323fca9da74195f373b313b1`); dispatcher preflight sin inicializar MT5, sin capture/read activo, tareas intactas y 0/10 live. M2 conserva ownership; no hay promoción M3–6 concurrente.
+- `M2-UTC-GATE-20261211` → en candidato aislado, LIVE usa dos muestras crecientes UTC locales; el gate MT5 valida API/procedencia UTC sin depender de ticks del bróker. 35 pruebas focales, regresión completa combinada 346 pass + 1 warning; runtime/tareas sin cambios.
+
+### Gate de certificación UTC del candidato M3–M6 (2026-12-11)
+
+```mermaid
+flowchart LR
+  UTCAPI["MetaTrader5 Python rates API — UTC raw"] -->|sin offset aplicado| CertGate["session_certification: capture_clock_utc"]
+  SystemUTC["Muestras crecientes de reloj UTC local"] -->|frescura de captura LIVE| CertGate
+  ClosedM15["M15 finalizada exactamente en cutoff"] -->|frescura/causalidad conservadas| CertGate
+  TickDiag["Ticks del bróker, diagnóstico opcional"] -.->|no son requisito de UTC| CertGate
+  CertGate -->|no sustituye evidencia operativa| NoLive["Fixtures no cuentan como sesiones LIVE M2"]
+```
+
+- Cambios aislados en `tools/london/session_certification.py`, `tools/london/run_daily.py` y su test: 35 pruebas de certificación/semántica pass; `git diff --check` limpio. Sin conexión MT5, captura, publicación ni despliegue.
+- ICT3-M2-M3M6-UNIFIED-CANDIDATE-20261211 → fix Dukascopy integrado en candidato, SHA verificado; full pytest 349 pass + 1 warning, sin runtime/tareas.
+- ICT3-PREFLIGHT-20261211 → M2 informa cuatro tareas Ready/Enabled, sin captura activa; latest remoto sin cambios; 8766 sin listener/API health rechazado. No iniciar servidor ni despliegue hasta health/worker/revisión/feed/guard PASS.
+- M2-HEALTH-GATE-20261211 → M2 reporta circuit open, worker null, identity mismatch y MT5ConnectionError; no reinicio. Health/deployment siguen NO PASS; artefactos status/log fuera de checkout.
+- M2-HEALTH-LOG-VERIFIED-20261211 → status/log directamente leídos: CIRCUIT_OPEN, worker null, observe-only, MT5ConnectionError, 3 recovery fails; evento 08:57Z corresponde 03:57 Ecuador. Sin reinicio/reconnect.
+- M2-FEED-PREFLIGHT-20261211 → terminal MT5 existente conectó en lectura; 31/31 símbolos enrutados a MT5 con tick, sin acceso a login/saldo/OHLC; shutdown al salir. HTTP health sigue circuit open/worker null, sin deployment.
+- M2-ENGINE-PREFLIGHT-20261211 → task Python/CWD cargó los cinco módulos del pin f453bf2 y perfil D1/H4/H1/M15 sin MT5 initialize/capture; preflight offline, 0 live credit, circuit open.

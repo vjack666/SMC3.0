@@ -4,8 +4,11 @@ from datetime import datetime, timezone
 from functools import lru_cache
 import math
 import hashlib
+import importlib
+import json
 import sys
 import time
+from pathlib import Path
 
 import MetaTrader5 as mt5
 import pandas as pd
@@ -31,7 +34,28 @@ def engine():
     head = SOURCE / ".git" / "HEAD"
     if not head.is_file() or head.read_text().strip() != REVISION:
         raise RuntimeError("Falta la revisión de ICT 2.0 indicada en el README.")
-    sys.path.insert(0, str(SOURCE))
+    source_root = str(SOURCE.resolve())
+    if source_root not in sys.path:
+        sys.path.insert(0, source_root)
+    # `tools` may already be imported from the ICT 3.0 application package.
+    # Extend its search path in place so pinned ICT2 submodules resolve without
+    # evicting or replacing any live modules in sys.modules.
+    tools_package = importlib.import_module("tools")
+    source_tools = str((SOURCE / "tools").resolve())
+    if not Path(source_tools).is_dir():
+        raise RuntimeError("Falta tools/ en la revisión fijada de ICT 2.0.")
+    package_path = getattr(tools_package, "__path__", None)
+    if package_path is None:
+        raise RuntimeError("El paquete tools ya cargado no admite submódulos de ICT 2.0.")
+    normalized_paths = {str(Path(entry).resolve()) for entry in package_path}
+    if source_tools not in normalized_paths:
+        tools_package.__path__ = [source_tools] + [str(entry) for entry in package_path]
+    existing_displacement = sys.modules.get("tools.displacement")
+    expected_displacement = Path(source_tools) / "displacement.py"
+    if existing_displacement is not None:
+        loaded_path = getattr(existing_displacement, "__file__", None)
+        if not loaded_path or Path(loaded_path).resolve() != expected_displacement.resolve():
+            raise ImportError("tools.displacement ya está cargado desde un origen distinto al pin ICT2.")
     from engine.bos import detect_market_structure
     from engine.daily_motor import build_daily_motor_snapshot
     from engine.ltf_canonical_feed import build_ltf_canonical_feed
@@ -112,6 +136,55 @@ def classify_range_bar(opened, high, low, close, previous, pdh, pdl, *, digits=E
         return None
     return {"kind": kind, "level": level, "high": h, "low": low,
             "close": close, "close_side": close_side}
+
+
+def structure_events_from_frame(frame, symbol, timeframe):
+    """Expose native ICT2 BOS/CHOCH annotations with their candle close time.
+
+    This projects pinned motor columns; it does not run an independent
+    structure detector. Invalidated events remain historical with status.
+    """
+    required = {"time", "bos_dir", "bos_level", "bos_status", "bos_real",
+                "choch_dir", "choch_proj_level", "choch_status"}
+    if frame is None or not required.issubset(set(getattr(frame, "columns", ()))):
+        return []
+    events = []
+
+    def append(row, kind, direction, level, status):
+        try:
+            when = int(row["time"].timestamp())
+            price = float(level)
+            direction = int(direction)
+        except (AttributeError, TypeError, ValueError, OverflowError):
+            return
+        if direction not in (-1, 1) or not math.isfinite(price):
+            return
+        identity = f"{symbol}|{timeframe}|{kind}|{when}|{direction}|{price:.12g}"
+        event_id = "ict2-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:20]
+        events.append({
+            "event_id": event_id, "type": kind, "symbol": symbol,
+            "origin_tf": timeframe, "direction": direction, "price": price,
+            "time": when, "available_at": when, "status": str(status),
+            "source_columns": ("bos_dir", "bos_level", "bos_status", "bos_real")
+            if kind == "BOS" else ("choch_dir", "choch_proj_level", "choch_status"),
+        })
+
+    for _, row in frame.iterrows():
+        try:
+            direction = int(row["bos_dir"] or 0)
+            is_real = bool(row["bos_real"])
+        except (TypeError, ValueError):
+            direction, is_real = 0, False
+        if direction != 0 and is_real:
+            append(row, "BOS", direction, row["bos_level"], row["bos_status"])
+        try:
+            direction = int(row["choch_dir"] or 0)
+            status = str(row["choch_status"]).lower()
+        except (TypeError, ValueError):
+            direction, status = 0, "none"
+        if direction != 0 and status in {"active", "invalidated"}:
+            append(row, "CHOCH", direction, row["choch_proj_level"], status)
+    return events
 
 
 def daily_liquidity(daily_rows, m15, cutoff, *, digits=EURUSD_DIGITS):
@@ -474,6 +547,7 @@ def analyze_cached(history, selected, cutoff=None, include_sequence=False, *, sy
         "context_reason": snapshot["context"]["reason"],
         "regime": snapshot["context"]["regime_stack"],
         "structure": snapshot["ltf"]["structure"],
+        "structure_events": structure_events_from_frame(annotated[selected], symbol, selected),
         "retest": snapshot["ltf"]["retest_state"],
         "sequence": snapshot["sequence"],
         "last_closed_by_tf": {tf: int(frame["closed"].iloc[-1]) for tf, frame in context_frames.items()},
@@ -507,6 +581,92 @@ def analyze_bars(symbol, frame, source, cutoff=None):
     result["friday_reference"] = last_friday_reference(
         bars["D1"], reference_cutoff, digits=digits)
     return {k: v for k, v in result.items() if k not in {"ltf_zones", "sequence"}}
+
+
+def capture_profile(settings, symbol, cutoff=None):
+    """Read the configured source once and return analyses plus engine candles.
+
+    MT5's Python ``copy_rates_from_pos`` API documents bar open times as UTC.
+    The original integer epochs are preserved verbatim and carry that API
+    provenance; no broker offset is applied.
+    """
+    source = read_bars(settings, symbol, PROFILE)
+    digits, tick, bars, spreads = source
+    engine_cutoff = int(cutoff) if cutoff is not None else int(time.time())
+    closed = {
+        tf: closed_frame(rows, tf, engine_cutoff)
+        for tf, rows in bars.items() if tf in PROFILE
+    }
+    analyses = {
+        tf: analyze_bars(symbol, tf, source, engine_cutoff)
+        for tf in PROFILE
+    }
+    candles = {
+        tf: [
+            {"opened": int(row.opened), "closed": int(row.closed),
+             "open": float(row.open), "high": float(row.high),
+             "low": float(row.low), "close": float(row.close)}
+            for row in frame.itertuples(index=False)
+        ]
+        for tf, frame in closed.items()
+    }
+    from tools.london.chart_renderer import validate_ohlc_capture
+    validation_quality = validate_ohlc_capture(candles, engine_cutoff, analyses,
+                                               error_prefix="NATIVE_CAPTURE",
+                                               exact_timeframe=True)
+    frame_quality = {}
+    for tf, rows in candles.items():
+        opened = [int(row["opened"]) for row in rows]
+        invalid_ohlc = [index for index, row in enumerate(rows)
+                        if not (row["high"] >= max(row["open"], row["close"])
+                                and row["low"] <= min(row["open"], row["close"])
+                                and row["high"] >= row["low"])]
+        gap_candidates = [
+            {"previous_open": prior, "next_open": current,
+             "seconds": current - prior, "classification": "UNCLASSIFIED_CALENDAR_GAP"}
+            for prior, current in zip(opened, opened[1:]) if current - prior > SECONDS[tf]
+        ]
+        frame_quality[tf] = {
+            "strictly_increasing_open_times": all(b > a for a, b in zip(opened, opened[1:])),
+            "duplicate_open_count": len(opened) - len(set(opened)),
+            "invalid_ohlc_indices": invalid_ohlc,
+            "future_close_count": sum(int(row["closed"]) > engine_cutoff for row in rows),
+            "gap_candidates": gap_candidates,
+            "gap_policy": "CLASSIFY_WITH_VERSIONED_PROVIDER_CALENDAR; never waive by assumption",
+        }
+    provider_symbol = settings.get("ict3_broker_symbols", {}).get(symbol, symbol)
+    source_server = settings.get("server", "unknown")
+    application_revision = settings.get("ict3_application_revision", "unknown")
+    capture_body = json.dumps({"canonical_instrument": symbol,
+                               "provider": "MetaTrader5", "provider_server": source_server,
+                               "provider_instrument": provider_symbol,
+                               "source_revision": "MetaTrader5.copy_rates_from_pos",
+                               "engine_revision": REVISION,
+                               "application_revision": application_revision,
+                               "cutoff_utc": engine_cutoff, "candles": candles,
+                               "digits": int(digits), "tick_size": float(tick),
+                               "m15_spreads": spreads},
+                              sort_keys=True, separators=(",", ":"))
+    capture_id = hashlib.sha256(capture_body.encode("utf-8")).hexdigest()[:32]
+    return {
+        "capture_id": capture_id, "analyses": analyses, "candles": candles, "digits": int(digits),
+        "tick_size": float(tick), "engine_cutoff": engine_cutoff,
+        "canonical_instrument": symbol, "provider": "MetaTrader5",
+        "provider_instrument": provider_symbol, "provider_server": source_server,
+        "application_revision": application_revision,
+        "auxiliary_inputs": {"M15_spread": [
+            {"opened": int(opened), "spread": float(value)} for opened, value in spreads
+        ]},
+        "quality": {tf: {**validation_quality[tf], **frame_quality[tf]} for tf in PROFILE},
+        "time_basis": "UTC_VERIFIED",
+        "clock_evidence": {
+            "verified": True, "provider": "MetaTrader5",
+            "api": "copy_rates_from_pos", "timestamp_semantics": "UTC",
+            "source": "https://www.mql5.com/en/docs/python_metatrader5/mt5copyratesfrompos_py",
+        },
+        "source_revision": "MetaTrader5.copy_rates_from_pos",
+        "engine_revision": REVISION,
+    }
 
 
 def replay(settings, deal_rows):

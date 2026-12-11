@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -23,7 +24,7 @@ def utc_now():
 
 
 def _resolve_symbols(mt5, symbols):
-    from motor_smc.instrumentos import resolve_session_mt5_symbol
+    from motor_smc.instrumentos import resolve_session_mt5_contract
 
     allocation = build_routes(symbols)
     rows = {}
@@ -39,15 +40,21 @@ def _resolve_symbols(mt5, symbols):
                 "reason": None,
             }
             continue
-        broker_symbol = resolve_session_mt5_symbol(mt5, symbol)
-        resolved = broker_symbol is not None and mt5.symbol_select(broker_symbol, True)
+        contract = resolve_session_mt5_contract(mt5, symbol)
+        broker_symbol = contract.get("broker_symbol")
+        resolved = (contract.get("status") == "RESOLVED" and broker_symbol is not None
+                    and mt5.symbol_select(broker_symbol, True))
         rows[symbol] = {
             "status": "RESOLVED" if resolved else "UNAVAILABLE",
             "canonical_symbol": symbol,
             "provider": MT5,
             "provider_instrument": route.provider_instrument,
             "broker_symbol": broker_symbol if resolved else None,
-            "reason": None if resolved else "SYMBOL_MISSING_VERIFIED_BROKER_MAPPING",
+            "digits": contract.get("digits") if resolved else None,
+            "tick_size": contract.get("tick_size") if resolved else None,
+            "match": contract.get("match") if resolved else None,
+            "reason": (None if resolved else contract.get("reason")
+                       or "SYMBOL_SELECT_FAILED: revise visibilidad y permisos del símbolo"),
         }
     return {"schema_version": "ict3-provider-symbol-resolution/1.0", "symbols": rows}
 
@@ -120,8 +127,93 @@ def _dukascope_snapshot(engine, symbol, window, day, cutoff, archive_root, captu
     return results, evidence, merged_by_tf
 
 
+def _dukascopy_capture_payload(engine, symbol, provider_instrument, session_capture_id,
+                               cutoff, analyses, evidence, merged_by_tf):
+    """Build one hashed OHLC capture from the exact merged provider series."""
+    candles, raw_hashes, clock_frames, frame_quality = {}, {}, {}, {}
+    digits = 0
+    for frame in exporter.PROFILE:
+        proof = evidence[frame]
+        period = duka.FRAMES[frame][1]
+        digits = max(digits, int(proof["price_digits"]))
+        rows = []
+        for opened, open_price, high, low, close, finalized in merged_by_tf[frame].opened:
+            closed = int(opened) + period
+            if not finalized or closed > int(cutoff):
+                continue
+            values = tuple(float(value) for value in (open_price, high, low, close))
+            if (not all(map(lambda value: value == value and abs(value) != float("inf"), values))
+                    or high < max(open_price, close) or low > min(open_price, close)
+                    or high < low):
+                raise ValueError(f"Dukascopy OHLC integrity failed for {symbol}/{frame}/{opened}")
+            rows.append({"opened": int(opened), "closed": closed,
+                         "open": values[0], "high": values[1],
+                         "low": values[2], "close": values[3]})
+        if not rows:
+            raise ValueError(f"Dukascopy has no closed OHLC at cutoff for {symbol}/{frame}")
+        expected_last = analyses[frame].get("last_closed_by_tf", {}).get(frame)
+        if expected_last is None or rows[-1]["closed"] != int(expected_last):
+            raise ValueError(f"Dukascopy analysis/OHLC cutoff mismatch for {symbol}/{frame}")
+        candles[frame] = rows
+        files = proof.get("live_files", [])
+        raw_hashes[frame] = [{"utc_date": item.get("utc_date"), "sha256": item.get("sha256"),
+                              "bytes": item.get("bytes")}
+                             for item in files if item.get("sha256")]
+        clock_frames[frame] = {
+            "timestamp_semantics": "UTC", "clock_offset_seconds": 0,
+            "cutoff_utc_epoch": int(cutoff),
+            "archive_manifest_sha256": proof["archive_manifest_sha256"],
+            "raw_sha256": [item["sha256"] for item in raw_hashes[frame]],
+        }
+        frame_quality[frame] = {
+            "closed_bar_count": len(rows), "first_open": rows[0]["opened"],
+            "last_close": rows[-1]["closed"],
+            "ohlc_valid": True,
+        }
+    engine_revision = getattr(engine, "REVISION", "unknown")
+    identity = {
+        "provider": DUKASCOPY, "canonical_instrument": symbol,
+        "provider_instrument": provider_instrument, "cutoff_utc_epoch": int(cutoff),
+        "engine_revision": engine_revision,
+        "archive_manifest_sha256_by_tf": {tf: evidence[tf]["archive_manifest_sha256"]
+                                           for tf in exporter.PROFILE},
+        "raw_sha256_by_tf": raw_hashes,
+    }
+    capture_id = hashlib.sha256(json.dumps(
+        identity, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:32]
+    capture = {
+        "capture_id": capture_id,
+        "session_capture_id": session_capture_id,
+        "canonical_instrument": symbol,
+        "provider": DUKASCOPY,
+        "provider_instrument": provider_instrument,
+        "source_revision": {
+            "archive_manifest_sha256_by_tf": {tf: evidence[tf]["archive_manifest_sha256"]
+                                               for tf in exporter.PROFILE},
+            "raw_sha256_by_tf": raw_hashes,
+        },
+        "engine_revision": engine_revision,
+        "engine_cutoff": int(cutoff),
+        "time_basis": "UTC_VERIFIED",
+        "clock_evidence": {"provider": DUKASCOPY, "time_basis": "UTC_VERIFIED",
+                           "verified": True,
+                           "timestamp_semantics": "UTC",
+                           "clock_offset_seconds": 0, "frames": clock_frames},
+        "digits": digits,
+        "tick_size": 10 ** -digits,
+        "candles": candles,
+        "quality": {"status": "VALIDATED", "frames": frame_quality,
+                    "calendar_gap_classification": "REQUIRES_VERSIONED_PROVIDER_CALENDAR"},
+        "auxiliary_inputs": {"spread_available": False,
+                             "spread_unavailable_reason": "Dukascopy archive/session CSV has OHLC only"},
+    }
+    return {"analyses": analyses, "capture": capture}
+
+
 def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, offset_override,
                      repo_root=None, capture_id=None):
+    if offset_override not in (None, 0):
+        raise ValueError("Las barras de la API Python MT5 están en UTC; no se aplica offset de servidor a OHLC.")
     with engine.connection(settings):
         mt5 = engine.mt5
         resolution = _resolve_symbols(mt5, symbols)
@@ -132,12 +224,13 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
         allocation = build_routes(symbols)
         mt5_symbols = provider_symbols(symbols)[MT5]
         report = freshness.build_report(
-            mt5, cutoff, mt5_symbols, max_bars=5000, interpretation="compensate",
-            clock_offset_override=offset_override,
-            clock_source="ticks" if offset_override is None else "operator_override",
+            mt5, cutoff, mt5_symbols, max_bars=5000,
+            interpretation="raw", clock_offset_override=0, clock_source="disabled",
             timeframes=exporter.PROFILE, broker_symbols=broker_symbols,
         )
         offset = report["broker_clock_offset_seconds"]
+        report["time_basis"] = "UTC_VERIFIED"
+        report["timestamp_semantics"] = "UTC (MetaTrader5 Python rates API)"
         external_results, duka_details, duka_opening, duka_freshness = {}, {}, {}, {}
         archive_root = _archive_root(repo_root) if repo_root is not None else None
         capture_id = str(capture_id or uuid4().hex)
@@ -151,7 +244,9 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
         for symbol in duka_symbols:
             results, proof, merged = _dukascope_snapshot(
                 engine, symbol, window, day, cutoff, archive_root, capture_root)
-            external_results[symbol] = results
+            external_results[symbol] = _dukascopy_capture_payload(
+                engine, symbol, allocation[symbol].provider_instrument, capture_id,
+                cutoff, results, proof, merged)
             duka_details[symbol] = proof
             resolution["symbols"][symbol]["status"] = "VERIFIED"
             duka_opening[symbol] = {
@@ -180,22 +275,31 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
         for symbol in duka_symbols:
             report.setdefault("results", {})[symbol] = duka_freshness[symbol]
         report["timeframes"] = list(exporter.PROFILE)
-        first_clock = (freshness.measure_broker_clock(mt5, list(broker_symbols.values()))
-                       if offset_override is None else {})
-        second_clock = (_measure_followup_clock(
-            mt5, list(broker_symbols.values()), first_clock)
-            if offset_override is None else {})
+        first_clock = freshness.measure_broker_clock(mt5, list(broker_symbols.values()))
+        second_clock = _measure_followup_clock(mt5, list(broker_symbols.values()), first_clock)
         followup = second_clock
-        if offset_override is None:
-            if first_clock.get("offset_seconds") != offset or second_clock.get("offset_seconds") != offset:
-                raise RuntimeError("MT5 broker clock changed during the multi-provider capture")
+        if kind == certification.LIVE:
             report["broker_clock"] = first_clock
             captured_at = second_clock.get("system_utc_epoch")
             if type(captured_at) is not int:
-                raise RuntimeError("MT5 follow-up clock sample is incomplete")
+                raise RuntimeError("MT5 follow-up UTC system-time sample is incomplete")
         else:
             captured_at = int(utc_now().timestamp())
+        report["broker_clock_measurement"] = {"initial": first_clock, "followup": second_clock}
         mt5_rows = {symbol: row for symbol, row in report.get("results", {}).items()}
+        duka_source_revision = {
+            symbol: {
+                frame: {
+                    "archive_manifest_sha256": proof.get("archive_manifest_sha256"),
+                    "raw_sha256": sorted(str(item.get("sha256"))
+                                          for item in proof.get("live_files", [])
+                                          if item.get("sha256")),
+                }
+                for frame, proof in frames.items()
+            }
+            for symbol, frames in duka_details.items()
+        }
+        mt5_server = _mt5_server(mt5)
         provider_report = {
             "schema_version": "ict3-provider-freshness/1.0",
             "session": window.name,
@@ -203,13 +307,26 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
             "cutoff_utc_epoch": cutoff,
             "providers": {
                 MT5: {
-                    "status": "MEASURED" if report.get("broker_clock", {}).get("source") == "max_last_tick_time"
-                    else "UNVERIFIED",
-                    "clock": report.get("broker_clock", {}),
+                    "provider": MT5,
+                    "api": certification.MT5_RATES_API,
+                    "source_revision": certification.MT5_RATES_SOURCE_REVISION,
+                    # Provider status describes the MT5 rates capture. Tick-clock
+                    # availability is retained as diagnostic evidence only.
+                    "status": "MEASURED",
+                    "clock": first_clock,
+                    "clock_followup": second_clock,
+                    "bar_time_basis": "UTC_VERIFIED",
+                    "timestamp_semantics": "UTC (MetaTrader5 Python rates API)",
+                    "clock_offset_applied_to_bars_seconds": 0,
+                    "server": mt5_server,
                     "symbols": sorted(broker_symbols),
                 },
                 DUKASCOPY: {
+                    "provider": DUKASCOPY,
+                    "api": certification.DUKASCOPY_SESSION_API,
+                    "source_revision": duka_source_revision,
                     "status": "VERIFIED" if duka_symbols else "NOT_REQUESTED",
+                    "time_basis": "UTC_VERIFIED",
                     "clock_offset_seconds": 0,
                     "timestamp_semantics": "UTC",
                     "symbols": sorted(symbol for symbol, route in allocation.items()
@@ -222,13 +339,14 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
                     "provider": route.provider,
                     "provider_instrument": route.provider_instrument,
                     "clock_offset_seconds": offset if route.provider == MT5 else 0,
-                    "status": ("MEASURED" if route.provider == MT5 and symbol in mt5_rows
+                    "status": ("MEASURED" if route.provider == MT5
+                               and resolution["symbols"].get(symbol, {}).get("status") == "RESOLVED"
                                else "VERIFIED" if route.provider == DUKASCOPY
                                else "UNAVAILABLE"),
                     "freshness": mt5_rows.get(symbol),
                     "dukascopy": duka_details.get(symbol),
-                    "reason": (None if symbol in mt5_rows or route.provider == DUKASCOPY
-                               else "MT5_SYMBOL_NOT_MEASURED"),
+                    "reason": (resolution["symbols"].get(symbol, {}).get("reason")
+                               if route.provider == MT5 else None),
                 }
                 for symbol, route in allocation.items()
             },
@@ -254,8 +372,36 @@ def capture_evidence(engine, settings, symbols, window, day, cutoff, *, kind, of
         "capture.json": {
             "kind": kind, "captured_at_epoch": captured_at,
             "session": window.name, "session_date": str(day),
-            "provider_capture_id": capture_id if duka_symbols else None,
+            "session_capture_id": capture_id if duka_symbols else None,
             "account_mode": "DEMO", "entry_authorized": False, "broker_clock_followup": followup,
+            "source_identity": {
+                "provider": "MT5+DUKASCOPY" if duka_symbols else MT5,
+                "mt5_server": provider_report["providers"][MT5].get("server"),
+                "capture_id": capture_id,
+                "providers": {
+                    MT5: {
+                        "provider": MT5,
+                        "api": certification.MT5_RATES_API,
+                        "source_revision": certification.MT5_RATES_SOURCE_REVISION,
+                        "server": mt5_server,
+                        "time_basis": "UTC_VERIFIED",
+                        "timestamp_semantics": "UTC (MetaTrader5 Python rates API)",
+                        "clock_offset_applied_to_bars_seconds": 0,
+                        "symbols": sorted(broker_symbols),
+                    },
+                    **({DUKASCOPY: {
+                        "provider": DUKASCOPY,
+                        "api": certification.DUKASCOPY_SESSION_API,
+                        "source_revision": duka_source_revision,
+                        "time_basis": "UTC_VERIFIED",
+                        "timestamp_semantics": "UTC",
+                        "clock_offset_seconds": 0,
+                        "symbols": sorted(duka_symbols),
+                    }} if duka_symbols else {}),
+                },
+            },
+            "timestamp_semantics": ("UTC (MetaTrader5 Python rates API)"
+                                    ),
         },
         "freshness_report.json": report,
         "opening_m15.json": opening,
@@ -277,6 +423,50 @@ def broker_symbol_overrides(evidence):
         and isinstance(row.get("broker_symbol"), str)
         and row["broker_symbol"]
     }
+
+
+def _mt5_server(mt5):
+    try:
+        account = mt5.account_info()
+    except Exception:
+        return None
+    return getattr(account, "server", None) if account is not None else None
+
+
+def eligible_capture_symbols(symbols, evidence, routes):
+    """Keep only instruments whose own assigned feed has closed, fresh frames."""
+    report = evidence.get("freshness_report.json", {})
+    resolution = evidence.get("symbol_resolution.json", {}).get("symbols", {})
+    results = report.get("results", {})
+    selected, exclusions = [], {}
+    for symbol in symbols:
+        route = routes[symbol]
+        row = resolution.get(symbol, {})
+        if route.provider == DUKASCOPY:
+            status = row.get("status") == "VERIFIED"
+            reason = row.get("reason") or "DUKASCOPY_CAPTURE_NOT_VERIFIED"
+        else:
+            status = row.get("status") == "RESOLVED"
+            reason = row.get("reason")
+            cells = results.get(symbol, {})
+            if status:
+                cutoff = report.get("cutoff_epoch")
+                bad = {}
+                for tf in exporter.PROFILE:
+                    cell = cells.get(tf, {})
+                    cell_cutoff = cutoff if type(cutoff) is int else cell.get("cutoff_epoch")
+                    issue = (freshness.utc_bar_freshness_issue(cell, tf, cell_cutoff)
+                             if type(cell_cutoff) is int else "CUTOFF_UTC_MISSING")
+                    if issue:
+                        bad[tf] = issue
+                status = not bad
+                if bad:
+                    reason = "STALE_OR_INCOMPLETE_FRAMES:" + ",".join(f"{tf}={value}" for tf, value in sorted(bad.items()))
+        if status:
+            selected.append(symbol)
+        else:
+            exclusions[symbol] = reason or "SOURCE_NOT_ELIGIBLE"
+    return tuple(selected), exclusions
 
 
 def _measure_followup_clock(mt5, broker_symbols, first_sample, *, timeout_seconds=2.0):
@@ -337,6 +527,7 @@ def run_session(repo, window, *, engine_root=None, requested_day=None, recovery=
         offset_override=offset_override, repo_root=repo, capture_id=capture_id,
     )
     external_results = evidence.pop("_external_results", {})
+    eligible, exclusions = eligible_capture_symbols(symbols, evidence, allocation)
     settings["ict3_broker_symbols"] = broker_symbol_overrides(evidence)
     provider_routes = {
         symbol: {
@@ -344,19 +535,50 @@ def run_session(repo, window, *, engine_root=None, requested_day=None, recovery=
             "provider_instrument": route.provider_instrument,
             "status": ("ROUTED" if route.provider == MT5 else "VERIFIED"),
             "clock_offset_seconds": offset if route.provider == MT5 else 0,
-            "reason": None,
+            "reason": exclusions.get(symbol),
         }
         for symbol, route in allocation.items()
     }
 
     prefix = "local_recovery" if recovery else "local_diagnostic"
     diagnostic = canonical.with_name(f"{prefix}_{window.name}_{uuid4().hex}")
+    diagnostic.mkdir(parents=True, exist_ok=False)
+    coverage = {
+        "schema_version": "ict3-source-coverage/1.0",
+        "capture_id": capture_id,
+        "session": window.name,
+        "cutoff_utc_epoch": cutoff,
+        "selected": list(symbols),
+        "eligible": list(eligible),
+        "excluded": exclusions,
+        "mode": "OBSERVE_ONLY_NO_ORDER",
+        "entry_authorized": False,
+    }
+    if not eligible:
+        coverage["status"] = "NO_ELIGIBLE_INSTRUMENTS"
+        (diagnostic / "coverage.json").write_bytes(exporter.json_bytes(coverage))
+        (diagnostic / "capture.json").write_bytes(exporter.json_bytes({
+            "capture_id": capture_id, "source": evidence.get("capture.json", {}).get("source_identity"),
+            "cutoff_utc_epoch": cutoff, "mode": "OBSERVE_ONLY_NO_ORDER",
+            "entry_authorized": False,
+        }))
+        (diagnostic / "diagnostics.json").write_bytes(exporter.json_bytes(evidence))
+        (diagnostic / "local_certification.json").write_bytes(exporter.json_bytes({
+            "status": "PARTIAL", "promotable": False, "reason": "NO_ELIGIBLE_INSTRUMENTS",
+            "excluded": exclusions,
+        }))
+        return {"status": "PARTIAL", "promotable": False,
+                "snapshot_path": diagnostic.relative_to(repo).as_posix(),
+                "eligible": [], "excluded": exclusions, "advance_gpt": False,
+                "capture_kind": kind, "ok": kind != certification.LIVE}
+    coverage["status"] = "PARTIAL" if exclusions else "ELIGIBLE"
     bundle = exporter.build_bundle(
-        engine, cutoff=cutoff, london_date=str(day), out_dir=diagnostic, symbols=symbols,
+        engine, cutoff=cutoff, london_date=str(day), out_dir=diagnostic, symbols=eligible,
         broker_offset=offset, window=window, settings=settings,
-        provider_routes=provider_routes,
-        external_results=external_results,
-        extra_files={path: exporter.json_bytes(data) for path, data in evidence.items()},
+        provider_routes={key: value for key, value in provider_routes.items() if key in eligible},
+        external_results={key: value for key, value in external_results.items() if key in eligible},
+        extra_files={**{path: exporter.json_bytes(data) for path, data in evidence.items()},
+                     "coverage.json": exporter.json_bytes(coverage)},
     )
     for path in ("validation.json", "data_quality.json"):
         evidence[path] = json.loads(bundle["files"][path])
@@ -374,7 +596,8 @@ def run_session(repo, window, *, engine_root=None, requested_day=None, recovery=
     (diagnostic / "local_certification.json").write_bytes(exporter.json_bytes(result))
     return {
         **result, "snapshot_path": diagnostic.relative_to(repo).as_posix(), "advance_gpt": False,
-        "capture_kind": kind, "structural_validation": bundle["validation"]["status"],
+        "capture_kind": kind, "eligible": list(eligible), "excluded": exclusions,
+        "structural_validation": bundle["validation"]["status"],
         "ok": kind != certification.LIVE and bundle["validation"]["ok"],
     }
 

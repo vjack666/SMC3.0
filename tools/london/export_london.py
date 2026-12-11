@@ -28,9 +28,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import gzip
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import date as date_cls, datetime, timedelta, timezone
 from pathlib import Path
@@ -165,6 +167,49 @@ def safe_symbol(symbol):
     return re.sub(r"[^A-Za-z0-9_.-]", "_", str(symbol))
 
 
+def validate_external_capture(symbol, provider, route, provided, cutoff):
+    """Validate the typed provider capture contract without reading another feed."""
+    if not isinstance(provided, dict) or set(provided.get("analyses", {})) != set(PROFILE):
+        raise ValueError("EXTERNAL_CAPTURE_ANALYSES_PROFILE_INVALID")
+    capture = provided.get("capture")
+    if not isinstance(capture, dict):
+        raise ValueError("EXTERNAL_CAPTURE_MISSING")
+    required = ("capture_id", "canonical_instrument", "provider", "provider_instrument",
+                "source_revision", "engine_revision", "engine_cutoff", "time_basis",
+                "clock_evidence", "digits", "tick_size", "candles")
+    if any(capture.get(key) in (None, "") for key in required):
+        raise ValueError("EXTERNAL_CAPTURE_PROVENANCE_INCOMPLETE")
+    if capture["canonical_instrument"] != symbol:
+        raise ValueError("EXTERNAL_CAPTURE_CANONICAL_SYMBOL_MISMATCH")
+    if capture["provider"] != provider:
+        raise ValueError("EXTERNAL_CAPTURE_PROVIDER_MISMATCH")
+    expected_instrument = route.get("provider_instrument")
+    if not expected_instrument or capture["provider_instrument"] != expected_instrument:
+        raise ValueError("EXTERNAL_CAPTURE_PROVIDER_INSTRUMENT_MISMATCH")
+    if capture["time_basis"] != "UTC_VERIFIED" or not (
+            isinstance(capture["clock_evidence"], dict)
+            and capture["clock_evidence"].get("verified") is True
+            and capture["clock_evidence"].get("timestamp_semantics") == "UTC"):
+        raise ValueError("EXTERNAL_CAPTURE_UTC_EVIDENCE_INVALID")
+    if int(capture["engine_cutoff"]) != int(cutoff):
+        raise ValueError("EXTERNAL_CAPTURE_CUTOFF_MISMATCH")
+    if set(capture["candles"]) != set(PROFILE):
+        raise ValueError("EXTERNAL_CAPTURE_CANDLE_PROFILE_INVALID")
+    if int(capture["digits"]) < 0 or float(capture["tick_size"]) <= 0:
+        raise ValueError("EXTERNAL_CAPTURE_PRICE_METADATA_INVALID")
+
+    analyses = {tf: jsonable(provided["analyses"][tf]) for tf in PROFILE}
+    from tools.london.chart_renderer import validate_ohlc_capture
+    quality = validate_ohlc_capture(capture["candles"], cutoff, analyses,
+                                    error_prefix="EXTERNAL_CAPTURE", exact_timeframe=True)
+    normalized = dict(capture)
+    normalized["analyses"] = analyses
+    normalized["quality"] = {**quality, **capture.get("quality", {})}
+    normalized["auxiliary_inputs"] = capture.get("auxiliary_inputs", {})
+    normalized["source_revision"] = capture["source_revision"]
+    return analyses, normalized
+
+
 def sanitize_reason(exc):
     """Deterministic, path/credential-free description of a failure."""
     text = str(exc).strip().splitlines()[0] if str(exc) else ""
@@ -187,8 +232,17 @@ def load_engine(root):
     ict = importlib.import_module("ict")
     instrumentos = importlib.import_module("motor_smc.instrumentos")
     diario = importlib.import_module("diario")
+    try:
+        app_revision = subprocess.run(
+            ["git", "-C", str(root_path), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True, timeout=5,
+        ).stdout.strip()
+    except Exception:
+        app_revision = "unknown"
     return SimpleNamespace(
         ict_chart=ict.ict_chart,
+        capture_profile=getattr(ict, "capture_profile", None),
+        APP_REVISION=app_revision,
         REVISION=getattr(ict, "REVISION", "unknown"),
         PROFILE=tuple(getattr(ict, "PROFILE", PROFILE)),
         BAR_COUNT=getattr(ict, "BAR_COUNT", None),
@@ -363,31 +417,87 @@ def build_chart_objects(results, primary):
                 markers.append({
                     "object_id": f"event:{event['event_id']}:{label}", "type": "event_marker",
                     "event_id": event["event_id"], "label": label, "time": event[key],
-                    "time_utc": event.get(key + "_utc"), "price": event.get("level"),
+                    "availability_at": event[key], "time_utc": event.get(key + "_utc"),
+                    "price": event.get("level"), "origin_tf": "M15",
                     "state": event.get("current_state"),
                 })
+        for index, transition in enumerate(event.get("transitions", []) or []):
+            when = transition.get("at")
+            if when is None:
+                continue
+            markers.append({
+                "object_id": f"event:{event['event_id']}:transition:{index}:{transition.get('to')}",
+                "type": "event_transition", "event_id": event["event_id"],
+                "label": transition.get("to"), "from_state": transition.get("from"),
+                "to_state": transition.get("to"), "reason": transition.get("reason"),
+                "time": when, "availability_at": when, "price": event.get("level"),
+                "origin_tf": "M15",
+            })
+    structure_markers = []
+    for frame, result in results.items():
+        source = result.get("structure_events") or (result.get("structure", {}) or {}).get("events") or []
+        if not isinstance(source, list):
+            continue
+        for item in source:
+            # Only expose already identified motor events with their native
+            # coordinates and stable IDs; this path does not detect structure.
+            if not isinstance(item, dict) or item.get("type") not in ("BOS", "CHOCH"):
+                continue
+            if not item.get("event_id") or item.get("time") is None or item.get("price") is None:
+                continue
+            available = item.get("availability_at", item.get("time"))
+            structure_markers.append({
+                "object_id": str(item["event_id"]), "type": item["type"],
+                "event_id": str(item["event_id"]), "label": item["type"],
+                "time": item["time"], "availability_at": available,
+                "price": item["price"], "origin_tf": item.get("origin_tf", frame),
+            })
     return {
         "instrument": primary.get("symbol"), "asof": primary.get("asof"),
         "asof_utc": iso_utc(primary.get("asof")), "time_basis": primary.get("time_basis"),
         "last_closed_by_tf": primary.get("last_closed_by_tf"),
         "zones": zones, "horizontal_lines": lines, "event_markers": markers,
-        "counts": {"zones": len(zones), "horizontal_lines": len(lines), "event_markers": len(markers)},
+        "structure_markers": structure_markers,
+        "structure_marker_support": "ENGINE_COORDINATES_ONLY; no independent BOS/CHOCH detector",
+        "counts": {"zones": len(zones), "horizontal_lines": len(lines),
+                   "event_markers": len(markers), "structure_markers": len(structure_markers)},
         "note": ("Reconstructible objects with price/time coordinates and stable IDs linking "
                  "events.json and poi.json. No full OHLC bars: the engine does not expose them."),
     }
 
 
-def build_analysis(primary, results, cutoff, broker_offset=0):
+def build_analysis(primary, results, cutoff, broker_offset=0, *, provider=PROVIDER,
+                   capture=None):
     analysis = dict(primary)
     analysis["snapshot_cutoff_utc"] = int(cutoff)
     analysis["snapshot_cutoff_utc_iso"] = iso_utc(cutoff)
-    analysis["broker_clock_offset_seconds"] = int(broker_offset)
-    analysis["asof_real_utc"] = iso_utc(real_utc(primary.get("asof"), broker_offset))
-    analysis["latest_closed_real_utc"] = iso_utc(real_utc(primary.get("latest_closed"), broker_offset))
-    analysis["time_basis_note"] = (
-        "asof/latest_closed/last_closed_by_tf are MT5 encoded-clock epochs. "
-        "Real UTC = value - broker_clock_offset_seconds."
-    )
+    if capture is not None and capture.get("time_basis") == "UTC_VERIFIED":
+        analysis.update({
+            "provider": provider,
+            "canonical_instrument": capture.get("canonical_instrument", primary.get("symbol")),
+            "provider_instrument": capture.get("provider_instrument", primary.get("symbol")),
+            "capture_id": capture.get("capture_id"),
+            "source_revision": capture.get("source_revision"),
+            "engine_revision": capture.get("engine_revision", capture.get("source_revision")),
+            "time_basis": "UTC",
+            "engine_cutoff_utc": int(cutoff),
+            "broker_clock_offset_seconds": 0,
+            "offset_applied": False,
+            "asof_real_utc": iso_utc(primary.get("asof")),
+            "latest_closed_real_utc": iso_utc(primary.get("latest_closed")),
+            "time_basis_note": ("All source candle open/close epochs are UTC per the verified "
+                                "provider/API evidence; timestamps are copied directly without offset."),
+            "clock_evidence": capture.get("clock_evidence"),
+        })
+    else:
+        # Preserve the established legacy bundle interpretation verbatim.
+        analysis["broker_clock_offset_seconds"] = int(broker_offset)
+        analysis["asof_real_utc"] = iso_utc(real_utc(primary.get("asof"), broker_offset))
+        analysis["latest_closed_real_utc"] = iso_utc(real_utc(primary.get("latest_closed"), broker_offset))
+        analysis["time_basis_note"] = (
+            "asof/latest_closed/last_closed_by_tf are MT5 encoded-clock epochs. "
+            "Real UTC = value - broker_clock_offset_seconds."
+        )
     analysis["exported_frames"] = {
         frame: {
             "latest_closed": res.get("latest_closed"),
@@ -400,25 +510,40 @@ def build_analysis(primary, results, cutoff, broker_offset=0):
 
 
 def md_instrument(symbol, primary, poi, liquidity, events, chart, broker_offset=0,
-                  session="london_0815"):
+                  session="london_0815", *, provider=PROVIDER, capture=None):
     ict3 = primary.get("ict3", {}) or {}
     regime = primary.get("regime", {}) or {}
     lines = []
     add = lines.append
     add(f"# {symbol} - ICT 3.0 {session} snapshot\n")
-    add(f"> Built from the real output of `ict.ict_chart` (revision `{primary.get('source')}`). "
-        f"Engine mode: **{ict3.get('mode')}**. `entry_authorized` is preserved verbatim.\n")
+    verified_utc = capture is not None and capture.get("time_basis") == "UTC_VERIFIED"
+    if verified_utc:
+        add(f"> Provider `{provider}` capture `{capture.get('capture_id')}`; "
+            f"engine revision `{capture.get('engine_revision', capture.get('source_revision'))}`. "
+            f"Clock evidence `{(capture.get('clock_evidence') or {}).get('source', 'recorded in capture.json')}`. "
+            f"Engine mode: **{ict3.get('mode')}**; `entry_authorized` is preserved verbatim.\n")
+    else:
+        add(f"> Built from the real output of `ict.ict_chart` (revision `{primary.get('source')}`). "
+            f"Engine mode: **{ict3.get('mode')}**. `entry_authorized` is preserved verbatim.\n")
     add("## 1. Identification\n")
     add(f"- Instrument: `{primary.get('symbol')}`; frame: `{primary.get('frame')}`; "
-        f"time basis: `{primary.get('time_basis')}`")
-    add(f"- `asof`: {primary.get('asof')} (MT5 clock) = "
-        f"{iso_utc(real_utc(primary.get('asof'), broker_offset))} real UTC")
-    add(f"- Last closed bar: {primary.get('latest_closed')} (MT5 clock) = "
-        f"{iso_utc(real_utc(primary.get('latest_closed'), broker_offset))} real UTC")
-    add(f"- Broker clock offset: `{broker_offset}` s. `asof` and all last-closed epochs below "
-        f"are MT5 encoded-clock values; subtract the offset to obtain real UTC.")
-    add(f"- Last close by TF: " + ", ".join(
-        f"{k}={v} ({iso_utc(v)} MT5 clock)" for k, v in (primary.get("last_closed_by_tf") or {}).items()))
+        f"time basis: `{'UTC' if verified_utc else primary.get('time_basis')}`; provider: `{provider}`")
+    if verified_utc:
+        add(f"- `asof`: {primary.get('asof')} UTC = {iso_utc(primary.get('asof'))}")
+        add(f"- Last closed bar: {primary.get('latest_closed')} UTC = {iso_utc(primary.get('latest_closed'))}")
+        add("- Last close by TF (UTC): " + ", ".join(
+            f"{k}={v} ({iso_utc(v)})" for k, v in (primary.get("last_closed_by_tf") or {}).items()))
+        add(f"- Capture identity: `{capture.get('capture_id')}`; source revision: "
+            f"`{capture.get('source_revision')}`; broker offset applied: `0` s.")
+    else:
+        add(f"- `asof`: {primary.get('asof')} (MT5 clock) = "
+            f"{iso_utc(real_utc(primary.get('asof'), broker_offset))} real UTC")
+        add(f"- Last closed bar: {primary.get('latest_closed')} (MT5 clock) = "
+            f"{iso_utc(real_utc(primary.get('latest_closed'), broker_offset))} real UTC")
+        add(f"- Broker clock offset: `{broker_offset}` s. `asof` and all last-closed epochs below "
+            f"are MT5 encoded-clock values; subtract the offset to obtain real UTC.")
+        add("- Last close by TF: " + ", ".join(
+            f"{k}={v} ({iso_utc(v)} MT5 clock)" for k, v in (primary.get("last_closed_by_tf") or {}).items()))
     add(f"- Bias: **{primary.get('bias')}**; status: **{primary.get('status')}**; "
         f"reason: `{primary.get('context_reason')}`\n")
     add("## 2. Structure / liquidity / POI / events\n")
@@ -588,6 +713,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
 
     files = dict(extra_files or {})   # e.g. freshness_report.json, hashed with the bundle
     records = []
+    capture_metadata_by_symbol = {}
     engine_cutoffs_by_symbol = {}
     coverage_tf = {}
     freshness_tf = {}
@@ -596,10 +722,20 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     for symbol in wanted:
         route = provider_routes.get(symbol, {})
         source_provider = route.get("provider", provider)
+        provided = external_results.get(symbol)
         symbol_offset = int(route.get("clock_offset_seconds", broker_offset))
+        typed_external_capture = (isinstance(provided, dict)
+                                  and isinstance(provided.get("capture"), dict))
+        direct_utc_capture = ((provided is None and source_provider == provider
+                               and callable(getattr(engine, "capture_profile", None)))
+                              or (typed_external_capture
+                                  and provided["capture"].get("time_basis") == "UTC_VERIFIED"))
+        if direct_utc_capture:
+            # copy_rates_from_pos returns UTC epochs per MetaQuotes' Python API.
+            # Do not shift this new capture using the legacy broker-local offset.
+            symbol_offset = 0
         symbol_engine_cutoff = cutoff + symbol_offset
         engine_cutoffs_by_symbol[symbol] = symbol_engine_cutoff
-        provided = external_results.get(symbol)
         if source_provider != provider and provided is None:
             unavailable.append({
                 "symbol": symbol,
@@ -609,14 +745,41 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             })
             continue
         results = {}
+        capture = None
         try:
             if provided is not None:
-                if not isinstance(provided, dict) or set(provided) != set(PROFILE):
+                if typed_external_capture:
+                    results, capture = validate_external_capture(
+                        symbol, source_provider, route, provided, symbol_engine_cutoff)
+                elif not isinstance(provided, dict) or set(provided) != set(PROFILE):
                     raise ValueError("EXTERNAL_PROVIDER_PROFILE_INVALID")
-                results = {frame: jsonable(provided[frame]) for frame in PROFILE}
+                else:
+                    # Compatibility path for existing compact snapshots only;
+                    # without OHLC capture it cannot produce ICT-06/07 artifacts.
+                    results = {frame: jsonable(provided[frame]) for frame in PROFILE}
             else:
-                for frame in PROFILE:
-                    results[frame] = jsonable(engine.ict_chart(settings, symbol, frame, symbol_engine_cutoff))
+                capture_profile = getattr(engine, "capture_profile", None)
+                if callable(capture_profile):
+                    from tools.london.chart_renderer import validate_ohlc_capture
+                    capture_settings = dict(settings)
+                    capture_settings["ict3_application_revision"] = getattr(engine, "APP_REVISION", "unknown")
+                    capture = jsonable(capture_profile(capture_settings, symbol, symbol_engine_cutoff))
+                    if set(capture.get("analyses", {})) != set(PROFILE) or set(capture.get("candles", {})) != set(PROFILE):
+                        raise ValueError("CAPTURE_PROFILE_INVALID")
+                    if int(capture.get("engine_cutoff", -1)) != int(symbol_engine_cutoff):
+                        raise ValueError("NATIVE_CAPTURE_CUTOFF_MISMATCH")
+                    capture["quality"] = validate_ohlc_capture(
+                        capture["candles"], symbol_engine_cutoff, capture["analyses"],
+                        error_prefix="NATIVE_CAPTURE", exact_timeframe=True)
+                    results = capture["analyses"]
+                    for tf in PROFILE:
+                        rows = capture["candles"][tf]
+                        expected_last = results[tf].get("latest_closed")
+                        if not rows or int(rows[-1]["closed"]) != int(expected_last):
+                            raise ValueError("CAPTURE_ANALYSIS_CANDLE_MISMATCH:" + tf)
+                else:
+                    for frame in PROFILE:
+                        results[frame] = jsonable(engine.ict_chart(settings, symbol, frame, symbol_engine_cutoff))
             primary = results[DEFAULT_FRAME]
             if not primary.get("enabled", True):
                 unavailable.append({"symbol": symbol, "reason": primary.get("reason") or "ENGINE_DISABLED"})
@@ -632,11 +795,77 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         liquidity = build_liquidity(primary)
         events = build_events(primary)
         chart = build_chart_objects(results, primary)
-        analysis = build_analysis(primary, results, cutoff, symbol_offset)
+        analysis = build_analysis(primary, results, cutoff, symbol_offset,
+                                  provider=source_provider, capture=capture)
+
+        capture_id = None
+        if capture is not None:
+            from tools.london.chart_renderer import render_capture
+            capture_id = capture["capture_id"]
+            capture_metadata_by_symbol[symbol] = {
+                "provider": source_provider, "time_basis": capture.get("time_basis"),
+                "capture_id": capture_id, "clock_evidence": capture.get("clock_evidence"),
+                "provider_instrument": capture.get("provider_instrument", symbol),
+            }
+            meta = {
+                "schema_version": "ict3-ohlc-capture/1.0", "capture_id": capture_id,
+                "provider": source_provider,
+                "canonical_instrument": capture.get("canonical_instrument", symbol),
+                "provider_instrument": capture.get("provider_instrument", route.get("provider_instrument", symbol)),
+                "source_revision": capture.get("source_revision", "unknown"),
+                "engine_revision": capture.get("engine_revision", capture.get("source_revision", primary.get("source"))),
+                "application_revision": capture.get("application_revision", getattr(engine, "APP_REVISION", "unknown")),
+                "provider_server": capture.get("provider_server"),
+                "cutoff_engine_clock": symbol_engine_cutoff,
+                "engine_cutoff_utc": symbol_engine_cutoff if capture.get("time_basis") == "UTC_VERIFIED" else None,
+                "time_basis": capture.get("time_basis", "UNKNOWN"),
+                "clock_offset_seconds": symbol_offset,
+                "offset_applied": False if capture.get("time_basis") == "UTC_VERIFIED" else symbol_offset != 0,
+                "real_utc_verified": capture.get("time_basis") == "UTC_VERIFIED",
+                "clock_evidence": capture.get("clock_evidence"),
+                "digits": capture.get("digits"), "tick_size": capture.get("tick_size"),
+                "quality": capture.get("quality", {}),
+                "calendar_gap_classification": "PENDING_VERSIONED_PROVIDER_CALENDAR",
+                "profile": list(PROFILE), "frames": {},
+                "policy": EXPECTED_MODE,
+            }
+            for tf in PROFILE:
+                rows = capture["candles"][tf]
+                raw = json_bytes({"capture_id": capture_id, "symbol": symbol, "provider": source_provider,
+                                  "timeframe": tf, "time_basis": meta["time_basis"],
+                                  "bars": rows})
+                digest = hashlib.sha256(raw).hexdigest()
+                sidecar = folder + "/ohlc/" + tf + ".json.gz"
+                files[sidecar] = gzip.compress(raw, compresslevel=9, mtime=0)
+                utc_verified = capture.get("time_basis") == "UTC_VERIFIED"
+                meta["frames"][tf] = {"sidecar": sidecar, "sha256_uncompressed": digest,
+                                      "bar_count": len(rows),
+                                      "first_open": rows[0]["opened"], "last_close": rows[-1]["closed"],
+                                      "real_utc_first_open": iso_utc(rows[0]["opened"]) if utc_verified else None,
+                                      "real_utc_last_close": iso_utc(rows[-1]["closed"]) if utc_verified else None}
+            auxiliary = capture.get("auxiliary_inputs", {})
+            auxiliary_bytes = json_bytes({"capture_id": capture_id, "inputs": auxiliary})
+            auxiliary_path = folder + "/auxiliary_inputs.json.gz"
+            files[auxiliary_path] = gzip.compress(auxiliary_bytes, compresslevel=9, mtime=0)
+            meta["auxiliary_inputs"] = {
+                "sidecar": auxiliary_path,
+                "sha256_uncompressed": hashlib.sha256(auxiliary_bytes).hexdigest(),
+                "m15_spread_count": len(auxiliary.get("M15_spread", [])),
+            }
+            files[folder + "/capture.json"] = json_bytes(meta)
+            pngs, render_spec = render_capture(
+                capture, symbol=symbol, provider=source_provider, capture_id=capture_id,
+                revision=capture.get("engine_revision", getattr(engine, "REVISION", "unknown")),
+                cutoff=symbol_engine_cutoff,
+                clock_evidence=capture.get("clock_evidence"), objects=chart)
+            for tf, png in pngs.items():
+                files[folder + "/charts/" + tf + ".png"] = png
+            files[folder + "/render_spec.json"] = json_bytes(render_spec)
 
         files[folder + "/analysis.json"] = json_bytes(analysis)
         files[folder + "/analysis.md"] = (
-            md_instrument(symbol, primary, poi, liquidity, events, chart, symbol_offset, session)
+            md_instrument(symbol, primary, poi, liquidity, events, chart, symbol_offset, session,
+                          provider=source_provider, capture=capture)
         ).encode("utf-8")
         files[folder + "/poi.json"] = json_bytes(poi)
         files[folder + "/liquidity.json"] = json_bytes(liquidity)
@@ -647,7 +876,10 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         coverage_tf[symbol] = {
             tf: {"provider": source_provider,
                  "clock_offset_seconds": symbol_offset,
+                 "offset_applied": False if capture is not None and capture.get("time_basis") == "UTC_VERIFIED" else symbol_offset != 0,
+                 "time_basis": "UTC" if capture is not None and capture.get("time_basis") == "UTC_VERIFIED" else "LEGACY_PROVIDER_CLOCK",
                  "engine_cutoff": symbol_engine_cutoff,
+                 "engine_cutoff_utc": cutoff,
                  "last_closed": last_by_tf.get(tf),
                  "last_closed_utc": iso_utc(real_utc(last_by_tf.get(tf), symbol_offset)),
                  "last_closed_engine_utc": iso_utc(last_by_tf.get(tf)),
@@ -657,7 +889,10 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         freshness_tf[symbol] = {
             tf: {"provider": source_provider,
                  "clock_offset_seconds": symbol_offset,
+                 "offset_applied": False if capture is not None and capture.get("time_basis") == "UTC_VERIFIED" else symbol_offset != 0,
+                 "time_basis": "UTC" if capture is not None and capture.get("time_basis") == "UTC_VERIFIED" else "LEGACY_PROVIDER_CLOCK",
                  "engine_cutoff": symbol_engine_cutoff,
+                 "engine_cutoff_utc": cutoff,
                  "last_closed": last_by_tf.get(tf),
                  "freshness_status": tf_freshness(tf, last_by_tf.get(tf), symbol_engine_cutoff)}
             for tf in PROFILE
@@ -674,7 +909,10 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             "latest_closed_real_utc": iso_utc(real_utc(primary.get("latest_closed"), symbol_offset)),
             "last_closed_by_tf": last_by_tf,
             "engine_source": primary.get("source"), "load": (primary.get("ict3", {}) or {}).get("load"),
-            "events": events["events"], "modes": sorted(modes),
+            "events": events["events"], "modes": sorted(modes), "capture_id": capture_id,
+            "time_basis": "UTC" if capture is not None and capture.get("time_basis") == "UTC_VERIFIED" else "LEGACY_PROVIDER_CLOCK",
+            "offset_applied": False if capture is not None and capture.get("time_basis") == "UTC_VERIFIED" else symbol_offset != 0,
+            "clock_evidence": capture.get("clock_evidence") if capture is not None else None,
         })
 
         if status == "STALE_FEED":
@@ -690,6 +928,11 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     stale = sorted(stale, key=lambda x: x["symbol"])
     unavailable = sorted(unavailable, key=lambda x: x["symbol"])
 
+    all_records_utc = bool(records) and all(r["time_basis"] == "UTC" for r in records)
+    if all_records_utc:
+        engine_cutoff = cutoff
+    bundle_clock_offset = 0 if all_records_utc else broker_offset
+
     coverage = {
         "snapshot_id": None, "coverage_by_symbol_tf": coverage_tf,
         "symbols_expected": len(wanted), "symbols_with_engine_data": len(records),
@@ -699,12 +942,17 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     freshness = {
         "snapshot_id": None, "freshness_by_symbol_tf": freshness_tf,
         "cutoff": cutoff, "engine_cutoff": engine_cutoff,
+        "engine_cutoff_utc": cutoff,
         "engine_cutoffs_by_symbol": engine_cutoffs_by_symbol,
-        "broker_clock_offset_seconds": broker_offset,
+        "broker_clock_offset_seconds": bundle_clock_offset,
+        "offset_applied": False if all_records_utc else None,
+        "time_basis": "UTC" if all_records_utc else "PER_SYMBOL_OR_LEGACY",
         "tolerance_seconds": STALE_TOLERANCE_SECONDS,
-        "rule": ("M15 freshness compares the engine latest_closed to the engine cutoff "
+        "rule": (("M15 freshness compares UTC closes directly to engine_cutoff_utc; no offset is applied. "
+                  "D1/H4/H1 are schedule-dependent against their own close calendar.") if all_records_utc else
+                 ("M15 freshness compares the engine latest_closed to the engine cutoff "
                  "(real UTC cutoff + broker clock offset). D1/H4/H1 are "
-                 "SCHEDULE_DEPENDENT and are evaluated against their own close calendar."),
+                 "SCHEDULE_DEPENDENT and are evaluated against their own close calendar.")),
         "hook": "freshness_by_symbol_tf[symbol][tf] = {last_closed, freshness_status}",
     }
 
@@ -733,16 +981,24 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
     data_quality = {
         "schema_version": BUNDLE_SCHEMA_VERSION, "snapshot_id": snapshot_id,
         "cutoff": cutoff, "cutoff_utc": iso_utc(cutoff),
-        "broker_clock_offset_seconds": broker_offset,
+        "engine_cutoff_utc": cutoff,
+        "broker_clock_offset_seconds": bundle_clock_offset,
+        "offset_applied": False if all_records_utc else None,
+        "time_basis": "UTC" if all_records_utc else "PER_SYMBOL_OR_LEGACY",
         "engine_cutoff": engine_cutoff,
-        "engine_cutoff_clock": "MT5 encoded clock (UTC plus broker offset)",
+        "engine_cutoff_clock": "UTC" if all_records_utc else "legacy/provider clock; see per-symbol provenance",
         "bar_count": getattr(engine, "BAR_COUNT", None),
         "profile": list(PROFILE), "stale_tolerance_seconds": STALE_TOLERANCE_SECONDS,
         "per_symbol": {
             r["symbol"]: {
-                "provider": provider_routes.get(r["symbol"], {}).get("provider", provider),
+                "provider": r["provider"],
                 "clock_offset_seconds": r["clock_offset_seconds"],
+                "offset_applied": r["offset_applied"],
+                "time_basis": r["time_basis"],
+                "capture_id": r.get("capture_id"),
+                "clock_evidence": r.get("clock_evidence"),
                 "engine_cutoff": r["engine_cutoff"],
+                "engine_cutoff_utc": cutoff,
                 "status": r["status"], "asof": r["asof"],
                 "asof_utc": r.get("asof_real_utc") or iso_utc(r["asof"]),
                 "asof_engine_utc": iso_utc(r["asof"]),
@@ -753,14 +1009,15 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             } for r in sorted(records, key=lambda x: x["symbol"])
         },
         "unavailable": unavailable,
-        "note": ("The engine exposes last-closed timestamps, not full OHLC arrays; no raw bar "
-                 "dumps are produced. Higher timeframes close on their own calendar."),
+        "note": ("Qualified OHLC arrays are stored only in separate compressed per-timeframe sidecars; "
+                 "compact analysis documents contain no raw candle arrays. Unclassified calendar gaps "
+                 "remain candidates for versioned provider-calendar review."),
     }
     files["data_quality.json"] = json_bytes(data_quality)
     files["validation.json"] = json_bytes(validation)
 
-    # Uniform clock annotation: every derived JSON that carries `asof` gets its
-    # real-UTC equivalent, so no reader mistakes MT5 encoded epochs for UTC.
+    # Annotate each output using the matching capture's clock contract. Existing
+    # legacy snapshots retain their provider-offset interpretation.
     for rel, raw in list(files.items()):
         if not rel.endswith(".json"):
             continue
@@ -770,11 +1027,41 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
             continue
         if isinstance(doc, dict) and "asof" in doc:
             symbol = doc.get("symbol") or doc.get("instrument")
-            symbol_offset = int(provider_routes.get(symbol, {}).get(
-                "clock_offset_seconds", broker_offset))
-            doc["broker_clock_offset_seconds"] = symbol_offset
-            doc["asof_real_utc"] = iso_utc(real_utc(doc.get("asof"), symbol_offset))
+            capture_meta = capture_metadata_by_symbol.get(symbol)
+            if capture_meta and capture_meta.get("time_basis") == "UTC_VERIFIED":
+                doc.update({
+                    "provider": capture_meta["provider"],
+                    "provider_instrument": capture_meta["provider_instrument"],
+                    "capture_id": capture_meta["capture_id"],
+                    "time_basis": "UTC", "broker_clock_offset_seconds": 0,
+                    "offset_applied": False,
+                    "clock_evidence": capture_meta["clock_evidence"],
+                    "asof_real_utc": iso_utc(doc.get("asof")),
+                })
+            else:
+                symbol_offset = int(provider_routes.get(symbol, {}).get(
+                    "clock_offset_seconds", broker_offset))
+                doc["broker_clock_offset_seconds"] = symbol_offset
+                doc["asof_real_utc"] = iso_utc(real_utc(doc.get("asof"), symbol_offset))
             files[rel] = json_bytes(doc)
+
+    def provider_manifest_row(symbol, route):
+        row = {"provider": route.get("provider", provider),
+               "provider_instrument": route.get("provider_instrument", symbol),
+               "clock_offset_seconds": int(route.get("clock_offset_seconds", broker_offset)),
+               "engine_cutoff": cutoff + int(route.get("clock_offset_seconds", broker_offset)),
+               "status": ("ROUTED" if route.get("provider", provider) == provider
+                          else route.get("status", "UNAVAILABLE"))}
+        capture_meta = capture_metadata_by_symbol.get(symbol)
+        if capture_meta and capture_meta.get("time_basis") == "UTC_VERIFIED":
+            row.update({"provider": capture_meta["provider"],
+                        "provider_instrument": capture_meta["provider_instrument"],
+                        "clock_offset_seconds": 0, "offset_applied": False,
+                        "time_basis": "UTC", "engine_cutoff": cutoff,
+                        "engine_cutoff_utc": cutoff, "capture_id": capture_meta["capture_id"],
+                        "clock_evidence": capture_meta["clock_evidence"],
+                        "status": "CAPTURED"})
+        return row
 
     hashed = {p: v for p, v in files.items() if p != "manifest.json"}
     manifest = {
@@ -790,10 +1077,12 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         ("snapshot_cutoff_london" if session.startswith("london_") else "snapshot_cutoff_new_york"):
             zoned_iso(cutoff, session_zone),
         "snapshot_cutoff_guayaquil": zoned_iso(cutoff, "America/Guayaquil"),
-        "broker_clock_offset_seconds": broker_offset,
+        "broker_clock_offset_seconds": bundle_clock_offset,
+        "offset_applied": False if all_records_utc else None,
+        "engine_cutoff_utc": cutoff,
         "engine_cutoff": engine_cutoff,
-        "engine_cutoff_clock": ("provider clock per instrument; real UTC = engine_cutoff - "
-                                "provider_by_symbol[symbol].clock_offset_seconds"),
+        "engine_cutoff_clock": ("UTC" if all_records_utc else
+                                "provider clock per instrument; consult provider_by_symbol"),
         "generated_at_utc": generated_at,
         "generated_at_utc_iso": iso_utc(generated_at),
         "generated_at_basis": "SOURCE_DATE_EPOCH (defaults to cutoff)" if generated_at == cutoff
@@ -806,15 +1095,8 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         "provider": (provider if len({row.get("provider", provider)
                                         for row in provider_routes.values()}) <= 1
                       else "MULTI_PROVIDER"),
-        "provider_by_symbol": {
-            symbol: {"provider": row.get("provider", provider),
-                     "provider_instrument": row.get("provider_instrument", symbol),
-                     "clock_offset_seconds": int(row.get("clock_offset_seconds", broker_offset)),
-                     "engine_cutoff": cutoff + int(row.get("clock_offset_seconds", broker_offset)),
-                     "status": ("ROUTED" if row.get("provider", provider) == provider
-                               else row.get("status", "UNAVAILABLE"))}
-            for symbol, row in sorted(provider_routes.items())
-        },
+        "provider_by_symbol": {symbol: provider_manifest_row(symbol, row)
+                               for symbol, row in sorted(provider_routes.items())},
         "profile": list(PROFILE),
         "bar_count": getattr(engine, "BAR_COUNT", None),
         "symbols_requested": wanted,
@@ -832,6 +1114,9 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
                   for p in sorted(hashed)],
     }
 
+    clock_summary = (f"UTC epochs for captured sources; no broker offset applied; engine cutoff: `{engine_cutoff}` UTC"
+                     if all_records_utc else
+                     f"broker/provider clock offset: `{broker_offset}` s; engine cutoff: `{engine_cutoff}` (legacy/provider clock)")
     files["snapshot_global.md"] = (
         f"# ICT 3.0 {session} snapshot\n\n"
         f"- snapshot_id: `{snapshot_id}`\n"
@@ -839,8 +1124,7 @@ def build_bundle(engine, *, cutoff, london_date=None, out_dir, symbols=None,
         f"- cutoff (UTC): `{cutoff}` ({iso_utc(cutoff)})\n"
         f"- cutoff ({session_zone}): `{manifest['snapshot_cutoff_local']}`\n"
         f"- cutoff (America/Guayaquil): `{manifest['snapshot_cutoff_guayaquil']}`\n"
-        f"- broker clock offset: `{broker_offset}` s; engine cutoff: `{engine_cutoff}` "
-        f"({iso_utc(engine_cutoff)} in MT5 encoded clock)\n"
+        f"- clock basis: {clock_summary}\n"
         f"- generated_at (UTC): `{generated_at}` ({iso_utc(generated_at)})\n"
         f"- engine revision: `{manifest['engine_revision']}`; mode: `{manifest['engine_mode']}`\n"
         f"- schema: `{BUNDLE_SCHEMA_VERSION}`; engine schema: `{schema_versions}`\n"

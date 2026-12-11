@@ -29,6 +29,7 @@ TIMEFRAME_SECONDS = {
     "M1": 60,
 }
 TIMEFRAME_ORDER = ("D1", "H4", "H1", "M15", "M5", "M1")
+UTC_TIMESTAMP_SEMANTICS = "UTC (MetaTrader5 Python rates API)"
 
 STATUSES = (
     "FRESH",
@@ -219,9 +220,9 @@ def classify_series(
     ``cutoff_epoch`` is a REAL-UTC instant supplied by the caller.  Bars are
     MT5-timestamp-space opens.  In the default ``compensate`` interpretation
     the engine cutoff is ``cutoff_epoch + offset`` (MT5 space) and every
-    ``*_utc`` output is ``mt5_epoch - offset`` (real UTC).  The ``raw``
-    interpretation applies no offset; its ``*_utc`` values are MT5 clock
-    values and are *not* real UTC (diagnostic mode only).
+    ``*_utc`` output is ``mt5_epoch - offset`` (real UTC). The ``raw``
+    interpretation applies no offset; its output is real UTC when the caller
+    separately verifies the MetaTrader5 Python rates API timestamp semantics.
     """
     offset = int(broker_clock_offset_seconds)
     if interpretation not in INTERPRETATIONS:
@@ -263,8 +264,12 @@ def classify_series(
                            engine_cutoff_epoch=engine_cutoff,
                            offset_seconds=offset, interpretation=interpretation)
 
-    # Detect ordering anomalies on the ORIGINAL feed order before sorting.
-    if any(parsed[i].time > parsed[i + 1].time for i in range(len(parsed) - 1)):
+    # MT5 copy_rates_from_pos returns position zero (current) first. A fully
+    # descending series is normal and is reversed without a quality penalty.
+    descending = all(parsed[i].time > parsed[i + 1].time for i in range(len(parsed) - 1))
+    if descending:
+        parsed.reverse()
+    elif any(parsed[i].time > parsed[i + 1].time for i in range(len(parsed) - 1)):
         reasons.append("NON_MONOTONIC_ROWS_SORTED")
     ordered = sorted(parsed, key=lambda bar: bar.time)
     deduped: list[Bar] = []
@@ -357,6 +362,37 @@ def classify_series(
         "clock_interpretation": interpretation,
         "reasons": reasons,
     }
+
+
+def utc_bar_freshness_issue(cell: Mapping[str, Any], timeframe: str,
+                            cutoff_epoch: int) -> Optional[str]:
+    """Check UTC bar recency without imposing broker-specific session starts.
+
+    D1/H4/H1 boundaries may differ by broker. M15 must close exactly at the
+    requested session cutoff; other frames must have a closed candle less than
+    one timeframe old, with no future or duplicate bars.
+    """
+    period = TIMEFRAME_SECONDS.get(timeframe)
+    if period is None or timeframe in {"M1", "M5"}:
+        return "UNSUPPORTED_TIMEFRAME"
+    if cell.get("freshness_status") in {"ERROR", "SYMBOL_MISSING"}:
+        return str(cell.get("freshness_status"))
+    opened, closed = cell.get("last_bar_open_epoch"), cell.get("last_bar_close_epoch")
+    if type(opened) is not int or type(closed) is not int:
+        return "CLOSED_BAR_TIMESTAMP_MISSING"
+    if opened >= closed or closed - opened > period:
+        return "CLOSED_BAR_INTERVAL_INVALID"
+    if opened > int(cutoff_epoch) or closed > int(cutoff_epoch):
+        return "FUTURE_BAR_AFTER_CUTOFF"
+    if timeframe == "M15" and closed != int(cutoff_epoch):
+        return "M15_CLOSE_NOT_AT_CUTOFF"
+    if int(cutoff_epoch) - closed >= period:
+        return "STALE_BY_TIMEFRAME_PERIOD"
+    reasons = set(cell.get("reasons", []))
+    if reasons & {"DUPLICATE_BAR_TIMES", "NON_MONOTONIC_ROWS_SORTED",
+                  "NO_CLOSED_BARS_AT_OR_BEFORE_CUTOFF", "MT5_COPY_RATES_FAILED"}:
+        return "BAR_SERIES_INTEGRITY_FAILURE"
+    return None
 
 
 # ---------------------------------------------------------------------------

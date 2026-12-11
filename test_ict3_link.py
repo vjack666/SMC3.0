@@ -11,7 +11,31 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str((Path(__file__).resolve().parent / "motor_smc" / "fuentes" / "ict2")))
+ICT2_SOURCE = Path(__file__).resolve().parent / "motor_smc" / "fuentes" / "ict2"
+ICT2_TOOLS = str(ICT2_SOURCE / "tools")
+PROJECT_TOOLS = str(Path(__file__).resolve().parent / "tools")
+# Load SMC3's implicit ``tools`` namespace before exposing ICT2 on sys.path.
+# Also account for a caller-provided PYTHONPATH that already contains ICT2.
+_ict2_source_resolved = ICT2_SOURCE.resolve()
+_path_without_ict2 = [
+    entry for entry in sys.path
+    if Path(entry or ".").resolve() != _ict2_source_resolved
+]
+_saved_sys_path = sys.path[:]
+sys.path[:] = _path_without_ict2
+try:
+    import tools  # noqa: E402
+finally:
+    sys.path[:] = _saved_sys_path
+
+# pytest may have imported ICT2's regular ``tools`` package during earlier
+# collection. Keep the project namespace first in either case, without
+# removing or reloading any already-live modules.
+if PROJECT_TOOLS not in tools.__path__:
+    tools.__path__.insert(0, PROJECT_TOOLS)
+if ICT2_TOOLS not in tools.__path__:
+    tools.__path__.append(ICT2_TOOLS)
+sys.path.insert(0, str(ICT2_SOURCE))
 from engine.ltf_canonical_feed import build_ltf_canonical_feed  # noqa: E402
 from engine.market_object import MarketObject, ObjectState, ObjectType, Role  # noqa: E402
 
