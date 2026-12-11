@@ -465,3 +465,31 @@ M2WaitingAudit20261211 -->|recorded in| Log["docs/ict3/BITACORA_IA.md"]
 - Fuentes de trabajo: `docs/ict3/00_PLAN_TRABAJO_ICT3.md` y `docs/ict3/BITACORA_IA.md`; `COLA_TECNICA_CONTINUA.md` no está presente en el checkout de este corte.
 - Estado al corte: snapshot Londres 2026-12-09 validado; M1 y M2 parciales; ejecución semanal de viernes completada sin worker activo que drenar; próxima comprobación M1 lunes 2026-12-14 00:00 Ecuador.
 - Se preservan los registros técnicos, pruebas, snapshots y resultados originales.
+
+## 2026-12-11 - AI structure summary closure
+- Recorded at: 2026-12-11T17:48:03.965-05:00
+- Scope: folder inventory and file responsibility mapping using graphify-out/graph.json only.
+- Constraint: no Markdown file was opened or read during analysis.
+- Result: the graph includes SMC3.0, mensajeria IA, the root bridge and additional audit, scratch and worktree copies; graph membership alone does not establish runtime status.
+- Persistence: closure saved to shared Engram.
+
+## 2026-12-11 - Graph island verification closure
+- Recorded at: 2026-12-11T18:03:26.175-05:00
+- Verified 556 active nodes; no active node has degree zero.
+- The smc.py component reaches 333 active nodes across 16 backend files.
+- Frontend, root bridge and messaging appear in separate graph components; runtime connections require separate verification.
+- Later inspection of test_ict3_http_integration.py shows that the active M15 path does not request M5/M1 after a retest; ict3_confirm.py is a historical compatibility adapter.
+- Visual islands may represent symbol communities, external libraries, tests or archived copies and do not by themselves establish runtime disconnects.
+
+## 2026-12-11 - M5/M1 removal instruction
+- Recorded at: 2026-12-11T18:07:44.952-05:00
+- Decision: keep the active ICT3 pipeline M15-only and remove historical M5/M1 reads rather than wiring the isolated adapter.
+- Graph evidence: no active-backend connection to ict3_confirm.py was recorded; subsequent HTTP test inspection shows the M15-only path does not request M5/M1.
+- Codex must verify no M5/M1 read remains on the normal /api/ict path and update obsolete historical tests/contracts accordingly.
+
+## 2026-12-11 - Encaje del seguimiento automático de pares
+
+- El plan maestro asigna el descubrimiento dinámico, radar y cuatro gráficos por instrumento al Módulo 3; la watchlist es salida y no filtro de descubrimiento.
+- La propuesta de ordenar por cercanía y mostrar el estocástico como contexto es una ampliación propuesta para M3, no una funcionalidad certificada.
+- La certificación de datos corresponde a M4, la evaluación fuera de muestra a M5 y la integración y release a M6. Conservar D1/H4/H1/M15 y observación sin órdenes.
+- Evidencia: `docs/ict3/00_PLAN_TRABAJO_ICT3.md`, secciones Módulos 3–6; nueve pruebas del monitor pasaron previamente con datos simulados. No se verificó operación MT5 en vivo.

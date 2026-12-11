@@ -788,3 +788,31 @@ Estado del objetivo: PARTIAL, no completo. Cierre requiere cinco días hábiles 
 - **Hallazgos clave:** M15-only tiene commits y validación aislada; Londres 2026-12-09 cuenta con validación 9/9, 37 invariantes y manifiesto 190 archivos; M1 permanece parcial (51 PASS/2 SKIP, pero circuito abierto y sin worker/listener al corte); M2 continúa 0/10 tras cuatro tareas del viernes con código 2; la tarea semanal de 15:00 terminó 0 pero encontró al worker ya ausente.
 - **Fuentes/límites:** `docs/ict3/COLA_TECNICA_CONTINUA.md` no existe en este checkout; se usaron `00_PLAN_TRABAJO_ICT3.md` y esta bitácora. Sin pruebas, MT5, cambios de runtime, commits o publicaciones en esta ejecución. Los registros originales de trabajo, snapshots y reportes no se editaron.
 - **Siguiente paso:** verificar el disparo real del lunes 2026-12-14 00:00 Ecuador para M1 y las siguientes capturas/lecturas M2; no otorgar crédito hasta comprobar health, manifest/hash remoto y lectura canónica.
+
+## 2026-12-11 - Read-only graph inventory
+- Recorded at: 2026-12-11T17:48:03.965-05:00
+- Inspected folders and graph relationships without reading Markdown content.
+- Delivered a per-file responsibility summary for active SMC3.0, messaging, and root bridge modules.
+- Saved the closure in shared Engram.
+- No application source code was changed.
+
+## 2026-12-11 - Graph island verification closure
+- Recorded at: 2026-12-11T18:03:26.175-05:00
+- Verified 556 active nodes; no active node has degree zero.
+- The smc.py component reaches 333 active nodes across 16 backend files.
+- Frontend, root bridge and messaging appear in separate graph components; runtime connections require separate verification.
+- Later inspection of test_ict3_http_integration.py shows that the active M15 path does not request M5/M1 after a retest; ict3_confirm.py is a historical compatibility adapter.
+- Visual islands may represent symbol communities, external libraries, tests or archived copies and do not by themselves establish runtime disconnects.
+
+## 2026-12-11 - M5/M1 removal instruction
+- Recorded at: 2026-12-11T18:07:44.952-05:00
+- Decision: keep the active ICT3 pipeline M15-only and remove historical M5/M1 reads rather than wiring the isolated adapter.
+- Graph evidence: no active-backend connection to ict3_confirm.py was recorded; subsequent HTTP test inspection shows the M15-only path does not request M5/M1.
+- Codex must verify no M5/M1 read remains on the normal /api/ict path and update obsolete historical tests/contracts accordingly.
+
+## 2026-12-11 18:26 Ecuador — Encaje del radar de pares
+
+- Objetivo: ubicar la propuesta de seguimiento automático dentro del plan maestro vigente.
+- Resultado: M3 reúne descubrimiento, radar e interfaz; proximidad porcentual y estocástico informativo son ampliaciones propuestas. M4, M5 y M6 cubren datos, evaluación y release, respectivamente.
+- Evidencia: `00_PLAN_TRABAJO_ICT3.md`, secciones M3–M6. Las nueve pruebas del monitor citadas en la conversación usaron datos simulados; no se comprobó MT5 en vivo.
+- Siguiente paso: precisar los criterios de proximidad sin convertir la watchlist en filtro previo ni alterar las guardas observe-only y M15 mínimo.
