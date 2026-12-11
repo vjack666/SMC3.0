@@ -151,3 +151,14 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - Eva `recovery_ict3_historical/snapshots` 10-dic → Asia 37 archivos parcial, Londres 0, NY 0, validaciones `DATA_UNAVAILABLE` → `CRONOLOGIA_SESIONES_20261210_14.md`.
 - 11-dic sin paquete local → replay aprobado solo si hay cobertura/procedencia probadas → etiquetar reconstrucción, no captura.
 - 14-dic NY programado → verificar después con evidencia de M2 → backfill posterior se etiqueta aparte.
+
+### Sincronización pública para auditoría — 2026-12-11
+
+- Auditoría de publicación → vjack666/SMC3.0 público → ramas de trabajo preservadas sin merge a main.
+- Rama report/bloqueos-gpt-20261209 → dataset principal 4.804/4.804 hashes verificados.
+- Rama codex/ict3-provider-portability-20261211 → archivo portable 3.284 CSV + 1.512 caché; PARTIAL / REVIEW_REQUIRED.
+- Rama consolidate/ict3-integral-20261207 → 9 manifiestos, 1.754 archivos hash verificados; snapshots local_recovery quedan no canónicos.
+- Rama recovery/ict3-historical-20261210 → archivo aislado, 24 manifiestos, 3.507 archivos comprobados, 21 PASS y 3 DATA_UNAVAILABLE.
+- main remoto permanece en 6dd8c7f; los cambios no se fusionaron ni desplegaron. La referencia local main estaba 23 commits detrás y no tenía commits únicos.
+- Carpetas personales, temporales, cachés y copias scratch duplicadas → excluidas; ver INVENTARIO_PUBLICACION_GITHUB_20261211.md.
+- Graphify CLI no está disponible en PATH en este entorno; se actualiza la fuente documental, no el índice generado.

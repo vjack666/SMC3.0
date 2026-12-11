@@ -1,39 +1,49 @@
-# Inventario de publicación ICT3 en GitHub — 11-dic-2026
+# Inventario para auditoría pública ICT3 — 11-dic-2026
 
-Destino confirmado por el usuario: repositorio público `vjack666/SMC3.0`. Este inventario distingue referencias Git publicadas de directorios locales que aún no se incorporan.
+Destino solicitado y verificado: repositorio público https://github.com/vjack666/SMC3.0. La publicación fue en ramas de auditoría; no se fusionó ni se desplegó.
 
-## Estado de ramas
+## Ramas y commits
 
-- Antes de sincronizar: 33 ramas locales, 19 ramas remotas, 19 worktrees registrados.
-- Se publicaron bajo el mismo nombre las 15 ramas locales cuyos objetos no tenían una rama remota equivalente. No se usó force push.
-- La referencia local `heads/reproducible-ict3-mt5-20261204` no se pudo crear con ese nombre, porque incluye el prefijo técnico `heads/`; su commit `50c7d13` ya es idéntico al remoto `reproducible-ict3-mt5-20261204`.
-- `main` no se actualizó. El `main` local estaba en `28d16fd`, 23 commits detrás del `origin/main` `6dd8c7f`.
-- El checkout de trabajo principal tenía 63 entradas modificadas/no rastreadas en `git status`, 16 archivos modificados y 10.051 archivos no rastreados al contar rutas expandidas en la auditoría local. No se volcó ese árbol en bloque.
+- Al cierre: 33 ramas locales y 34 ramas remotas.
+- Todas las ramas de trabajo del proyecto tienen su punta publicada. La referencia local heads/reproducible-ict3-mt5-20261204 es un alias; su commit ya coincide con la rama remota reproducible-ict3-mt5-20261204.
+- main local sigue en 28d16fd, 23 commits detrás de main remoto 6dd8c7f; no tenía commits locales por delante. main remoto no se modificó.
+- No se usó force push. No se hizo merge.
 
-## Carpetas locales identificadas
+Últimos commits publicados durante esta sincronización:
 
-| Carpeta | Tamaño/ficheros aproximados | Estado |
-| --- | ---: | --- |
-| `SMC3.0/` | 1,9 GB, 40.970 archivos | Repo Git; checkout sucio con cambios de usuario, históricos y worktrees internos. No publicar como copia ciega. |
-| `SMC3.0.worktrees/` | 4,0 GB, 32.295 archivos | Conjunto de worktrees y productos temporales. Los commits se publican como ramas. No subir `.git`, entornos, cachés o logs como archivos. |
-| `recovery_ict3_historical/` | 0,39 GB, 3.550 archivos | Repo Git local. Publicar por separado solo tras deduplicar con las ramas de recovery y clasificar datos. |
-| `SMC3.0-ict3-m15-isolated/` | 0,27 GB, 7.407 archivos | Repo Git histórico; rama local ya está representada por su ref remota. Verificar deltas antes de importar carpetas. |
-| `SMC3.0-report-tmp/` | 0,45 GB, 3.395 archivos | Repo temporal; revisar y seleccionar documentos. |
-| `SMC3.0.m6-integration-scratch-20261210/` | 0,45 GB, 3.609 archivos | Repo scratch; conservar historia/rama, excluir caches y productos temporales. |
-| `SMC3.0.m6-integration-scratch-v2-20261210/` | 0,21 GB, 3.258 archivos | Repo scratch con trabajo M3/M5/M6. Revisar deltas para importar en branch de auditoría. |
-| `SMC3.0.module5-scratch-20261210/` | 4 archivos | Harness/replay aislado; conservar con procedencia y rama propia. |
-| `SMC3.0.refresh-stage-20261211/` | 8 archivos principales más recuperación | Contiene recuperación Asia del 10-dic parcial. Su snapshot se copia a este branch con hashes propios. |
+| Rama | Commit | Contenido |
+| --- | --- | --- |
+| report/bloqueos-gpt-20261209 | e73ac66f | Inventario y datos históricos verificados |
+| integration/ict3-unified | 9e155c32 | Consolidación aislada y artefactos para auditoría |
+| codex/ict3-06-07-20261211 | df5e72d2 | Código y pruebas pendientes de M2/M3/M5/M6 |
+| codex/ict3-provider-portability-20261211 | 280df7c6 | Herramientas y archivo de proveedores |
+| codex/module1-server-lifecycle-20261209 | 8fe19dab | Cambios y pruebas de recuperación del ciclo de vida |
+| codex/module3-historical-certification-20261209 | edd2627c | Herramienta y prueba de certificación histórica |
+| codex/module3-engine-20261209 | 32e917fd | Actualización de contrato UI para revisar |
+| consolidate/ict3-integral-20261207 | dd4f52ae | Código selectivo y snapshots fechados |
+| recovery/ict3-historical-20261210 | 079f1d51 | Archivo aislado de recuperación histórica |
+| ict3-ny-read-test-20261127 | cb992fa0 | Avance local fast-forward |
 
-## Archivos de auditoría añadidos a esta rama
+Las ramas siguen separadas para que el auditor compare decisiones y conflictos. La rama de consolidación no equivale a una versión liberada. M1/M2/M3/M4/M7 conservan pendientes operativos descritos en CONSOLIDACION_INTEGRAL_20261211.md.
 
-`reports/ict3_backfill_20261210_11/` conserva un snapshot Asia parcial Dukascopy y los dos diagnósticos locales de Londres/Nueva York del 10-dic. Los diagnósticos tienen cobertura 33/33 y verificación de integridad PASS, pero son `LOCAL_DIAGNOSTIC`, `live_capture=false`, `eligible=false`, `promotable=false`, `CANONICAL_BLOCKED`. Se preservan con sus manifiestos y se etiquetan como históricos locales. No son publicaciones operativas.
+## Evidencia y comprobaciones
 
-El muestreo MT5 EURUSD M15 de lectura histórica contiene 191 velas cerradas y no incluye identificador de cuenta. Incluye MetaQuotes-Demo y permisos de trading. La cuenta reporta permiso del bróker, aunque el terminal deshabilita trading algorítmico. No hubo órdenes.
+- Archivo histórico principal: 4.804 entradas SHA-256, 4.804 presentes, cero faltantes y cero diferencias.
+- Archivo portable de proveedores: 3.284 CSV y 1.512 archivos de caché, todos coinciden con su SHA-256. Su manifiesto dice PARTIAL / REVIEW_REQUIRED por huecos de mercado; no es un historial completo ni convierte replay en captura original.
+- Snapshots fechados de consolidación: 9 manifiestos y 1.754 archivos referenciados verificados, cero faltantes y cero diferencias. Los paquetes local_recovery se conservan como evidencia histórica, no como publicaciones canónicas.
+- Archivo recovery_ict3_historical: 24 manifiestos, 3.507 archivos referenciados verificados, cero faltantes y cero diferencias; 21 manifiestos PASS y 3 DATA_UNAVAILABLE.
+- Los diagnósticos locales del 10-dic siguen identificados como LOCAL_DIAGNOSTIC, live_capture=false y CANONICAL_BLOCKED. El snapshot de Asia del 10-dic contiene solo UKOUSD/USOUSD; 31 símbolos MT5 se excluyeron por reloj/calendario históricos no verificados.
+- Se comprobaron nombres y contenido buscando patrones comunes de tokens, llaves privadas e identificadores de cuenta; no hubo coincidencias en los grupos publicados. La revisión no es una garantía general sobre todo el historial antiguo del repositorio.
+- No se ejecutaron pruebas en esta sincronización. Los resultados de suites anteriores están fechados en sus bitácoras y no deben atribuirse a estos commits nuevos.
 
-## Exclusiones pendientes de revisión por directorios
+## Carpetas locales y límites
 
-- No se copian carpetas `.git`, entornos `.venv`, `__pycache__`, caches de MT5/Dukascopy, artefactos de pytest, logs, bases locales, archivos de cuenta, configuraciones de OpenCode ni binarios ejecutables.
-- Los históricos y los CSV OHLC no se consolidan en un único branch sin revisión de procedencia y límites. La fuente activa ocupa 160 MB y B4 permanece parcial. Algunos intervalos no son elegibles para replay de estrategia.
-- Carpetas personales hermanas como `auditorias/`, `mensajeria IA/` y temporales del workspace quedan fuera de este repositorio ICT3 hasta verificar que su contenido corresponde al proyecto y no revela información privada de terceros.
+El objetivo cubre el proyecto SMC3.0 y los materiales ICT3 asociados. No significa que todo el disco del PC se haya copiado a GitHub. Las carpetas personales auditorias/ y mensajeria IA/, otros proyectos, credenciales, archivos de cuenta, entornos, cachés, .serena, .worktrees, __pycache__, pytest temporales, logs de consola y probes locales no se publicaron.
 
-La lista completa de referencias locales y sus hashes se obtiene con `git for-each-ref`; este documento no sustituye una auditoría exhaustiva de cada blob histórico. El branch se preparó para revisión, no constituye autorización de merge ni certifica todos los snapshots.
+El antiguo directorio vecino recovery_ict3_historical no era un repositorio Git; sus herramientas, documentos y snapshots verificados se copiaron a audit/recovery_ict3_historical en la rama recovery/ict3-historical-20261210. Se excluyeron bytecode y logs de consola. Los scripts archivados contienen rutas absolutas locales y no están listos para ejecutarse desde GitHub.
+
+Los duplicados completos de scratch M6 (aprox. 459 MiB y 211 MiB) no se copiaron como árboles. El código útil identificado se preservó en las ramas M3/M6 y dos herramientas scratch pequeñas quedaron bajo audit/local_worktrees en integration/ict3-unified. Los demás artefactos de prueba locales que no forman parte de las rutas publicadas siguen en el PC.
+
+Los repositorios de worktree limpios SMC3.0-ict3-m15-isolated y SMC3.0-report-tmp ya tienen sus ramas representadas en GitHub. No se copian carpetas .git, entornos, cachés ni logs.
+
+El repositorio es público: los históricos y snapshots comprometidos son visibles para cualquiera. Revisa los límites de cobertura de cada manifiesto antes de usar datos. No hay cambios a producción, automatizaciones de trading, GitHub Actions ni órdenes.

@@ -347,3 +347,14 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - Estado `PARTIAL`. Se verificó en `recovery_ict3_historical/snapshots` que 10-dic tiene paquetes marcados `DATA_UNAVAILABLE`: Asia conserva 37 archivos y cobertura parcial; Londres y NY reportan 0 símbolos exportados. No se encontraron carpetas del 11-dic en esa ruta.
 - El histórico local aprobado es parcial y no certifica por sí solo las sesiones faltantes. No se generaron velas ni se llamó captura live. Se añadió `docs/ict3/CRONOLOGIA_SESIONES_20261210_14.md`, separando disponibilidad real de inferencias y dejando el NY del lunes 14 como pendiente de verificar.
 - Siguiente paso: cotejar originales remotos/aislados y manifests; si no existen, ejecutar solo el replay histórico existente con rangos/cobertura explícitos, clasificación HISTORICAL_RECONSTRUCTION y artefactos de identidad/hash nuevos. No tocar runtime, tareas ni latest.
+
+## 2026-12-11 17:38 Ecuador — Publicación para auditoría externa
+
+- Estado: PARTIAL respecto a todas las carpetas del PC; completo para las ramas ICT3 revisadas y los artefactos seleccionados indicados en el inventario.
+- Se publicaron commits en ramas de auditoría del repositorio público vjack666/SMC3.0; no se hizo merge, push a main ni despliegue. main remoto continúa en 6dd8c7f.
+- Evidencia de integridad: archivo histórico 4.804/4.804 hashes; archivo portable 3.284 CSV y 1.512 cachés; snapshots de consolidación 1.754 archivos verificados; recovery histórico 3.507 archivos verificados en 24 manifiestos (21 PASS y 3 DATA_UNAVAILABLE).
+- Se guardaron en docs/ict3/INVENTARIO_PUBLICACION_GITHUB_20261211.md las ramas, commits, límites de cobertura, directorios locales omitidos y próximos pasos de auditoría.
+- Se actualizaron ramas de M1/M2/M3/M5/M6/M7 y recuperación histórica sin fusionarlas. Las suites anteriores se citan con su fecha; esta sincronización no ejecutó pruebas.
+- Se configuró la tarea existente JACK Mission Control para revisar diariamente GitHub y notificar avances/retrocesos verificables; horario de lunes a viernes 08:00 Ecuador. No se instaló monitor de fondo en tiempo real.
+- No se regeneró Graphify: su comando no está disponible en PATH. docs/AI_MEMORY_GRAPH.md sí registra las relaciones de publicación; el índice generado sigue pendiente.
+- Próximo paso: auditoría independiente de ramas y cobertura; resolver M1/M2 operativo, M3 radar/UI, M4 B4 y M7 runtime antes de cualquier release. Sin órdenes ni cambios de producción.
