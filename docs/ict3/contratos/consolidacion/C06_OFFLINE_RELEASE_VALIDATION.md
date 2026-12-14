@@ -1,0 +1,12 @@
+# C06 — Integrated offline release and research gate (P0)
+**Maps to:** ICT-01–07/10/11/12. **Depends on:** C01–C04 for software release; C05 for historical research. Owner: integration coordinator; independent QA.
+**Objective:** demonstrate that the combined candidate works, not merely that isolated components passed earlier.
+
+- Freeze an exact candidate SHA, pinned ICT2 revision f453bf2a9d35997cec774048a7ead25237399ac9, dependency versions, sanitized configuration, environment identity and test inventory. Reproduce from a fresh isolated checkout; verify imports and pin before running.
+- Run focused and full declared Python pytest/unittest suites, Python compile, JS syntax and relevant JS integration tests, schema/API/UI regressions, capture/renderer/publisher/reader simulated paths, lifecycle fail-closed and zero-order negative tests. Use offline fixtures; no broker order methods, live publisher, real scheduler or GitHub Actions invocation. Record commands, exit codes, duration, SHA and environment.
+- Prior reported results (not acceptance thresholds): unified candidate 462 passed/7 skipped/1 warning; M3–M6 349 then 356, 371 and 379 passed on separate reported revisions. Do not sum counts or claim new tests without a run. Required acceptance checks must pass; classify and justify warnings/skips. Resolve recoverable blockers and repeat failed and full tests without weakening gates.
+- Conduct independent diff and manifest review, secret/rights scan, dependency and rollback checks, active-timeframe negative tests and source identity consistency. Verify no hidden trading path and no production config mutation. Record code, tests, docs and artifacts against one immutable SHA.
+- Historical strategy experiments remain separately gated by C05, exact frozen strategy rules, costs, conservative ambiguity handling, no lookahead, independent OOS/walk-forward protocol and explicit approval. Synthetic replay is software evidence only; no investment results inferred from it.
+
+**Acceptance:** complete reproducible offline matrix at the exact candidate SHA, no required failures/unexplained skips, independent reviewer, documented rollback and clear release gate. Software PASS never implies live or data eligibility PASS.
+**Deliver:** test receipt, release candidate manifest, review report, rollback instructions, separate statuses for software, historical eligibility, publication and runtime.
