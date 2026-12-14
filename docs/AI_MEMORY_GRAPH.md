@@ -166,3 +166,13 @@ flowchart LR
 - M2-HEALTH-LOG-VERIFIED-20261211 → status/log directamente leídos: CIRCUIT_OPEN, worker null, observe-only, MT5ConnectionError, 3 recovery fails; evento 08:57Z corresponde 03:57 Ecuador. Sin reinicio/reconnect.
 - M2-FEED-PREFLIGHT-20261211 → terminal MT5 existente conectó en lectura; 31/31 símbolos enrutados a MT5 con tick, sin acceso a login/saldo/OHLC; shutdown al salir. HTTP health sigue circuit open/worker null, sin deployment.
 - M2-ENGINE-PREFLIGHT-20261211 → task Python/CWD cargó los cinco módulos del pin f453bf2 y perfil D1/H4/H1/M15 sin MT5 initialize/capture; preflight offline, 0 live credit, circuit open.
+
+### Cierre especializado M3–M6 — 2026-12-14
+
+- ICT3-M3-M6-20261211 → revisión GPT-6 Luna medium: M3 tests test_ohlc_capture_render.py, test_bar_semantics.py, test_no_lookahead.py: 34 passed; contrato D1/H4/H1/M15 y cuatro charts consistente en software, sin captura real certificada.
+- ICT3-M3-M6-20261211 → M4/B4: archivo principal 0/1.032; copia de exporter coincidente con hash sin historial Git ni recibo vinculado al paquete; calendario MetaQuotes-Demo versionado para gaps D1/H4 pendiente. EURUSD separado es fixture UTC únicamente.
+- ICT3-M3-M6-20261211 → M5: test_ict3_m5_engine_replay.py 4 passed con fixture sintético causal; no mercado/replay estratégico; adaptador legacy M5/M1 rechazado.
+- ICT3-M3-M6-20261211 → M6: 18 pruebas offline y Node source-transition pass; aviso único, dedupe persistente, serie anterior etiquetada histórica durante warm-up. No prueba cambio real de feed.
+- ICT3-M3-M6-20261211 → objetivo PARTIAL; faltan recibo exportación, calendario versionado, evidencia live M2 y captura autorizada concordante motor→sidecars→manifest→4 charts, más gates de release.
+- **Actualización del plan:** en este candidato aislado ICT-06 y ICT-07 pasan de PENDING/BLOCKED a PARTIAL para reflejar implementación y pruebas offline; la aceptación operacional queda explícitamente pendiente de captura OHLC real certificada y charts 4/4 cotejados con esa captura. No se modificó el plan de producción/base.
+- ICT3-M3-M6-20261211 → regresión completa repetida 2026-12-14: 349 passed, 1 warning con ICT2 f453bf2 enlazado temporalmente desde el checkout esperado; junction retirado. Montaje inicial contra checkout distinto del mismo commit falló en guardas de ruta y no alteró el código.
