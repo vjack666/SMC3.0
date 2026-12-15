@@ -154,3 +154,10 @@ Centro de control → [INFORME_INTEGRACION_RESCATES_20261215](ict3/INFORME_INTEG
 
 - `tools/tests/test_ict3_history_certification.py` → imports estandarizados `tools.*`; suite reproducible desde raíz sin `PYTHONPATH`: 391/7, una Pandas4Warning. Log en `D:/ICT-rescate-20261215-01/final-rerun-2.log`.
 - Graphify se apuntó al checkout candidato y reconstruyó 1.149 nodos, 2.912 aristas y 62 comunidades; `graphify-out/` es local/ignorado.
+
+## Integración de rescates en main — verificada 2026-12-15
+
+- PR `vjack666/SMC3.0#9` → fusionado por squash en `main` como `cd4deaadbf8925072f158074df74588b926e13f1`. Integra los componentes rescatados M1/M2/M4/M5-OOS y gitlink ICT2 `f453bf2a9d35997cec774048a7ead25237399ac9`.
+- CI `ICT3 validation` del PR terminó success; la suite local del candidato pasó 391 tests, 7 skipped, una Pandas4Warning. El fail-closed M5 impide que fixtures sintéticas alcancen el callback.
+- Informe del centro de control: `docs/ict3/INFORME_INTEGRACION_RESCATES_20261215.md`. Clasificación `INTEGRATED / TESTED_OFFLINE`; las puertas operativas M1–M6 permanecen abiertas.
+- El checkout de escritorio preexistente con cambios locales no se modificó. No hubo instalación Windows, operación MT5, publicación ni despliegue. Graphify actualizado sobre `main`: 1.152 nodos, 2.915 aristas, 63 comunidades. Engram handoff final: `conv_i47hxbEeTVHLwRRAiIOSK`, mensaje `msg_hEr6ElTBmRxuNt8-7y4iu`.

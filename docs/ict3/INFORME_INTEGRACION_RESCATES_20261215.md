@@ -2,11 +2,11 @@
 
 ## Estado para el centro de control
 
-Los componentes rescatados están consolidados como una rama candidata independiente, codex/ict3-rescue-integration-20261215, derivada de origin/main 42ecf607. El checkout de escritorio en report/bloqueos-gpt-20261209 conserva sus cambios. No se modificó.
+Los componentes rescatados se integraron en `main` mediante el PR #9, fusionado por squash en `cd4deaadbf8925072f158074df74588b926e13f1` (base `42ecf607`). La rama de trabajo fue `codex/ict3-rescue-integration-20261215` y el commit candidato `ace2c180`. El checkout de escritorio `report/bloqueos-gpt-20261209` conserva sus cambios locales y no se modificó.
 
-La suite integrada da 391 passed, 7 skipped y una Pandas4Warning en 14.97 s. Reejecutada en este corte con caché desactivada y directorio temporal nuevo: `D:/ICT-rescate-20261215-01/final-rerun-2.log`. `git diff --check` pasa. La rama queda TESTED_OFFLINE. No está certificada operativamente y no se ha desplegado.
+Validación local reproducible del commit candidato: 391 passed, 7 skipped y una Pandas4Warning en 14.97 s; log `D:/ICT-rescate-20261215-01/final-rerun-2.log`. CI del PR #9 terminó `success`, incluyendo restore de ICT2, compilación, pytest y unittest. El PR se fusionó a `main` como `cd4deaad`. Estado funcional: `INTEGRATED / TESTED_OFFLINE`; no está certificado operativamente ni desplegado.
 
-| Componente | Cambios en la rama | Evidencia local | Estado operativo |
+| Componente | Cambios incorporados | Evidencia local | Estado operativo |
 |---|---|---|---|
 | M1 ciclo de vida y health | server_lifecycle.py, health, guard DEMO, cierre MarketPanel, supervisor y scripts de acceso/tareas Windows | 60 passed, incluidos en suite global | No se instalaron tareas, no se reinició servidor y no se probaron ciclos viernes/lunes |
 | M2 Dukascopy | Apertura M15 esperada, domingo Brent cerrado y cierres de calendario registrados | Pruebas incluidas en la suite global | Fixtures solamente. Sin captura fresca/live |
@@ -27,11 +27,11 @@ Este resultado comprueba fail-closed con fixtures. No mide el denominador del ar
 
 En D:/ICT-rescate-20261215-01 están final-full-isolated.log, final-focused-tests.log, final-pruebas.md y venv-ict3. El respaldo original de los worktrees sigue en ese volumen.
 
-Graphify se ejecutó apuntándolo desde el checkout principal a esta rama candidata: reconstruyó 1.149 nodos, 2.912 aristas y 62 comunidades en `graphify-out/` (salida local ignorada por Git). Engram recibió el handoff del rescate en `conv_i47hxbEeTVHLwRRAiIOSK`; la corrección de imports de pruebas se informará en el handoff del siguiente cierre.
+Graphify se ejecutó sobre la rama candidata antes de la fusión: 1.149 nodos, 2.912 aristas y 62 comunidades; tras la fusión se actualizó sobre `main`: 1.152 nodos, 2.915 aristas y 63 comunidades en `graphify-out/` (salida local ignorada por Git). El handoff del cierre está en Engram `conv_i47hxbEeTVHLwRRAiIOSK`, mensaje `msg_hEr6ElTBmRxuNt8-7y4iu`.
 
 ## Puertas aún abiertas
 
-1. Integrar la rama con commits auditables y revisión.
+
 2. Verificar M1 bajo la cuenta autorizada y evidenciar señales health/proceso/endpoint/rollback, junto al cierre viernes y arranque lunes.
 3. Obtener capturas M2 recientes dentro de ventana, proveedor, frescura, publicación y lectura verificadas.
 4. Aceptar M3 con barras cerradas, procedencia, hashes y temporalidades permitidas en un corte común.
@@ -40,4 +40,4 @@ Graphify se ejecutó apuntándolo desde el checkout principal a esta rama candid
 7. Validar M6 con mismo símbolo, fuente, velas, corte y revisión que el análisis.
 
 
-Se cerraron el rescate identificado y la validación de software offline. La integración en el proyecto principal y la aceptación operativa ICT 3.0 siguen pendientes.
+La integración funcional de los componentes recuperados quedó incorporada en `main` mediante PR #9. El rescate y validación offline están cerrados. La aceptación operativa ICT 3.0 sigue pendiente y requiere las puertas M1–M6 enumeradas arriba.
