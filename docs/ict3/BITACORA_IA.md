@@ -348,3 +348,11 @@ Suite completa en codex/ict3-rescue-integration-20261215, base 42ecf607: 391 pas
 - El primer intento estándar descubrió import roto en `tools/tests/test_ict3_history_certification.py`. Se corrigió a imports `tools.*`; la suite pasó en dos reejecuciones posteriores. El diff-check pasó.
 - Graphify del checkout principal se apuntó al worktree candidato y reconstruyó su índice local: 1.149 nodos, 2.912 aristas, 62 comunidades. La salida `graphify-out/` está ignorada/local y no es parte del commit fuente.
 - Sigue TESTED_OFFLINE; no hay aprobación operativa ni despliegue. Próximo paso preparar commit auditado y revisión/integración de la rama.
+
+## 2026-12-15 17:00 Ecuador — Codex · promoción de rescates a main
+
+- El PR #9 `Integrate rescued ICT3 modules with fail-closed gates` se fusionó por squash. Commit resultante de `main`: `cd4deaadbf8925072f158074df74588b926e13f1`; candidato `ace2c180cc118f4268cd0f6a7ab36c04a02a5c27`.
+- CI del PR #9: `ICT3 validation` success; checkout, restauración del submódulo ICT2, dependencias, sintaxis JS, compilación Python, pytest y unittest completaron correctamente. La prueba local reproducible del candidato: 391 passed, 7 skipped, una Pandas4Warning.
+- Quedaron en `main` los módulos rescatados M1/M2/M4/M5-OOS, el submódulo ICT2 fijado, las pruebas, la protección fail-closed para evidencia sintética y el informe del centro de control. No se instalaron tareas Windows ni se ejecutó feed, publicación, replay de mercado o despliegue.
+- Estado `INTEGRATED / TESTED_OFFLINE`; aceptación operativa M1–M6 sigue pendiente. El checkout de escritorio con cambios locales no se modificó.
+- Actualización posterior del informe y relaciones de este grafo para reflejar el merge. Graphify en este checkout de `main`: 1.152 nodos, 2.915 aristas, 63 comunidades. Handoff Engram agregado en `conv_i47hxbEeTVHLwRRAiIOSK` (msg `msg_hEr6ElTBmRxuNt8-7y4iu`).
