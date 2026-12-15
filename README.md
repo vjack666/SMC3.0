@@ -14,7 +14,12 @@ El repositorio incluye un dataset reproducible de **162.768 velas EURUSD** desca
 
 Los archivos están en `datasets/eurusd_dukascopy_20y/`, en CSV con columnas `time,open,high,low,close`. No existe un volcado SQL local verificable en esta copia del proyecto; por eso se publica el dataset original disponible sin inventar una base distinta. El archivo `metadata.json` conserva los conteos exactos y el intervalo temporal.
 
-Abre MetaTrader 5 en la cuenta FundedNext configurada y ejecuta **abrir-smc.cmd**. El tablero abre en http://127.0.0.1:8766.
+Abre MetaTrader 5 en la cuenta FundedNext configurada y ejecuta
+**abrir-smc.cmd**. El lanzador usa `pythonw.exe` para abrir el panel sin
+consola, solicita el arranque al supervisor autenticado, reutiliza el navegador
+propio y vuelve a enfocar/maximizar su ventana. No inicia `smc.py serve` ni
+reinicia un listener existente por fuera del ciclo de vida supervisado. El
+tablero abre en http://127.0.0.1:8766.
 
 ## Diario
 

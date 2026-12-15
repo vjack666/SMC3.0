@@ -19,6 +19,7 @@ MAX_SCOPES = 6
 DAILY_STEP_SECONDS = 25
 WATCH_POLL_SECONDS = 35
 WATCH_BATCH_SIZE = 5
+ENGINE_STALL_SECONDS = 180
 
 
 @dataclass
@@ -54,6 +55,7 @@ class MarketPanel:
         self.next_daily_at = monotonic() + DAILY_STEP_SECONDS
         self.condition = Condition()
         self.stopping = False
+        self.last_engine_tick = None
         self.thread = Thread(target=self.run, name="smc-market-panel", daemon=True)
 
     def __enter__(self):
@@ -61,10 +63,27 @@ class MarketPanel:
         return self
 
     def __exit__(self, *exc):
+        self.begin_shutdown()
+        self.thread.join()
+
+    def begin_shutdown(self):
         with self.condition:
             self.stopping = True
             self.condition.notify()
-        self.thread.join(timeout=2)
+
+    def engine_status(self):
+        tick = self.last_engine_tick
+        elapsed = max(0, monotonic() - tick) if tick is not None else None
+        if self.stopping:
+            state = "STOPPING"
+        elif tick is None:
+            state = "STARTING"
+        elif not self.thread.is_alive() or elapsed > ENGINE_STALL_SECONDS:
+            state = "STALLED"
+        else:
+            state = "LIVE"
+        return {"state": state,
+                "heartbeat_age_seconds": round(elapsed, 2) if elapsed is not None else None}
 
     def read(self, symbol, frame):
         workspace_key(symbol, frame)
@@ -118,6 +137,7 @@ class MarketPanel:
                 if self.stopping:
                     return
                 now = monotonic()
+                self.last_engine_tick = now
                 self.scopes = {key: scope for key, scope in self.scopes.items()
                                if key in self.watch_scopes or now - scope.used_at < LEASE_SECONDS}
                 queue = sorted(self.scopes.items(), key=lambda item: item[1].due_at)

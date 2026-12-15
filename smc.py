@@ -8,12 +8,17 @@ import os
 from pathlib import Path
 import re
 import secrets
+import socket
 import subprocess
+import sys
+from threading import Event, Thread
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
-from diario import DATA, ROOT, chart, config, journal_path, read_json, save_json, sync, workspace_key
+from diario import (DATA, ROOT, MT5ConnectionError, chart, config, connection,
+                    journal_path, read_json, save_json, sync, workspace_key)
 from ict import SYMBOL, ict_chart
+from ict3_weekend import weekend_period
 from poi_history import date_cutoff, scan_poi_history
 from sesiones import OpeningMonitor
 from motor_smc.instrumentos import CATALOG, SYMBOL_GROUPS
@@ -36,6 +41,9 @@ SENSITIVE_REQUESTS = {
 TOKEN_APP_DIR = "SMC3.0"
 TOKEN_FILENAME = "http-token"
 TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{43}\Z")
+SERVER_STARTED_AT = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+INSTANCE_ID = os.environ.get("ICT3_INSTANCE_ID") or uuid4().hex
+SOURCE_REVISION_AT_START = None
 
 
 def system_tool(name):
@@ -202,6 +210,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host") != LOCAL:
             return self.reply(403, {"error": "Usa la dirección local del proyecto."})
         url = urlsplit(self.path)
+        if getattr(self.server, "draining", Event()).is_set():
+            return self.reply(503, {"error": "ICT 3.0 está finalizando tareas antes del cierre."})
         if (self.command, url.path) in SENSITIVE_REQUESTS and not self.authorized():
             return self.reply(401, {"error": "Falta autorización para esta operación local."})
         if self.command == "GET":
@@ -215,6 +225,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, self.server.market.read(symbol, frame))
             if url.path == "/api/market-universe":
                 return self.reply(200, self.server.market.universe())
+            if url.path == "/api/health":
+                return self.reply(200, server_health(self.server.market))
             if url.path in {"/api/chart", "/api/ict"}:
                 query = parse_qs(url.query)
                 symbol = query.get("symbol", [""])[0]
@@ -273,30 +285,145 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class LocalServer(HTTPServer):
+    allow_reuse_address = os.name != "nt"
+
     def __init__(self, address, handler, *, market, notify=True, auth_token=None):
         super().__init__(address, handler)
         self.market = market
         self.notify = notify
         self.auth_token = auth_token
+        self.started_at = SERVER_STARTED_AT
+        self.draining = Event()
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def get_request(self):
+        request, address = super().get_request()
+        request.settimeout(10)
+        return request, address
+
+    def begin_shutdown(self):
+        self.draining.set()
+        if self.market and hasattr(self.market, "begin_shutdown"):
+            self.market.begin_shutdown()
 
     def service_actions(self):
-        if self.notify:
+        if self.notify and not self.draining.is_set():
             OPENINGS.poll(datetime.now(timezone.utc))
+
+
+def _source_revision():
+    if SOURCE_REVISION_AT_START is not None:
+        return SOURCE_REVISION_AT_START
+    from server_lifecycle import source_revision
+    return source_revision(ROOT)
+
+
+def _mt5_health():
+    checked_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    try:
+        with connection(config()):
+            return {"connected": True, "state": "CONNECTED",
+                    "checked_at_utc": checked_at, "error_type": None}
+    except (MT5ConnectionError, RuntimeError, OSError, ValueError) as exc:
+        return {"connected": False, "state": "UNAVAILABLE",
+                "checked_at_utc": checked_at, "error_type": type(exc).__name__}
+
+
+def weekly_state():
+    if os.environ.get("ICT3_WEEKEND_OVERRIDE") == "1" and weekend_period() is not None:
+        return "WEEKEND_MANUAL_OVERRIDE"
+    return "NORMAL"
+
+
+def server_health(market=None):
+    try:
+        revision = _source_revision()
+        revision_error = None
+    except (OSError, RuntimeError, ImportError) as exc:
+        revision = None
+        revision_error = type(exc).__name__
+    catalog_ok = isinstance(CATALOG, dict) and bool(CATALOG)
+    engine = market.engine_status() if market and hasattr(market, "engine_status") else {
+        "state": "UNAVAILABLE"
+    }
+    mt5 = (_mt5_health() if engine["state"] not in {"STALLED", "STOPPING"}
+           else {"connected": None, "state": "UNKNOWN", "checked_at_utc": None,
+                 "error_type": None})
+    catalog_count = (len(CATALOG.get("forex", []))
+                     + len(CATALOG.get("indices", {}))
+                     + len(CATALOG.get("commodities", {}))) if catalog_ok else 0
+    frontend_ready = all((ROOT / asset).is_file() for asset, _ in ASSETS.values())
+    ready = bool(mt5["connected"] and revision and frontend_ready
+                 and (not market or engine["state"] == "LIVE"))
+    return {
+        "status": "HEALTHY" if ready else "DEGRADED",
+        "mode": "OBSERVE_ONLY_NO_ORDER",
+        "entry_authorized": False,
+        "repository": str(ROOT.resolve()),
+        "source_revision": revision,
+        "revision_error_type": revision_error,
+        "pid": os.getpid(),
+        "instance_id": INSTANCE_ID,
+        "engine": engine,
+        "frontend_ready": frontend_ready,
+        "weekly_state": weekly_state(),
+        "started_at_utc": SERVER_STARTED_AT,
+        "catalog": {"state": "CURRENT" if catalog_ok else "UNAVAILABLE",
+                    "supported_count": catalog_count},
+        "mt5": mt5,
+        "mt5_connected": mt5["connected"],
+        "checked_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    }
+
+
+def _managed_shutdown_reader(server):
+    while True:
+        line = sys.stdin.readline(512)
+        if not line:
+            break
+        try:
+            command = json.loads(line)
+        except (json.JSONDecodeError, TypeError):
+            continue
+        if isinstance(command, dict) and command.get("action") == "STOP":
+            break
+    if isinstance(server, LocalServer):
+        server.begin_shutdown()
+    server.shutdown()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="SMC 3.0 · diario local de MT5")
     parser.add_argument("command", choices=("sync", "serve"))
+    parser.add_argument("--managed", action="store_true",
+                        help="acepta STOP solo por stdin heredado del supervisor")
     args = parser.parse_args()
     if args.command == "sync":
         journal = sync(config())
         print(json.dumps({key: value for key, value in journal.items()
                           if key not in {"deals", "closed"}}, ensure_ascii=False, indent=2))
     else:
+        if weekend_period() is not None and not (
+                args.managed and os.environ.get("ICT3_WEEKEND_OVERRIDE") == "1"):
+            parser.exit(3, "ICT 3.0 está en descanso. Usa el acceso directo para abrirlo manualmente.\n")
+        SOURCE_REVISION_AT_START = _source_revision()
         auth_token = load_local_token()
         market = MarketPanel(notices=MarketNotices())
         with LocalServer(("127.0.0.1", PORT), Handler, market=market,
                          auth_token=auth_token) as server, market:
             print(f"SMC 3.0 en http://{LOCAL}", flush=True)
             print(f"Token local protegido: {local_token_path()}", flush=True)
-            server.serve_forever()
+            if args.managed:
+                serving = Thread(target=server.serve_forever,
+                                 name="ict3-http-server", daemon=False)
+                serving.start()
+                control = Thread(target=_managed_shutdown_reader, args=(server,),
+                                 name="ict3-supervisor-stdin", daemon=True)
+                control.start()
+                serving.join()
+            else:
+                server.serve_forever()

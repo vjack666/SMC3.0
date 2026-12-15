@@ -134,3 +134,23 @@ Los conteos de otras ramas o chats no se tratan como estado actual.
 - `M2-TASKS-20261210` → `docs/ict3/BITACORA_IA.md`: records runtime re-alignment to main commit `03f2cce` and preflight counts (33 symbols, 31 MT5/2 Dukascopy, 3284 archive CSV); no MT5 initialization, publication, or live run.
 - `M2-FEED-PREFLIGHT-20261210` → MT5 DEMO: read-only connection succeeded; 31/31 assigned symbols resolved and had a tick without `symbol_select`; no OHLC capture, freshness certificate, or publication.
 - `M2-FEED-PREFLIGHT-20261210` → `docs/ict3/BITACORA_IA.md`: records live feed readiness at 11:40 Ecuador while retaining session-window freshness and closure checks as pending.
+## Integración ICT3 rescatada · 15 de diciembre de 2026
+
+La rama de candidato codex/ict3-rescue-integration-20261215, base 42ecf607, integra M1, M2, M4 y M5/OOS, fija ICT2 al commit f453bf2a9d35997cec774048a7ead25237399ac9 por submódulo público y conserva M6 sin aceptación.
+
+Suite completa: 391 passed, 7 skipped, 1 Pandas4Warning. Logs en D:/ICT-rescate-20261215-01/final-full-isolated.log y final-focused-tests.log. Comandos, alcance y límites en D:/ICT-rescate-20261215-01/final-pruebas.md.
+
+M5 bloquea fixtures sintéticas antes de invocar el motor. El verificador B4 de fixture sintética da integridad PASS y cero intervalos aceptados. No certifica mercado. M1/M2/M3/M4/M5/M6 no están certificados como operación en vivo. Los scripts Windows no fueron instalados y el checkout principal permanece intacto. Próximo paso revisar la rama, ejecutar canarios y capturas con las puertas P0 antes de promover. Estado TESTED_OFFLINE / OPERATIONAL pendiente.
+
+## Rescate de worktrees ICT — integración 2026-12-15
+
+Centro de control → [INFORME_INTEGRACION_RESCATES_20261215](ict3/INFORME_INTEGRACION_RESCATES_20261215.md) y auditoría previa auditorias/ICT_WORKTREES.md. Rama codex/ict3-rescue-integration-20261215, base 42ecf607. Suite global repetida 391 passed / 7 skipped / 1 warning. M1, M2, M4 y M5/OOS incorporados; ICT2 fijado a f453bf2 por submódulo público. Gate M5 bloquea fixtures sintéticas. Ledger de fixture B4 0 aceptados/0 denominador. Estado TESTED_OFFLINE, sin live, instalación Windows ni merge. Promoción pendiente de revisión de la rama y aceptación operativa.
+
+### Rescate worktrees ICT — verificación de submódulo (2026-12-15)
+
+- `docs/ict3/INFORME_INTEGRACION_RESCATES_20261215.md` → rama `codex/ict3-rescue-integration-20261215`: suite 391/7, estado TESTED_OFFLINE y límites operativos.
+- `motor_smc/fuentes/ict2` → clon independiente `D:/ICT-rescate-20261215-01/ict2-clean-clone` confirmó el commit de gitlink `f453bf2a9d35997cec774048a7ead25237399ac9`; no depende del checkout runtime.
+- Graphify apuntado a la rama candidata reconstruyó 1.149 nodos/2.912 aristas/62 comunidades (salida local). Handoff Engram `conv_i47hxbEeTVHLwRRAiIOSK`.
+
+- `tools/tests/test_ict3_history_certification.py` → imports estandarizados `tools.*`; suite reproducible desde raíz sin `PYTHONPATH`: 391/7, una Pandas4Warning. Log en `D:/ICT-rescate-20261215-01/final-rerun-2.log`.
+- Graphify se apuntó al checkout candidato y reconstruyó 1.149 nodos, 2.912 aristas y 62 comunidades; `graphify-out/` es local/ignorado.
