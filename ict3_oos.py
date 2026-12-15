@@ -33,8 +33,8 @@ import random
 MODE = "OBSERVE_ONLY_NO_ORDER"
 
 # Coincide con ict.SECONDS; se replica para no importar ict.py (que importa MT5).
-SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600,
-           "M15": 900, "M5": 300, "M1": 60}
+SECONDS = {"D1": 86400, "H4": 14400, "H1": 3600, "M15": 900}
+SUPPORTED_FRAMES = tuple(SECONDS)
 
 # Claves que nunca pueden aparecer en un bloque observacional (Fase 5/7).
 FORBIDDEN_KEYS = frozenset({
@@ -264,8 +264,11 @@ def build_inventory(dataset, *, source=SYNTHETIC_SOURCE, aliases=None):
 
 
 def pending_inventory(symbols=("EURUSD", "GBPJPY", "US30"),
-                      frames=("D1", "M15", "M5", "M1")):
+                      frames=("D1", "H4", "H1", "M15")):
     """Inventario de cobertura real PENDIENTE: sin fuente, sin velas inventadas."""
+    unsupported = set(frames) - set(SUPPORTED_FRAMES)
+    if unsupported:
+        raise ValueError("marcos no soportados: " + ", ".join(sorted(unsupported)))
     return [{
         "symbol": symbol, "alias": alias_for(symbol), "frame": frame,
         "source": REAL_PENDING, "declared_synthetic": False,
@@ -280,6 +283,14 @@ def common_coverage(inventory, *, frames=("M15",)):
 
     Toda exclusion queda registrada con su motivo para que no se silencie.
     """
+    inventory = tuple(inventory)
+    unsupported = set(frames) - set(SUPPORTED_FRAMES)
+    unsupported.update(
+        row.get("frame") for row in inventory
+        if isinstance(row, dict) and row.get("frame") not in SUPPORTED_FRAMES
+    )
+    if unsupported:
+        raise ValueError("marcos no soportados: %s" % sorted(unsupported))
     by_symbol = defaultdict(dict)
     for row in inventory:
         by_symbol[row["symbol"]][row["frame"]] = row
@@ -501,6 +512,90 @@ def build_report(dataset=None, parameters=None, *,
     return report
 
 
+def run_certified_market_replay(*, m3_acceptance, b4_segments, replay_engine):
+    """Gate substantive replay on explicit M3 and B4 acceptance references.
+
+    The callback is never invoked when either prerequisite is absent or
+    malformed. Synthetic test references exercise this contract only and do
+    not certify market data or strategy results.
+    """
+    reasons = []
+    if not isinstance(m3_acceptance, dict):
+        reasons.append("M3_CAUSAL_ACCEPTANCE_REFERENCE_REQUIRED")
+    else:
+        if m3_acceptance.get("status") != "ACCEPTED":
+            reasons.append("M3_CAUSAL_ACCEPTANCE_NOT_ACCEPTED")
+        if not m3_acceptance.get("reference_id"):
+            reasons.append("M3_CAUSAL_ACCEPTANCE_REFERENCE_ID_MISSING")
+        digest = m3_acceptance.get("artifact_sha256", "")
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            reasons.append("M3_CAUSAL_ACCEPTANCE_DIGEST_INVALID")
+        if set(m3_acceptance.get("timeframes", ())) != {"D1", "H4", "H1", "M15"}:
+            reasons.append("M3_ACTIVE_TIMEFRAMES_MISMATCH")
+        if m3_acceptance.get("closed_bars") is not True:
+            reasons.append("M3_CLOSED_BAR_EVIDENCE_REQUIRED")
+        if m3_acceptance.get("no_lookahead") is not True:
+            reasons.append("M3_CAUSAL_NO_LOOKAHEAD_EVIDENCE_REQUIRED")
+
+    if not reasons:
+        # Resolve provider policy only after the causal M3 reference passes.
+        from motor_smc.instrumentos import MT5_SYMBOLS
+        from provider_routing import routes
+        approved_routes = routes(MT5_SYMBOLS)
+    else:
+        approved_routes = {}
+    segments = b4_segments if isinstance(b4_segments, (list, tuple)) else ()
+    accepted_segments = [
+        segment for segment in segments
+        if isinstance(segment, dict)
+        and segment.get("status") == "ACCEPTED"
+        and segment.get("segment_id")
+        and segment.get("symbol")
+        and isinstance(segment.get("manifest_sha256"), str)
+        and len(segment.get("manifest_sha256")) == 64
+        and all(c in "0123456789abcdef" for c in segment.get("manifest_sha256"))
+        and segment.get("symbol") in approved_routes
+        and segment.get("provider") == approved_routes[segment["symbol"]].provider
+    ]
+    if not accepted_segments:
+        reasons.append("B4_ACCEPTED_SEGMENTS_REQUIRED")
+
+    if reasons:
+        return {
+            "status": "BLOCKED",
+            "reason_codes": reasons,
+            "replay_started": False,
+            "accepted_segment_count": 0,
+        }
+
+    if any(seg.get("classification") == "SYNTHETIC_TEST_FIXTURE_NOT_MARKET_EVIDENCE"
+           for seg in accepted_segments):
+        return {
+            "status": "BLOCKED",
+            "reason_codes": ["B4_SYNTHETIC_FIXTURES_NOT_MARKET_EVIDENCE"],
+            "replay_started": False,
+            "accepted_segment_count": 0,
+        }
+
+    if not callable(replay_engine):
+        return {
+            "status": "BLOCKED",
+            "reason_codes": ["REPLAY_ENGINE_NOT_CONFIGURED"],
+            "replay_started": False,
+            "accepted_segment_count": len(accepted_segments),
+        }
+
+    result = replay_engine(m3_acceptance=m3_acceptance,
+                           b4_segments=tuple(accepted_segments))
+    return {
+        "status": "READY",
+        "reason_codes": [],
+        "replay_started": True,
+        "accepted_segment_count": len(accepted_segments),
+        "result": result,
+    }
+
+
 def render_report(report):
     """Markdown compacto y auditable a partir de ``build_report``."""
     counts = report["calibration_evaluation"]["counts"]
@@ -549,4 +644,5 @@ __all__ = [
     "separate_calibration_evaluation", "calibration_evaluation_integrity",
     "group_observed_states", "prefix_of", "causal_break_states",
     "verify_prefix_invariance", "build_report", "render_report",
+    "run_certified_market_replay",
 ]

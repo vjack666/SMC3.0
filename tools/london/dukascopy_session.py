@@ -17,11 +17,33 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from zoneinfo import ZoneInfo
 
 UTC = timezone.utc
 INSTRUMENTS = {"UKOUSD": "brentcmdusd", "USOUSD": "lightcmdusd"}
 FRAMES = {"D1": ("d1", 86400), "H4": ("h4", 14400),
           "H1": ("h1", 3600), "M15": ("m15", 900)}
+DUKASCOPY_HOURS_URL = "https://www.dukascopy.com/swiss/english/cfd/range-of-markets/"
+DUKASCOPY_MARKET_TZ = ZoneInfo("Europe/Zurich")
+
+
+def _summer_hours(day):
+    """Select Dukascopy's published summer/winter UTC-hours column by date."""
+    noon = datetime.combine(day, time(12), DUKASCOPY_MARKET_TZ)
+    return bool(noon.dst())
+
+
+def _scheduled_open_utc(symbol, day):
+    """Known oil CFD opening times from Dukascopy's published schedule."""
+    summer = _summer_hours(day)
+    if symbol == "UKOUSD":
+        if day.weekday() == 6:  # Brent trades Monday-Friday; Sunday has no session.
+            return None
+        if day.weekday() == 0:
+            return time(0 if summer else 1)
+    elif symbol == "USOUSD" and day.weekday() == 6:
+        return time(22 if summer else 23)
+    return None
 
 
 @dataclass(frozen=True)
@@ -218,14 +240,36 @@ def capture_series(archive_root, symbol, frame, day, cutoff, *, capture_dir,
     history, archive_proof, price_digits, archive_manifest_sha256 = load_archive_history(
         archive_root, symbol, frame, cutoff)
     utc_days = (day - timedelta(days=1), day)
-    fetched, raw_proof = [], []
+    fetched, raw_proof, scheduled_closed_days = [], [], []
     for utc_day in utc_days:
         # Saturday is closed. Sunday is included because the approved oil feed
         # can reopen late Sunday UTC before Monday's London/New York sessions.
         if utc_day.weekday() == 5:
             continue
+        if symbol == "UKOUSD" and utc_day.weekday() == 6:
+            # Brent's published CFD hours are Monday-Friday. Do not ask the
+            # provider for an impossible Sunday file and mistake its absence
+            # for feed failure or closure evidence.
+            scheduled_closed_days.append({
+                "utc_date": utc_day.isoformat(),
+                "provider": "Dukascopy",
+                "instrument": INSTRUMENTS[symbol],
+                "status": "SCHEDULED_CLOSED",
+                "basis": "published market hours; no bar-file inference",
+                "hours_source": DUKASCOPY_HOURS_URL,
+            })
+            continue
         session_bars = fetcher(symbol, frame, utc_day, cutoff_epoch=cutoff,
                                capture_dir=capture_dir)
+        if frame == "M15" and ((symbol == "USOUSD" and utc_day.weekday() == 6)
+                               or (symbol == "UKOUSD" and utc_day.weekday() == 0)):
+            open_time = _scheduled_open_utc(symbol, utc_day)
+            expected_open = int(datetime.combine(utc_day, open_time, UTC).timestamp())
+            if not any(int(row[0]) == expected_open for row in session_bars.opened):
+                raise RuntimeError(
+                    f"Dukascopy scheduled M15 open missing for {symbol} on {utc_day}: "
+                    f"expected {datetime.fromtimestamp(expected_open, UTC).isoformat()}"
+                )
         fetched.extend(tuple(row[:5]) for row in session_bars.opened)
         price_digits = max(price_digits, session_bars.price_digits)
         raw_proof.append({
@@ -255,6 +299,7 @@ def capture_series(archive_root, symbol, frame, day, cutoff, *, capture_dir,
     merged = merge_history_and_live(history, fetched, frame, cutoff, prefer_live=True)
     return merged, {"archive_manifest_sha256": archive_manifest_sha256,
                     "archive_chunks": archive_proof, "live_files": raw_proof,
+                    "scheduled_closed_days": scheduled_closed_days,
                     "archive_live_revisions": revisions,
                     "history_bars_used": len(merged.closed),
                     "last_open_epoch": merged.opened[-1][0] if merged.opened else None,

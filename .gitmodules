@@ -1,0 +1,3 @@
+[submodule "ict2"]
+	path = motor_smc/fuentes/ict2
+	url = https://github.com/vjack666/ict2.0.git

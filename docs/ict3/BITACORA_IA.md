@@ -327,3 +327,24 @@ siguiente paso. Fechas y horas en America/Guayaquil.
 - **Límites:** comprobación puntual del 10-12 fuera de los cortes, sin recoger OHLC ni clasificar la frescura según el cutoff de sesión. No sustituye el snapshot `LIVE_CURRENT_SESSION`, ni certifica barras cerradas, 132 series o continuidad de conexión mañana. MT5 se cerró con `shutdown`; sin captura, publicación u órdenes.
 - **Runtime:** worktree limpio, detached y alineado con `origin/main` en `a720a92`; las cuatro acciones habilitadas siguen apuntando a esa ruta. Londres latest 9-dic y NY latest 1-dic; el gate remoto para fecha 10-dic bloquea ambos (`advance_gpt=false`).
 - **Siguiente paso:** comprobar conectividad y estado de Scheduler dentro de cada ventana; contar solo si manifest/hash/frescura/cierre de vela/cobertura, latest remoto y lectura positiva concuerdan para la fecha actual.
+## 2026-12-15 16:45 Ecuador — Codex · integración de rescates
+
+- Objetivo: integrar y validar componentes rescatados en rama independiente; pruebas offline no significan operación.
+- Base/remoto: checkout desde origin/main 42ecf607; rama codex/ict3-rescue-integration-20261215.
+- Integrado: M1 lifecycle, salud, guard DEMO, transición fin de semana y scripts condicionados; M2 horario Dukascopy; M4 verificador/ledger B4; M5 gate OOS; ICT2 fijado por submódulo URL pública en f453bf2.
+- Corrección: fixture B4 sintética podía alcanzar el callback de replay. Ahora retorna BLOCKED antes de invocarlo. test_ict3_m5_gate.py lo prueba. Se corrigió también la colisión entre el paquete tools de ICT2 y provider_routing. Suite global confirma.
+- Pruebas: 391 passed, 7 skipped, 1 Pandas4Warning, 15.11 s, pytest sin caché y directorio temporal nuevo. Log en D:/ICT-rescate-20261215-01/final-full-isolated.log. Pruebas dirigidas en final-focused-tests.log. git diff --check correcto.
+- Mercado offline: fixture MT5 con integridad PASS y cero intervalos B4 aceptados. M5 bloqueó la fixture y el motor recibió cero llamadas.
+- Estado TESTED_OFFLINE. Sin instalación de tareas/supervisor, feed, descargas, publicaciones ni cambios al checkout principal.
+- Pendiente: M1 vivo y ventanas; M2 cobertura fresca; M3 artefactos del mismo corte; M4 colector y calendario confiables; M5 replay únicamente con evidencia real; M6 E2E del mismo corte. No promover sin auditoría operativa.
+
+## 2026-12-15 16:55 Ecuador — Codex · suite integrada
+
+Suite completa en codex/ict3-rescue-integration-20261215, base 42ecf607: 391 passed, 7 skipped, Pandas4Warning, 15.11 s; repetida sin caché y con directorio temporal nuevo. diff-check PASS. M1/M2/M4/M5/OOS incorporados; ICT2 fijado en f453bf2. Gate M5 bloquea fixtures sintéticas; ledger fixture 0/0. Informe [INFORME_INTEGRACION_RESCATES_20261215](INFORME_INTEGRACION_RESCATES_20261215.md). Estado TESTED_OFFLINE. Sin cambios live, instalación de tareas o promoción. Clon limpio ICT2 verificado el mismo día; pendientes revisión de rama y aceptación operativa M1–M6.
+
+## 2026-12-15 16:53 Ecuador — Codex · prueba reproducible y Graphify del candidato
+
+- La suite se ejecutó con el `pytest.exe` del entorno de rescate, desde la raíz candidata y sin `PYTHONPATH`: `-p no:cacheprovider --basetemp=D:/ICT-rescate-20261215-01/final-rerun-3 -q`; resultado **391 passed, 7 skipped, 1 Pandas4Warning**, 14.97 s. Log: `D:/ICT-rescate-20261215-01/final-rerun-2.log`.
+- El primer intento estándar descubrió import roto en `tools/tests/test_ict3_history_certification.py`. Se corrigió a imports `tools.*`; la suite pasó en dos reejecuciones posteriores. El diff-check pasó.
+- Graphify del checkout principal se apuntó al worktree candidato y reconstruyó su índice local: 1.149 nodos, 2.912 aristas, 62 comunidades. La salida `graphify-out/` está ignorada/local y no es parte del commit fuente.
+- Sigue TESTED_OFFLINE; no hay aprobación operativa ni despliegue. Próximo paso preparar commit auditado y revisión/integración de la rama.
