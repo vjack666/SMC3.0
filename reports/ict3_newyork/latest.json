@@ -1,16 +1,1 @@
-{
-  "broker_clock_offset_seconds": 7200,
-  "engine_mode": "OBSERVE_ONLY_NO_ORDER",
-  "files_verified": 202,
-  "manifest": "reports/ict3_newyork/snapshots/2026-12-01/newyork_0815/manifest.json",
-  "manifest_sha256": "da8402991fac388e20855453f8022b801446e11f3fea5d1bd3be89089ca924db",
-  "path": "reports/ict3_newyork/snapshots/2026-12-01/newyork_0815",
-  "session_date": "2026-12-01",
-  "snapshot_cutoff_guayaquil": "2026-12-01T08:15:00-05:00",
-  "snapshot_cutoff_new_york": "2026-12-01T08:15:00-05:00",
-  "snapshot_cutoff_utc": "2026-12-01T13:15:00+00:00",
-  "snapshot_id": "newyork0815_20261201_1796130900_501b7ae8ea",
-  "status": "VALIDATED",
-  "validation_status": "PASS",
-  "verified_commit": "6d364ef7ddb07f134d624551b2714b1e3645bebc"
-}
+{"advance_gpt":true,"broker_clock_offset_seconds":7200,"coverage_status":"FULL","engine_mode":"OBSERVE_ONLY_NO_ORDER","entry_authorized":false,"files_verified":206,"manifest":"reports/ict3_newyork/snapshots/2026-12-15/newyork_0815/manifest.json","manifest_sha256":"234ac3d2a6b0cccbc59c911daa140c4ea4edac468e2c1f57a319d533dea18558","path":"reports/ict3_newyork/snapshots/2026-12-15/newyork_0815","session":"newyork_0815","session_date":"2026-12-15","snapshot_cutoff_guayaquil":"2026-12-15T08:15:00-05:00","snapshot_cutoff_local":"2026-12-15T08:15:00-05:00","snapshot_cutoff_new_york":"2026-12-15T08:15:00-05:00","snapshot_cutoff_utc":1797340500,"snapshot_cutoff_utc_iso":"2026-12-15T13:15:00Z","snapshot_id":"newyork0815_20261215_1797340500_0f75a90d78","status":"CANONICAL_CERTIFIED","symbols_verified":33,"technical_status":"PASS","validation_status":"PASS","verified_at_utc":"2026-12-15T13:21:54.047173+00:00","verified_commit":"1a3c91d5c684d5752c8d13c1843776658df247e5"}
