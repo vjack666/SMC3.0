@@ -161,3 +161,7 @@ Centro de control → [INFORME_INTEGRACION_RESCATES_20261215](ict3/INFORME_INTEG
 - CI `ICT3 validation` del PR terminó success; la suite local del candidato pasó 391 tests, 7 skipped, una Pandas4Warning. El fail-closed M5 impide que fixtures sintéticas alcancen el callback.
 - Informe del centro de control: `docs/ict3/INFORME_INTEGRACION_RESCATES_20261215.md`. Clasificación `INTEGRATED / TESTED_OFFLINE`; las puertas operativas M1–M6 permanecen abiertas.
 - El checkout de escritorio preexistente con cambios locales no se modificó. No hubo instalación Windows, operación MT5, publicación ni despliegue. Graphify actualizado sobre `main`: 1.152 nodos, 2.915 aristas, 63 comunidades. Engram handoff final: `conv_i47hxbEeTVHLwRRAiIOSK`, mensaje `msg_hEr6ElTBmRxuNt8-7y4iu`.
+
+## C01 JACK · 2026-12-16
+
+[Preservación C01](ict3/C01_JACK_20261216.md) → inventario reconstruido → copia privada → restauración aislada y comprobación de objetos Git. [Bitácora](ict3/BITACORA_IA.md) → PARCIAL por evidencia histórica pendiente. C02 sigue fuera de alcance.

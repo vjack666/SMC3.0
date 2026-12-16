@@ -356,3 +356,7 @@ Suite completa en codex/ict3-rescue-integration-20261215, base 42ecf607: 391 pas
 - Quedaron en `main` los módulos rescatados M1/M2/M4/M5-OOS, el submódulo ICT2 fijado, las pruebas, la protección fail-closed para evidencia sintética y el informe del centro de control. No se instalaron tareas Windows ni se ejecutó feed, publicación, replay de mercado o despliegue.
 - Estado `INTEGRATED / TESTED_OFFLINE`; aceptación operativa M1–M6 sigue pendiente. El checkout de escritorio con cambios locales no se modificó.
 - Actualización posterior del informe y relaciones de este grafo para reflejar el merge. Graphify en este checkout de `main`: 1.152 nodos, 2.915 aristas, 63 comunidades. Handoff Engram agregado en `conv_i47hxbEeTVHLwRRAiIOSK` (msg `msg_hEr6ElTBmRxuNt8-7y4iu`).
+
+## 2026-12-16 15:22 Ecuador · C01 JACK · PARCIAL
+
+Se reconstruyó el inventario y se verificó una restauración aislada de 146.782 archivos. El contraste histórico cubrió 29 HEAD y 52.334 contenidos. El [informe de preservación](C01_JACK_20261216.md) delimita la evidencia. Faltan el contenido acreditado de un parche, acceso autorizado a cinco archivos antiguos y el detalle del recuento previo. El coordinador debe conciliar esas fuentes antes de aceptar C01. Sin integración ni cambios operativos.
